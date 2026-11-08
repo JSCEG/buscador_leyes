@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { firstPaintCss } from '../scripts/first-paint-css.mjs';
+import { firstPaintCss, firstPaintCssPlugin } from '../scripts/first-paint-css.mjs';
 
 const html = `<!doctype html><html><head></head><body class="escena">
   <aside class="bu-riel"><a class="riel-it">Buscar</a></aside>
@@ -59,6 +59,39 @@ describe('rules copied into index.html for the first paint', () => {
   });
   it('cannot close its own style tag', () => {
     expect(pick('.lp-title{background:url("data:image/svg+xml,</style>")}')).not.toContain('</style>');
+  });
+});
+
+describe('what the build adds to index.html', () => {
+  const app = { type: 'chunk', fileName: 'assets/app-1.js', imports: ['assets/supabase-1.js'], moduleIds: ['C:\\sitio\\src\\app.js'], viteMetadata: { importedCss: new Set(['assets/app-1.css']) } };
+  const bundle = { 'assets/app-1.js': app, 'assets/app-1.css': { type: 'asset', source: '.lp-title{color:red}.fuera{color:blue}' } };
+  const { handler } = firstPaintCssPlugin().transformIndexHtml;
+
+  it('the rules of the first screen, and the rest of the app asked for right away', () => {
+    const built = handler(html, { bundle });
+    expect(built).toContain('<style>.lp-title{color:red}</style>');
+    expect(built).toContain('<link rel="preload" as="style" crossorigin href="/assets/app-1.css">');
+    expect(built).toContain('<link rel="modulepreload" crossorigin href="/assets/app-1.js">');
+    expect(built).toContain('<link rel="modulepreload" crossorigin href="/assets/supabase-1.js">');
+    expect(built.indexOf('<style>')).toBeLessThan(built.indexOf('</head>'));
+  });
+  it('another address applies the whole sheet from the head, the landing does not', () => {
+    const script = handler(html, { bundle }).match(/<script>(.*?)<\/script>/)[1];
+    const run = landing => {
+      const added = [];
+      const fakeDocument = { documentElement: { classList: { contains: () => landing } }, createElement: () => ({}), head: { append: link => added.push(link) } };
+      new Function('document', script)(fakeDocument);
+      return added;
+    };
+    expect(run(true)).toEqual([]);
+    expect(run(false)).toEqual([{ rel: 'stylesheet', crossOrigin: '', href: '/assets/app-1.css' }]);
+  });
+  it('works without JavaScript', () => {
+    expect(handler(html, { bundle })).toContain('<noscript><link rel="stylesheet" href="/assets/app-1.css"></noscript>');
+  });
+  it('does nothing in development, and fails the build if it cannot find the app', () => {
+    expect(handler(html, {})).toBe(html);
+    expect(() => handler(html, { bundle: {} })).toThrow(/src\/app\.js/);
   });
 });
 

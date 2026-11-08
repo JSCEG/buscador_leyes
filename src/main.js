@@ -9,5 +9,10 @@ window.addEventListener('beforeinstallprompt', event => {
   window.__beforeInstallEvent = event;
 });
 
+// A stylesheet that fails to download must not stop the app: it keeps working, plainer, as with a broken <link>.
+window.addEventListener('vite:preloadError', event => {
+  if (/CSS/.test(event.payload?.message)) event.preventDefault();
+});
+
 prefetchCatalog();
 import('./app.js');

@@ -85,6 +85,8 @@ export function firstPaintCssPlugin({ entry = 'src/app.js' } = {}) {
                 const tags = [
                     `<style>${firstPaintCss(css, html)}</style>`,
                     ...sheets.map(file => `<link rel="preload" as="style" crossorigin href="/${file}">`),
+                    // Any other address waits for the whole sheet to paint: it applies it without waiting for main.js.
+                    `<script>if(!document.documentElement.classList.contains('landing-on'))${JSON.stringify(sheets)}.forEach(function(f){var l=document.createElement('link');l.rel='stylesheet';l.crossOrigin='';l.href='/'+f;document.head.append(l)})</script>`,
                     ...chunks.map(file => `<link rel="modulepreload" crossorigin href="/${file}">`),
                     `<noscript>${sheets.map(file => `<link rel="stylesheet" href="/${file}">`).join('')}</noscript>`,
                 ].join('\n');
