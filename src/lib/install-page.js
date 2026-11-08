@@ -50,8 +50,8 @@ export function chromeIntent(href = `${location.origin}/instalar`) {
     return `intent://${url.host}${url.pathname}${url.search}#Intent;scheme=${url.protocol.replace(':', '')};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url.href)};end`;
 }
 
-// Chrome may fire this before the page is drawn: listen from the moment the module loads.
-let deferred = null;
+// Chrome may fire this before the page is drawn: main.js keeps it until this module arrives, then it listens here.
+let deferred = typeof window !== 'undefined' ? window.__beforeInstallEvent || null : null;
 const waiting = [];
 if (typeof window !== 'undefined') {
     window.addEventListener('beforeinstallprompt', event => {

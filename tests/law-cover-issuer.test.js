@@ -26,7 +26,7 @@ describe('issuer on the cover', () => {
   });
   it('shows the SENER file on its documents', () => {
     const sener = { titulo: 'Acuerdo de la Secretaría de Energía', siglas: 'SENER-X', tipo: 'acuerdo' };
-    expect(coverHTML(sener)).toContain('<img src="/img/instituciones/sener.png" alt="Secretaría de Energía"');
+    expect(coverHTML(sener)).toContain('<img src="/img/instituciones/sener.webp" alt="Secretaría de Energía"');
   });
   it('shows nothing rather than guess when the document does not say', () => {
     const unknown = { titulo: 'Documento sin autoridad', siglas: 'X', tipo: 'otros' };

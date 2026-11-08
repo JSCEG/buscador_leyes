@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import { exec } from 'child_process';
 import { promisify } from 'util';
 import { readerDevPlugin } from './server/reader-dev.js';
+import { firstPaintCssPlugin } from './scripts/first-paint-css.mjs';
 
 const execAsync = promisify(exec);
 const WEBSTORAGE_OFF = process.allowedNodeEnvironmentFlags.has('--no-experimental-webstorage') ? ['--no-experimental-webstorage'] : [];
@@ -54,7 +55,7 @@ const seoConfigPlugin = () => ({
 });
 
 export default defineConfig({
-  plugins: [manifestPlugin(), readerDevPlugin(), seoConfigPlugin()],
+  plugins: [manifestPlugin(), readerDevPlugin(), seoConfigPlugin(), firstPaintCssPlugin()],
   test: {
     environment: 'jsdom',
     testTimeout: 20000,
@@ -76,6 +77,14 @@ export default defineConfig({
     outDir: 'dist',
     // Limpia dist/ antes de cada build para evitar acumulación de assets viejos
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        // Changes little between deploys: returning visitors keep it in cache when the app changes.
+        manualChunks(id) {
+          if (/node_modules[\\/](@supabase|iceberg-js)[\\/]/.test(id)) return 'supabase';
+        },
+      },
+    },
   },
   server: {
     port: 5173,

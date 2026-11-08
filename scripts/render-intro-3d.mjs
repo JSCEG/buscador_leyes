@@ -94,14 +94,13 @@ if (modo === 'cuadro') {
 for (const f of FORMATOS) {
     const mp4 = path.join(OUT, `${f.id}.mp4`);
     capturar(['--size', f.size, '--dpr', f.dpr, '--crf', '20', '--out', mp4]);
-    // El original queda a 60 cuadros en .local; el sitio lleva una copia a 30 que pesa cerca de 1 MB, porque la entrada
-    // solo espera 0.9 s a que el video arranque (src/scripts/site-intro.js).
+    // El original queda a 60 cuadros en .local; public/video lleva una copia a 30 que pesa cerca de 1 MB.
     const web = path.join(ROOT, 'public', 'video', f.destino);
     execFileSync(process.env.FFMPEG || 'ffmpeg', ['-v', 'error', '-y', '-i', mp4, '-vf', 'fps=30', '-c:v', 'libx264', '-preset', 'slow', '-crf', '29', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', web], { stdio: 'inherit' });
     console.log(`public/video/${f.destino}  ${(fs.statSync(web).size / 1024).toFixed(0)} KB`);
 }
 
-// Dónde queda el ojo en el último cuadro, como fracción del video: es lo que pide FILMS en src/scripts/site-intro.js.
+// Dónde queda el ojo en el último cuadro, como fracción del video.
 const { chromium } = createRequire(path.join(SKILL, 'node_modules', 'x.js'))('playwright');
 const navegador = await chromium.launch({ executablePath: CHROMIUM, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-webgl'] });
 for (const f of FORMATOS) {

@@ -5,8 +5,8 @@
 import { issuerOf } from './issuer.js';
 
 export const ISSUER_LOGOS = Object.freeze({
-    sener: '/img/instituciones/sener.png',
-    ejecutivo: '/img/instituciones/ejecutivo.png',
+    sener: '/img/instituciones/sener.webp',
+    ejecutivo: '/img/instituciones/ejecutivo.webp',
 });
 
 /** @returns {{ id: string, short: string, label: string, logo: string|null }|null} null when the document does not say */

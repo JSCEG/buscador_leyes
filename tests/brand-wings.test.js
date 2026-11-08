@@ -1,12 +1,9 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { wingsSvg } from '../src/lib/brand-wings.js';
-import { playIntro } from '../src/scripts/site-intro.js';
 
-describe('intro wings', () => {
+describe('brand wings (the 2D video of video-intro/)', () => {
   afterEach(() => {
-    vi.useRealTimers();
     document.body.innerHTML = '';
-    document.documentElement.classList.remove('intro-on');
   });
 
   it('draws two matching wings, decorative only', () => {
@@ -28,14 +25,5 @@ describe('intro wings', () => {
   it('mirrors the second wing around the mark', () => {
     document.body.innerHTML = wingsSvg();
     expect(document.querySelectorAll('.si-wing')[1].parentElement.getAttribute('transform')).toBe('matrix(-1 0 0 1 900 0)');
-  });
-  it('plays them behind the sheets in the intro', () => {
-    vi.useFakeTimers();
-    playIntro();
-    const emblem = document.querySelector('#site-intro .si-emblem');
-    expect(emblem.firstElementChild.classList.contains('si-wings')).toBe(true);
-    expect(emblem.querySelector('.si-mark')).not.toBeNull();
-    // The iris still opens from the mark's eye.
-    expect(emblem.querySelector('.bm-lens circle:last-of-type')).not.toBeNull();
   });
 });

@@ -3,6 +3,7 @@
  * click on an instrument filters the results to it, drag moves nodes, wheel zooms.
  */
 import { buildSearchGraph } from '../lib/search-graph.js';
+import { loadD3 } from '../lib/lazy-libs.js';
 import '../styles/search-graph.css';
 
 const COLORS = {
@@ -12,7 +13,17 @@ const COLORS = {
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
 /** Returns a destroy function. */
-export function renderSearchGraph(host, { query, lawCounts, summaries, activeLaw = 'all', onSelectLaw = () => {}, onSelectGroup = () => {} }) {
+export function renderSearchGraph(host, options) {
+    if (globalThis.d3) return drawSearchGraph(host, options);
+    host.innerHTML = '<p class="sg-empty" role="status">Cargando el mapa…</p>';
+    let destroy = () => {};
+    let cancelled = false;
+    const draw = () => { if (!cancelled) destroy = drawSearchGraph(host, options); };
+    loadD3().then(draw, draw); // if it failed, the drawing says the map could not load
+    return () => { cancelled = true; destroy(); };
+}
+
+function drawSearchGraph(host, { query, lawCounts, summaries, activeLaw = 'all', onSelectLaw = () => {}, onSelectGroup = () => {} }) {
     const d3 = globalThis.d3;
     const graph = buildSearchGraph({ query, lawCounts, summaries });
     const laws = graph.nodes.filter(node => node.kind === 'law');

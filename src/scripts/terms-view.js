@@ -3,6 +3,7 @@
  * sector and linked when they share fragments. Selecting a term shows where it is defined, which
  * instruments use it and its related terms.
  */
+import { loadD3 } from '../lib/lazy-libs.js';
 import '../styles/terms.css';
 
 export const SECTORS = {
@@ -34,6 +35,7 @@ export const loadTerms = () => (dataPromise ||= import('../data/analisis-termino
 export async function renderTermsView(host, { summaries = [], selected = '', onSelect = () => {}, onOpenLaw = () => {}, onOpenArticle = () => {}, onSearch = () => {} } = {}) {
     host.innerHTML = '<p class="tm-loading" role="status">Cargando el mapa de términos…</p>';
     const data = await loadTerms();
+    await loadD3().catch(() => {}); // without it, the glossary still works
     const lawById = new Map(summaries.map(law => [String(law.id), law]));
     const terms = data.terms;
     const byId = new Map(terms.map(t => [t.id, t]));

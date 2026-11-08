@@ -32,7 +32,7 @@ export function initInstallPrompt() {
     store.set(VISITS_KEY, String(visits));
     if (!shouldInvite({ visits, isStandalone: false, isTouch: touchDevice(), isSnoozed: snoozed() })) return;
 
-    let deferred = null;
+    let deferred = window.__beforeInstallEvent || null; // main.js kept it if it fired before this module arrived
     window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); deferred = event; });
     window.addEventListener('appinstalled', () => { store.set(SNOOZE_KEY, String(Date.now() + 3650 * 864e5)); close(); });
 

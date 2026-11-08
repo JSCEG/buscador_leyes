@@ -38,6 +38,9 @@
         html.landing-on #main-container, html.landing-on #institutional-footer { display: none; }
         html.route-wait #hero-section, html.route-wait #global-search-wrapper, html.route-wait #quick-filters, html.route-wait #stats-minimal, html.route-wait #features-section { display: none; }
         html.route-wait #main-container::before { content: "Cargando…"; color: var(--tinta-suave); font-size: 15px; }
+        /* Only the landing paints before the stylesheet (index.css shows the rest; 12 s is in case it never arrives). */
+        html:not(.landing-on) body { visibility: hidden; animation: pagina-sin-hoja 0s 12s forwards; }
+        @keyframes pagina-sin-hoja { to { visibility: visible; } }
     </style>
     <!-- Cache-busting: evita que el browser sirva index.html desde caché HTTP.
          El Service Worker (registrado en main.js) es la solución principal;
@@ -74,9 +77,7 @@
     <meta name="twitter:image" content="https://buscador-juridico.com/img/og-buscador-buho.jpg">
     <meta name="twitter:image:alt" content="Buscador Jurídico: toda la normativa del sector energético en un solo lugar.">
     <title>Buscador Jurídico · Normativa del sector energético</title>
-    <script src="https://d3js.org/d3.v7.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" defer></script>
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin>
     <script type="module" src="/src/main.js"></script>
     <style>
         /* Markdown Tables Style - Premium SENER */

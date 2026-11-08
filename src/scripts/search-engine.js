@@ -1,6 +1,8 @@
 import { supabase } from '../lib/supabase.js';
 import articleRedirects from '../lib/article-redirects.json';
 import { friendlyLabel, friendlyText } from '../lib/friendly-text.js';
+import { takeCatalog } from '../lib/catalog-prefetch.js';
+import { readyToDraw } from '../lib/lazy-libs.js';
 
 function mapRowToLocalItem(row) {
     return {
@@ -37,9 +39,10 @@ export async function getLeyRelaciones() {
 // Instruments with their number of provisions (supabase/migrations/202610290002_leyes_conteo.sql).
 // The REST embed articulos(count) built every whole article row on each visit; it stays only as the
 // fallback while the function is not in the project.
+const withCount = laws => laws.map(l => ({ ...l, total_articulos: Number(l.total_articulos) || 0 }));
 async function lawsWithCounts(titulo = null) {
     const { data, error } = await supabase.rpc('leyes_con_conteo', { p_titulo: titulo });
-    if (!error) return (data || []).map(l => ({ ...l, total_articulos: Number(l.total_articulos) || 0 }));
+    if (!error) return withCount(data || []);
     if (!missingFunction(error)) throw error;
     let q = supabase.from('leyes').select('id, titulo, siglas, fecha_publicacion, fecha_ultima_reforma, temas_clave, url_original, tipo, articulos(count)');
     if (titulo) q = q.eq('titulo', titulo);
@@ -53,7 +56,8 @@ export async function initSearch() {
         console.log('[Search] Conectando a Supabase...');
         // ley_relaciones does not exist in this project: asking for it on every visit only produced a 404.
         const relaciones = [];
-        const leyesData = await lawsWithCounts();
+        const early = await takeCatalog(); // main.js asked as soon as the page ran
+        const leyesData = early ? withCount(early) : await lawsWithCounts();
 
         const totalArticulos = leyesData.reduce((acc, l) => acc + l.total_articulos, 0);
         const uniqueLeyes = leyesData.map(l => l.titulo);
@@ -135,13 +139,14 @@ export async function searchArticles(query, { page = 1, limit = 20, lawIds = nul
             return {
                 ranked: true,
                 total: Number(rows[0]?.total || 0),
-                data: rows.map(row => ({ ...mapRowToLocalItem({ ...row, contenido: byId.get(row.id) || '' }), fragmento: friendlyText(row.fragmento || ''), score: row.rank })),
+                data: await readyToDraw(rows.map(row => ({ ...mapRowToLocalItem({ ...row, contenido: byId.get(row.id) || '' }), fragmento: friendlyText(row.fragmento || ''), score: row.rank }))),
             };
         }
         if (missingFunction(error)) rankedSearchAvailable = false;
         else console.warn('[Search] buscar_articulos falló; se usa la búsqueda anterior:', error.message);
     }
     const legacy = await performSearch(queryTrim, page, limit, { lawIds, artNum });
+    await readyToDraw(legacy.data);
     return { ...legacy, ranked: false };
 }
 
@@ -253,7 +258,7 @@ export async function getArticlesByIds(ids) {
         .in('id', [...new Set(resolved)]);
     if (error) throw error;
     const byId = new Map((data || []).map(row => [row.id, mapRowToLocalItem(row)]));
-    return resolved.map(id => byId.get(id)).filter(Boolean);
+    return readyToDraw(resolved.map(id => byId.get(id)).filter(Boolean));
 }
 
 export async function getArticleById(id) {
@@ -269,7 +274,8 @@ export async function getArticleById(id) {
             .single();
 
         if (error || !data) return null;
-        return mapRowToLocalItem(data);
+        const [item] = await readyToDraw([mapRowToLocalItem(data)]);
+        return item;
     } catch (e) {
         console.error('[Search] Error obteniendo articulo:', e);
         return null;
@@ -329,7 +335,7 @@ export async function getArticlesByLaw(lawName) {
             .order('orden', { ascending: true });
 
         if (error) throw error;
-        return (data || []).map(mapRowToLocalItem);
+        return await readyToDraw((data || []).map(mapRowToLocalItem));
     } catch (e) {
         console.error('[Search] Error obteniendo articulos de ley:', e);
         return [];

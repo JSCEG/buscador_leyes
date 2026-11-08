@@ -1,6 +1,7 @@
 // pptxgenjs (~500 KB) is only needed to build a .pptx: load it on demand.
 import { qrSvg, qrPng, qrPayload, stamp } from '../lib/qr.js';
 import { officialUrl } from '../lib/official-url.js';
+import { wantAnime } from '../lib/lazy-libs.js';
 import { brandMarkSvg } from '../lib/brand-mark.js';
 import { shortTitle } from '../lib/short-title.js';
 import { isJudgment, instrumentTypeLabel, fragmentNoun } from '../lib/judgment.js';
@@ -38,7 +39,6 @@ const LOGO_LIGHT = '/img/logo-buscador-claro.png';
 const LOGO_RATIO = 1426 / 228;
 const COVER_IMAGE = '/img/logo-mark-blanco.png';
 const ACCENTS = ['guinda', 'verde', 'dorado', 'petroleo'];
-const ANIME_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js';
 const HIGHCHARTS_CDN = 'https://code.highcharts.com/highcharts.js';
 const HIGHCHARTS_TREEMAP_CDN = 'https://code.highcharts.com/modules/treemap.js';
 const SHAPE = {
@@ -87,7 +87,7 @@ export function openLawPresentationDeck(law, articles = [], themes = []) {
     }
 
     ensureWebDeckStyles();
-    loadAnimeJs();
+    wantAnime();
     loadHighchartsTreemap();
 
     const existing = document.getElementById('law-presentation-overlay');
@@ -107,7 +107,7 @@ export function renderLawPresentationEmbed(target, law, articles = [], themes = 
     if (!target || !law || !Array.isArray(articles) || articles.length === 0) return;
 
     ensureWebDeckStyles();
-    loadAnimeJs();
+    wantAnime();
     loadHighchartsTreemap();
 
     const model = buildPresentationModel(law, articles, themes);
@@ -243,14 +243,6 @@ function fitSlideTitles(slide) {
     });
 }
 
-function loadAnimeJs() {
-    if (window.anime || document.getElementById('animejs-cdn')) return;
-    const script = document.createElement('script');
-    script.id = 'animejs-cdn';
-    script.src = ANIME_CDN;
-    script.async = true;
-    document.head.appendChild(script);
-}
 
 function loadHighchartsTreemap() {
     if (window.Highcharts?.seriesTypes?.treemap || document.getElementById('highcharts-treemap-cdn')) return;

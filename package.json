@@ -15,11 +15,14 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.99.3",
+    "animejs": "3.2.2",
+    "d3": "7.9.0",
     "dotenv": "^17.3.1",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3",
     "lunr": "^2.3.9",
     "lunr-languages": "^1.14.0",
+    "marked": "15.0.12",
     "pdf2json": "^4.0.2",
     "pptxgenjs": "^4.0.1"
   },

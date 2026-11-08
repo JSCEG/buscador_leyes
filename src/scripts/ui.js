@@ -51,6 +51,7 @@ import { renderLawTree, splitHeading } from '../lib/law-tree.js';
 import { wordDiff } from '../lib/word-diff.js';
 import { separatorHtml } from '../lib/separator.js';
 import { shortTitle } from '../lib/short-title.js';
+import { loadD3, wantAnime } from '../lib/lazy-libs.js';
 
 // Coming back from an auth email: the address still carries its token, and it is the home address all the same.
 const AUTH_RETURN = /access_token|error_description|(^|[#&])type=/;
@@ -2210,7 +2211,7 @@ export function initUI() {
 
         if (!window.d3) {
             chartContainer.innerHTML = '<div class="flex items-center justify-center h-full text-xs text-gray-400">&nbsp;</div>';
-            setTimeout(() => renderLawStructureChart(articles, themes, law), 1000);
+            loadD3().then(() => renderLawStructureChart(articles, themes, law), () => {});
             return;
         }
 
@@ -3098,6 +3099,7 @@ export function initUI() {
         });
         compareModal.classList.remove('hidden');
         compareModal.classList.add('flex');
+        wantAnime();
         
         if (typeof anime !== 'undefined') {
             comparePanel?.classList.remove('scale-95', 'opacity-0');
@@ -4086,6 +4088,7 @@ export function initUI() {
         detailModal.classList.add('flex');
         document.body.classList.add('reader-modal-open');
         if (firstOpen) closeModal.focus({ preventScroll: true });
+        wantAnime();
         
         if (typeof anime !== 'undefined') {
             anime({
@@ -4360,6 +4363,7 @@ export function initUI() {
             authModal.classList.remove('hidden');
             authModal.classList.add('flex');
             updateAuthModalState();
+            wantAnime();
             if (typeof anime !== 'undefined') {
                 const authPanel = document.getElementById('auth-panel');
                 if (authPanel) {
@@ -4866,6 +4870,7 @@ export function initUI() {
     const originalResetToHero = resetToHero;
     resetToHero = function(options) {
         originalResetToHero(options);
+        wantAnime();
         if (typeof anime !== 'undefined') {
             anime({
                 targets: ['#hero-section', '#global-search-wrapper', '#quick-filters'],

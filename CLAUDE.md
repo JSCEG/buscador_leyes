@@ -17,12 +17,17 @@ Correr un solo test:
 npx vitest run tests/search.test.js
 ```
 
-Video de la intro: el búho mecánico en 3D de `intro-3d/` (skill teardown + FFmpeg; graba en `.local/intro-3d` a 60 cuadros, publica en `public/video/` a 30 y dice dónde queda el ojo para `FILMS` en `src/scripts/site-intro.js`):
+Medir la primera pantalla en celular con 4G lento, siempre con el mismo método (build aparte en `.local/perf`, con compresión y Supabase repetido desde disco; `--vista`, `--tema`, `--ruta`, `--listo`):
+```bash
+node scripts/measure-first-paint.mjs --build despues
+```
+
+Video del búho, que el sitio ya no reproduce: el búho mecánico en 3D de `intro-3d/` (skill teardown + FFmpeg; graba en `.local/intro-3d` a 60 cuadros, publica en `public/video/` a 30 y dice dónde queda el ojo):
 ```bash
 node scripts/render-intro-3d.mjs          # los dos videos
 node scripts/render-intro-3d.mjs hojas    # solo hojas de revisión
 ```
-Guía del búho (ya no sale al cargar; se abre con `data-abrir-buho`: «Abrir la guía» de la landing, «Guía rápida» y Ayuda): el mismo búho en tiempo real, con menú de secciones, giro, alas y desarme. Fuente en `intro-3d/vivo/`; `site-intro.js` la carga en un iframe sobre el mapa y habla con ella por `postMessage` (`buho-listo`, `buho-ir`, `buho-entrar`, `buho-error`). Si no responde a tiempo, sale la imagen del emblema:
+Guía del búho (ya no sale al cargar; se abre con `data-abrir-buho`: «Abrir la guía» de la landing, «Guía rápida» y Ayuda): el mismo búho en tiempo real, con menú de secciones, giro, alas y desarme. Fuente en `intro-3d/vivo/`; `site-intro.js` la carga en un iframe sobre el mapa y habla con ella por `postMessage` (`buho-listo`, `buho-ir`, `buho-entrar`, `buho-error`). Si no responde a tiempo, sale el recorrido clásico:
 ```bash
 node scripts/build-intro-3d.mjs           # → public/intro/buho.html (?tema=claro|oscuro)
 ```
@@ -40,7 +45,9 @@ SPA de una sola página (`index.html`) sin framework. Vite como bundler, Tailwin
 
 ### Flujo de arranque
 
-`main.js` → dispara `initUI()`, `initSearch()`, `initAdminIngest()` en `DOMContentLoaded`.
+`index.html` trae la primera pantalla de la landing y, ya en el build, las reglas de CSS que la tocan (`scripts/first-paint-css.mjs` las saca de la hoja real en cada build): pinta sin esperar a nada. Cualquier otra dirección queda oculta hasta que llega la hoja completa (`html:not(.landing-on) body` en `index.html` y `index.css`).
+
+`main.js` es mínimo: pide el catálogo (`catalog-prefetch.js`) y carga `app.js`, que trae con su hoja a `initUI()`, `initSearch()` y el resto. Como `app.js` llega tarde, no espera `DOMContentLoaded`.
 
 - `initSearch()` llama a Supabase y emite el evento global `search-ready` con metadatos (total de leyes y artículos). `ui.js` escucha ese evento para poblar el contador del hero.
 - La comunicación entre módulos usa **CustomEvents del DOM** (`search-ready`, `analisis:openArticle`, `analisis:goHome`), no un store ni estado compartido.
@@ -57,6 +64,7 @@ SPA de una sola página (`index.html`) sin framework. Vite como bundler, Tailwin
 | `src/lib/article-picker.js` | Selector de artículos del panel y de la hoja |
 | `src/lib/permit-type.js` | Tipo de permiso por número y mosaico de icono |
 | `src/lib/supabase.js` | Singleton del cliente Supabase (usa `import.meta.env.VITE_*`) |
+| `src/lib/lazy-libs.js` | `d3`, `anime` y `marked` bajo demanda: las vistas los piden y los leen de `globalThis`. `search-engine.js` trae `marked` antes de entregar un artículo que lo necesite |
 
 ### Base de datos Supabase
 
