@@ -159,7 +159,7 @@ describe('El almacenamiento de energía (SAEE)', () => {
         const enFigura = [...fichas.matchAll(/\{ parte: '([a-zA-Z0-9]+)', nombre: '([^']+)'/g)];
         expect(enFigura.map(f => f[1])).toEqual(PARTES.map(p => p.id));
         expect(enFigura.map(f => f[2])).toEqual(c.partes.map(p => p.nombre));
-        expect(c.revisado).toBeNull();
+        expect(c.revisado).toBe('30 de noviembre de 2026');
         expect(c.tramites).toContain('almacenamiento');
         // la siguiente en la ruta es la conexión de una central nueva a la red
         expect(PUENTE_HILO['almacenamiento-energia'].transicion).toContain('conecta');

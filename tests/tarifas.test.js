@@ -146,7 +146,7 @@ describe('Las tarifas y el recibo de luz', () => {
         expect(enFigura.map(f => f[2])).toEqual(c.partes.map(p => p.nombre));
         // cada ficha trae su botón de acción
         expect([...fichas.matchAll(/accion: '/g)]).toHaveLength(PARTES.length);
-        expect(c.revisado).toBeNull();
+        expect(c.revisado).toBe('30 de noviembre de 2026');
         expect(siguienteConcepto('mercado-cenace').id).toBe('tarifas-recibo');
         expect(siguienteConcepto('tarifas-recibo').id).toBe('planeacion-desarrollo-mixto');
         expect(PUENTE_HILO['mercado-cenace'].transicion).toContain('recibo');

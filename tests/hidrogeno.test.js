@@ -86,6 +86,6 @@ describe('Planta de hidrógeno', () => {
         expect(JSON.stringify(c)).not.toMatch(/\bpilas?\b/i);
         expect(c.partes.map(p => p.nombre)).toContain('SAEE de baterías');
         expect(c.partes.map(p => p.nombre)).toContain('SAEE de hidrógeno');
-        expect(c.revisado).toBeNull();
+        expect(c.revisado).toBe('30 de noviembre de 2026');
     });
 });
