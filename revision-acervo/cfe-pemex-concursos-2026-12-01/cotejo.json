@@ -1,0 +1,232 @@
+{
+  "pdf": "https://sidof.segob.gob.mx/notas/getNewsletter/01-12-2026/Matutina/331253",
+  "sha256": "6c965f06af473aa41fcd3ece0962c76c2c832ef8b8510c965aa4bad39bd5fc85",
+  "avisos": [
+    {
+      "folio": "CFE-0200-CASAN-0004-2026",
+      "nota": 5806203,
+      "registro": 582928,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806203",
+      "sha256Html": "14813919e283035dc000e4dc7073ed3f60b99d0b5f720cb88ab42d578ddf2fe3",
+      "paginas": [
+        263
+      ],
+      "celdas": 14,
+      "anclas": 35,
+      "id": "292354fb-281f-5d64-a9f3-a581abee54a6",
+      "ley_id": "9b7899ef-28da-502a-bd04-b6979bcb60f9"
+    },
+    {
+      "folio": "CFE-0100-CASAT-0008-2026",
+      "nota": 5806239,
+      "registro": 582977,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806239",
+      "sha256Html": "87aea6c1776bafa01fde59b5846aea4ec4213b27a6bb6a9e1b0eece5e84cdc42",
+      "paginas": [
+        264
+      ],
+      "celdas": 16,
+      "anclas": 46,
+      "id": "e261073a-954f-5c42-97c0-3177636d05c3",
+      "ley_id": "f2a222d5-3b8d-55b1-953d-e796268b8b50"
+    },
+    {
+      "folio": "CFE-0700-CAAAT-0031-2026",
+      "nota": 5806285,
+      "registro": 582950,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806285",
+      "sha256Html": "ac45bed34349f00fdc5df378198a1fa846b6cbc086c0a63fbb5b04e567c0c344",
+      "paginas": [
+        265
+      ],
+      "celdas": 12,
+      "anclas": 34,
+      "id": "7b358736-7d45-58a5-b999-d8311b19165c",
+      "ley_id": "ae2bd135-3956-5f45-8876-cc7cafd5fa06"
+    },
+    {
+      "folio": "CFE-0001-CASAN-0050-2026",
+      "nota": 5806288,
+      "registro": 582955,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806288",
+      "sha256Html": "ab945a530ae7b4280c0659483c1ab673bdf92c01b5cd7fbf6b8c46833adf2aff",
+      "paginas": [
+        265
+      ],
+      "celdas": 14,
+      "anclas": 34,
+      "id": "5d4b0dc2-973b-591b-b6e5-59f0aa6faabd",
+      "ley_id": "77d1c3e1-aec6-5537-b0c6-c8f10e69da04"
+    },
+    {
+      "folio": "CFE-0001-CASAT-0083-2026",
+      "nota": 5806201,
+      "registro": 582974,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806201",
+      "sha256Html": "5ef684a6398fdf8180b83245eee9d83eb593b49c16db87df72fbdb129d4dc03f",
+      "paginas": [
+        266
+      ],
+      "celdas": 16,
+      "anclas": 35,
+      "id": "bacba954-d817-5781-bcb4-40a0a02c4782",
+      "ley_id": "51b77d96-0b64-5fd2-8866-609f9d79e3f1"
+    },
+    {
+      "folio": "CFE-0001-CASAT-0084-2026",
+      "nota": 5806264,
+      "registro": 582940,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806264",
+      "sha256Html": "819c07d9b1f517c969677317aacec87d20dac94decdb68470812b8c97b513e4d",
+      "paginas": [
+        266
+      ],
+      "celdas": 16,
+      "anclas": 40,
+      "id": "47a09f4c-2e4c-50a0-86d8-ec04dacab722",
+      "ley_id": "6207d173-54ba-567d-a21a-511f7b981945"
+    },
+    {
+      "folio": "CFE-0001-CAAAT-0207-2026",
+      "nota": 5806261,
+      "registro": 582956,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806261",
+      "sha256Html": "98df9acbf8b2d3a5b39fcd97947cb536d0aa3b8ed4957da158551bef30e45dd4",
+      "paginas": [
+        267
+      ],
+      "celdas": 16,
+      "anclas": 35,
+      "id": "19c1c9b3-304a-5d36-97bb-fd30cedfc0c6",
+      "ley_id": "71d6a0ae-5e8d-5d74-8f01-f000a5322ef2"
+    },
+    {
+      "folio": "CFE-0001-CAAAT-0208-2026",
+      "nota": 5806195,
+      "registro": 582973,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806195",
+      "sha256Html": "e7d7e509aecc225b948d73c7bbfe7ade92676b3e9dcdc5628a6bef25ae3d4a00",
+      "paginas": [
+        267
+      ],
+      "celdas": 16,
+      "anclas": 37,
+      "id": "6d548868-8a43-5f2d-8e89-df9cc6339213",
+      "ley_id": "8163cf73-7567-5996-aa86-0e267c66c6ea"
+    },
+    {
+      "folio": "CFE-0001-CAAAT-0214-2026",
+      "nota": 5806190,
+      "registro": 583097,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806190",
+      "sha256Html": "26c669f31db245a6d0dc3bb49e0340170c648b1ee27c7ea2b74a715591778151",
+      "paginas": [
+        268
+      ],
+      "celdas": 16,
+      "anclas": 34,
+      "id": "fb99c6c9-588c-52f8-a215-d52a9ee8b102",
+      "ley_id": "bb2d92e7-2b63-5ac7-9e98-74ab980461ad"
+    },
+    {
+      "folio": "CFE-0001-CAAAA-0014-2026",
+      "nota": 5806231,
+      "registro": 582947,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806231",
+      "sha256Html": "82f20eb8bf566b3d7ebf3baa18610e9cd29294fe00074722c8be4a223897f3c8",
+      "paginas": [
+        268
+      ],
+      "celdas": 0,
+      "anclas": 17,
+      "id": "8be5d31c-bf68-5b02-b28c-f792f453c80e",
+      "ley_id": "f8611348-77a2-5c54-a802-2ae860e7694f"
+    },
+    {
+      "folio": "CFE-0001-CAAAT-0126-2026",
+      "nota": 5806231,
+      "registro": 582947,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806231",
+      "sha256Html": "82f20eb8bf566b3d7ebf3baa18610e9cd29294fe00074722c8be4a223897f3c8",
+      "paginas": [
+        268
+      ],
+      "celdas": 0,
+      "anclas": 18,
+      "id": "c9c81aed-f835-5f2c-b4a7-d960d2c4f40d",
+      "ley_id": "365bcbab-c48d-5d67-af45-640b3282b22d"
+    },
+    {
+      "folio": "CFE-0001-CAAAT-0042-2026",
+      "nota": 5806258,
+      "registro": 582990,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806258",
+      "sha256Html": "0c4c5f8de3e2faf7009916f67483f8f4bc6a2d77919a79837d31351614e0a9d1",
+      "paginas": [
+        269
+      ],
+      "celdas": 0,
+      "anclas": 18,
+      "id": "a9285771-ed1a-575c-8d10-762f4296ed7b",
+      "ley_id": "dc47428f-2c4a-533c-b203-8150421abe25"
+    },
+    {
+      "folio": "CFE-0001-CAAAT-0100-2026",
+      "nota": 5806199,
+      "registro": 582957,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806199",
+      "sha256Html": "cc744bf829e525beb6d1bac23f82d27efd4cb8fd26500d6b4fc7afec89ac3f2f",
+      "paginas": [
+        269
+      ],
+      "celdas": 0,
+      "anclas": 17,
+      "id": "2e62167d-140c-55ee-bdbc-039233479297",
+      "ley_id": "0147744b-f2ef-52fe-93e7-1b8485a87c46"
+    },
+    {
+      "folio": "CFE-0600-CASAT-0015-2026",
+      "nota": 5806273,
+      "registro": 583095,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806273",
+      "sha256Html": "6c4193b4da60d1dd478791b07eddfaa568a3eed37c862541f5e575d3b3c3423b",
+      "paginas": [
+        270
+      ],
+      "celdas": 14,
+      "anclas": 34,
+      "id": "d8932f01-146a-58da-b2a4-23961af557fe",
+      "ley_id": "ea53180c-d9e4-522b-b9ad-a5da0cd77ed8"
+    },
+    {
+      "folio": "DPI-CAT-B-GCTEL-3-107615-338-26-1",
+      "nota": 5806248,
+      "registro": 583059,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806248",
+      "sha256Html": "472b6c450139bad267361d4fd690f0835f964b382011f1eede4c4a700783d181",
+      "paginas": [
+        270,
+        271
+      ],
+      "celdas": 14,
+      "anclas": 121,
+      "id": "201c49b8-5078-5f03-9341-dbe44ea21660",
+      "ley_id": "0adc6a64-6a2a-54ad-8ade-9286acf33a4a"
+    },
+    {
+      "folio": "DTE-CAT-B-GCTEL-4-107446-352-26-1",
+      "nota": 5806263,
+      "registro": 583066,
+      "fuente": "https://sidof.segob.gob.mx/notas/5806263",
+      "sha256Html": "1398eeceebae4022b5da6191bdab97449e7b769a80f286b52d71aed22d1769ac",
+      "paginas": [
+        272,
+        273
+      ],
+      "celdas": 14,
+      "anclas": 121,
+      "id": "b8680d82-005d-592f-84a9-336cb54f625a",
+      "ley_id": "16971e8c-cb07-5254-b98b-c13bb9676bf3"
+    }
+  ]
+}
