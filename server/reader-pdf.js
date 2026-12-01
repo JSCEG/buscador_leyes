@@ -11,6 +11,8 @@ export const MAX_STREAMED_PDF_BYTES = 96 * 1024 * 1024;
 const IDLE_TIMEOUT = 30000;
 const TOTAL_TIMEOUT = 240000;
 const reviewedDofPdfs = new Set([
+    'https://sidof.segob.gob.mx/notas/getNewsletter/30-11-2026/Matutina/331225',
+    'https://www.finanzaspublicas.hacienda.gob.mx/work/models/Finanzas_Publicas/docs/paquete_economico/pef/dpef_2027.pdf',
     'https://sidof.segob.gob.mx/notas/getNewsletter/19-01-2026/Matutina/325265',
     'https://sidof.segob.gob.mx/notas/getNewsletter/24-11-2026/Matutina/331066',
     'https://sidof.segob.gob.mx/notas/getNewsletter/03-11-2026/Matutina/330585',

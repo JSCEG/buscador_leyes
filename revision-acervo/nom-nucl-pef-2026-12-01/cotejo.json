@@ -1,0 +1,391 @@
+[
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Preámbulo",
+    "id": "34cc7480-8b81-5699-ae65-daaa0a82dd8f",
+    "paginas": [
+      17
+    ],
+    "anclas": 16
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Considerandos",
+    "id": "a32f851d-f63b-5e61-b900-b6e32490c73d",
+    "paginas": [
+      17,
+      18
+    ],
+    "anclas": 42
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Prefacio",
+    "id": "b22427f6-6229-5457-94e4-b9336e268ff8",
+    "paginas": [
+      18
+    ],
+    "anclas": 43
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Índice",
+    "id": "7227de44-2fb7-57f7-8a15-5961f71e7c3c",
+    "paginas": [
+      19
+    ],
+    "anclas": 20
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "0. Introducción",
+    "id": "a094f75a-32a9-5630-b72b-145c752a95fc",
+    "paginas": [
+      19
+    ],
+    "anclas": 20
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "1. Objetivo y campo de aplicación",
+    "id": "56eff16a-57b2-5085-84ef-31d5657b0223",
+    "paginas": [
+      19
+    ],
+    "anclas": 1
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "1.1 Objetivo",
+    "id": "2b7f7497-3ce6-5e0d-aa49-2cebbb651bfe",
+    "paginas": [
+      19
+    ],
+    "anclas": 3
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "1.2 Campo de aplicación",
+    "id": "e630814c-3bb4-5286-bfda-8a323f88e191",
+    "paginas": [
+      19
+    ],
+    "anclas": 3
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "2. Objetivo legítimo de interés público",
+    "id": "91cde092-a3ee-571d-84b0-cc15bf7a8a12",
+    "paginas": [
+      19
+    ],
+    "anclas": 3
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "3. Definiciones y abreviaturas",
+    "id": "7b4e5004-5e84-51d6-a97f-c85d6299976d",
+    "paginas": [
+      19
+    ],
+    "anclas": 4
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "3.1 Dosis Absorbida",
+    "id": "16526410-28a5-5490-83e1-fb0295db2f4f",
+    "paginas": [
+      19
+    ],
+    "anclas": 11
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "3.2 Factor de Calidad",
+    "id": "c9347af5-54ef-5654-93fc-aa59c9a91dfc",
+    "paginas": [
+      20
+    ],
+    "anclas": 2
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "3.3 Equivalente de Dosis",
+    "id": "16232df4-b9e1-51f1-922b-bb662e3fce28",
+    "paginas": [
+      20
+    ],
+    "anclas": 15
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "3.4 Factor de Ponderación del Tejido",
+    "id": "b5b7358d-3372-5f85-a308-81b3f3015fb9",
+    "paginas": [
+      20
+    ],
+    "anclas": 5
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "3.5 Equivalente de Dosis Efectivo",
+    "id": "2a5ba2f1-b7c5-5312-a810-4100792bf883",
+    "paginas": [
+      20
+    ],
+    "anclas": 6
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "3.6 Efectos Estocásticos",
+    "id": "cf9725b9-9f02-56d6-b327-3fae46f6289b",
+    "paginas": [
+      20
+    ],
+    "anclas": 3
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "3.7 Efectos No Estocásticos",
+    "id": "a59e3063-f610-5728-986b-b1fef8caaa5c",
+    "paginas": [
+      20
+    ],
+    "anclas": 2
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "4. Factores para el cálculo",
+    "id": "2efa5697-fa8e-5a96-8051-b764661702d6",
+    "paginas": [
+      20
+    ],
+    "anclas": 1
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "4.1 Factor de Calidad",
+    "id": "9ac971a0-bc4c-563f-a36d-a98f587c8c62",
+    "paginas": [
+      20
+    ],
+    "anclas": 3
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Tabla 1. Factores de Calidad Q",
+    "id": "b538cb14-3a77-5c9c-ad39-534cf8046fef",
+    "paginas": [
+      20
+    ],
+    "anclas": 14
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Tabla 2. Factor de Calidad Q para neutrones",
+    "id": "bf323a99-ca6b-57a8-ba59-86ef595d5a28",
+    "paginas": [
+      21
+    ],
+    "anclas": 45
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "4.2 Cálculo del Equivalente de Dosis Efectivo",
+    "id": "79825f5f-c73a-5c06-8206-ffd4e9249360",
+    "paginas": [
+      21
+    ],
+    "anclas": 3
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Tabla 3. Factores de Ponderación del Tejido",
+    "id": "26ed41a6-f780-5417-a619-37f1d076804e",
+    "paginas": [
+      21
+    ],
+    "anclas": 26
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "5. Procedimiento de evaluación de la conformidad",
+    "id": "378f8ad1-1ed6-543b-9f38-554a91320ac9",
+    "paginas": [
+      22
+    ],
+    "anclas": 1
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Numeral 5.1",
+    "id": "1b7e9102-bd7d-5613-9413-b59088357830",
+    "paginas": [
+      22
+    ],
+    "anclas": 1
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Numeral 5.1.1",
+    "id": "0abf67ee-6205-5cc6-a0db-658ce3abf143",
+    "paginas": [
+      22
+    ],
+    "anclas": 1
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Numeral 5.1.1.1",
+    "id": "0d68bd55-de3a-565d-b5af-b86b9ed5ace3",
+    "paginas": [
+      22
+    ],
+    "anclas": 3
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Numeral 5.1.1.2",
+    "id": "dfc9b00d-e8e8-5b51-8afa-d3be9de1773f",
+    "paginas": [
+      22
+    ],
+    "anclas": 2
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "6. Verificación",
+    "id": "48cdd636-ca52-56d7-99c5-6379e39f5eef",
+    "paginas": [
+      22
+    ],
+    "anclas": 6
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "7. Concordancia con normas internacionales",
+    "id": "0de738e8-791e-5947-a31f-607505c36680",
+    "paginas": [
+      22
+    ],
+    "anclas": 5
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "8. Bibliografía",
+    "id": "d7e9f5df-d13e-59bb-bac1-f46af9c99dda",
+    "paginas": [
+      22
+    ],
+    "anclas": 5
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Transitorio primero",
+    "id": "abecbe0a-5f4f-5f8d-9aa3-22a1fa92d295",
+    "paginas": [
+      22
+    ],
+    "anclas": 3
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Transitorio segundo",
+    "id": "ae6e1295-3ccd-50cc-8690-17aed065dc86",
+    "paginas": [
+      22
+    ],
+    "anclas": 4
+  },
+  {
+    "instrumento": "NOM-001-NUCL-2026",
+    "fragmento": "Firma",
+    "id": "ccdcbf10-666d-560a-867d-9ad489fc9102",
+    "paginas": [
+      22
+    ],
+    "anclas": 3
+  },
+  {
+    "instrumento": "PEF-2027",
+    "fragmento": "Anexo 1 · Ramos autónomos",
+    "id": "8ce14ef1-c673-5b93-a800-33226a3db4fa",
+    "paginas": [
+      33
+    ],
+    "anclas": 33
+  },
+  {
+    "instrumento": "PEF-2027",
+    "fragmento": "Anexo 1 · Ramo 40",
+    "id": "480185aa-a8a9-5685-8e93-e2b0cf683511",
+    "paginas": [
+      33
+    ],
+    "anclas": 4
+  },
+  {
+    "instrumento": "PEF-2027",
+    "fragmento": "Anexo 1 · Ramo 32",
+    "id": "0f130a95-01ae-5216-a67a-45e35d5e5a89",
+    "paginas": [
+      33
+    ],
+    "anclas": 4
+  },
+  {
+    "instrumento": "PEF-2027",
+    "fragmento": "Anexo 1 · Ramos administrativos",
+    "id": "f69134c2-bb2d-5b83-8448-d0fbd7e3e0a1",
+    "paginas": [
+      33,
+      34
+    ],
+    "anclas": 85
+  },
+  {
+    "instrumento": "PEF-2027",
+    "fragmento": "Anexo 1 · Ramos generales",
+    "id": "b33660e2-9bda-56c3-8232-16232f40263a",
+    "paginas": [
+      34
+    ],
+    "anclas": 34
+  },
+  {
+    "instrumento": "PEF-2027",
+    "fragmento": "Anexo 1 · Entidades sujetas a control presupuestario directo",
+    "id": "dd39739c-2974-52cb-90d9-f8b7b274df94",
+    "paginas": [
+      34
+    ],
+    "anclas": 9
+  },
+  {
+    "instrumento": "PEF-2027",
+    "fragmento": "Anexo 1 · Empresas públicas del Estado",
+    "id": "ab63211c-4834-5e98-bf9b-069debc9a0ed",
+    "paginas": [
+      34
+    ],
+    "anclas": 18
+  },
+  {
+    "instrumento": "PEF-2027",
+    "fragmento": "Anexo 1 · Neteo y gasto neto total",
+    "id": "170d190e-5d97-5fe2-b19d-fae8a690d985",
+    "paginas": [
+      34
+    ],
+    "anclas": 5
+  },
+  {
+    "instrumento": "PEF-2027",
+    "fragmento": "Anexo 1 · Notas del Anexo 1",
+    "id": "49bc0490-35b3-5b71-a28f-f96375e4f242",
+    "paginas": [
+      34
+    ],
+    "anclas": 16
+  }
+]

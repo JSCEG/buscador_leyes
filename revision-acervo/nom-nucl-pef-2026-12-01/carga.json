@@ -1,0 +1,426 @@
+[
+  {
+    "ley": {
+      "id": "9d7b735a-adc2-525b-af27-e29831155e50",
+      "titulo": "NORMA Oficial Mexicana NOM-001-NUCL-2026, Factores para el cálculo del Equivalente de Dosis y Equivalente de Dosis Efectivo.",
+      "siglas": "NOM-001-NUCL-2026",
+      "tipo": "nom",
+      "fecha_publicacion": "2026-11-30",
+      "vigente": null,
+      "url_original": "https://sidof.segob.gob.mx/notas/5805844",
+      "temas_clave": [
+        "Seguridad nuclear",
+        "Protección radiológica",
+        "CNSNS"
+      ]
+    },
+    "articulos": [
+      {
+        "id": "34cc7480-8b81-5699-ae65-daaa0a82dd8f",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Preámbulo",
+        "tipo_articulo": "preambulo",
+        "contenido": "<p>NORMA Oficial Mexicana NOM-001-NUCL-2026, Factores para el cálculo del Equivalente de Dosis y Equivalente de Dosis Efectivo.</p>\n<p>Al margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Energía.- Secretaría de Energía.- Comisión Nacional de Seguridad Nuclear y Salvaguardias.</p>\n<p>NORMA OFICIAL MEXICANA NOM-001-NUCL-2026, FACTORES PARA EL CÁLCULO DEL EQUIVALENTE DE DOSIS Y EQUIVALENTE DE DOSIS EFECTIVO.</p>\n<p>ALEJANDRO NÚÑEZ CARRERA, Director General de la Comisión Nacional de Seguridad Nuclear y Salvaguardias y Presidente del Comité Consultivo Nacional de Normalización de Seguridad Nuclear y Salvaguardias, con fundamento en los artículos 27, párrafo octavo de la Constitución Política de los Estados Unidos Mexicanos; 2, fracción I, 17, 26 fracción IX y 33, fracción XIX de la Ley Orgánica de la Administración Pública Federal; 4 de la Ley Federal de Procedimiento Administrativo; 4, 14, fracción IV, 18, fracciones III y VII, 19, 21, 22, 29, 30 y 50, fracciones I, II, III y XI de la Ley Reglamentaria del Artículo 27 Constitucional en Materia Nuclear; 3, fracción IX, 10, fracción II, 24, 25, 30, 35 y 39 de la Ley de Infraestructura de la Calidad, 65 del Reglamento de la Ley de Infraestructura de la Calidad; 1, 2, 3, 4 y 10 del Reglamento General de Seguridad Radiológica; 2, apartado F, fracción I, 71, 72, 73 y 74, fracción VIII del Reglamento Interior de la Secretaría de Energía, y</p>",
+        "orden": 1,
+        "titulo_nombre": "Preámbulo"
+      },
+      {
+        "id": "a32f851d-f63b-5e61-b900-b6e32490c73d",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Considerandos",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>CONSIDERANDO</p>\n<p>Que la Ley Orgánica de la Administración Pública Federal define las facultades de la Secretaría de Energía, entre las que se encuentra la de expedir Normas Oficiales Mexicanas a través de la Comisión Nacional de Seguridad Nuclear y Salvaguardias, en lo correspondiente a sus facultades;</p>\n<p>Que las actividades que realicen las Autoridades Normalizadoras en materia de normalización y evaluación de la conformidad deberán fomentar la armonización con modelos, principios y mejores prácticas internacionales, por lo que para la estimación del Equivalente de Dosis y el Equivalente de Dosis Efectivo se tomarán como base las recomendaciones elaboradas por la Comisión Internacional de Protección Radiológica y el Organismo Internacional de Energía Atómica;</p>\n<p>Que el 18 de septiembre de 2025, el Comité Consultivo Nacional de Normalización de Seguridad Nuclear y Salvaguardias (CCNN-SNyS), en su Primera Reunión Ordinaria de 2025, aprobó la publicación para consulta pública del Proyecto de Norma Oficial Mexicana PROY-NOM-001-NUCL-2025, &quot;Factores para el cálculo del equivalente de dosis y equivalente de dosis efectivo&quot;, a efecto de que las personas interesadas presentaran sus comentarios ante dicho Comité dentro de los sesenta días naturales contados a partir de la fecha de publicación del Aviso correspondiente en el Diario Oficial de la Federación;</p>\n<p>Que el 19 de marzo de 2026 se publicó en el Diario Oficial de la Federación el Aviso de Consulta Pública del Proyecto de Norma Oficial Mexicana PROY-NOM-001-NUCL-2025, &quot;Factores para el cálculo del equivalente de dosis y equivalente de dosis efectivo&quot;, a efecto de someterlo a consulta pública por un plazo de sesenta días naturales, periodo durante el cual se recibieron comentarios, mismos que fueron analizados y, en su caso, atendidos por el grupo de trabajo correspondiente;</p>\n<p>Que el 13 de agosto de 2026, en cumplimiento con lo previsto en el primer párrafo de la fracción VIII del artículo 35 de la Ley de Infraestructura de la Calidad, el grupo de trabajo presentó al CCNN-SNyS las propuestas de respuesta a los comentarios recibidos durante la consulta pública y de ajustes al Proyecto de Norma Oficial Mexicana; y que, en la reunión celebrada en esa misma fecha, el CCNN-SNyS deliberó y resolvió en definitiva sobre dichas propuestas;</p>\n<p>Que en términos de la fracción IX del artículo 35 de la Ley de Infraestructura de la Calidad, una vez notificada la resolución del CCNN-SNyS a la Autoridad Normalizadora, esta solicitó a la Secretaría de Economía la publicación, en la Plataforma Tecnológica Integral de Infraestructura de la Calidad, de las respuestas a los comentarios recibidos durante la consulta pública;</p>\n<p>Que de conformidad con lo previsto en la fracción X del artículo 35 de la Ley de Infraestructura de la Calidad, toda vez que el CCNN-SNyS aprobó el Proyecto de Norma Oficial Mexicana, objeto de resolución definitiva se notificó dicha resolución a la Autoridad Normalizadora en la Reunión Ordinaria celebrada el 12 de noviembre de 2026, por lo que esta expide la Norma Oficial Mexicana NOM-001-NUCL-2026, &quot;Factores para el cálculo del equivalente de dosis y equivalente de dosis efectivo&quot;, y ordena su publicación en el Diario Oficial de la Federación, así como en la Plataforma Tecnológica Integral de Infraestructura de la Calidad;</p>\n<p>Que la Ley de Infraestructura de la Calidad establece que las Normas Oficiales Mexicanas son regulaciones técnicas de observancia obligatoria cuyo fin es el fomento de la calidad para el desarrollo económico y la protección de los objetivos legítimos de interés público previstos en dicho ordenamiento; por lo que, habiéndose cumplido el procedimiento establecido y habiéndose analizado y atendido los comentarios recibidos durante la consulta pública, se expide la siguiente Norma Oficial Mexicana:</p>\n<p>NORMA OFICIAL MEXICANA NOM-001-NUCL-2026, FACTORES PARA EL CÁLCULO DEL EQUIVALENTE DE DOSIS Y EQUIVALENTE DE DOSIS EFECTIVO</p>",
+        "orden": 2,
+        "titulo_nombre": "Considerandos"
+      },
+      {
+        "id": "b22427f6-6229-5457-94e4-b9336e268ff8",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Prefacio",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>PREFACIO</p>\n<p>La elaboración de la presente Norma Oficial Mexicana es competencia del Comité Consultivo Nacional de Normalización de Seguridad Nuclear y Salvaguardias integrado por:</p>\n<p>- Secretaría de Energía. Subsecretaría de Electricidad - Unidad del Sistema Eléctrico Nacional y Política Nuclear.</p>\n<p>- Secretaría de Infraestructura, Comunicaciones y Transportes. Dirección General de Autotransporte Federal.</p>\n<p>- Secretaría del Trabajo y Previsión Social.</p>\n<p>- Comisión Federal de Electricidad. Central Nucleoeléctrica Laguna Verde.</p>\n<p>- Instituto Nacional de Investigaciones Nucleares.</p>\n<p>- Universidad Nacional Autónoma de México. Instituto de Ciencias Nucleares.</p>\n<p>- Universidad Nacional Autónoma de México. Facultad de Medicina. Unidad PET/CT.</p>\n<p>- Hospital Juárez de México.</p>\n<p>- Hospital Ángeles del Pedregal, S.A. de C.V. Sucursal Lomas.</p>\n<p>- Operadora de Hospitales Ángeles, S.A. de C.V. Sucursal Ángeles Puebla.</p>\n<p>- Hospital Central Sur de Alta Especialidad. Petróleos Mexicanos.</p>\n<p>- Asociación Mexicana de Radioprotección, A.C.</p>\n<p>- Sociedad Mexicana de Radioterapeutas, A.C.</p>\n<p>- Sociedad Mexicana de Físicos en Medicina, A.C.</p>\n<p>- Cámara Nacional de la Industria de Transformación.</p>\n<p>- Adiestramiento y Capacitación Nuclear, S.A. de C.V.</p>\n<p>- AESC, S.A. de C.V.</p>\n<p>- Bartlett de México, S.A. de C.V.</p>\n<p>- Control de Radiaciones e Ingeniería, S.A. de C.V.</p>\n<p>- Control de Radiaciones del Transporte, S.A. de C.V.</p>\n<p>- CPLogistica Servicios, S.A. de C.V.</p>\n<p>- Halliburton de México, S. de R.L. de C.V.</p>\n<p>- Instrumentos y Equipos Falcón, S.A. de C.V.</p>\n<p>- Radiación Aplicada a la Industria, S.A. de C.V.</p>\n<p>- Radiofísica Especializada, S. de R.L. de C.V.</p>\n<p>- Rapiscan Systems México, S. de R.L. de C.V.</p>\n<p>- Servicios Integrales para la Radiación, S.A. de C.V.</p>\n<p>- Tecnofísica Radiológica, S.C.</p>\n<p>Con objeto de elaborar la presente Norma Oficial Mexicana, se constituyó un grupo de trabajo con la participación voluntaria de los siguientes actores:</p>\n<p>- Bartlett de México, S.A. de C.V.</p>\n<p>- Comisión Federal de Electricidad - Central Nucleoeléctrica Laguna Verde.</p>\n<p>- CPLogistica Servicios, S.A. de C.V.</p>\n<p>- Instrumentos y Equipos Falcón, S.A. de C.V.</p>\n<p>- Operadora de Hospitales Ángeles, S.A. de C.V. Sucursal Ángeles Puebla.</p>\n<p>- Radiación Aplicada a la Industria, S.A. de C.V.</p>\n<p>- Secretaría de Energía. Subsecretaría de Electricidad - Unidad del Sistema Eléctrico Nacional y Política Nuclear.</p>",
+        "orden": 3,
+        "titulo_nombre": "Prefacio"
+      },
+      {
+        "id": "7227de44-2fb7-57f7-8a15-5961f71e7c3c",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Índice",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>ÍNDICE</p>\n<p>0.     Introducción</p>\n<p>1.     Objetivo y campo de aplicación</p>\n<p>2.     Objetivo legítimo de interés público</p>\n<p>3.     Definiciones y abreviaturas</p>\n<p>4.     Factores para el cálculo del Equivalente de Dosis y Equivalente de Dosis Efectivo</p>\n<p>5.     Procedimiento de evaluación de la conformidad</p>\n<p>6.     Verificación</p>\n<p>7.     Concordancia con normas internacionales</p>\n<p>8.     Bibliografía</p>\n<p>TRANSITORIOS</p>",
+        "orden": 4,
+        "titulo_nombre": "Índice"
+      },
+      {
+        "id": "a094f75a-32a9-5630-b72b-145c752a95fc",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "0. Introducción",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>0. Introducción</p>\n<p>El término genérico dosis se puede utilizar en protección radiológica como una forma para especificar cuantitativamente el riesgo asociado al que se ha sometido un individuo por exposición a radiación ionizante. Formalmente se ha establecido una magnitud, la Dosis Absorbida, como la cantidad dosimétrica fundamental.</p>\n<p>Los efectos biológicos producidos en el ser humano con motivo de la exposición a las radiaciones ionizantes, dependen en esencia de la naturaleza de la radiación, la energía depositada en el tejido, expresada en términos de la Dosis Absorbida, el tiempo de exposición y la sensibilidad del tejido irradiado. Se han identificado dos tipos de dichos efectos:</p>\n<p>a)    Los Efectos No Estocásticos están relacionados con la disfunción de tejidos, como resultado de la imposibilidad de compensar mediante la natural proliferación a un determinado grado de muerte celular, la cual ocurre a partir de un umbral de dosis considerado alto en protección radiológica y, dependiendo de la dosis, suele presentarse poco tiempo después de la irradiación en el individuo expuesto.</p>\n<p>b)    Los Efectos Estocásticos se relacionan con alteraciones en las células somáticas y germinales. Para estos efectos, no existe un umbral de dosis, éstos pueden presentarse tanto en el individuo expuesto después de transcurrido un periodo de latencia, así como en su descendencia, y la probabilidad de ocurrencia de los mismos, se encuentra en función del Equivalente de Dosis y del tiempo en que se recibe.</p>",
+        "orden": 5,
+        "titulo_nombre": "0. Introducción"
+      },
+      {
+        "id": "56eff16a-57b2-5085-84ef-31d5657b0223",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "1. Objetivo y campo de aplicación",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>1. Objetivo y campo de aplicación</p>",
+        "orden": 6,
+        "titulo_nombre": "1. Objetivo y campo de aplicación"
+      },
+      {
+        "id": "2b7f7497-3ce6-5e0d-aa49-2cebbb651bfe",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "1.1 Objetivo",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>1.1 Objetivo</p>\n<p>Establecer los factores que se deben de utilizar para determinar el Equivalente de Dosis y Equivalente de Dosis Efectivo.</p>",
+        "orden": 7,
+        "titulo_nombre": "1.1 Objetivo"
+      },
+      {
+        "id": "e630814c-3bb4-5286-bfda-8a323f88e191",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "1.2 Campo de aplicación",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>1.2 Campo de aplicación</p>\n<p>Los factores establecidos en este documento, son aplicables siempre que se deba estimar el Equivalente de Dosis y el Equivalente de Dosis Efectivo con fines de protección radiológica.</p>",
+        "orden": 8,
+        "titulo_nombre": "1.2 Campo de aplicación"
+      },
+      {
+        "id": "91cde092-a3ee-571d-84b0-cc15bf7a8a12",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "2. Objetivo legítimo de interés público",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>2. Objetivo legítimo de interés público</p>\n<p>Esta Norma Oficial Mexicana tutela los objetivos legítimos de interés público correspondientes a la protección a la integridad física, a la salud, y a la vida de los trabajadores en los centros de trabajo.</p>",
+        "orden": 9,
+        "titulo_nombre": "2. Objetivo legítimo de interés público"
+      },
+      {
+        "id": "7b4e5004-5e84-51d6-a97f-c85d6299976d",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "3. Definiciones y abreviaturas",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>3. Definiciones y abreviaturas</p>\n<p>Para los propósitos de esta Norma Oficial Mexicana, además de las definiciones previstas en el Reglamento General de Seguridad Radiológica, se entenderá, en singular o plural, las siguientes abreviaturas y definiciones:</p>",
+        "orden": 10,
+        "titulo_nombre": "3. Definiciones y abreviaturas"
+      },
+      {
+        "id": "16526410-28a5-5490-83e1-fb0295db2f4f",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "3.1 Dosis Absorbida",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>3.1 Dosis Absorbida (D): Energía depositada por la radiación ionizante en la materia. Técnicamente, la Dosis Absorbida D se define como:</p>\n<p><img alt=\"Ecuación 1 de dosis absorbida\" src=\"/reader-sources/nom-001-nucl-2026/formula-1.png\" width=\"43\"/>     (1)</p>\n<p>Donde <img alt=\"Diferencial de energía media\" src=\"/reader-sources/nom-001-nucl-2026/formula-2.png\" width=\"15\"/> es la energía promedio depositada por la radiación ionizante en una masa <img alt=\"Diferencial de masa\" src=\"/reader-sources/nom-001-nucl-2026/formula-3.png\" width=\"16\"/>. La unidad de Dosis Absorbida es el joule sobre kilogramo (J/kg), utilizándose el nombre específico gray (Gy).</p>\n<p>1 Gy = 1 J/ kg (1 rad= 10<sup>-2</sup> J/kg)</p>",
+        "orden": 11,
+        "titulo_nombre": "3.1 Dosis Absorbida"
+      },
+      {
+        "id": "c9347af5-54ef-5654-93fc-aa59c9a91dfc",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "3.2 Factor de Calidad",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>3.2 Factor de Calidad (Q): Es un factor adimensional que caracteriza de manera relativa la capacidad que cada tipo de radiación tiene para aumentar la probabilidad de que se presente un Efecto Estocástico.</p>",
+        "orden": 12,
+        "titulo_nombre": "3.2 Factor de Calidad"
+      },
+      {
+        "id": "16232df4-b9e1-51f1-922b-bb662e3fce28",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "3.3 Equivalente de Dosis",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>3.3 Equivalente de Dosis (H): Es la magnitud que correlaciona la Dosis Absorbida con la aparición de Efectos Estocásticos. El Equivalente de Dosis es la cantidad que resulta de la siguiente ecuación,</p>\n<p><img alt=\"Ecuación 2 de equivalente de dosis\" src=\"/reader-sources/nom-001-nucl-2026/formula-4.png\" width=\"47\"/>     (2)</p>\n<p>Donde:</p>\n<p>H     es el Equivalente de Dosis, su unidad es el joule sobre kilogramo (J/kg), utilizándose el nombre específico sievert (Sv). 1 Sv = 100 rem.</p>\n<p>D     es la Dosis Absorbida en Gy.</p>\n<p>Q     es el Factor de Calidad (adimensional).</p>\n<p>N     es el producto de todos los demás factores modificantes, tomándose por ahora un valor igual a la unidad (adimensional).</p>",
+        "orden": 13,
+        "titulo_nombre": "3.3 Equivalente de Dosis"
+      },
+      {
+        "id": "b5b7358d-3372-5f85-a308-81b3f3015fb9",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "3.4 Factor de Ponderación del Tejido",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>3.4 Factor de Ponderación del Tejido (w<sub>T</sub>): Factor por el que se pondera el Equivalente de Dosis en un órgano o tejido T para representar la contribución relativa de ese órgano o tejido al detrimento total en la salud que resulta de una exposición total del cuerpo. La ponderación se efectúa de forma que:</p>\n<p><img alt=\"Ecuación 3 de ponderación\" src=\"/reader-sources/nom-001-nucl-2026/formula-5.png\" width=\"52\"/>     (3)</p>",
+        "orden": 14,
+        "titulo_nombre": "3.4 Factor de Ponderación del Tejido"
+      },
+      {
+        "id": "2a5ba2f1-b7c5-5312-a810-4100792bf883",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "3.5 Equivalente de Dosis Efectivo",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>3.5 Equivalente de Dosis Efectivo (H<sub>E</sub>): Es la suma ponderada de los Equivalentes de Dosis para los diferentes tejidos del cuerpo humano. Se calcula mediante la ecuación:</p>\n<p><img alt=\"Ecuación 4 de dosis efectiva\" src=\"/reader-sources/nom-001-nucl-2026/formula-6.png\" width=\"74\"/>     (4)</p>\n<p>Donde w<sub>T</sub> es el Factor de Ponderación del Tejido u órgano y H<sub>T</sub> es el Equivalente de Dosis para tejido u órgano; su unidad es el joule sobre kilogramo (J/kg), utilizándose el nombre específico sievert (Sv).</p>",
+        "orden": 15,
+        "titulo_nombre": "3.5 Equivalente de Dosis Efectivo"
+      },
+      {
+        "id": "cf9725b9-9f02-56d6-b327-3fae46f6289b",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "3.6 Efectos Estocásticos",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>3.6 Efectos Estocásticos: Son aquellos en los que la probabilidad de que el efecto se presente se considera como una función de la dosis, sin que exista una dosis umbral y pueden manifestarse tanto en el individuo expuesto como en su descendencia.</p>",
+        "orden": 16,
+        "titulo_nombre": "3.6 Efectos Estocásticos"
+      },
+      {
+        "id": "a59e3063-f610-5728-986b-b1fef8caaa5c",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "3.7 Efectos No Estocásticos",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>3.7 Efectos No Estocásticos: Son aquellos en los que la severidad del efecto es función de la dosis y se presentan a partir de un valor umbral. Estos efectos se presentan en el individuo expuesto.</p>",
+        "orden": 17,
+        "titulo_nombre": "3.7 Efectos No Estocásticos"
+      },
+      {
+        "id": "2efa5697-fa8e-5a96-8051-b764661702d6",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "4. Factores para el cálculo",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>4. Factores para el cálculo del Equivalente de Dosis y Equivalente de Dosis Efectivo</p>",
+        "orden": 18,
+        "titulo_nombre": "4. Factores para el cálculo"
+      },
+      {
+        "id": "9ac971a0-bc4c-563f-a36d-a98f587c8c62",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "4.1 Factor de Calidad",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>4.1 Factor de Calidad</p>\n<p>Al calcular el Equivalente de Dosis a partir de la Dosis Absorbida con la ecuación (2), se deben de utilizar los Factores de Calidad de la Tabla 1.</p>",
+        "orden": 19,
+        "titulo_nombre": "4.1 Factor de Calidad"
+      },
+      {
+        "id": "b538cb14-3a77-5c9c-ad39-534cf8046fef",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Tabla 1. Factores de Calidad Q",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>Tabla 1. Factores de Calidad Q</p>\n<table><thead><tr><th>Tipo de radiación</th><th>Q</th></tr></thead><tbody><tr><td>Rayos x, rayos γ y electrones.</td><td>1</td></tr><tr><td>Neutrones, protones y partículas cargadas simples de masa en reposo mayor que una unidad de masa atómica, cuando su energía sea desconocida.</td><td>10</td></tr><tr><td>Partículas alfa y partículas con carga múltiple (y partículas de carga desconocida) y energía desconocida.</td><td>20</td></tr><tr><td>Neutrones de energía conocida.</td><td>Tabla 2</td></tr></tbody></table>",
+        "orden": 20,
+        "titulo_nombre": "Tabla 1. Factores de Calidad Q"
+      },
+      {
+        "id": "bf323a99-ca6b-57a8-ba59-86ef595d5a28",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Tabla 2. Factor de Calidad Q para neutrones",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>Tabla 2. Factor de Calidad Q para neutrones.</p>\n<table><thead><tr><th>Energía del neutrón, MeV</th><th>Factor de Calidad Q</th></tr></thead><tbody><tr><td>2.5 x 10<sup>-</sup>8 (Térmico)</td><td>2.3</td></tr><tr><td>1 x 10<sup>-</sup>7</td><td>2</td></tr><tr><td>1 x 10<sup>-</sup>6</td><td>2</td></tr><tr><td>1 x 10<sup>-</sup>5</td><td>2</td></tr><tr><td>1 x 10<sup>-</sup>4</td><td>2</td></tr><tr><td>1 x 10<sup>-</sup>3</td><td>2</td></tr><tr><td>1 x 10<sup>-</sup>2</td><td>2</td></tr><tr><td>1 x 10<sup>-</sup>1</td><td>7.4</td></tr><tr><td>5 x 10<sup>-</sup>1</td><td>11</td></tr><tr><td>1</td><td>10.6</td></tr><tr><td>2</td><td>9.3</td></tr><tr><td>5</td><td>7.8</td></tr><tr><td>10</td><td>6.8</td></tr><tr><td>20</td><td>6</td></tr><tr><td>50</td><td>5</td></tr><tr><td>1 x 102</td><td>4.4</td></tr><tr><td>2 x 102</td><td>3.8</td></tr><tr><td>5 x 102</td><td>3.2</td></tr><tr><td>1 x 103</td><td>2.8</td></tr><tr><td>2 x 103</td><td>2.6</td></tr><tr><td>3 x 103</td><td>2.5</td></tr></tbody></table>",
+        "orden": 21,
+        "titulo_nombre": "Tabla 2. Factor de Calidad Q para neutrones"
+      },
+      {
+        "id": "79825f5f-c73a-5c06-8206-ffd4e9249360",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "4.2 Cálculo del Equivalente de Dosis Efectivo",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>4.2 Cálculo del Equivalente de Dosis Efectivo</p>\n<p>Cuando sea necesario calcular el Equivalente de Dosis Efectivo, se utilizan los Factores de Ponderación del Tejido listados en la Tabla 3.</p>",
+        "orden": 22,
+        "titulo_nombre": "4.2 Cálculo del Equivalente de Dosis Efectivo"
+      },
+      {
+        "id": "26ed41a6-f780-5417-a619-37f1d076804e",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Tabla 3. Factores de Ponderación del Tejido",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>Tabla 3. Factores de Ponderación del Tejido</p>\n<table><thead><tr><th>Tejido</th><th>Factor de Ponderación del Tejido (w<sub>T</sub>)</th></tr></thead><tbody><tr><td>Gónadas</td><td>0.25</td></tr><tr><td>Médula Roja</td><td>0.12</td></tr><tr><td>Pulmón</td><td>0.12</td></tr><tr><td>Mama</td><td>0.15</td></tr><tr><td>Tiroides</td><td>0.03</td></tr><tr><td>Hueso (superficie)</td><td>0.03</td></tr><tr><td>Suma de Órganos restantes <sup>a</sup></td><td>0.30</td></tr><tr><td>Cuerpo Entero <sup>b</sup></td><td>1</td></tr></tbody></table>\n<p>a El Factor de Ponderación del Tejido (w<sub>T</sub>) 0.30 resulta de multiplicar un valor de w<sub>T</sub>=0.06 para cada uno de los cinco órganos &quot;restantes&quot; (estómago, intestino delgado, intestino grueso superior, intestino grueso inferior y cualquier otro órgano), excluyendo la piel y el cristalino.</p>\n<p>b Para los propósitos de ponderación de dosis externa a cuerpo entero (incluyendo la dosis interna), se ha especificado el Factor de Ponderación del Tejido w<sub>T</sub> = 1.0.</p>",
+        "orden": 23,
+        "titulo_nombre": "Tabla 3. Factores de Ponderación del Tejido"
+      },
+      {
+        "id": "378f8ad1-1ed6-543b-9f38-554a91320ac9",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "5. Procedimiento de evaluación de la conformidad",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>5. Procedimiento de evaluación de la conformidad</p>",
+        "orden": 24,
+        "titulo_nombre": "5. Procedimiento de evaluación de la conformidad"
+      },
+      {
+        "id": "1b7e9102-bd7d-5613-9413-b59088357830",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Numeral 5.1",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>5.1 La evaluación de la conformidad incluirá lo siguiente:</p>",
+        "orden": 25,
+        "titulo_nombre": "Numeral 5.1"
+      },
+      {
+        "id": "0abf67ee-6205-5cc6-a0db-658ce3abf143",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Numeral 5.1.1",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>5.1.1 Revisión documental de la información que contenga, según corresponda:</p>",
+        "orden": 26,
+        "titulo_nombre": "Numeral 5.1.1"
+      },
+      {
+        "id": "0d68bd55-de3a-565d-b5af-b86b9ed5ace3",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Numeral 5.1.1.1",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>5.1.1.1 Que, para el cálculo del Equivalente de Dosis, a partir de la Dosis Absorbida, se utilizó la relación contenida en el numeral 3.3 de la presente norma y, los valores de los Factores de Calidad establecidos en la Tabla 1.</p>",
+        "orden": 27,
+        "titulo_nombre": "Numeral 5.1.1.1"
+      },
+      {
+        "id": "dfc9b00d-e8e8-5b51-8afa-d3be9de1773f",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Numeral 5.1.1.2",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>5.1.1.2 Que, para el cálculo del Equivalente de Dosis Efectivo, se utilizaron los valores de los Factores de Ponderación del Tejido establecidos en la Tabla 3 de la presente norma.</p>",
+        "orden": 28,
+        "titulo_nombre": "Numeral 5.1.1.2"
+      },
+      {
+        "id": "48cdd636-ca52-56d7-99c5-6379e39f5eef",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "6. Verificación",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>6. Verificación</p>\n<p>La verificación del cumplimiento de lo dispuesto por la presente Norma Oficial Mexicana está a cargo de la Secretaría de Energía, por conducto de la Comisión Nacional de Seguridad Nuclear y Salvaguardias, conforme a sus respectivas atribuciones y bajo lo dispuesto en la Ley Reglamentaria del Artículo 27 Constitucional en Materia Nuclear. Asimismo, las sanciones que correspondan deben ser aplicadas en los términos de la legislación aplicable.</p>",
+        "orden": 29,
+        "titulo_nombre": "6. Verificación"
+      },
+      {
+        "id": "0de738e8-791e-5947-a31f-607505c36680",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "7. Concordancia con normas internacionales",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>7. Concordancia con normas internacionales</p>\n<p>Esta Norma Oficial Mexicana no es equivalente (NEQ) con una Norma Internacional específica.</p>\n<p>Para su elaboración se consideraron documentos técnicos internacionales en materia de protección radiológica, en particular las recomendaciones de la Comisión Internacional de Protección Radiológica establecidas en la ICRP Publicación 26.</p>",
+        "orden": 30,
+        "titulo_nombre": "7. Concordancia con normas internacionales"
+      },
+      {
+        "id": "d7e9f5df-d13e-59bb-bac1-f46af9c99dda",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "8. Bibliografía",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>8. Bibliografía</p>\n<p>8.1 The International Commission on Radiological Protection. 1977. Recommendations of the ICRP. Annals of the ICRP. (ICRP-26) 1 (3). 53p.</p>\n<p>8.2 Code of Federal Regulations. Standards for protection against radiation. 1993. 10 CFR Part 20. Office of the Federal Register National Archives and Records Administration, U.S. Government.</p>",
+        "orden": 31,
+        "titulo_nombre": "8. Bibliografía"
+      },
+      {
+        "id": "abecbe0a-5f4f-5f8d-9aa3-22a1fa92d295",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Transitorio primero",
+        "tipo_articulo": "transitorio",
+        "contenido": "<p>TRANSITORIOS</p>\n<p>PRIMERO. La presente Norma Oficial Mexicana entrará en vigor a los 180 días naturales siguientes al día de su publicación en el Diario Oficial de la Federación.</p>",
+        "orden": 32,
+        "titulo_nombre": "Transitorio primero"
+      },
+      {
+        "id": "ae6e1295-3ccd-50cc-8690-17aed065dc86",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Transitorio segundo",
+        "tipo_articulo": "transitorio",
+        "contenido": "<p>SEGUNDO. Cuando la presente Norma Oficial Mexicana sea publicada en el Diario Oficial de la Federación como norma definitiva y entre en vigor, se ABROGA la Norma Oficial Mexicana NOM-001-NUCL-2013, &quot;Factores para el cálculo del equivalente de dosis&quot;, publicada en el Diario Oficial de la Federación el 6 de diciembre de 2013.</p>",
+        "orden": 33,
+        "titulo_nombre": "Transitorio segundo"
+      },
+      {
+        "id": "ccdcbf10-666d-560a-867d-9ad489fc9102",
+        "ley_id": "9d7b735a-adc2-525b-af27-e29831155e50",
+        "identificador": "Firma",
+        "tipo_articulo": "ordinario",
+        "contenido": "<p>Ciudad de México, a 12 de noviembre de 2026.- Director General de la Comisión Nacional de Seguridad Nuclear y Salvaguardias y Presidente del Comité Consultivo Nacional de Normalización de Seguridad Nuclear y Salvaguardias, Dr. Alejandro Núñez Carrera.- Rúbrica.</p>",
+        "orden": 34,
+        "titulo_nombre": "Firma"
+      }
+    ]
+  },
+  {
+    "ley": {
+      "id": "48770414-2ebb-5b2f-8ff1-3f2c98a73079",
+      "titulo": "Presupuesto de Egresos de la Federación para el Ejercicio Fiscal 2027 · Anexo 1. Gasto neto total",
+      "siglas": "PEF-2027",
+      "tipo": "decreto",
+      "fecha_publicacion": "2026-11-27",
+      "vigente": null,
+      "url_original": "https://sidof.segob.gob.mx/notas/5805517",
+      "temas_clave": [
+        "Presupuesto de Egresos",
+        "Ramo 18 Energía",
+        "PEMEX",
+        "CFE"
+      ]
+    },
+    "articulos": [
+      {
+        "id": "8ce14ef1-c673-5b93-a800-33226a3db4fa",
+        "ley_id": "48770414-2ebb-5b2f-8ff1-3f2c98a73079",
+        "identificador": "Anexo 1 · Ramos autónomos",
+        "tipo_articulo": "anexo",
+        "contenido": "<p>ANEXO 1. GASTO NETO TOTAL (pesos)</p>\n<table><tbody><tr><th scope=\"row\" colspan=\"2\">A: RAMOS AUTÓNOMOS</th><td>149,014,725,043</td></tr><tr><th scope=\"row\" colspan=\"2\">Gasto Programable</th><td></td></tr><tr><td>01</td><th scope=\"row\">Poder Legislativo</th><td>17,931,016,113</td></tr><tr><th scope=\"row\" colspan=\"2\">Cámara de Senadores</th><td>5,103,817,038</td></tr><tr><th scope=\"row\" colspan=\"2\">Cámara de Diputados</th><td>9,913,199,075</td></tr><tr><th scope=\"row\" colspan=\"2\">Auditoría Superior de la Federación</th><td>2,914,000,000</td></tr><tr><td>03</td><th scope=\"row\">Poder Judicial</th><td>72,264,701,999</td></tr><tr><th scope=\"row\" colspan=\"2\">Suprema Corte de Justicia de la Nación</th><td>5,628,928,595</td></tr><tr><th scope=\"row\" colspan=\"2\">Órgano de Administración Judicial</th><td>61,636,459,575</td></tr><tr><th scope=\"row\" colspan=\"2\">Tribunal de Disciplina Judicial</th><td>1,220,585,477</td></tr><tr><th scope=\"row\" colspan=\"2\">Tribunal Electoral del Poder Judicial de la Federación</th><td>3,778,728,352</td></tr><tr><td>22</td><th scope=\"row\">Instituto Nacional Electoral</th><td>36,274,541,672</td></tr><tr><td>35</td><th scope=\"row\">Comisión Nacional de los Derechos Humanos</th><td>1,650,866,499</td></tr><tr><td>49</td><th scope=\"row\">Fiscalía General de la República</th><td>20,893,598,760</td></tr></tbody></table>",
+        "orden": 1,
+        "titulo_nombre": "Anexo 1. Gasto neto total (pesos)"
+      },
+      {
+        "id": "480185aa-a8a9-5685-8e93-e2b0cf683511",
+        "ley_id": "48770414-2ebb-5b2f-8ff1-3f2c98a73079",
+        "identificador": "Anexo 1 · Ramo 40",
+        "tipo_articulo": "anexo",
+        "contenido": "<table><tbody><tr><th scope=\"row\" colspan=\"2\">RAMO: 40 INFORMACIÓN NACIONAL ESTADÍSTICA Y GEOGRÁFICA</th><td>11,816,000,000</td></tr><tr><th scope=\"row\" colspan=\"2\">Instituto Nacional de Estadística y Geografía</th><td>11,816,000,000</td></tr></tbody></table>",
+        "orden": 2,
+        "titulo_nombre": "Anexo 1. Gasto neto total (pesos)"
+      },
+      {
+        "id": "0f130a95-01ae-5216-a67a-45e35d5e5a89",
+        "ley_id": "48770414-2ebb-5b2f-8ff1-3f2c98a73079",
+        "identificador": "Anexo 1 · Ramo 32",
+        "tipo_articulo": "anexo",
+        "contenido": "<table><tbody><tr><th scope=\"row\" colspan=\"2\">RAMO: 32 TRIBUNAL FEDERAL DE JUSTICIA ADMINISTRATIVA</th><td>3,509,717,598</td></tr><tr><th scope=\"row\" colspan=\"2\">Tribunal Federal de Justicia Administrativa</th><td>3,509,717,598</td></tr></tbody></table>",
+        "orden": 3,
+        "titulo_nombre": "Anexo 1. Gasto neto total (pesos)"
+      },
+      {
+        "id": "f69134c2-bb2d-5b83-8448-d0fbd7e3e0a1",
+        "ley_id": "48770414-2ebb-5b2f-8ff1-3f2c98a73079",
+        "identificador": "Anexo 1 · Ramos administrativos",
+        "tipo_articulo": "anexo",
+        "contenido": "<table><tbody><tr><th scope=\"row\" colspan=\"2\">B: RAMOS ADMINISTRATIVOS</th><td>2,467,789,785,295</td></tr><tr><th scope=\"row\" colspan=\"2\">Gasto Programable</th><td></td></tr><tr><td>02</td><th scope=\"row\">Oficina de la Presidencia de la República</th><td>800,455,608</td></tr><tr><td>04</td><th scope=\"row\">Gobernación</th><td>11,066,434,971</td></tr><tr><td>05</td><th scope=\"row\">Relaciones Exteriores</th><td>10,176,556,473</td></tr><tr><td>06</td><th scope=\"row\">Hacienda y Crédito Público</th><td>27,096,578,371</td></tr><tr><td>07</td><th scope=\"row\">Defensa Nacional</th><td>185,706,134,034</td></tr><tr><td>08</td><th scope=\"row\">Agricultura y Desarrollo Rural</th><td>88,758,825,503</td></tr><tr><td>09</td><th scope=\"row\">Infraestructura, Comunicaciones y Transportes</th><td>167,774,836,004</td></tr><tr><td>10</td><th scope=\"row\">Economía</th><td>3,649,549,117</td></tr><tr><td>11</td><th scope=\"row\">Educación Pública 1_/ 2_/ 3_/</th><td>580,249,919,630</td></tr><tr><td>12</td><th scope=\"row\">Salud</th><td>72,305,468,940</td></tr><tr><td>13</td><th scope=\"row\">Marina</th><td>81,223,355,715</td></tr><tr><td>14</td><th scope=\"row\">Trabajo y Previsión Social</th><td>30,852,720,731</td></tr><tr><td>15</td><th scope=\"row\">Desarrollo Agrario, Territorial y Urbano</th><td>37,873,641,663</td></tr><tr><td>16</td><th scope=\"row\">Medio Ambiente y Recursos Naturales</th><td>50,508,305,994</td></tr><tr><td>18</td><th scope=\"row\">Energía</th><td>85,634,169,732</td></tr><tr><td>20</td><th scope=\"row\">Bienestar</th><td>697,106,307,155</td></tr><tr><td>21</td><th scope=\"row\">Turismo 4_/</th><td>1,871,348,379</td></tr><tr><td>27</td><th scope=\"row\">Anticorrupción y Buen Gobierno</th><td>1,799,299,892</td></tr><tr><td>31</td><th scope=\"row\">Tribunales Agrarios</th><td>924,231,660</td></tr><tr><td>36</td><th scope=\"row\">Seguridad y Protección Ciudadana</th><td>64,486,913,477</td></tr><tr><td>37</td><th scope=\"row\">Consejería Jurídica del Ejecutivo Federal</th><td>160,802,668</td></tr><tr><td>38</td><th scope=\"row\">Ciencia, Humanidades, Tecnología e Innovación</th><td>42,217,720,225</td></tr><tr><td>47</td><th scope=\"row\">Entidades no Sectorizadas</th><td>8,740,098,980</td></tr><tr><td>48</td><th scope=\"row\">Cultura</th><td>15,858,693,000</td></tr><tr><td>54</td><th scope=\"row\">Mujeres 5_/</th><td>2,631,390,327</td></tr><tr><td>55</td><th scope=\"row\">Agencia de Transformación Digital y Telecomunicaciones</th><td>4,328,827,047</td></tr><tr><td>56</td><th scope=\"row\">Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar 6_/</th><td>193,987,199,999</td></tr></tbody></table>",
+        "orden": 4,
+        "titulo_nombre": "Anexo 1. Gasto neto total (pesos)"
+      },
+      {
+        "id": "b33660e2-9bda-56c3-8232-16232f40263a",
+        "ley_id": "48770414-2ebb-5b2f-8ff1-3f2c98a73079",
+        "identificador": "Anexo 1 · Ramos generales",
+        "tipo_articulo": "anexo",
+        "contenido": "<table><tbody><tr><th scope=\"row\" colspan=\"2\">C: RAMOS GENERALES</th><td>6,056,005,563,671</td></tr><tr><th scope=\"row\" colspan=\"2\">Gasto Programable</th><td></td></tr><tr><td>19</td><th scope=\"row\">Aportaciones a Seguridad Social 7_/ 8_/</th><td>1,661,007,859,088</td></tr><tr><td>23</td><th scope=\"row\">Provisiones Salariales y Económicas</th><td>162,153,157,124</td></tr><tr><td>25</td><th scope=\"row\">Previsiones y Aportaciones para los Sistemas de Educación Básica, Normal, Tecnológica y de Adultos</th><td>95,543,019,918</td></tr><tr><td>33</td><th scope=\"row\">Aportaciones Federales para Entidades Federativas y Municipios</th><td>1,136,351,570,499</td></tr><tr><th scope=\"row\" colspan=\"2\">Gasto No Programable</th><td></td></tr><tr><td>24</td><th scope=\"row\">Deuda Pública</th><td>1,306,035,553,360</td></tr><tr><td>28</td><th scope=\"row\">Participaciones a Entidades Federativas y Municipios</th><td>1,547,607,877,924</td></tr><tr><td>29</td><th scope=\"row\">Erogaciones para las Operaciones y Programas de Saneamiento Financiero</th><td>0</td></tr><tr><td>30</td><th scope=\"row\">Adeudos de Ejercicios Fiscales Anteriores</th><td>81,400,400,000</td></tr><tr><td>34</td><th scope=\"row\">Erogaciones para los Programas de Apoyo a Ahorradores y Deudores de la Banca</th><td>65,906,125,758</td></tr></tbody></table>",
+        "orden": 5,
+        "titulo_nombre": "Anexo 1. Gasto neto total (pesos)"
+      },
+      {
+        "id": "dd39739c-2974-52cb-90d9-f8b7b274df94",
+        "ley_id": "48770414-2ebb-5b2f-8ff1-3f2c98a73079",
+        "identificador": "Anexo 1 · Entidades sujetas a control presupuestario directo",
+        "tipo_articulo": "anexo",
+        "contenido": "<table><tbody><tr><th scope=\"row\" colspan=\"2\">D: ENTIDADES SUJETAS A CONTROL PRESUPUESTARIO DIRECTO</th><td>2,374,601,387,244</td></tr><tr><th scope=\"row\" colspan=\"2\">Gasto Programable</th><td></td></tr><tr><td>GYN</td><th scope=\"row\">Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado</th><td>571,592,290,000</td></tr><tr><td>GYR</td><th scope=\"row\">Instituto Mexicano del Seguro Social</th><td>1,803,009,097,244</td></tr></tbody></table>",
+        "orden": 6,
+        "titulo_nombre": "Anexo 1. Gasto neto total (pesos)"
+      },
+      {
+        "id": "ab63211c-4834-5e98-bf9b-069debc9a0ed",
+        "ley_id": "48770414-2ebb-5b2f-8ff1-3f2c98a73079",
+        "identificador": "Anexo 1 · Empresas públicas del Estado",
+        "tipo_articulo": "anexo",
+        "contenido": "<table><tbody><tr><th scope=\"row\" colspan=\"2\">E: EMPRESAS PÚBLICAS DEL ESTADO</th><td>1,253,878,258,481</td></tr><tr><th scope=\"row\" colspan=\"2\">Gasto Programable</th><td></td></tr><tr><td>TYY</td><th scope=\"row\">Petróleos Mexicanos</th><td>527,121,932,415</td></tr><tr><td>TVV</td><th scope=\"row\">Comisión Federal de Electricidad</th><td>523,747,874,551</td></tr><tr><th scope=\"row\" colspan=\"2\">Gasto No Programable</th><td></td></tr><tr><th scope=\"row\" colspan=\"2\">Costo Financiero, que se distribuye para erogaciones de:</th><td>203,008,451,515</td></tr><tr><td>TYY</td><th scope=\"row\">Petróleos Mexicanos</th><td>151,540,768,821</td></tr><tr><td>TVV</td><th scope=\"row\">Comisión Federal de Electricidad</th><td>51,467,682,694</td></tr></tbody></table>",
+        "orden": 7,
+        "titulo_nombre": "Anexo 1. Gasto neto total (pesos)"
+      },
+      {
+        "id": "170d190e-5d97-5fe2-b19d-fae8a690d985",
+        "ley_id": "48770414-2ebb-5b2f-8ff1-3f2c98a73079",
+        "identificador": "Anexo 1 · Neteo y gasto neto total",
+        "tipo_articulo": "anexo",
+        "contenido": "<table><tbody><tr><th scope=\"row\" colspan=\"2\">Neteo: Resta de: a) aportaciones ISSSTE; y, b) subsidios, transferencias y apoyos fiscales a las entidades de control directo y empresas públicas del Estado.</th><td>1,680,127,337,332</td></tr><tr><th scope=\"row\" colspan=\"2\">GASTO NETO TOTAL</th><td>10,636,488,100,000</td></tr></tbody></table>",
+        "orden": 8,
+        "titulo_nombre": "Anexo 1. Gasto neto total (pesos)"
+      },
+      {
+        "id": "49bc0490-35b3-5b71-a28f-f96375e4f242",
+        "ley_id": "48770414-2ebb-5b2f-8ff1-3f2c98a73079",
+        "identificador": "Anexo 1 · Notas del Anexo 1",
+        "tipo_articulo": "anexo",
+        "contenido": "<p>1_/ Incluye recursos para el Fondo Federal Especial que asegure los recursos económicos necesarios para garantizar la obligatoriedad de los servicios de Educación Superior, de conformidad con lo establecido en la reforma del artículo 3o. Constitucional publicada en el Diario Oficial de la Federación el 15 de mayo de 2019.</p>\n<p>2_/ Incluye 200 millones de pesos para el fortalecimiento de los servicios personales para las acciones de la expansión de la educación inicial.</p>\n<p>3_/ Incluye recursos por 1,484.5 millones de pesos para el programa U312 Expansión de la educación inicial.</p>\n<p>4_/ Incluye 20 millones de pesos adicionales para el programa F025 Fomento y promoción de destinos turísticos, específicamente para la UR 410 Dirección General de Promoción y Asuntos Internacionales.</p>\n<p>5_/ Incluye ampliación de recursos por 361,982,104 pesos para el programa S319 Programa de Atención Integral para el Bienestar de las Mujeres, UR Coordinación General de Vinculación y Seguimiento</p>\n<p>6_/ Incluye los recursos para la prestación gratuita de servicios de salud, medicamentos y demás insumos asociados a las personas sin seguridad social conforme a lo previsto en el Anexo 34 de este Decreto.</p>\n<p>7_/ Incluye recursos que serán transferidos al Instituto Mexicano del Seguro Social, para dar cumplimiento a lo publicado en el Diario Oficial de la Federación el 20 de julio de 2010 y sus posteriores modificaciones el 13 de marzo de 2020 y 28 de septiembre de 2024, con relación al Decreto por el que se otorgan ayudas extraordinarias con motivo del incendio ocurrido en la Guardería ABC.</p>\n<p>8_/ Los recursos relativos a los laudos y prestaciones que no estén directamente vinculadas a obligaciones decretadas en materia de seguridad social no serán cubiertos con cargo a los recursos del Ramo 19 &quot;Aportaciones a Seguridad Social&quot;.</p>",
+        "orden": 9,
+        "titulo_nombre": "Anexo 1. Gasto neto total (pesos)"
+      }
+    ]
+  }
+]

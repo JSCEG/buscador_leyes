@@ -1,0 +1,7757 @@
+{
+  "sources": {
+    "nom-001-nucl-2026-ba7547a8bfd6": {
+      "id": "nom-001-nucl-2026-ba7547a8bfd6",
+      "title": "DOF · 30 de noviembre de 2026 · NOM-001-NUCL-2026",
+      "instrumentIds": [
+        "9d7b735a-adc2-525b-af27-e29831155e50"
+      ],
+      "sha256": "ba7547a8bfd66e81f7da8c44a3d0bd3bc44993ff18d9a01ab7206aac5b1f7c63",
+      "transport": "remote-pdf",
+      "originalUrl": "https://sidof.segob.gob.mx/notas/getNewsletter/30-11-2026/Matutina/331225",
+      "pdfUrl": "/api/reader/nom-001-nucl-2026-ba7547a8bfd6",
+      "pageCount": 310,
+      "pages": [
+        {
+          "number": 1,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 2,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 3,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 4,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 5,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 6,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 7,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 8,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 9,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 10,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 11,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 12,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 13,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 14,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 15,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 16,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 17,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 18,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 19,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 20,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 21,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 22,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 23,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 24,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 25,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 26,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 27,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 28,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 29,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 30,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 31,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 32,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 33,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 34,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 35,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 36,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 37,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 38,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 39,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 40,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 41,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 42,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 43,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 44,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 45,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 46,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 47,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 48,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 49,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 50,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 51,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 52,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 53,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 54,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 55,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 56,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 57,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 58,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 59,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 60,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 61,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 62,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 63,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 64,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 65,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 66,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 67,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 68,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 69,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 70,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 71,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 72,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 73,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 74,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 75,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 76,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 77,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 78,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 79,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 80,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 81,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 82,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 83,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 84,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 85,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 86,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 87,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 88,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 89,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 90,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 91,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 92,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 93,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 94,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 95,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 96,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 97,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 98,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 99,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 100,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 101,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 102,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 103,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 104,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 105,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 106,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 107,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 108,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 109,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 110,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 111,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 112,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 113,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 114,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 115,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 116,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 117,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 118,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 119,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 120,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 121,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 122,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 123,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 124,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 125,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 126,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 127,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 128,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 129,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 130,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 131,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 132,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 133,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 134,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 135,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 136,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 137,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 138,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 139,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 140,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 141,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 142,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 143,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 144,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 145,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 146,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 147,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 148,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 149,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 150,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 151,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 152,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 153,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 154,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 155,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 156,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 157,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 158,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 159,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 160,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 161,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 162,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 163,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 164,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 165,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 166,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 167,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 168,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 169,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 170,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 171,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 172,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 173,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 174,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 175,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 176,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 177,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 178,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 179,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 180,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 181,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 182,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 183,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 184,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 185,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 186,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 187,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 188,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 189,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 190,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 191,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 192,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 193,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 194,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 195,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 196,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 197,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 198,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 199,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 200,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 201,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 202,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 203,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 204,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 205,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 206,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 207,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 208,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 209,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 210,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 211,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 212,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 213,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 214,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 215,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 216,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 217,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 218,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 219,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 220,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 221,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 222,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 223,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 224,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 225,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 226,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 227,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 228,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 229,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 230,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 231,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 232,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 233,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 234,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 235,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 236,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 237,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 238,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 239,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 240,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 241,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 242,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 243,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 244,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 245,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 246,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 247,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 248,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 249,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 250,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 251,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 252,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 253,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 254,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 255,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 256,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 257,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 258,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 259,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 260,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 261,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 262,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 263,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 264,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 265,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 266,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 267,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 268,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 269,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 270,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 271,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 272,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 273,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 274,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 275,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 276,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 277,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 278,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 279,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 280,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 281,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 282,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 283,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 284,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 285,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 286,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 287,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 288,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 289,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 290,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 291,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 292,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 293,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 294,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 295,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 296,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 297,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 298,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 299,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 300,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 301,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 302,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 303,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 304,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 305,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 306,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 307,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 308,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 309,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 310,
+          "width": 612.0,
+          "height": 792.0
+        }
+      ]
+    },
+    "pef-2027-301cd02eea5f": {
+      "id": "pef-2027-301cd02eea5f",
+      "title": "PEF 2027 · Publicación del DOF reproducida por Hacienda",
+      "instrumentIds": [
+        "48770414-2ebb-5b2f-8ff1-3f2c98a73079"
+      ],
+      "sha256": "301cd02eea5f002c26614340084e13007a89cd9a751295641f4acec14d565f39",
+      "transport": "remote-pdf",
+      "originalUrl": "https://www.finanzaspublicas.hacienda.gob.mx/work/models/Finanzas_Publicas/docs/paquete_economico/pef/dpef_2027.pdf",
+      "pdfUrl": "/api/reader/pef-2027-301cd02eea5f",
+      "pageCount": 179,
+      "pages": [
+        {
+          "number": 1,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 2,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 3,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 4,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 5,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 6,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 7,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 8,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 9,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 10,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 11,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 12,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 13,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 14,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 15,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 16,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 17,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 18,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 19,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 20,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 21,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 22,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 23,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 24,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 25,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 26,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 27,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 28,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 29,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 30,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 31,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 32,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 33,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 34,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 35,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 36,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 37,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 38,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 39,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 40,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 41,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 42,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 43,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 44,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 45,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 46,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 47,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 48,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 49,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 50,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 51,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 52,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 53,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 54,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 55,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 56,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 57,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 58,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 59,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 60,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 61,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 62,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 63,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 64,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 65,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 66,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 67,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 68,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 69,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 70,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 71,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 72,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 73,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 74,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 75,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 76,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 77,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 78,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 79,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 80,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 81,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 82,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 83,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 84,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 85,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 86,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 87,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 88,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 89,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 90,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 91,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 92,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 93,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 94,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 95,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 96,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 97,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 98,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 99,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 100,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 101,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 102,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 103,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 104,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 105,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 106,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 107,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 108,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 109,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 110,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 111,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 112,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 113,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 114,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 115,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 116,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 117,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 118,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 119,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 120,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 121,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 122,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 123,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 124,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 125,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 126,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 127,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 128,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 129,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 130,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 131,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 132,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 133,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 134,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 135,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 136,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 137,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 138,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 139,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 140,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 141,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 142,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 143,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 144,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 145,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 146,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 147,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 148,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 149,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 150,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 151,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 152,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 153,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 154,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 155,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 156,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 157,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 158,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 159,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 160,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 161,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 162,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 163,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 164,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 165,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 166,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 167,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 168,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 169,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 170,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 171,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 172,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 173,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 174,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 175,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 176,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 177,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 178,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 179,
+          "width": 612.0,
+          "height": 792.0
+        }
+      ]
+    }
+  },
+  "articles": {
+    "34cc7480-8b81-5699-ae65-daaa0a82dd8f": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Preámbulo",
+      "type": "preambulo",
+      "pageNumbers": [
+        17
+      ],
+      "contentSha256": "d9664fbcb6eb1e38abfbc2873cf89252ca0ed2a862aebf7f09550db43549a49a",
+      "anchors": [
+        {
+          "page": 17,
+          "bbox": [
+            84.95999908447266,
+            80.00102233886719,
+            529.2395629882812,
+            89.96401977539062
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.95999145507812,
+            90.44102478027344,
+            154.85939025878906,
+            100.40402221679688
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.95999908447266,
+            106.3349838256836,
+            529.5258178710938,
+            116.37898254394531
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.95999908447266,
+            116.7149887084961,
+            360.57952880859375,
+            126.75898742675781
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            99.36000061035156,
+            133.95797729492188,
+            529.178466796875,
+            142.8636474609375
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.96408081054688,
+            145.72048950195312,
+            262.82470703125,
+            154.62615966796875
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            99.36000061035156,
+            161.47499084472656,
+            529.5079345703125,
+            171.5189971923828
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.95999908447266,
+            173.1750030517578,
+            529.3564453125,
+            183.21900939941406
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.95999908447266,
+            184.87501525878906,
+            529.5293579101562,
+            194.9190216064453
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.95999908447266,
+            196.5750274658203,
+            529.4882202148438,
+            206.61903381347656
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.96000671386719,
+            208.27503967285156,
+            529.5970458984375,
+            218.3190460205078
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.96002197265625,
+            219.9750518798828,
+            529.4864501953125,
+            230.01905822753906
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.96902465820312,
+            231.67506408691406,
+            529.58984375,
+            241.7190704345703
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.96902465820312,
+            243.3750762939453,
+            529.4737548828125,
+            253.41908264160156
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.96902465820312,
+            255.07508850097656,
+            529.5206298828125,
+            265.11907958984375
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            266.8381042480469,
+            185.05438232421875,
+            276.882080078125
+          ]
+        }
+      ]
+    },
+    "a32f851d-f63b-5e61-b900-b6e32490c73d": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Considerandos",
+      "type": "ordinario",
+      "pageNumbers": [
+        17,
+        18
+      ],
+      "contentSha256": "68cfb536fb20076bf21c2e8e6910f23183be5b26b6fee93e249c415167ff8248",
+      "anchors": [
+        {
+          "page": 17,
+          "bbox": [
+            269.00103759765625,
+            283.76708984375,
+            345.2129821777344,
+            293.7301025390625
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            99.37803649902344,
+            300.318115234375,
+            529.49072265625,
+            310.3620910644531
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97801208496094,
+            312.01812744140625,
+            529.5223388671875,
+            322.0621032714844
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            323.7811279296875,
+            440.2008361816406,
+            333.8251037597656
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            99.3780288696289,
+            340.4581298828125,
+            529.4797973632812,
+            350.5021057128906
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            352.15814208984375,
+            529.518798828125,
+            362.2021179199219
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            363.858154296875,
+            529.4806518554688,
+            373.9021301269531
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            375.55816650390625,
+            529.4574584960938,
+            385.6021423339844
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            387.3211669921875,
+            286.0037536621094,
+            397.3651428222656
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            99.37804412841797,
+            403.9981689453125,
+            529.6248168945312,
+            414.0421447753906
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            415.69818115234375,
+            529.4466552734375,
+            425.7421569824219
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            427.398193359375,
+            529.448486328125,
+            437.4421691894531
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            439.09820556640625,
+            529.5006713867188,
+            449.1421813964844
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            450.7982177734375,
+            529.5564575195312,
+            460.8421936035156
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            462.56121826171875,
+            386.0172119140625,
+            472.6051940917969
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            99.3780288696289,
+            479.23822021484375,
+            529.4342651367188,
+            489.2821960449219
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            490.938232421875,
+            529.47998046875,
+            500.9822082519531
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            502.63824462890625,
+            529.4971923828125,
+            512.6822509765625
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            514.3382568359375,
+            529.60595703125,
+            524.3822631835938
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97801208496094,
+            526.1011962890625,
+            337.71148681640625,
+            536.1452026367188
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            99.37801361083984,
+            542.7781982421875,
+            529.4901123046875,
+            552.8222045898438
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            554.4782104492188,
+            529.4537963867188,
+            564.522216796875
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            566.17822265625,
+            529.537353515625,
+            576.2222290039062
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            577.8782348632812,
+            529.4645385742188,
+            587.9222412109375
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            589.6412353515625,
+            272.1653747558594,
+            599.6852416992188
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            99.37804412841797,
+            606.3812255859375,
+            529.4827880859375,
+            616.4252319335938
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            618.0812377929688,
+            529.4251098632812,
+            628.125244140625
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97802734375,
+            629.78125,
+            529.489990234375,
+            639.8252563476562
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97801208496094,
+            641.544189453125,
+            355.0066833496094,
+            651.5881958007812
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            99.37801361083984,
+            658.2842407226562,
+            529.5008544921875,
+            668.3282470703125
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            669.9212036132812,
+            529.5421142578125,
+            679.9652099609375
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            681.5582275390625,
+            529.4968872070312,
+            691.6022338867188
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            693.1951904296875,
+            529.4431762695312,
+            703.2391967773438
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            704.8322143554688,
+            529.3782348632812,
+            714.876220703125
+          ]
+        },
+        {
+          "page": 17,
+          "bbox": [
+            84.97804260253906,
+            716.5322265625,
+            478.1162109375,
+            726.5762329101562
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            99.36000061035156,
+            57.55501174926758,
+            529.4755249023438,
+            67.59901428222656
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            84.95999145507812,
+            67.75203704833984,
+            529.4418334960938,
+            77.79603576660156
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            84.95999145507812,
+            77.94905853271484,
+            529.5006103515625,
+            87.99305725097656
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            84.95999145507812,
+            88.14608001708984,
+            529.482421875,
+            98.19007873535156
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            84.95999145507812,
+            98.40608978271484,
+            425.2806701660156,
+            108.45008850097656
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            115.08299255371094,
+            113.71507263183594,
+            499.2671203613281,
+            123.67807006835938
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            165.30300903320312,
+            123.97508239746094,
+            448.9192199707031,
+            133.93807983398438
+          ]
+        }
+      ]
+    },
+    "b22427f6-6229-5457-94e4-b9336e268ff8": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Prefacio",
+      "type": "ordinario",
+      "pageNumbers": [
+        18
+      ],
+      "contentSha256": "cb42b835fd840c55651ca11fabc3acff461582f146bfad97f27310b1ab66303b",
+      "anchors": [
+        {
+          "page": 18,
+          "bbox": [
+            282.72601318359375,
+            139.08607482910156,
+            331.75439453125,
+            149.1300811767578
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            99.3690185546875,
+            154.26905822753906,
+            529.4879760742188,
+            164.3130645751953
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            84.9690170288086,
+            164.52906799316406,
+            358.6012878417969,
+            174.5730743408203
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            179.7660675048828,
+            529.4537353515625,
+            189.81007385253906
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            189.84608459472656,
+            189.01080322265625,
+            199.8900909423828
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            203.94911193847656,
+            529.5294799804688,
+            213.9931182861328
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            214.0291290283203,
+            156.48480224609375,
+            224.07313537597656
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            228.1321563720703,
+            293.97235107421875,
+            238.17616271972656
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            242.2351837158203,
+            420.6185302734375,
+            252.27919006347656
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            256.3382263183594,
+            320.5934143066406,
+            266.3822021484375
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            270.4412536621094,
+            432.515869140625,
+            280.4852294921875
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            284.54425048828125,
+            462.19598388671875,
+            294.5882263183594
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            298.6472473144531,
+            237.0545196533203,
+            308.69122314453125
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            312.750244140625,
+            373.5991516113281,
+            322.7942199707031
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96902465820312,
+            326.8532409667969,
+            424.2015380859375,
+            336.897216796875
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96902465820312,
+            340.95623779296875,
+            384.5681457519531,
+            351.0002136230469
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96902465820312,
+            355.0592346191406,
+            316.1249694824219,
+            365.10321044921875
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96902465820312,
+            369.1622314453125,
+            311.0246276855469,
+            379.2062072753906
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96902465820312,
+            383.2652282714844,
+            324.5570373535156,
+            393.3092041015625
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96902465820312,
+            397.36822509765625,
+            337.5980529785156,
+            407.4122009277344
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96902465820312,
+            411.4712219238281,
+            338.5719299316406,
+            421.51519775390625
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            425.57421875,
+            208.0620574951172,
+            435.6181945800781
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            439.6772155761719,
+            255.57119750976562,
+            449.72119140625
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            453.78021240234375,
+            327.0762634277344,
+            463.8241882324219
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            467.8832092285156,
+            337.56854248046875,
+            477.92718505859375
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            481.9862060546875,
+            270.5472412109375,
+            492.0301818847656
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            496.0892028808594,
+            293.10382080078125,
+            506.1331787109375
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.9690170288086,
+            510.1921691894531,
+            307.0836486816406,
+            520.2361450195312
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96900939941406,
+            524.295166015625,
+            314.6003723144531,
+            534.3391723632812
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96900939941406,
+            538.398193359375,
+            309.0635986328125,
+            548.4421997070312
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96900939941406,
+            552.5011596679688,
+            312.1388854980469,
+            562.545166015625
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96900939941406,
+            566.6041259765625,
+            334.62359619140625,
+            576.6481323242188
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96900939941406,
+            580.7071533203125,
+            247.0444793701172,
+            590.7511596679688
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            99.36901092529297,
+            595.89013671875,
+            529.4530029296875,
+            605.9341430664062
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            84.96900939941406,
+            606.150146484375,
+            283.58807373046875,
+            616.1941528320312
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96900939941406,
+            621.3331298828125,
+            255.57119750976562,
+            631.3771362304688
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96900939941406,
+            635.4361572265625,
+            425.5767517089844,
+            645.4801635742188
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96900939941406,
+            649.5391235351562,
+            270.5472412109375,
+            659.5831298828125
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96900939941406,
+            663.6421508789062,
+            307.0836486816406,
+            673.6861572265625
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96900939941406,
+            677.7451171875,
+            424.2015380859375,
+            687.7891235351562
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96902465820312,
+            691.84814453125,
+            314.60040283203125,
+            701.8921508789062
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96902465820312,
+            705.9511108398438,
+            529.4537353515625,
+            715.9951171875
+          ]
+        },
+        {
+          "page": 18,
+          "bbox": [
+            120.96902465820312,
+            716.0311279296875,
+            189.0108184814453,
+            726.0751342773438
+          ]
+        }
+      ]
+    },
+    "7227de44-2fb7-57f7-8a15-5961f71e7c3c": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Índice",
+      "type": "ordinario",
+      "pageNumbers": [
+        19
+      ],
+      "contentSha256": "c44f93cc75d35ff8b349dc2ed88764d48b7f7ee926d38ccbcc9bc9c6081e2fd7",
+      "anchors": [
+        {
+          "page": 19,
+          "bbox": [
+            290.760009765625,
+            57.91499710083008,
+            323.7414855957031,
+            67.95899963378906
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            73.5749740600586,
+            109.36140441894531,
+            83.61897277832031
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.96060180664062,
+            73.5749740600586,
+            177.98098754882812,
+            83.61897277832031
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            88.15499114990234,
+            109.35600280761719,
+            98.19898986816406
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95880126953125,
+            88.15499114990234,
+            258.0269775390625,
+            98.19898986816406
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            102.7979965209961,
+            109.35061645507812,
+            112.84199523925781
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95342254638672,
+            102.7979965209961,
+            275.98931884765625,
+            112.84199523925781
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            117.37801361083984,
+            109.33621215820312,
+            127.42201232910156
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.93901824951172,
+            117.37801361083984,
+            240.4715118408203,
+            127.42201232910156
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            131.95802307128906,
+            109.34701538085938,
+            142.0020294189453
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.94982147216797,
+            131.95802307128906,
+            472.69140625,
+            142.0020294189453
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            146.6010284423828,
+            109.35061645507812,
+            156.64503479003906
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95342254638672,
+            146.6010284423828,
+            328.02545166015625,
+            156.64503479003906
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            161.18104553222656,
+            109.35420989990234,
+            171.2250518798828
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95340728759766,
+            161.18104553222656,
+            174.46559143066406,
+            171.2250518798828
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            175.7610626220703,
+            109.36321258544922,
+            185.80506896972656
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.96601867675781,
+            175.7610626220703,
+            305.52899169921875,
+            185.80506896972656
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            190.40406799316406,
+            109.37220764160156,
+            200.4480743408203
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.97140502929688,
+            190.40406799316406,
+            172.98057556152344,
+            200.4480743408203
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            206.0010528564453,
+            169.91519165039062,
+            216.04505920410156
+          ]
+        }
+      ]
+    },
+    "a094f75a-32a9-5630-b72b-145c752a95fc": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "0. Introducción",
+      "type": "ordinario",
+      "pageNumbers": [
+        19
+      ],
+      "contentSha256": "2a73fe7ad70d3c5f35512861c3e0b3b2806b4becb5948f89cc77c65bd0950a26",
+      "anchors": [
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            221.66102600097656,
+            166.37460327148438,
+            231.7050323486328
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35700988769531,
+            237.2580108642578,
+            529.3600463867188,
+            247.30201721191406
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.9570083618164,
+            247.76100158691406,
+            529.4712524414062,
+            257.80499267578125
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.95701599121094,
+            258.2640075683594,
+            526.209228515625,
+            268.3079833984375
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35702514648438,
+            273.8070068359375,
+            529.4024658203125,
+            283.8509826660156
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.95702362060547,
+            284.30999755859375,
+            529.4716796875,
+            294.3539733886719
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.95701599121094,
+            294.81298828125,
+            529.4920654296875,
+            304.8569641113281
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.95701599121094,
+            305.31597900390625,
+            264.1667175292969,
+            315.3599548339844
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35701751708984,
+            320.8589782714844,
+            109.83661651611328,
+            330.9029541015625
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95701599121094,
+            320.8589782714844,
+            529.526611328125,
+            330.9029541015625
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95703125,
+            331.3619689941406,
+            529.3861694335938,
+            341.40594482421875
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95704650878906,
+            341.8649597167969,
+            529.4739990234375,
+            351.908935546875
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95703125,
+            352.3679504394531,
+            529.4794921875,
+            362.41192626953125
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95701599121094,
+            362.8709411621094,
+            162.46229553222656,
+            372.9149169921875
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35701751708984,
+            378.4679260253906,
+            110.38201904296875,
+            388.51190185546875
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.9615249633789,
+            378.4679260253906,
+            529.4902954101562,
+            388.51190185546875
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95701599121094,
+            388.9709167480469,
+            529.4456176757812,
+            399.014892578125
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95701599121094,
+            399.4739074707031,
+            529.501220703125,
+            409.51788330078125
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95701599121094,
+            409.9768981933594,
+            529.5111083984375,
+            420.0208740234375
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            120.95701599121094,
+            420.4798889160156,
+            162.49380493164062,
+            430.52386474609375
+          ]
+        }
+      ]
+    },
+    "56eff16a-57b2-5085-84ef-31d5657b0223": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "1. Objetivo y campo de aplicación",
+      "type": "ordinario",
+      "pageNumbers": [
+        19
+      ],
+      "contentSha256": "9b086658eb169967038da291c4c576195d8d3f58b147ad1d0c1b7c15b3263cc9",
+      "anchors": [
+        {
+          "page": 19,
+          "bbox": [
+            99.35701751708984,
+            436.02288818359375,
+            246.47462463378906,
+            446.0668640136719
+          ]
+        }
+      ]
+    },
+    "2b7f7497-3ce6-5e0d-aa49-2cebbb651bfe": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "1.1 Objetivo",
+      "type": "ordinario",
+      "pageNumbers": [
+        19
+      ],
+      "contentSha256": "550e9e4f493e9667b18997a76895cc12d2ce6f600f2928ed352fff605070b2f6",
+      "anchors": [
+        {
+          "page": 19,
+          "bbox": [
+            99.35701751708984,
+            451.5658874511719,
+            152.8619842529297,
+            461.60986328125
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35701751708984,
+            467.10888671875,
+            529.4771118164062,
+            477.1528625488281
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.95703125,
+            477.61187744140625,
+            146.98501586914062,
+            487.6558532714844
+          ]
+        }
+      ]
+    },
+    "e630814c-3bb4-5286-bfda-8a323f88e191": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "1.2 Campo de aplicación",
+      "type": "ordinario",
+      "pageNumbers": [
+        19
+      ],
+      "contentSha256": "6e08bb199402f154083fcf85d1ae7c020a17b3dd229f51b88c8d0d4b49502fa5",
+      "anchors": [
+        {
+          "page": 19,
+          "bbox": [
+            99.3570327758789,
+            493.1548767089844,
+            206.9393768310547,
+            503.1988525390625
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.3570327758789,
+            508.6979064941406,
+            529.4555053710938,
+            518.7418823242188
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.95703125,
+            519.2008056640625,
+            404.10595703125,
+            529.2448120117188
+          ]
+        }
+      ]
+    },
+    "91cde092-a3ee-571d-84b0-cc15bf7a8a12": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "2. Objetivo legítimo de interés público",
+      "type": "ordinario",
+      "pageNumbers": [
+        19
+      ],
+      "contentSha256": "34aa704f3b0f43a1dfcfe0f4d1d6f446bfc3949945a8d204bf6a35405903cff9",
+      "anchors": [
+        {
+          "page": 19,
+          "bbox": [
+            99.3570327758789,
+            534.7978515625,
+            264.4278259277344,
+            544.8418579101562
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.3570327758789,
+            550.3408203125,
+            529.4527587890625,
+            560.3848266601562
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.95703125,
+            560.8438720703125,
+            483.2324523925781,
+            570.8878784179688
+          ]
+        }
+      ]
+    },
+    "7b4e5004-5e84-51d6-a97f-c85d6299976d": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "3. Definiciones y abreviaturas",
+      "type": "ordinario",
+      "pageNumbers": [
+        19
+      ],
+      "contentSha256": "dc6503653c0e115ad452f59ac8e990eee6b142c06c0a60a64db865f9e591f4eb",
+      "anchors": [
+        {
+          "page": 19,
+          "bbox": [
+            99.35702514648438,
+            576.3868408203125,
+            228.86512756347656,
+            586.4308471679688
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.35702514648438,
+            591.9298095703125,
+            529.495849609375,
+            601.9738159179688
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.95702362060547,
+            602.432861328125,
+            529.5066528320312,
+            612.4768676757812
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.95701599121094,
+            612.9358520507812,
+            144.44342041015625,
+            622.9798583984375
+          ]
+        }
+      ]
+    },
+    "16526410-28a5-5490-83e1-fb0295db2f4f": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "3.1 Dosis Absorbida",
+      "type": "ordinario",
+      "pageNumbers": [
+        19
+      ],
+      "contentSha256": "83de971a8e9bbc9cc6e1c16931dbbb59b7e87919611d6cbae8f09a3f7bf03048",
+      "anchors": [
+        {
+          "page": 19,
+          "bbox": [
+            99.35701751708984,
+            628.4788818359375,
+            529.4409790039062,
+            638.5228881835938
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.95702362060547,
+            638.9818725585938,
+            228.0605010986328,
+            649.02587890625
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            409.9230041503906,
+            664.8779907226562,
+            423.4095153808594,
+            674.9219970703125
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            99.36001586914062,
+            689.9609985351562,
+            128.3085174560547,
+            700.0050048828125
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            143.63999938964844,
+            689.9548950195312,
+            451.39312744140625,
+            699.9989013671875
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            468.17999267578125,
+            689.9548950195312,
+            529.5663452148438,
+            699.9989013671875
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            84.9599609375,
+            700.2778930664062,
+            468.2276916503906,
+            710.3218994140625
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            241.19996643066406,
+            714.0208740234375,
+            373.249755859375,
+            726.0448608398438
+          ]
+        },
+        {
+          "page": 19,
+          "bbox": [
+            265.97998046875,
+            656.1600341796875,
+            308.8799743652344,
+            683.4000244140625
+          ],
+          "kind": "graphic"
+        },
+        {
+          "page": 19,
+          "bbox": [
+            129.0,
+            689.4000244140625,
+            143.63999938964844,
+            699.1199951171875
+          ],
+          "kind": "graphic"
+        },
+        {
+          "page": 19,
+          "bbox": [
+            452.1000061035156,
+            690.5399780273438,
+            468.17999267578125,
+            699.1199951171875
+          ],
+          "kind": "graphic"
+        }
+      ]
+    },
+    "c9347af5-54ef-5654-93fc-aa59c9a91dfc": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "3.2 Factor de Calidad",
+      "type": "ordinario",
+      "pageNumbers": [
+        20
+      ],
+      "contentSha256": "79d6b86de8cd5a5392197f1a2f43b71ba66b07291f1ad41d17728a5ac1a54365",
+      "anchors": [
+        {
+          "page": 20,
+          "bbox": [
+            99.36000061035156,
+            59.59498977661133,
+            529.5106201171875,
+            69.63899230957031
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            84.968994140625,
+            72.31197357177734,
+            490.6114807128906,
+            82.35597229003906
+          ]
+        }
+      ]
+    },
+    "16232df4-b9e1-51f1-922b-bb662e3fce28": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "3.3 Equivalente de Dosis",
+      "type": "ordinario",
+      "pageNumbers": [
+        20
+      ],
+      "contentSha256": "4b22376be4008c588a7aff32e0f17b6edc4ffaa4cc26ca53c1b06ffc6b69aefc",
+      "anchors": [
+        {
+          "page": 20,
+          "bbox": [
+            99.3689956665039,
+            90.0689926147461,
+            529.4801635742188,
+            100.11299133300781
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            84.97799682617188,
+            102.73201751708984,
+            477.2197570800781,
+            112.77601623535156
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            409.197021484375,
+            123.01790618896484,
+            422.68353271484375,
+            133.06190490722656
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            99.35403442382812,
+            139.4608917236328,
+            130.8792266845703,
+            149.50489807128906
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            99.35403442382812,
+            157.21791076660156,
+            110.86144256591797,
+            167.2619171142578
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            120.96395111083984,
+            157.21791076660156,
+            529.4882202148438,
+            167.2619171142578
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            120.95404052734375,
+            169.9348907470703,
+            280.7822265625,
+            179.97889709472656
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            99.35404205322266,
+            187.6378936767578,
+            110.86234283447266,
+            197.68190002441406
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            120.96215057373047,
+            187.6378936767578,
+            239.53250122070312,
+            197.68190002441406
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            99.35404205322266,
+            205.39491271972656,
+            111.30784606933594,
+            215.4389190673828
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            120.93064880371094,
+            205.39491271972656,
+            280.0865783691406,
+            215.4389190673828
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            99.35404205322266,
+            223.1519317626953,
+            110.8596420288086,
+            233.19593811035156
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            120.95944213867188,
+            223.1519317626953,
+            529.4940795898438,
+            233.19593811035156
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            120.95405578613281,
+            235.86891174316406,
+            214.54769897460938,
+            245.9129180908203
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            263.94000244140625,
+            122.46000671386719,
+            310.97998046875,
+            133.44000244140625
+          ],
+          "kind": "graphic"
+        }
+      ]
+    },
+    "b5b7358d-3372-5f85-a308-81b3f3015fb9": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "3.4 Factor de Ponderación del Tejido",
+      "type": "ordinario",
+      "pageNumbers": [
+        20
+      ],
+      "contentSha256": "0538871301f1908b05a35cbde8be31900924ff96b6d61269b439762513a93483",
+      "anchors": [
+        {
+          "page": 20,
+          "bbox": [
+            99.35405731201172,
+            253.6259307861328,
+            529.5297241210938,
+            263.67901611328125
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            84.96298217773438,
+            266.2980651855469,
+            529.5142822265625,
+            276.342041015625
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            84.96298217773438,
+            279.01507568359375,
+            440.13885498046875,
+            289.0590515136719
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            409.14300537109375,
+            308.5920104980469,
+            422.6295166015625,
+            318.635986328125
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            260.6999816894531,
+            298.739990234375,
+            312.5999755859375,
+            328.5
+          ],
+          "kind": "graphic"
+        }
+      ]
+    },
+    "2a5ba2f1-b7c5-5312-a810-4100792bf883": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "3.5 Equivalente de Dosis Efectivo",
+      "type": "ordinario",
+      "pageNumbers": [
+        20
+      ],
+      "contentSha256": "d9f62efedb114a5ba33d62e628b018c1b1cb027ef2fd11f89d77a4e3bead1c21",
+      "anchors": [
+        {
+          "page": 20,
+          "bbox": [
+            99.363037109375,
+            338.5350036621094,
+            529.52197265625,
+            348.5789794921875
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            84.96000671386719,
+            351.197998046875,
+            371.7962951660156,
+            361.2419738769531
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            409.1969909667969,
+            372.1920166015625,
+            422.6835021972656,
+            382.2359924316406
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            99.35400390625,
+            393.4950256347656,
+            529.5171508789062,
+            403.53900146484375
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            84.96298217773438,
+            406.2120361328125,
+            482.76507568359375,
+            416.2560119628906
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            249.77999877929688,
+            370.9200439453125,
+            323.58001708984375,
+            383.46002197265625
+          ],
+          "kind": "graphic"
+        }
+      ]
+    },
+    "cf9725b9-9f02-56d6-b327-3fae46f6289b": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "3.6 Efectos Estocásticos",
+      "type": "ordinario",
+      "pageNumbers": [
+        20
+      ],
+      "contentSha256": "9da92163b602881d52003f961084657727a911c90e52405e8f93d13e55514451",
+      "anchors": [
+        {
+          "page": 20,
+          "bbox": [
+            99.36300659179688,
+            423.9150390625,
+            529.49072265625,
+            433.9590148925781
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            84.96299743652344,
+            436.6320495605469,
+            529.4727172851562,
+            446.676025390625
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            84.96299743652344,
+            449.34906005859375,
+            271.60125732421875,
+            459.3930358886719
+          ]
+        }
+      ]
+    },
+    "a59e3063-f610-5728-986b-b1fef8caaa5c": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "3.7 Efectos No Estocásticos",
+      "type": "ordinario",
+      "pageNumbers": [
+        20
+      ],
+      "contentSha256": "59e72fa353836d453c5e1e9034d0b6e7578c1d984df1852281837d5e252ecce6",
+      "anchors": [
+        {
+          "page": 20,
+          "bbox": [
+            99.36299896240234,
+            467.1060485839844,
+            529.4708862304688,
+            477.1500244140625
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            84.96299743652344,
+            479.76904296875,
+            450.2200622558594,
+            489.8130187988281
+          ]
+        }
+      ]
+    },
+    "2efa5697-fa8e-5a96-8051-b764661702d6": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "4. Factores para el cálculo",
+      "type": "ordinario",
+      "pageNumbers": [
+        20
+      ],
+      "contentSha256": "aa881538c822c8137665eec216d4f70764c9f6fe4db94696b74a5b8d36901f83",
+      "anchors": [
+        {
+          "page": 20,
+          "bbox": [
+            99.36299896240234,
+            497.5260314941406,
+            461.0973815917969,
+            507.57000732421875
+          ]
+        }
+      ]
+    },
+    "9ac971a0-bc4c-563f-a36d-a98f587c8c62": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "4.1 Factor de Calidad",
+      "type": "ordinario",
+      "pageNumbers": [
+        20
+      ],
+      "contentSha256": "ee51a96ce8c286b6226d99461eff33a431bb5960950a3ab134e5a330284eefb7",
+      "anchors": [
+        {
+          "page": 20,
+          "bbox": [
+            99.36299896240234,
+            515.282958984375,
+            187.93734741210938,
+            525.3269653320312
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            99.36299896240234,
+            533.0399780273438,
+            529.4327392578125,
+            543.083984375
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            84.96299743652344,
+            545.7030029296875,
+            239.1275177001953,
+            555.7470092773438
+          ]
+        }
+      ]
+    },
+    "b538cb14-3a77-5c9c-ad39-534cf8046fef": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Tabla 1. Factores de Calidad Q",
+      "type": "ordinario",
+      "pageNumbers": [
+        20
+      ],
+      "contentSha256": "22b27b6eb2b097abe1b1c0a249ba89c483421c116da24ff18361e36d508b28b6",
+      "anchors": [
+        {
+          "page": 20,
+          "bbox": [
+            240.48300170898438,
+            563.4599609375,
+            374.1151428222656,
+            573.5039672851562
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            242.64300537109375,
+            586.0770263671875,
+            319.6595764160156,
+            596.1210327148438
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            432.6600341796875,
+            586.0770263671875,
+            442.18023681640625,
+            596.1210327148438
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            153.3000030517578,
+            606.6990356445312,
+            275.00341796875,
+            618.4080200195312
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            433.66619873046875,
+            607.635009765625,
+            441.16412353515625,
+            617.6790161132812
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            153.3000030517578,
+            629.23486328125,
+            408.97369384765625,
+            639.2788696289062
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            153.3000030517578,
+            642.014892578125,
+            408.9133605957031,
+            652.0588989257812
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            153.3000030517578,
+            654.7948608398438,
+            258.83404541015625,
+            664.8388671875
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            431.156982421875,
+            641.951904296875,
+            443.6795654296875,
+            651.9959106445312
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            153.3000030517578,
+            676.3948974609375,
+            408.9252624511719,
+            686.4389038085938
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            153.3000030517578,
+            689.1748657226562,
+            329.8683166503906,
+            699.2188720703125
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            431.156982421875,
+            682.6948852539062,
+            443.6795654296875,
+            692.7388916015625
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            153.3000030517578,
+            710.6549682617188,
+            283.88446044921875,
+            720.698974609375
+          ]
+        },
+        {
+          "page": 20,
+          "bbox": [
+            421.1309814453125,
+            710.6549682617188,
+            453.6803894042969,
+            720.698974609375
+          ]
+        }
+      ]
+    },
+    "bf323a99-ca6b-57a8-ba59-86ef595d5a28": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Tabla 2. Factor de Calidad Q para neutrones",
+      "type": "ordinario",
+      "pageNumbers": [
+        21
+      ],
+      "contentSha256": "1047fb117e985144b0b3af56bec644c4f808dbba09162968b540e15621f8bff2",
+      "anchors": [
+        {
+          "page": 21,
+          "bbox": [
+            210.47999572753906,
+            58.09498977661133,
+            404.0536804199219,
+            68.13899230957031
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            202.4969940185547,
+            76.6980209350586,
+            310.5653991699219,
+            86.74201965332031
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            322.6830139160156,
+            76.6980209350586,
+            410.2439270019531,
+            86.74201965332031
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            91.95000457763672,
+            281.8667907714844,
+            102.27900695800781
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            358.9859924316406,
+            92.2350082397461,
+            373.9980163574219,
+            102.27900695800781
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            107.48998260498047,
+            233.32200622558594,
+            117.81898498535156
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.7015075683594,
+            107.77498626708984,
+            370.18231201171875,
+            117.81898498535156
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            123.03002166748047,
+            233.32200622558594,
+            133.35902404785156
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.7015075683594,
+            123.31502532958984,
+            370.18231201171875,
+            133.35902404785156
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            138.56988525390625,
+            233.32200622558594,
+            148.8988800048828
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.7015075683594,
+            138.85487365722656,
+            370.18231201171875,
+            148.8988800048828
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            154.16998291015625,
+            233.32200622558594,
+            164.4989776611328
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.7015075683594,
+            154.45497131347656,
+            370.18231201171875,
+            164.4989776611328
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            169.71002197265625,
+            233.32200622558594,
+            180.0390167236328
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.7015075683594,
+            169.99501037597656,
+            370.18231201171875,
+            180.0390167236328
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            185.25,
+            233.32200622558594,
+            195.57899475097656
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.7015075683594,
+            185.5349884033203,
+            370.18231201171875,
+            195.57899475097656
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            200.78997802734375,
+            233.32200622558594,
+            211.1189727783203
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            358.9215087890625,
+            201.07496643066406,
+            373.9614562988281,
+            211.1189727783203
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            216.33001708984375,
+            233.32200622558594,
+            226.6590118408203
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            360.1815185546875,
+            216.61500549316406,
+            372.7041015625,
+            226.6590118408203
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            232.1549835205078,
+            208.42979431152344,
+            242.19898986816406
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            356.40960693359375,
+            232.1549835205078,
+            376.414794921875,
+            242.19898986816406
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            247.75502014160156,
+            208.4315948486328,
+            257.79901123046875
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            358.931396484375,
+            247.75502014160156,
+            373.9452209472656,
+            257.79901123046875
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            263.2948913574219,
+            208.4315948486328,
+            273.3388671875
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            358.931396484375,
+            263.2948913574219,
+            373.9452209472656,
+            273.3388671875
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            278.83502197265625,
+            213.4661865234375,
+            288.8789978027344
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            358.92596435546875,
+            278.83502197265625,
+            373.9397888183594,
+            288.8789978027344
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            294.375,
+            213.46261596679688,
+            304.4189758300781
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.702392578125,
+            294.375,
+            370.1831970214844,
+            304.4189758300781
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            309.9150085449219,
+            213.46261596679688,
+            319.958984375
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.702392578125,
+            309.9150085449219,
+            370.1831970214844,
+            319.958984375
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            325.1700134277344,
+            231.28199768066406,
+            335.4989929199219
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            358.92181396484375,
+            325.45501708984375,
+            373.9617614746094,
+            335.4989929199219
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            340.77001953125,
+            231.28199768066406,
+            351.0989990234375
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            358.92181396484375,
+            341.0550231933594,
+            373.9617614746094,
+            351.0989990234375
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            356.30999755859375,
+            231.28199768066406,
+            366.63897705078125
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            358.92181396484375,
+            356.5950012207031,
+            373.9617614746094,
+            366.63897705078125
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            371.8500061035156,
+            231.28199768066406,
+            382.1789855957031
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            358.92181396484375,
+            372.135009765625,
+            373.9617614746094,
+            382.1789855957031
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            387.3900146484375,
+            231.28199768066406,
+            397.718994140625
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            358.92181396484375,
+            387.6750183105469,
+            373.9617614746094,
+            397.718994140625
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            200.94000244140625,
+            402.92999267578125,
+            231.28199768066406,
+            413.25897216796875
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            358.92181396484375,
+            403.2149963378906,
+            373.9617614746094,
+            413.25897216796875
+          ]
+        }
+      ]
+    },
+    "79825f5f-c73a-5c06-8206-ffd4e9249360": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "4.2 Cálculo del Equivalente de Dosis Efectivo",
+      "type": "ordinario",
+      "pageNumbers": [
+        21
+      ],
+      "contentSha256": "d2f974a0eb6b0113ac3b20537296d3aaa07bb86132a5b3b8a6b16ba76a88a08f",
+      "anchors": [
+        {
+          "page": 21,
+          "bbox": [
+            99.36000061035156,
+            432.6780090332031,
+            283.0030517578125,
+            442.72198486328125
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            99.36000061035156,
+            448.51800537109375,
+            529.4154663085938,
+            458.5619812011719
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            84.95999908447266,
+            459.3179931640625,
+            216.586669921875,
+            469.3619689941406
+          ]
+        }
+      ]
+    },
+    "26ed41a6-f780-5417-a619-37f1d076804e": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Tabla 3. Factores de Ponderación del Tejido",
+      "type": "ordinario",
+      "pageNumbers": [
+        21
+      ],
+      "contentSha256": "3d7db0084208a038cd9ae0116069d10ce58349a1c907e6eb6e01483e6c09323b",
+      "anchors": [
+        {
+          "page": 21,
+          "bbox": [
+            211.97698974609375,
+            475.1579895019531,
+            402.47906494140625,
+            485.20196533203125
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            234.95399475097656,
+            504.5610046386719,
+            263.97723388671875,
+            514.60498046875
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            322.2539978027344,
+            493.7610168457031,
+            422.3224182128906,
+            503.80499267578125
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            349.9739990234375,
+            504.5610046386719,
+            394.4861755371094,
+            514.60498046875
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.6369934082031,
+            515.3548583984375,
+            380.9880065917969,
+            525.4049682617188
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            229.97999572753906,
+            530.8948974609375,
+            269.0193176269531,
+            540.9389038085938
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.21881103515625,
+            530.8948974609375,
+            382.2204284667969,
+            540.9389038085938
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            222.9600067138672,
+            546.4348754882812,
+            275.9808654785156,
+            556.4788818359375
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.2350158691406,
+            546.4348754882812,
+            382.23486328125,
+            556.4788818359375
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            232.97999572753906,
+            561.974853515625,
+            266.0064392089844,
+            572.0188598632812
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.20562744140625,
+            561.974853515625,
+            382.21624755859375,
+            572.0188598632812
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            235.74000549316406,
+            577.514892578125,
+            263.25482177734375,
+            587.5588989257812
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.21429443359375,
+            577.514892578125,
+            382.24114990234375,
+            587.5588989257812
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            232.25999450683594,
+            593.0549926757812,
+            266.733642578125,
+            603.0989990234375
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.21282958984375,
+            593.0549926757812,
+            382.2126770019531,
+            603.0989990234375
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            211.74000549316406,
+            608.6549682617188,
+            287.24725341796875,
+            618.698974609375
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.21099853515625,
+            608.6549682617188,
+            382.2180480957031,
+            618.698974609375
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            189.05999755859375,
+            623.9099731445312,
+            309.9420166015625,
+            634.2389526367188
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            362.2212219238281,
+            624.1949462890625,
+            382.2246398925781,
+            634.2389526367188
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            216.05999755859375,
+            639.4498901367188,
+            282.1073913574219,
+            649.7788696289062
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            368.5199890136719,
+            639.73486328125,
+            376.00079345703125,
+            649.7788696289062
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            99.36000061035156,
+            668.7118530273438,
+            529.5191650390625,
+            678.7589721679688
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            84.95700073242188,
+            679.0379638671875,
+            529.4537353515625,
+            689.0819702148438
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            84.95700073242188,
+            689.3609619140625,
+            346.2090148925781,
+            699.4049682617188
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            99.35700225830078,
+            704.6610107421875,
+            529.4327392578125,
+            714.7050170898438
+          ]
+        },
+        {
+          "page": 21,
+          "bbox": [
+            84.95700073242188,
+            714.9749755859375,
+            319.980712890625,
+            725.0280151367188
+          ]
+        }
+      ]
+    },
+    "378f8ad1-1ed6-543b-9f38-554a91320ac9": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "5. Procedimiento de evaluación de la conformidad",
+      "type": "ordinario",
+      "pageNumbers": [
+        22
+      ],
+      "contentSha256": "ea0ee09b2e066d8f00690f291b9ddba04bab2759e4f219ce636a2d0b253e54f9",
+      "anchors": [
+        {
+          "page": 22,
+          "bbox": [
+            99.36000061035156,
+            63.31502151489258,
+            316.47607421875,
+            73.35902404785156
+          ]
+        }
+      ]
+    },
+    "1b7e9102-bd7d-5613-9413-b59088357830": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Numeral 5.1",
+      "type": "ordinario",
+      "pageNumbers": [
+        22
+      ],
+      "contentSha256": "9ba529bb270a8888ae57f3a2ab14c7137c09e0a7781f26d178081de73834612d",
+      "anchors": [
+        {
+          "page": 22,
+          "bbox": [
+            99.36000061035156,
+            85.6980209350586,
+            327.9905090332031,
+            95.74201965332031
+          ]
+        }
+      ]
+    },
+    "0abf67ee-6205-5cc6-a0db-658ce3abf143": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Numeral 5.1.1",
+      "type": "ordinario",
+      "pageNumbers": [
+        22
+      ],
+      "contentSha256": "5d5845374270935d847b38e03a93456eecef477f71b30767fe376949bc914283",
+      "anchors": [
+        {
+          "page": 22,
+          "bbox": [
+            113.76000213623047,
+            108.01802825927734,
+            434.88726806640625,
+            118.06202697753906
+          ]
+        }
+      ]
+    },
+    "0d68bd55-de3a-565d-b5af-b86b9ed5ace3": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Numeral 5.1.1.1",
+      "type": "ordinario",
+      "pageNumbers": [
+        22
+      ],
+      "contentSha256": "cb29b125bc064ddc583a56293a76354b2152b8382ec34890a06d8255fc8eaab2",
+      "anchors": [
+        {
+          "page": 22,
+          "bbox": [
+            128.16000366210938,
+            130.40101623535156,
+            529.4899291992188,
+            140.4450225830078
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            128.16000366210938,
+            147.68104553222656,
+            529.478759765625,
+            157.7250518798828
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            128.16000366210938,
+            164.96107482910156,
+            237.74295043945312,
+            175.0050811767578
+          ]
+        }
+      ]
+    },
+    "dfc9b00d-e8e8-5b51-8afa-d3be9de1773f": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Numeral 5.1.1.2",
+      "type": "ordinario",
+      "pageNumbers": [
+        22
+      ],
+      "contentSha256": "872505adab8bfd4eef15bea5c366411253f1bf851dc4c8dd658c618a9ff8667f",
+      "anchors": [
+        {
+          "page": 22,
+          "bbox": [
+            128.16000366210938,
+            187.3440704345703,
+            529.5747680664062,
+            197.38807678222656
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            128.16000366210938,
+            204.62403869628906,
+            469.927001953125,
+            214.6680450439453
+          ]
+        }
+      ]
+    },
+    "48cdd636-ca52-56d7-99c5-6379e39f5eef": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "6. Verificación",
+      "type": "ordinario",
+      "pageNumbers": [
+        22
+      ],
+      "contentSha256": "ac1c9ad3545ed26f44730bfb53933e4d2c63bdf226eac86defdab94fed95a674",
+      "anchors": [
+        {
+          "page": 22,
+          "bbox": [
+            99.36001586914062,
+            227.0070343017578,
+            162.9143829345703,
+            237.05104064941406
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            99.36001586914062,
+            249.32704162597656,
+            529.5042114257812,
+            259.37103271484375
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.96002197265625,
+            266.6070861816406,
+            529.4644775390625,
+            276.65106201171875
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.96000671386719,
+            283.9500732421875,
+            529.4754028320312,
+            293.9940490722656
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.96000671386719,
+            301.2300720214844,
+            529.4087524414062,
+            311.2740478515625
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.96000671386719,
+            318.51007080078125,
+            229.04898071289062,
+            328.5540466308594
+          ]
+        }
+      ]
+    },
+    "0de738e8-791e-5947-a31f-607505c36680": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "7. Concordancia con normas internacionales",
+      "type": "ordinario",
+      "pageNumbers": [
+        22
+      ],
+      "contentSha256": "669702b79be5f5cdbb399d5c8be6003610f45a1bad07bb5c3888125a277b8f8d",
+      "anchors": [
+        {
+          "page": 22,
+          "bbox": [
+            99.3600082397461,
+            340.89306640625,
+            294.0444030761719,
+            350.9370422363281
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            99.3600082397461,
+            363.21307373046875,
+            482.5143127441406,
+            373.2570495605469
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            99.3599853515625,
+            385.5960693359375,
+            529.5294189453125,
+            395.6400451660156
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.9599609375,
+            402.8760681152344,
+            529.4744262695312,
+            412.9200439453125
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.9599609375,
+            420.21905517578125,
+            247.09300231933594,
+            430.2630310058594
+          ]
+        }
+      ]
+    },
+    "d7e9f5df-d13e-59bb-bac1-f46af9c99dda": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "8. Bibliografía",
+      "type": "ordinario",
+      "pageNumbers": [
+        22
+      ],
+      "contentSha256": "32cfc1d462b78688780b91d79d7d5c8696ad126cc3194f53cb5868ec67841365",
+      "anchors": [
+        {
+          "page": 22,
+          "bbox": [
+            99.3599624633789,
+            442.5390625,
+            161.4131622314453,
+            452.5830383300781
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            99.3599624633789,
+            464.92205810546875,
+            529.5015869140625,
+            474.9660339355469
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.9599609375,
+            482.2020568847656,
+            253.10330200195312,
+            492.24603271484375
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            99.3599624633789,
+            504.5220642089844,
+            529.550048828125,
+            514.5660400390625
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.96893310546875,
+            521.864990234375,
+            441.6193542480469,
+            531.9089965820312
+          ]
+        }
+      ]
+    },
+    "abecbe0a-5f4f-5f8d-9aa3-22a1fa92d295": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Transitorio primero",
+      "type": "transitorio",
+      "pageNumbers": [
+        22
+      ],
+      "contentSha256": "fa3cafd543d5cb8a16e61696bb11bfb28d4f54f46073ab7ed14bad2d53dae9df",
+      "anchors": [
+        {
+          "page": 22,
+          "bbox": [
+            271.5119323730469,
+            544.3740844726562,
+            342.7361755371094,
+            554.3370361328125
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            99.36892700195312,
+            566.6849975585938,
+            529.4637451171875,
+            576.72900390625
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.96892547607422,
+            584.0280151367188,
+            304.5680236816406,
+            594.072021484375
+          ]
+        }
+      ]
+    },
+    "ae6e1295-3ccd-50cc-8690-17aed065dc86": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Transitorio segundo",
+      "type": "transitorio",
+      "pageNumbers": [
+        22
+      ],
+      "contentSha256": "6de8d287346424e6d1108972370db5412e8d15267313ed74971a1e4d58514dfb",
+      "anchors": [
+        {
+          "page": 22,
+          "bbox": [
+            99.36892700195312,
+            606.4110107421875,
+            529.45849609375,
+            616.4550170898438
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.96893310546875,
+            623.7540283203125,
+            529.47265625,
+            633.7980346679688
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.96893310546875,
+            641.0970458984375,
+            529.52685546875,
+            651.1410522460938
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.96893310546875,
+            658.4940185546875,
+            263.0976867675781,
+            668.5380249023438
+          ]
+        }
+      ]
+    },
+    "ccdcbf10-666d-560a-867d-9ad489fc9102": {
+      "sourceId": "nom-001-nucl-2026-ba7547a8bfd6",
+      "label": "Firma",
+      "type": "ordinario",
+      "pageNumbers": [
+        22
+      ],
+      "contentSha256": "298a3f4d7dfa4a720876c7888d84c091c3806e5ab92a1fcb75f1019623eb7424",
+      "anchors": [
+        {
+          "page": 22,
+          "bbox": [
+            99.36893463134766,
+            680.8770141601562,
+            529.5491943359375,
+            690.9210205078125
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.96893310546875,
+            698.2200317382812,
+            529.44091796875,
+            708.2640380859375
+          ]
+        },
+        {
+          "page": 22,
+          "bbox": [
+            84.96893310546875,
+            715.56298828125,
+            318.05279541015625,
+            725.6069946289062
+          ]
+        }
+      ]
+    },
+    "8ce14ef1-c673-5b93-a800-33226a3db4fa": {
+      "sourceId": "pef-2027-301cd02eea5f",
+      "label": "Anexo 1 · Ramos autónomos",
+      "type": "anexo",
+      "pageNumbers": [
+        33
+      ],
+      "contentSha256": "1401dd3d8a0ac448bb070c511e14c7c8967ea8a63e6c9130ff4d1be11b7e78d0",
+      "anchors": [
+        {
+          "page": 33,
+          "bbox": [
+            84.95999908447266,
+            60.78691482543945,
+            221.8415985107422,
+            68.62123107910156
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            84.95999145507812,
+            88.32640075683594,
+            170.59417724609375,
+            96.16072082519531
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            467.314208984375,
+            88.32640075683594,
+            521.7893676757812,
+            96.16072082519531
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            84.95999908447266,
+            102.48692321777344,
+            151.47027587890625,
+            110.32124328613281
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.65557861328125,
+            116.64689636230469,
+            197.41758728027344,
+            124.48121643066406
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.48532104492188,
+            116.64689636230469,
+            270.0984802246094,
+            124.48121643066406
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.1800842285156,
+            116.64689636230469,
+            521.760498046875,
+            124.48121643066406
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.4832000732422,
+            130.80686950683594,
+            286.780029296875,
+            138.6411895751953
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.0797119140625,
+            130.80686950683594,
+            521.7542724609375,
+            138.6411895751953
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.4551239013672,
+            144.9069061279297,
+            284.516845703125,
+            152.74122619628906
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.12042236328125,
+            144.9069061279297,
+            521.7520751953125,
+            152.74122619628906
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.49583435058594,
+            159.06687927246094,
+            326.91046142578125,
+            166.9011993408203
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.09796142578125,
+            159.06687927246094,
+            521.7183837890625,
+            166.9011993408203
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.634521484375,
+            173.22691345214844,
+            197.3628387451172,
+            181.0612335205078
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.44000244140625,
+            173.22691345214844,
+            260.3507995605469,
+            181.0612335205078
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.17999267578125,
+            173.22691345214844,
+            521.7492065429688,
+            181.0612335205078
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.44000244140625,
+            187.3868865966797,
+            339.72735595703125,
+            195.22120666503906
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.0799865722656,
+            187.3868865966797,
+            521.7523803710938,
+            195.22120666503906
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.44000244140625,
+            201.5469207763672,
+            322.630126953125,
+            209.38124084472656
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.17999267578125,
+            201.5469207763672,
+            521.7492065429688,
+            209.38124084472656
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.44000244140625,
+            216.18687438964844,
+            308.59576416015625,
+            224.0211944580078
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.0799865722656,
+            216.18687438964844,
+            521.7523803710938,
+            224.0211944580078
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.44000244140625,
+            230.8868865966797,
+            382.10693359375,
+            238.72120666503906
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.0799865722656,
+            230.8868865966797,
+            521.7523803710938,
+            238.72120666503906
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.634521484375,
+            245.6468963623047,
+            197.3628387451172,
+            253.48121643066406
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.44000244140625,
+            245.6468963623047,
+            299.23028564453125,
+            253.48121643066406
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.17999267578125,
+            245.6468963623047,
+            521.7492065429688,
+            253.48121643066406
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            260.40679931640625,
+            197.39793395996094,
+            268.2411193847656
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.46636962890625,
+            260.40679931640625,
+            359.19207763671875,
+            268.2411193847656
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.1457214355469,
+            260.40679931640625,
+            521.78515625,
+            268.2411193847656
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            275.1669006347656,
+            197.40354919433594,
+            283.001220703125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.47479248046875,
+            275.1669006347656,
+            317.53955078125,
+            283.001220703125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.1920166015625,
+            275.1669006347656,
+            521.7233276367188,
+            283.001220703125
+          ]
+        }
+      ]
+    },
+    "480185aa-a8a9-5685-8e93-e2b0cf683511": {
+      "sourceId": "pef-2027-301cd02eea5f",
+      "label": "Anexo 1 · Ramo 40",
+      "type": "anexo",
+      "pageNumbers": [
+        33
+      ],
+      "contentSha256": "7a495f26a60ab0434eac7b78bce972a5a0d99e6b96d2158a075b26366a46f99c",
+      "anchors": [
+        {
+          "page": 33,
+          "bbox": [
+            84.95999908447266,
+            289.9269104003906,
+            316.03594970703125,
+            297.76123046875
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.1793518066406,
+            289.9269104003906,
+            521.7485961914062,
+            297.76123046875
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.4747772216797,
+            304.6869201660156,
+            354.50341796875,
+            312.521240234375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.23199462890625,
+            304.6869201660156,
+            521.7823486328125,
+            312.521240234375
+          ]
+        }
+      ]
+    },
+    "0f130a95-01ae-5216-a67a-45e35d5e5a89": {
+      "sourceId": "pef-2027-301cd02eea5f",
+      "label": "Anexo 1 · Ramo 32",
+      "type": "anexo",
+      "pageNumbers": [
+        33
+      ],
+      "contentSha256": "5f8f0b2361fd41c2bce6f345c49897294c611b06ab8fa0ff0468a05632de7c85",
+      "anchors": [
+        {
+          "page": 33,
+          "bbox": [
+            84.95999908447266,
+            319.38690185546875,
+            300.34637451171875,
+            327.2212219238281
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.075439453125,
+            319.38690185546875,
+            521.747802734375,
+            327.2212219238281
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.4747772216797,
+            334.14691162109375,
+            348.3714599609375,
+            341.9812316894531
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.11199951171875,
+            334.14691162109375,
+            521.7928466796875,
+            341.9812316894531
+          ]
+        }
+      ]
+    },
+    "f69134c2-bb2d-5b83-8448-d0fbd7e3e0a1": {
+      "sourceId": "pef-2027-301cd02eea5f",
+      "label": "Anexo 1 · Ramos administrativos",
+      "type": "anexo",
+      "pageNumbers": [
+        33,
+        34
+      ],
+      "contentSha256": "0b2dae835bcd353c90e46957c5d05bc03d3694e9ca7966071c0884c2dab59566",
+      "anchors": [
+        {
+          "page": 33,
+          "bbox": [
+            84.95999908447266,
+            348.90692138671875,
+            191.11648559570312,
+            356.7412414550781
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            461.43841552734375,
+            348.90692138671875,
+            521.7850952148438,
+            356.7412414550781
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            84.95999908447266,
+            363.6669006347656,
+            151.47027587890625,
+            371.501220703125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.65557861328125,
+            378.4269104003906,
+            197.41477966308594,
+            386.26123046875
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.48110961914062,
+            378.4269104003906,
+            344.013427734375,
+            386.26123046875
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            480.90203857421875,
+            378.4269104003906,
+            521.7738647460938,
+            386.26123046875
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            393.1869201660156,
+            197.4049530029297,
+            401.021240234375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.47689819335938,
+            393.1869201660156,
+            256.48388671875,
+            401.021240234375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.193359375,
+            393.1869201660156,
+            521.7344360351562,
+            401.021240234375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            407.88690185546875,
+            197.40354919433594,
+            415.7212219238281
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.47479248046875,
+            407.88690185546875,
+            284.51190185546875,
+            415.7212219238281
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.2074279785156,
+            407.88690185546875,
+            521.73876953125,
+            415.7212219238281
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.65557861328125,
+            422.64691162109375,
+            197.41758728027344,
+            430.4812316894531
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.48532104492188,
+            422.64691162109375,
+            300.8368835449219,
+            430.4812316894531
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.20037841796875,
+            422.64691162109375,
+            521.78076171875,
+            430.4812316894531
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            437.40692138671875,
+            197.39512634277344,
+            445.2412414550781
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.462158203125,
+            437.40692138671875,
+            271.6484069824219,
+            445.2412414550781
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            467.2762145996094,
+            437.40692138671875,
+            521.7513427734375,
+            445.2412414550781
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            451.6869201660156,
+            197.4049530029297,
+            459.521240234375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.47689819335938,
+            451.6869201660156,
+            307.8357849121094,
+            459.521240234375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.18634033203125,
+            451.6869201660156,
+            521.7274169921875,
+            459.521240234375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.65557861328125,
+            466.326904296875,
+            197.4133758544922,
+            474.1612243652344
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.48602294921875,
+            466.326904296875,
+            361.8105163574219,
+            474.1612243652344
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            467.2551574707031,
+            466.326904296875,
+            521.7879638671875,
+            474.1612243652344
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.65557861328125,
+            481.0869140625,
+            197.4133758544922,
+            488.9212341308594
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.48602294921875,
+            481.0869140625,
+            247.8871612548828,
+            488.9212341308594
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.08245849609375,
+            481.0869140625,
+            521.7548217773438,
+            488.9212341308594
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            495.78692626953125,
+            197.39793395996094,
+            503.6212463378906
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.46636962890625,
+            495.5473937988281,
+            297.1515808105469,
+            503.6212463378906
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            467.2799987792969,
+            495.78692626953125,
+            521.755126953125,
+            503.6212463378906
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.64154052734375,
+            510.54693603515625,
+            197.38108825683594,
+            518.3812255859375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.45162963867188,
+            510.54693603515625,
+            234.2515411376953,
+            518.3812255859375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.1793212890625,
+            510.54693603515625,
+            521.74853515625,
+            518.3812255859375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.64154052734375,
+            525.3068237304688,
+            197.3796844482422,
+            533.14111328125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.44952392578125,
+            525.3068237304688,
+            237.7952423095703,
+            533.14111328125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.1793212890625,
+            525.3068237304688,
+            521.74853515625,
+            533.14111328125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            540.06689453125,
+            197.3993377685547,
+            547.9011840820312
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.46847534179688,
+            540.06689453125,
+            297.310791015625,
+            547.9011840820312
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.165283203125,
+            540.06689453125,
+            521.7344970703125,
+            547.9011840820312
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            554.8268432617188,
+            197.4049530029297,
+            562.6611328125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.47689819335938,
+            554.8268432617188,
+            336.6037292480469,
+            562.6611328125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.2074279785156,
+            554.8268432617188,
+            521.74853515625,
+            562.6611328125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            569.5867919921875,
+            197.40354919433594,
+            577.4210815429688
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.47479248046875,
+            569.5867919921875,
+            335.8169250488281,
+            577.4210815429688
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.2144470214844,
+            569.5867919921875,
+            521.7654418945312,
+            577.4210815429688
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            584.2869262695312,
+            197.3965301513672,
+            592.1212158203125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.46426391601562,
+            584.2869262695312,
+            240.9093017578125,
+            592.1212158203125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.1793518066406,
+            584.2869262695312,
+            521.7485961914062,
+            592.1212158203125
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            599.0468139648438,
+            197.4021453857422,
+            606.881103515625
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.47268676757812,
+            599.0468139648438,
+            246.00160217285156,
+            606.881103515625
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            467.31134033203125,
+            599.0468139648438,
+            521.7337646484375,
+            606.881103515625
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.64154052734375,
+            613.8069458007812,
+            197.3824920654297,
+            621.6412353515625
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.4537353515625,
+            613.5675048828125,
+            251.97113037109375,
+            621.6412353515625
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.0799865722656,
+            613.8069458007812,
+            521.7523803710938,
+            621.6412353515625
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.65557861328125,
+            628.56689453125,
+            197.4161834716797,
+            636.4011840820312
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.48321533203125,
+            628.56689453125,
+            315.6483459472656,
+            636.4011840820312
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.09649658203125,
+            628.56689453125,
+            521.755615234375,
+            636.4011840820312
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            642.846923828125,
+            197.3965301513672,
+            650.6812133789062
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.46426391601562,
+            642.846923828125,
+            277.1296691894531,
+            650.6812133789062
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            480.91607666015625,
+            642.846923828125,
+            521.7323608398438,
+            650.6812133789062
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.65557861328125,
+            657.0068969726562,
+            197.41477966308594,
+            664.8411865234375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.48110961914062,
+            657.0068969726562,
+            324.6121826171875,
+            664.8411865234375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.2214660644531,
+            657.0068969726562,
+            521.7822265625,
+            664.8411865234375
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            671.10693359375,
+            197.4049530029297,
+            678.9412231445312
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.47689819335938,
+            671.10693359375,
+            343.967041015625,
+            678.9412231445312
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            480.85992431640625,
+            671.10693359375,
+            521.70849609375,
+            678.9412231445312
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            685.2669067382812,
+            197.39793395996094,
+            693.1011962890625
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.46636962890625,
+            685.2669067382812,
+            367.0060119628906,
+            693.1011962890625
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.1933898925781,
+            685.2669067382812,
+            521.78515625,
+            693.1011962890625
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.65557861328125,
+            699.4269409179688,
+            197.41758728027344,
+            707.26123046875
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.48532104492188,
+            699.4269409179688,
+            299.70318603515625,
+            707.26123046875
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            475.1231994628906,
+            699.4269409179688,
+            521.7528076171875,
+            707.26123046875
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            187.6485595703125,
+            713.5867919921875,
+            197.40354919433594,
+            721.4210815429688
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            214.47479248046875,
+            713.5867919921875,
+            238.97879028320312,
+            721.4210815429688
+          ]
+        },
+        {
+          "page": 33,
+          "bbox": [
+            471.2186584472656,
+            713.5867919921875,
+            521.75,
+            721.4210815429688
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.64154052734375,
+            61.5668830871582,
+            197.37266540527344,
+            69.40119934082031
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.43899536132812,
+            61.3275260925293,
+            251.55075073242188,
+            69.40119934082031
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            475.0799865722656,
+            61.5668830871582,
+            521.7523803710938,
+            69.40119934082031
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.65557861328125,
+            75.66691589355469,
+            197.4161834716797,
+            83.50123596191406
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.48321533203125,
+            75.66691589355469,
+            394.55877685546875,
+            83.50123596191406
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            475.1161804199219,
+            75.66691589355469,
+            521.7548828125,
+            83.50123596191406
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.634521484375,
+            95.28691101074219,
+            197.3628387451172,
+            103.12123107910156
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4368896484375,
+            90.30973815917969,
+            425.2444152832031,
+            98.14405822753906
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4368896484375,
+            100.08747100830078,
+            254.19155883789062,
+            108.16157531738281
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            467.33001708984375,
+            95.28654479980469,
+            521.720947265625,
+            103.12086486816406
+          ]
+        }
+      ]
+    },
+    "b33660e2-9bda-56c3-8232-16232f40263a": {
+      "sourceId": "pef-2027-301cd02eea5f",
+      "label": "Anexo 1 · Ramos generales",
+      "type": "anexo",
+      "pageNumbers": [
+        34
+      ],
+      "contentSha256": "2dbebf84cb8b75228389dcc10f5da14a3fc73b8541358569c5e21857fd6eb27a",
+      "anchors": [
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            115.08689880371094,
+            167.79600524902344,
+            122.92121887207031
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            461.5198974609375,
+            115.08689880371094,
+            521.7584838867188,
+            122.92121887207031
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            129.7869110107422,
+            151.47027587890625,
+            137.62123107910156
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.65557861328125,
+            144.5469207763672,
+            197.4133758544922,
+            152.38124084472656
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.48602294921875,
+            144.30738830566406,
+            333.6315612792969,
+            152.38124084472656
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            461.458740234375,
+            144.5469207763672,
+            521.7408447265625,
+            152.38124084472656
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.6485595703125,
+            159.30686950683594,
+            197.4049530029297,
+            167.1411895751953
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.47689819335938,
+            159.30686950683594,
+            330.89306640625,
+            167.1411895751953
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            467.3604431152344,
+            159.30686950683594,
+            521.7723999023438,
+            167.1411895751953
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.634521484375,
+            179.0469207763672,
+            197.3628387451172,
+            186.88124084472656
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4368896484375,
+            174.0697479248047,
+            447.92767333984375,
+            181.90406799316406
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4368896484375,
+            184.08726501464844,
+            321.0215148925781,
+            191.9215850830078
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            471.1793518066406,
+            179.0469207763672,
+            521.7485961914062,
+            186.88124084472656
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.6485595703125,
+            198.7869110107422,
+            197.4021453857422,
+            206.62123107910156
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.47268676757812,
+            198.7869110107422,
+            418.29766845703125,
+            206.62123107910156
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            461.4706726074219,
+            198.7869110107422,
+            521.7407836914062,
+            206.62123107910156
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            213.5469207763672,
+            162.73455810546875,
+            221.38124084472656
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.6485595703125,
+            227.82688903808594,
+            197.3937225341797,
+            235.6612091064453
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.46005249023438,
+            227.82688903808594,
+            261.9033203125,
+            235.6612091064453
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            461.4355773925781,
+            227.82688903808594,
+            521.7443237304688,
+            235.6612091064453
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.6485595703125,
+            241.98692321777344,
+            197.40074157714844,
+            249.8212432861328
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4705810546875,
+            241.98692321777344,
+            381.7950439453125,
+            249.8212432861328
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            461.5057678222656,
+            241.98692321777344,
+            521.7528076171875,
+            249.8212432861328
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.634521484375,
+            261.60693359375,
+            197.3628387451172,
+            269.4412536621094
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4368896484375,
+            256.6297607421875,
+            447.9036560058594,
+            264.4640808105469
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4368896484375,
+            266.64727783203125,
+            249.0876007080078,
+            274.4815979003906
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            515.9388427734375,
+            261.60693359375,
+            521.789306640625,
+            269.4412536621094
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.6485595703125,
+            281.346923828125,
+            197.4049530029297,
+            289.1812438964844
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.47689819335938,
+            281.346923828125,
+            347.04608154296875,
+            289.1812438964844
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            471.15826416015625,
+            281.346923828125,
+            521.7471313476562,
+            289.1812438964844
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.634521484375,
+            301.0869140625,
+            197.3628387451172,
+            308.9212341308594
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4368896484375,
+            296.1097412109375,
+            425.229736328125,
+            303.9440612792969
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4368896484375,
+            306.1272888183594,
+            285.6407470703125,
+            313.96160888671875
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            471.23272705078125,
+            301.0869140625,
+            521.7247314453125,
+            308.9212341308594
+          ]
+        }
+      ]
+    },
+    "dd39739c-2974-52cb-90d9-f8b7b274df94": {
+      "sourceId": "pef-2027-301cd02eea5f",
+      "label": "Anexo 1 · Entidades sujetas a control presupuestario directo",
+      "type": "anexo",
+      "pageNumbers": [
+        34
+      ],
+      "contentSha256": "43d9b74407a93b6e49d1af75103e6b9ef20b59297745cd7c8639414fed92486b",
+      "anchors": [
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            320.88690185546875,
+            314.7829284667969,
+            328.7212219238281
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            461.4679260253906,
+            320.88690185546875,
+            521.7345581054688,
+            328.7212219238281
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            335.5869140625,
+            151.47027587890625,
+            343.4212341308594
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.65557861328125,
+            350.346923828125,
+            204.76681518554688,
+            358.1812438964844
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4579315185547,
+            350.346923828125,
+            447.547119140625,
+            358.1812438964844
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            467.2564697265625,
+            350.346923828125,
+            521.752685546875,
+            358.1812438964844
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.65557861328125,
+            365.1069030761719,
+            204.75839233398438,
+            372.94122314453125
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4467010498047,
+            365.1069030761719,
+            329.58734130859375,
+            372.94122314453125
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            461.4355773925781,
+            365.1069030761719,
+            521.74853515625,
+            372.94122314453125
+          ]
+        }
+      ]
+    },
+    "ab63211c-4834-5e98-bf9b-069debc9a0ed": {
+      "sourceId": "pef-2027-301cd02eea5f",
+      "label": "Anexo 1 · Empresas públicas del Estado",
+      "type": "anexo",
+      "pageNumbers": [
+        34
+      ],
+      "contentSha256": "7eb6ea83493e16a51723ee3b27fb506693c0cd749d270c7ec3a69a3aedb1b0a2",
+      "anchors": [
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            379.8669128417969,
+            219.87457275390625,
+            387.70123291015625
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            461.47357177734375,
+            379.8669128417969,
+            521.7556762695312,
+            387.70123291015625
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            394.6269226074219,
+            151.47027587890625,
+            402.46124267578125
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.6485595703125,
+            409.38690185546875,
+            203.2350616455078,
+            417.2212219238281
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4818115234375,
+            409.38690185546875,
+            281.39361572265625,
+            417.2212219238281
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            467.3042907714844,
+            409.38690185546875,
+            521.7794189453125,
+            417.2212219238281
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.6485595703125,
+            424.0869140625,
+            203.24769592285156,
+            431.9212341308594
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4986572265625,
+            424.0869140625,
+            319.044677734375,
+            431.9212341308594
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            467.2130432128906,
+            424.0869140625,
+            521.7407836914062,
+            431.9212341308594
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            438.846923828125,
+            162.73455810546875,
+            446.6812438964844
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.50706481933594,
+            453.6069030761719,
+            393.73590087890625,
+            461.44122314453125
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            467.2130432128906,
+            453.6069030761719,
+            521.7548217773438,
+            461.44122314453125
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.6485595703125,
+            468.3669128417969,
+            203.2350616455078,
+            476.20123291015625
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4818115234375,
+            468.3669128417969,
+            281.39361572265625,
+            476.20123291015625
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            467.3042907714844,
+            468.3669128417969,
+            521.7794189453125,
+            476.20123291015625
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            187.6485595703125,
+            483.1269226074219,
+            203.24769592285156,
+            490.96124267578125
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            214.4986572265625,
+            483.1269226074219,
+            319.0523986816406,
+            490.96124267578125
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            471.1161804199219,
+            483.1269226074219,
+            521.744384765625,
+            490.96124267578125
+          ]
+        }
+      ]
+    },
+    "170d190e-5d97-5fe2-b19d-fae8a690d985": {
+      "sourceId": "pef-2027-301cd02eea5f",
+      "label": "Anexo 1 · Neteo y gasto neto total",
+      "type": "anexo",
+      "pageNumbers": [
+        34
+      ],
+      "contentSha256": "e44e71e731fb011d25e2478ea33e00d682ac2f79c5b035c18d730e838ca23098",
+      "anchors": [
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            497.8868103027344,
+            448.0012512207031,
+            505.72113037109375
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.96000671386719,
+            507.90435791015625,
+            256.1216125488281,
+            515.7386474609375
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            461.46368408203125,
+            502.8639831542969,
+            521.7407836914062,
+            510.69830322265625
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            522.1267700195312,
+            158.5001220703125,
+            529.9610595703125
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            457.560546875,
+            522.1267700195312,
+            521.7499389648438,
+            529.9610595703125
+          ]
+        }
+      ]
+    },
+    "49bc0490-35b3-5b71-a28f-f96375e4f242": {
+      "sourceId": "pef-2027-301cd02eea5f",
+      "label": "Anexo 1 · Notas del Anexo 1",
+      "type": "anexo",
+      "pageNumbers": [
+        34
+      ],
+      "contentSha256": "a8ca7f7475a141d3792b8fc505b632803453e42c0437c8b3307ad5e0798b62ae",
+      "anchors": [
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            536.226806640625,
+            528.9727783203125,
+            544.0610961914062
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999145507812,
+            545.6476440429688,
+            528.9847412109375,
+            553.48193359375
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999145507812,
+            555.0684814453125,
+            216.05844116210938,
+            562.9027709960938
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            568.5068969726562,
+            527.0430297851562,
+            576.3411865234375
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            581.8867797851562,
+            425.6812438964844,
+            589.7210693359375
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            595.2069091796875,
+            528.9855346679688,
+            603.0411987304688
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            604.6268310546875,
+            285.6273498535156,
+            612.4611206054688
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            618.0068969726562,
+            529.0030517578125,
+            625.8411865234375
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            627.4269409179688,
+            289.5718688964844,
+            635.26123046875
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            640.8069458007812,
+            528.9882202148438,
+            648.6412353515625
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999908447266,
+            650.2269287109375,
+            310.3048095703125,
+            658.0612182617188
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.95999145507812,
+            663.6070556640625,
+            529.011474609375,
+            671.4413452148438
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.96002197265625,
+            673.0278930664062,
+            528.9791870117188,
+            680.8621826171875
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.96002197265625,
+            682.44873046875,
+            423.36248779296875,
+            690.2830200195312
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.96001434326172,
+            695.8287963867188,
+            528.9854736328125,
+            703.6630859375
+          ]
+        },
+        {
+          "page": 34,
+          "bbox": [
+            84.9530029296875,
+            705.2496948242188,
+            427.27056884765625,
+            713.083984375
+          ]
+        }
+      ]
+    }
+  }
+}
