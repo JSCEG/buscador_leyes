@@ -54,7 +54,7 @@
 
 /* Ficha de resultado (bux-card): filete de colección arriba, sigla en mono, número en display. */
 .sr-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.sr-item{position:relative;display:grid;gap:6px;padding:var(--space-5);background:var(--surface-1);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);cursor:pointer;transition:border-color var(--duration-base) var(--ease-out),transform var(--duration-base) var(--ease-out);animation:sr-in .35s var(--ease-out) both;animation-delay:calc(var(--i) * 30ms)}
+.sr-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:var(--space-5);background:var(--surface-1);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);cursor:pointer;transition:border-color var(--duration-base) var(--ease-out),transform var(--duration-base) var(--ease-out);animation:sr-in .35s var(--ease-out) both;animation-delay:calc(var(--i) * 30ms)}
 .sr-item::before{content:"";position:absolute;top:0;left:var(--space-5);width:40px;height:3px;border-radius:0 0 2px 2px;background:var(--sr-dot,var(--hairline))}
 .sr-item:hover{border-color:var(--border);transform:translateY(-2px)}
 @keyframes sr-in{from{opacity:0;transform:translateY(6px)}}
