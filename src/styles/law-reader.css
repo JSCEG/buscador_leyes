@@ -165,7 +165,7 @@ html.dark-mode .guide-card{background:color-mix(in srgb,var(--gold) 10%,var(--su
 
 /* Artículos de una ley: misma ficha que un resultado de búsqueda (search.css .sr-item).
    Filete de colección arriba, sigla en mono, número en display, fragmento y acciones al pie. */
-#law-articles-list .lr-art{--art-dot:var(--col-ley);position:relative;display:grid;gap:6px;padding:var(--space-5);background:var(--surface-1);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);color:var(--ink);cursor:pointer;scroll-margin-top:100px;transition:border-color var(--duration-base) var(--ease-out),transform var(--duration-base) var(--ease-out)}
+#law-articles-list .lr-art{--art-dot:var(--col-ley);position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:var(--space-5);background:var(--surface-1);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);color:var(--ink);cursor:pointer;scroll-margin-top:100px;transition:border-color var(--duration-base) var(--ease-out),transform var(--duration-base) var(--ease-out)}
 #law-articles-list .lr-art[data-category=reglamentos]{--art-dot:var(--col-reglamento)}
 #law-articles-list .lr-art[data-category=dacg]{--art-dot:var(--col-disposicion)}
 #law-articles-list .lr-art:is([data-category=convocatorias],[data-category=normas]){--art-dot:var(--col-decreto)}
