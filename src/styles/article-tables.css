@@ -45,8 +45,9 @@ html #modal-content .reader-text p.lr-table-hint{font-size:12px!important;line-h
   .lr-table-hint{display:none!important}
   html .lr-table :is(thead th,thead td,tbody th){position:static}
 }
-/* Table previews in the cards of a law: same table, compact, the text left-aligned. */
-html #law-articles-list .lr-card-preview :is(p,div,li,span,td,th){text-align:left!important}
+/* Table previews in the cards of a law: same table, compact; prose justified, cells aligned to the start. */
+html #law-articles-list .lr-card-preview :is(p,li){text-align:justify!important;text-align-last:start;hyphens:auto!important;-webkit-hyphens:auto!important}
+html #law-articles-list .lr-card-preview :is(td,th),html #law-articles-list .lr-card-preview :is(td,th) :is(p,div,span){text-align:start!important;hyphens:manual!important}
 html #law-articles-list .lr-card-preview p{margin:0 0 .6em}
 html #law-articles-list .lr-card-preview .lr-table{margin:.6em 0 .2em}
 html #law-articles-list .lr-card-preview .lr-table table.lr-tb{font-size:.82em}
