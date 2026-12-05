@@ -1,14 +1,15 @@
-// El búho, hecho con código: plumaje de búho real (crema, canela y café, moteado y barrado), vidrio que brilla por dentro como
-// acento (corona, cuernos, pecho, plumas), discos faciales, ojos ámbar con párpados, pico y garras de oro, y los libros de
-// leyes. Por dentro lleva costillas, fuelles que respiran y un núcleo
+// El búho biomecánico, hecho con código y calcado de las ideas del usuario: placas de marfil con filo de oro, vidrio ámbar
+// que brilla por dentro (corona, cuernos, pecho, plumas), discos faciales de lamas, ojos de lente, engrane dorado en el
+// hombro, garras de oro, y dos libros de leyes con su balanza. Por dentro lleva costillas, fuelles que respiran y un núcleo
 // de energía. posar(e) coloca todo a partir de pose() en modelo.js; nada se anima por su cuenta.
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { D2R, lerp, clamp01, sale, suave, hash, LIBRO, CUELLO, CABEZA, OJOS, R_OJO, R_DISCO, ALA, PLUMAS_ALA, angulosAla, cuerpo, cabeza, normal, enCara } from './modelo.js';
-import { v3, sombra, entintar, orientar, lamina, parche, casco, tubo, cuchilla, banda, pluma, geoDisco, texPluma, texPulso, texResplandor } from './geo.js';
+import { v3, sombra, entintar, orientar, lamina, parche, casco, tubo, cuchilla, banda, pluma, geoEngrane, geoDisco, geoPernos, texOro, texPiel, texPulso, texResplandor } from './geo.js';
 import { aplicarResina, uniformesResina, texResina } from './resina.js';
 import { construirLibros } from './libros.js';
 
-export const P_BUHO = { papel: '#fafafa', noche: '#080a19', tinta: '#171317', marfil: '#e6d5b8', guinda: '#7d1a38', oro: '#d6a44c', grafito: '#25262b', acero: '#a7abb3' };
+export const P_BUHO = { papel: '#fafafa', noche: '#080a19', tinta: '#171317', marfil: '#f0e9dd', guinda: '#7d1a38', oro: '#d6a44c', grafito: '#25262b', acero: '#a7abb3' };
 // tinte: lo que deja pasar; hondo, medio y calor: de la resina apagada a la más encendida; luz: líneas, núcleo y resplandor
 export const VIDRIOS = {
     ambar: { fondo: '#7d1a38', tinte: '#b47d45', hondo: '#442718', medio: '#aa6335', calor: '#dfb07e', brillo: '#c8925d', luz: '#d3a778' },
@@ -19,40 +20,30 @@ export const VIDRIOS = {
 
 const PI = Math.PI;
 const PI2 = PI * 2;
-// plumón y disco facial: se usan al crear los materiales y en posar()
-const PLUMON = new THREE.Color('#4e3626');
-const COLOR_DISCO = '#c99c6a';
 
-// Ojo de búho real: iris ámbar con fibras y anillo exterior oscuro, pupila redonda que se dilata (abre), brillo húmedo y
-// párpados de piel y pluma que bajan y suben (parpado). luz apaga los reflejos; giro mueve apenas las fibras.
+// Iris de lente: profundo en el centro, rayas radiales, aro encendido y un diafragma de siete hojas que abre, cierra y parpadea.
 const irisGLSL = `
 varying vec2 vUv;
 uniform float abre, parpado, luz, giro;
 uniform vec3 tinte, brillo;
+float ngon(vec2 p, float n, float g) { float a = atan(p.y, p.x) + g; float s = 6.28318 / n; return cos(floor(0.5 + a / s) * s - a) * length(p); }
 void main() {
     vec2 p = vUv * 2.0 - 1.0;
     float r = length(p);
-    float a = atan(p.y, p.x) + giro * 0.2;
-    vec3 amarillo = vec3(0.97, 0.72, 0.13);
-    vec3 naranja = vec3(0.84, 0.42, 0.06);
-    vec3 limbo = vec3(0.24, 0.13, 0.04);
-    float fibras = 0.5 + 0.5 * sin(a * 46.0 + 3.0 * sin(a * 7.0) + r * 9.0);
-    vec3 c = mix(naranja, amarillo, smoothstep(0.3, 0.82, r));
-    c *= 0.86 + 0.2 * fibras;
-    c = mix(c, limbo, smoothstep(0.8, 0.98, r));
-    float pup = mix(0.2, 0.52, abre);
-    c = mix(vec3(0.014, 0.011, 0.009), c, smoothstep(pup, pup + 0.035, r));
-    float l = clamp(luz, 0.0, 1.0);
-    float h1 = 1.0 - smoothstep(0.05, 0.12, length(p - vec2(-0.26, 0.3)));
-    float h2 = 1.0 - smoothstep(0.02, 0.055, length(p - vec2(0.24, -0.22)));
-    c = mix(c, vec3(1.0, 0.98, 0.94), (0.85 * h1 + 0.4 * h2) * l);
-    // párpados: el de arriba baja más; los dos con el borde curvo
-    float arriba = mix(1.18, -0.06, parpado) - 0.14 * p.x * p.x;
-    float abajo = mix(-1.18, -0.2, parpado) + 0.1 * p.x * p.x;
-    float tapa = max(smoothstep(arriba, arriba + 0.035, p.y), 1.0 - smoothstep(abajo - 0.035, abajo, p.y));
-    c *= 1.0 - 0.38 * smoothstep(arriba - 0.3, arriba, p.y) * (1.0 - tapa);
-    vec3 piel = vec3(0.33, 0.24, 0.17) * (0.82 + 0.18 * p.y);
-    c = mix(c, piel, tapa);
+    float a = atan(p.y, p.x);
+    vec3 perla = vec3(0.82, 0.77, 0.65);
+    float fibras = 0.5 + 0.5 * sin(a * 39.0 + r * 6.0);
+    vec3 c = mix(brillo, perla, 0.25 + 0.16 * fibras);
+    c = mix(c, mix(tinte, perla, 0.14), 0.68 * smoothstep(0.78, 0.98, r));
+    float d = ngon(p, 7.0, giro);
+    float pup = mix(0.15, 0.44, abre);
+    c = mix(mix(tinte * 0.18, vec3(0.025), 0.45), c, smoothstep(pup, pup + 0.025, d));
+    float reflejo = 1.0 - smoothstep(0.045, 0.105, length(p - vec2(-0.14, 0.19)));
+    c = mix(c, perla, reflejo * 0.78 * luz);
+    float lim = mix(1.45, -0.02, parpado);
+    float hoja = smoothstep(lim, lim + 0.012, ngon(p, 7.0, giro + 0.4));
+    float raya = 0.5 + 0.5 * sin((a + giro) * 7.0);
+    c = mix(c, mix(vec3(0.16, 0.13, 0.1), vec3(0.42, 0.32, 0.16), raya), hoja);
     gl_FragColor = vec4(c, 1.0);
     #include <colorspace_fragment>
 }`;
@@ -61,35 +52,32 @@ export function materiales(P, { movil = false, vidrio = 'ambar' } = {}) {
     const V = VIDRIOS[vidrio];
     const env = { envMapIntensity: 0.8 };
     const fis = (extra) => new THREE.MeshPhysicalMaterial({ clearcoat: 0.55, clearcoatRoughness: 0.28, ...env, ...extra });
-    // plumaje: mate, con el brillo suave de la pluma (sheen) en vez de barniz
-    const plumaje = (tex, extra = {}) => new THREE.MeshPhysicalMaterial({ ...tex, sheen: 0.35, sheenRoughness: 0.8, sheenColor: new THREE.Color('#e9d6b8'), envMapIntensity: 0.4, ...extra });
-    const mate = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, envMapIntensity: 0.5 });
     const oro = new THREE.MeshStandardMaterial({ color: P.oro, metalness: 1, roughness: 0.24, envMapIntensity: 1.35 });
     const oroViejo = new THREE.MeshStandardMaterial({ color: '#a67c35', metalness: 1, roughness: 0.44, envMapIntensity: 1.1 });
     const grafito = new THREE.MeshStandardMaterial({ color: P.grafito, metalness: 0.65, roughness: 0.46, ...env });
     const acero = new THREE.MeshStandardMaterial({ color: P.acero, metalness: 0.9, roughness: 0.34, ...env });
-    const marfil = plumaje({ color: P.marfil, roughness: 0.9, metalness: 0 });
-    const lama = plumaje({ color: COLOR_DISCO, roughness: 0.92, metalness: 0 });
-    // tonos de un búho real: pecho crema barrado; cuerpo, cabeza y alas canela con moteado café; plumas de vuelo barradas
-    const CREMA = '#e6d5b8';
-    const CANELA = '#a06f42';
-    const CAFE = '#4b301c';
-    const OSCURO = '#2e1e13';
-    const placaT = texPluma({ fondo: CREMA, raya: CAFE, barras: 3, motas: 0.35, semilla: 1 });
-    const hojaT = texPluma({ fondo: CANELA, raya: CAFE, barras: 1, motas: 0.8, semilla: 2 });
-    const puntaT = texPluma({ fondo: CANELA, raya: CAFE, barras: 1, motas: 0.6, punta: OSCURO, semilla: 3 });
-    const largaT = texPluma({ fondo: CANELA, raya: CAFE, barras: 5, motas: 0.3, punta: '#e3d3b8', semilla: 4 });
-    const oscuraT = texPluma({ fondo: CAFE, raya: '#a57a4e', barras: 4, motas: 0.2, semilla: 5 });
-    // el plumaje ya no se tiñe con el vidrio: el vidrio queda como acento
-    const tono = () => ({ punta: puntaT, pluma: oscuraT });
+    const marfil = fis({ color: P.marfil, roughness: 0.42, metalness: 0.02 });
+    const lama = fis({ color: '#f6f1e7', roughness: 0.46, metalness: 0, clearcoat: 0.3 });
+    const placaT = texOro(P, { fondo: P.marfil, filo: 0.032, vena: 0 });
+    const hojaT = texOro(P, { fondo: P.marfil, filo: 0.05, vena: 0.016 });
+    // lo que acompaña al vidrio se pinta por color y se guarda: guinda con ámbar y guinda, azul y verde con los suyos
+    const tonos = {};
+    const tono = nombre => {
+        const fondo = VIDRIOS[nombre].fondo;
+        tonos[fondo] ||= { punta: texOro(P, { fondo: P.marfil, filo: 0.05, vena: 0.016, punta: fondo }), pluma: texOro(P, { fondo, filo: 0.05, vena: 0.012 }) };
+        return tonos[fondo];
+    };
+    const puntaT = tono(vidrio).punta;
+    const largaT = texOro(P, { fondo: P.marfil, filo: 0.042, vena: 0.012, barras: 4 });
+    const guindaT = tono(vidrio).pluma;
     // las del cuerpo se vuelven transparentes con «Ver por dentro»; las del ala no
-    const placa = plumaje(placaT);
-    const placaAla = plumaje(hojaT);
-    const hoja = plumaje(hojaT);
-    const hojaAla = plumaje(hojaT);
-    const hojaPunta = plumaje(puntaT);
-    const larga = plumaje(largaT);
-    const plumaGuinda = plumaje({ ...oscuraT, side: THREE.DoubleSide });
+    const placa = fis(placaT);
+    const placaAla = fis(placaT);
+    const hoja = fis(hojaT);
+    const hojaAla = fis(hojaT);
+    const hojaPunta = fis(puntaT);
+    const larga = fis(largaT);
+    const plumaGuinda = fis({ ...guindaT, side: THREE.DoubleSide });
     const resina = uniformesResina(V);
     const texR = texResina(hash);
     const hacerVidrio = pluma => aplicarResina(movil
@@ -106,13 +94,8 @@ export function materiales(P, { movil = false, vidrio = 'ambar' } = {}) {
     const neon = new THREE.MeshBasicMaterial({ map: pulso, color: V.luz, toneMapped: false });
     const luz = new THREE.MeshBasicMaterial({ color: V.luz, toneMapped: false });
     const nucleo = new THREE.MeshBasicMaterial({ color: '#ffd98e', toneMapped: false });
-    // plumón bajo las plumas: lo que se ve entre una y otra
-    const piel = mate(PLUMON.getStyle(), 1);
-    const caparazon = mate('#2a1d14', 0.9);
-    const anilloOjo = mate('#17110c', 0.55);
-    const borde = mate('#4a2f1d');
-    const dedo = mate('#5a5048', 0.7);
-    const hueso = mate('#6e4b31');
+    const piel = new THREE.MeshBasicMaterial({ map: texPiel(hash), color: V.brillo, toneMapped: false });
+    const caparazon = new THREE.MeshStandardMaterial({ color: '#1a1a1f', metalness: 0.5, roughness: 0.6, ...env });
     const tinta = new THREE.LineBasicMaterial({ color: P.tinta, transparent: true, opacity: 0.2 });
     const resplandor = texResplandor();
     const esmalte = new THREE.MeshPhysicalMaterial({ color: V.fondo, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 0.9 });
@@ -123,7 +106,6 @@ export function materiales(P, { movil = false, vidrio = 'ambar' } = {}) {
     });
     return {
         movil, oro, oroViejo, grafito, acero, marfil, lama, placa, placaAla, hoja, hojaAla, hojaPunta, larga, plumaGuinda,
-        anilloOjo, borde, dedo, hueso,
         tono, esmalte, cristal, cristalPluma, resina, brillo: new THREE.Color(V.brillo), domo, pelicula, neon, luz, nucleo, piel, caparazon, tinta, resplandor, iris, pulso,
         // lo que se apaga de noche (el color multiplica su textura)
         marfiles: [marfil, lama, placa, placaAla, hoja, hojaAla, hojaPunta, larga],
@@ -160,6 +142,7 @@ export function cambiarVidrio(M, nombre) {
     M.plumaGuinda.map = t.pluma.map;
     M.neon.color.set(V.luz);
     M.luz.color.set(V.luz);
+    M.piel.color.set(V.brillo);
     M.iris.uniforms.tinte.value.set(V.tinte);
     M.iris.uniforms.brillo.value.set(V.brillo);
 }
@@ -255,38 +238,87 @@ export function construir(M, P) {
     const geoHoja = pluma({ larga: false, curva: 0.16 });
     const geoLarga = pluma({ larga: true, curva: 0.07 });
 
-    // ------------------------------------------------------------ tronco: casco y plumón bajo las plumas
+    // ------------------------------------------------------------ tronco: casco, piel luminosa, engranes tras el vidrio
     const caparazon = sombra(new THREE.Mesh(casco(cuerpo, 0.9), M.caparazon));
     const piel = new THREE.Mesh(casco(cuerpo, 0.935), M.piel);
     torso.add(caparazon, piel);
-
-    // Pecho: plumón crema barrado (con «Por dentro» se vuelve transparente y deja ver la máquina).
-    for (const s of [1, -1]) {
-        const [a0, a1] = s > 0 ? [0.03, 1.2] : [-1.2, -0.03];
-        placa(torso, cuerpo, 0.2, 0.86, a0, a1, { k: 1.01, grosor: 0.03, mat: M.placa, n: 22, m: 18, e: 0.28, corte: 0.32, tinta: false });
+    for (const [t, a, r] of [[0.5, 0.42, 0.13], [0.62, 0.62, 0.09], [0.4, 0.68, 0.08], [0.7, 0.34, 0.08]]) {
+        for (const s of [1, -1]) {
+            const p = v3(cuerpo(t, s * a, 0.965));
+            const e = new THREE.Mesh(geoEngrane(r, Math.round(r * 110), 0.02), M.oro);
+            e.position.copy(p);
+            orientar(e, v3(normal(cuerpo, t, s * a, 0.965)), Y);
+            torso.add(e);
+            giran.push({ obj: e, v: (s * (0.4 / r)) * 0.08 });
+        }
     }
 
-    // El núcleo de energía queda dentro (se ve con «Por dentro»); por fuera, solo plumas.
+    // Vidrio del pecho: dos pulmones que se ven por entre las hojas de marfil.
+    for (const s of [1, -1]) {
+        const [a0, a1] = s > 0 ? [0.03, 1.2] : [-1.2, -0.03];
+        placa(torso, cuerpo, 0.2, 0.86, a0, a1, { k: 1.01, grosor: 0.03, mat: M.cristal, n: 22, m: 18, e: 0.28, corte: 0.32, tinta: false });
+    }
+    // Hojas de marfil que barren del centro hacia afuera: forman la V del pecho.
+    for (const s of [1, -1]) {
+        const ruta = r => r.map(([a, t]) => [s * a, t]);
+        bandaEn(torso, cuerpo, ruta([[0.1, 0.33], [0.46, 0.22], [0.92, 0.17], [1.34, 0.21]]), hojaAncho(0.14), { k: 1.1, grosor: 0.034, n: 26 });
+        bandaEn(torso, cuerpo, ruta([[0.07, 0.56], [0.36, 0.46], [0.78, 0.37], [1.2, 0.36]]), hojaAncho(0.078), { k: 1.1, grosor: 0.03 });
+        bandaEn(torso, cuerpo, ruta([[0.06, 0.71], [0.32, 0.62], [0.72, 0.53], [1.14, 0.53]]), hojaAncho(0.07), { k: 1.1, grosor: 0.03 });
+        bandaEn(torso, cuerpo, ruta([[0.05, 0.85], [0.28, 0.77], [0.64, 0.69], [1.06, 0.7]]), hojaAncho(0.062), { k: 1.09, grosor: 0.028 });
+    }
+
+    // Colgante del pecho: V de oro con esmalte guinda y, arriba, el núcleo de energía tras su lente.
+    const colgante = (kk, grosor, escala, mat) => lamina({
+        n: 22, m: 8, base: 0.4,
+        f: (s, w) => {
+            const hw = 0.205 * escala * Math.min(1, (s + 0.06) / 0.2) ** 0.5 * (1 - s) ** 0.72;
+            const t = lerp(0.235, 0.725, s * (0.2 + 0.8 * escala));
+            const a = w * hw;
+            return { p: cuerpo(t, a, kk), n: normal(cuerpo, t, a, kk) };
+        },
+        g: () => grosor,
+    });
+    {
+        const g = new THREE.Group();
+        const oro = sombra(new THREE.Mesh(colgante(1.125, 0.024, 1, null), M.oro));
+        const esmalte = new THREE.Mesh(colgante(1.145, 0.012, 0.66, null), M.esmalte);
+        g.add(oro, esmalte);
+        g.userData = { p0: new THREE.Vector3(), dir: new THREE.Vector3(0, 0, 1), h: 0.5 };
+        torso.add(g);
+        placas.push(g);
+        partes.nucleo.push(g);
+    }
     const reactor = new THREE.Group();
     {
         const t = 0.345;
         const c = cuerpo(t, 0, 1.17);
         reactor.position.set(...c);
         orientar(reactor, v3(normal(cuerpo, t, 0, 1.17)), Y);
+        const bisel = sombra(new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.026, 14, 56), M.oro));
+        const fondo = sombra(new THREE.Mesh(geoDisco(0.135, 0.05, 40), M.grafito));
+        fondo.position.z = -0.025;
+        const corona = new THREE.Mesh(geoEngrane(0.118, 26, 0.012), M.oroViejo);
+        corona.position.z = 0.003;
         const gema = new THREE.Mesh(new THREE.IcosahedronGeometry(0.07, 2), M.nucleo);
-        reactor.add(gema);
+        gema.position.z = 0.035;
+        const aro = new THREE.Mesh(new THREE.TorusGeometry(0.094, 0.0055, 8, 48), M.luz);
+        aro.position.z = 0.024;
+        const lente = new THREE.Mesh(new THREE.SphereGeometry(0.118, 32, 14, 0, PI2, 0, PI * 0.42).rotateX(PI / 2).scale(1, 1, 0.75), M.pelicula);
+        lente.position.z = 0.012;
+        lente.renderOrder = 6;
+        reactor.add(fondo, bisel, corona, gema, aro, lente);
+        brillo(reactor, [0, 0, 0.1], 0.72, 0.62);
+        giran.push({ obj: corona, v: 0.5 });
         reactor.userData = { p0: reactor.position.clone(), dir: new THREE.Vector3(0, 0.1, 1), h: 0.2, gema };
         placas.push(reactor);
-        reactor.visible = false;
         torso.add(reactor);
         partes.nucleo.push(reactor);
         ancla('nucleo', torso, c);
     }
 
-    // Plumas del cuerpo: pecho crema barrado al frente; hombros, costados, vientre y espalda canela; la espalda abre paso a la columna.
+    // Hojas del cuerpo: hombros, costados, vientre y espalda; el frente lleva vidrio y la espalda abre paso a la columna.
     const hojasCuerpo = [];
     const hojasPunta = [];
-    const hojasPecho = [];
     const abajo = new THREE.Vector3(0, -1, 0);
     for (let fila = 0, t = 0.03; t < 0.985; fila++, t += t < 0.2 ? 0.05 : 0.058) {
         const [, , rx] = [0, 0, 0.6];
@@ -297,18 +329,17 @@ export function construir(M, P) {
             const frente = Math.abs(a) < 1.2 && t > 0.2 && t < 0.86;
             const lomo = Math.abs(envolver(a - PI)) < 0.2;
             const mantoCeldas = Math.abs(envolver(a - PI)) < 0.74 && t > 0.1 && t < 0.46;
-            if (lomo || mantoCeldas) continue;
+            if (frente || lomo || mantoCeldas) continue;
             const L = t < 0.2 ? 0.34 : 0.27;
             const W = t < 0.2 ? 0.24 : 0.2;
             const it = hojaEn(cuerpo, t, a, 1.03, L, W, abajo);
             const conPunta = (t > 0.84 && k % 2 === 0) || (Math.abs(a) > 1.9 && fila % 3 === 1);
-            (frente ? hojasPecho : conPunta ? hojasPunta : hojasCuerpo).push(it);
+            (conPunta ? hojasPunta : hojasCuerpo).push(it);
         }
     }
     const loteCuerpo = lote(geoHoja, M.hoja, hojasCuerpo, torso);
     const lotePunta = lote(geoHoja, M.hojaPunta, hojasPunta, torso);
-    const lotePecho = lote(geoHoja, M.placa, hojasPecho, torso);
-    partes.nucleo.push(loteCuerpo.m, lotePunta.m, lotePecho.m);
+    partes.nucleo.push(loteCuerpo.m, lotePunta.m);
 
     // ------------------------------------------------------------ por dentro: costillas, fuelles, columna y el eje del núcleo
     const adentro = new THREE.Group();
@@ -356,8 +387,9 @@ export function construir(M, P) {
     partes.columna.push(placa(columna, cuerpo, 0.03, 0.97, PI - 0.2, PI + 0.2, { k: 1.0, grosor: 0.014, mat: M.piel, tinta: false, n: 26, m: 6 }));
     for (const s of [1, -1]) {
         const [a0, a1] = s > 0 ? [PI + 0.2, PI + 0.8] : [PI - 0.8, PI - 0.2];
-        partes.columna.push(placa(columna, cuerpo, 0.09, 0.47, a0, a1, { k: 1.03, grosor: 0.026, n: 14, m: 10, mat: M.placaAla }));
+        partes.columna.push(placa(columna, cuerpo, 0.09, 0.47, a0, a1, { k: 1.03, grosor: 0.026, n: 14, m: 10 }));
     }
+    const geoVert = new RoundedBoxGeometry(0.17, 0.075, 0.05, 2, 0.014);
     for (let i = 0; i < 12; i++) {
         const t = 0.07 + i * 0.075;
         const k = 1.045;
@@ -366,17 +398,44 @@ export function construir(M, P) {
         const g = new THREE.Group();
         g.position.copy(p);
         orientar(g, n, new THREE.Vector3(0, 1, 0));
-        // cada vértebra es una pluma oscura: la columna se lee como una hilera a lo largo de la espalda
-        const espina = sombra(new THREE.Mesh(geoHoja, M.hojaPunta));
-        espina.scale.set(0.2, 0.19, 0.16);
-        espina.position.set(0, 0.04, 0.0);
+        const bloque = sombra(new THREE.Mesh(geoVert, M.oroViejo));
+        const espina = sombra(new THREE.Mesh(geoHoja, M.placaAla));
+        espina.scale.set(0.13, 0.12, 0.1);
+        espina.position.set(0, 0.05, 0.026);
         espina.rotation.z = PI;
-        g.add(espina);
+        const nodo = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 8), M.luz);
+        nodo.position.set(0, -0.014, 0.034);
+        g.add(bloque, espina, nodo);
         g.userData = { p0: g.position.clone(), dir: n.clone(), h: hash(i + 200) * 0.3 };
         placas.push(g);
         columna.add(g);
     }
-    const celdas = [];
+    for (const s of [1, -1]) {
+        for (const d of [0.12, 0.17]) {
+            const puntos = [];
+            for (let q = 0; q <= 8; q++) puntos.push(cuerpo(0.05 + q * 0.112, PI + s * d, 1.018));
+            columna.add(new THREE.Mesh(tubo(puntos, 0.0085, { seg: 30, rad: 6 }), d < 0.15 ? M.neon : M.oroViejo));
+        }
+    }
+    const celdas = [1, -1].map(s => {
+        const a = PI + s * 0.48;
+        const A = cuerpo(0.15, a, 1.17);
+        const B = cuerpo(0.41, a, 1.15);
+        const g = new THREE.Group();
+        const liquido = new THREE.Mesh(tubo([A, B], 0.05, { seg: 8, rad: 12 }), M.luz);
+        const manga = new THREE.Mesh(tubo([A, B], 0.074, { seg: 8, rad: 16 }), M.pelicula);
+        manga.renderOrder = 5;
+        g.add(liquido, manga);
+        for (const P0 of [A, B]) {
+            const t = new THREE.Mesh(new THREE.TorusGeometry(0.076, 0.016, 8, 24), M.oro);
+            t.position.set(...P0);
+            t.quaternion.setFromUnitVectors(Z, v3(B).sub(v3(A)).normalize());
+            g.add(t);
+        }
+        brillo(g, [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2 - 0.05], 0.55, 0.4);
+        columna.add(g);
+        return liquido;
+    });
     ancla('columna', vuelo, cuerpo(0.42, PI, 1.1));
 
     // ------------------------------------------------------------ cabeza
@@ -387,6 +446,13 @@ export function construir(M, P) {
     const craneo = sombra(new THREE.Mesh(casco(cabeza, 0.88), M.caparazon));
     const pielCab = new THREE.Mesh(casco(cabeza, 0.925, { t1: 0.5 }), M.piel);
     cab.add(craneo, pielCab);
+    for (const [t, a, r] of [[0.14, 0.4, 0.11], [0.15, -0.46, 0.09], [0.08, -0.1, 0.06]]) {
+        const e = new THREE.Mesh(geoEngrane(r, Math.round(r * 110), 0.018), M.oro);
+        e.position.set(...cabeza(t, a, 0.945));
+        orientar(e, v3(normal(cabeza, t, a, 0.945)), Y);
+        cab.add(e);
+        giran.push({ obj: e, v: (a > 0 ? 1 : -1) * 0.032 / r });
+    }
     // corona de vidrio: se detiene arriba de los discos y baja entre las dos cejas
     const borde = a => 0.3 + 0.17 * Math.exp(-((a / 0.2) ** 2)) + 0.09 * suave((Math.abs(a) - 0.95) / 0.5);
     const coronaGeo = lamina({
@@ -401,6 +467,12 @@ export function construir(M, P) {
     const corona = new THREE.Mesh(coronaGeo, M.cristal);
     cab.add(corona);
     partes.cara.push(corona);
+    const orilla = [];
+    for (let q = 0; q <= 40; q++) { const a = lerp(-1.72, 1.72, q / 40); orilla.push(cabeza(borde(a) + 0.002, a, 1.024)); }
+    cab.add(new THREE.Mesh(tubo(orilla, 0.016, { seg: 90, rad: 6 }), M.oro));
+    const costura = [];
+    for (let q = 0; q <= 12; q++) costura.push(cabeza(0.015 + (q / 12) * 0.43, 0, 1.03));
+    cab.add(new THREE.Mesh(tubo(costura, 0.013, { seg: 30, rad: 6 }), M.oro));
     // hojitas de los lados y la nuca
     const hojasCab = [];
     const hojasCabPunta = [];
@@ -466,14 +538,15 @@ export function construir(M, P) {
             },
             g: () => 0.004,
         });
-        cab.add(new THREE.Mesh(plato, new THREE.MeshStandardMaterial({ color: '#7d5f44', roughness: 0.9, metalness: 0, side: THREE.DoubleSide })));
-        // filo oscuro del disco facial, como en un búho real
+        cab.add(new THREE.Mesh(plato, new THREE.MeshStandardMaterial({ color: '#a2968a', roughness: 0.8, metalness: 0.05, side: THREE.DoubleSide })));
+        // filo de oro del disco, con sus marcas
         const filo = [];
+        const lista = [];
         for (let q = 0; q <= 64; q++) {
             const a = (q / 64) * PI2;
             filo.push(enPlato(ox, oy, ox + Math.cos(a) * R_DISCO, oy + Math.sin(a) * R_DISCO, 0.026).p);
         }
-        const aroDisco = sombra(new THREE.Mesh(tubo(filo, 0.016, { seg: 120, rad: 8 }), M.borde));
+        const aroDisco = sombra(new THREE.Mesh(tubo(filo, 0.013, { seg: 120, rad: 8 }), M.oro));
         const filoAncho = [];
         for (let q = 0; q <= 64; q++) {
             const a = (q / 64) * PI2;
@@ -482,6 +555,12 @@ export function construir(M, P) {
         const aroMarfil = sombra(new THREE.Mesh(tubo(filoAncho, 0.03, { seg: 120, rad: 8, plano: [1, 0.6] }), M.marfil));
         cab.add(aroDisco, aroMarfil);
         partes.cara.push(aroDisco, aroMarfil);
+        for (let q = 0; q < 40; q++) {
+            const a = (q / 40) * PI2;
+            const c = enPlato(ox, oy, ox + Math.cos(a) * (R_DISCO + 0.036), oy + Math.sin(a) * (R_DISCO + 0.036), 0.064);
+            lista.push({ p: c.p, n: c.n });
+        }
+        cab.add(new THREE.Mesh(geoPernos(lista, 0.0115), M.oroViejo));
         // plumón de marfil por fuera del filo (abajo y a los lados)
         for (let q = 0; q < 34; q++) {
             const a = lerp(-PI * 0.86, PI * 0.42, q / 33) * s + (s < 0 ? PI : 0);
@@ -496,7 +575,7 @@ export function construir(M, P) {
             ruff.push({ p: v3(c.p).addScaledVector(v3(c.n), 0.012), n: v3(c.n), q: o.quaternion.clone(), s: new THREE.Vector3(0.14, 0.17, 0.14), h: hash(q * 3 + s) });
         }
 
-        // Ojo: anillo de piel oscura, iris con párpados y córnea de vidrio.
+        // Ojo: tambor, bisel de oro, iris de lente y domo de vidrio.
         const g = new THREE.Group();
         const cara = enCara(ox, oy);
         const nn = v3(cara.n).lerp(Z, 0.62).normalize();
@@ -504,14 +583,17 @@ export function construir(M, P) {
         g.quaternion.setFromUnitVectors(Z, nn);
         const tambor = sombra(new THREE.Mesh(geoDisco(R_OJO, 0.14, 56), M.grafito));
         tambor.position.z = -0.05;
-        const bisel = sombra(new THREE.Mesh(new THREE.TorusGeometry(R_OJO, 0.034, 16, 72), M.anilloOjo));
+        const bisel = sombra(new THREE.Mesh(new THREE.TorusGeometry(R_OJO, 0.032, 16, 72), M.oro));
         bisel.position.z = 0.02;
+        const filete = new THREE.Mesh(new THREE.TorusGeometry(R_OJO - 0.036, 0.009, 8, 64), M.oroViejo);
+        filete.position.z = 0.03;
         const iris = new THREE.Mesh(new THREE.CircleGeometry(R_OJO - 0.04, 56), M.iris);
         iris.position.z = 0.024;
         const domo = new THREE.Mesh(new THREE.SphereGeometry(R_OJO - 0.022, 36, 16, 0, PI2, 0, PI * 0.45).rotateX(PI / 2).scale(1, 1, 0.6), M.domo);
         domo.position.z = 0.004;
         domo.renderOrder = 6;
-        g.add(tambor, bisel, iris, domo);
+        g.add(tambor, bisel, filete, iris, domo);
+        brillo(g, [0, 0, 0.1], 0.62, 0.22);
         cab.add(g);
         g.userData = { p0: g.position.clone(), dir: new THREE.Vector3(s * 0.25, 0, 0.9), h: 0.3 };
         placas.push(g);
@@ -531,7 +613,7 @@ export function construir(M, P) {
         const sobreCara = (x, y, sube) => { const c = enCara(x, y); return v3(c.p).addScaledVector(v3(c.n), sube); };
         const puntos = sube => [sobreCara(0, 0.53, sube), sobreCara(s * 0.2, 0.67, sube), sobreCara(s * 0.48, 0.82, sube), sobreCara(s * 0.72, 0.92, sube), [s * 0.98, 1.08, 0.14], [s * 1.2, 1.34, 0.03]];
         const anchoCeja = q => 0.012 + 0.125 * Math.sin(PI * q ** 0.62) * (1 - q * 0.2);
-        const cejaOro = sombra(new THREE.Mesh(cuchilla(puntos(0.05).map(p => (p.isVector3 ? p.clone().setY(p.y - 0.045) : [p[0], p[1] - 0.05, p[2]])), q => anchoCeja(q) * 0.92, { grosor: 0.024, n0: [s * 0.25, -0.05, 1] }), M.borde));
+        const cejaOro = sombra(new THREE.Mesh(cuchilla(puntos(0.05).map(p => (p.isVector3 ? p.clone().setY(p.y - 0.045) : [p[0], p[1] - 0.05, p[2]])), q => anchoCeja(q) * 0.92, { grosor: 0.024, n0: [s * 0.25, -0.05, 1] }), M.oro));
         const ceja = sombra(new THREE.Mesh(cuchilla(puntos(0.075), anchoCeja, { grosor: 0.04, n0: [s * 0.25, 0.05, 1] }), M.placa));
         const grupo = new THREE.Group();
         grupo.add(cejaOro, ceja);
@@ -540,7 +622,7 @@ export function construir(M, P) {
         placas.push(grupo);
         partes.cara.push(grupo);
 
-        // cuerno de vidrio (penacho), detrás de la ceja; gira un poco desde su base
+        // cuerno de vidrio con filo de oro, detrás de la ceja; gira un poco desde su base
         const penacho = new THREE.Group();
         const base = [s * 0.66, 1.0, 0.1];
         penacho.position.set(...base);
@@ -548,7 +630,17 @@ export function construir(M, P) {
         const ruta = [[s * 0.66, 1.0, 0.1], [s * 0.92, 1.22, 0.0], [s * 1.06, 1.46, -0.05], [s * 1.0, 1.68, -0.1]].map(rel);
         const anchoCuerno = q => 0.004 + 0.19 * (1 - q) ** 0.75 * Math.min(1, (q + 0.14) / 0.3);
         const cuerno = new THREE.Mesh(cuchilla(ruta, anchoCuerno, { grosor: 0.055, n0: [0, 0, 1], m: 8 }), M.cristal);
-        penacho.add(cuerno);
+        const filoC = [];
+        const cc = new THREE.CatmullRomCurve3(ruta.map(v3));
+        for (let q = 0; q <= 14; q++) {
+            const u = q / 14;
+            const c = cc.getPointAt(u);
+            const T = cc.getTangentAt(u);
+            const lado = new THREE.Vector3().crossVectors(T, Z).normalize();
+            filoC.push(c.addScaledVector(lado, -s * anchoCuerno(u)));
+        }
+        const filoOro = new THREE.Mesh(tubo(filoC, q => 0.015 * (1 - q) + 0.003, { seg: 30, rad: 6 }), M.oro);
+        penacho.add(cuerno, filoOro);
         cab.add(penacho);
         penacho.userData = { lado: s, p0: penacho.position.clone(), h: 0.6, dir: new THREE.Vector3(s * 0.6, 0.6, -0.2) };
         placas.push(penacho);
@@ -574,14 +666,25 @@ export function construir(M, P) {
         cab.add(m);
         partes.cara.push(m);
     }
-    // puente y pico de oro (el oro queda en el pico y las garras)
+    // puente y pico de oro
     {
         const f0 = enCara(0, 0.5);
         const pico = sombra(new THREE.Mesh(tubo([[0, 0.53, f0.p[2] - 0.02], [0, 0.45, f0.p[2] + 0.075], [0, 0.31, f0.p[2] + 0.145], [0, 0.17, f0.p[2] + 0.125], [0, 0.07, f0.p[2] + 0.05]], q => 0.004 + 0.15 * (1 - q) ** 0.7, { seg: 24, rad: 14 }), M.oro));
         pico.scale.x = 0.92;
         const cera = sombra(new THREE.Mesh(cuchilla([[0, 0.66, f0.p[2] + 0.03], [0, 0.57, f0.p[2] + 0.05], [0, 0.45, f0.p[2] + 0.09]], q => 0.02 + 0.058 * Math.sin(PI * q) ** 0.8, { grosor: 0.02, n: 12 }), M.placa));
-        cab.add(pico, cera);
-        partes.cara.push(pico, cera);
+        // tachón de la frente: aro de oro y gema
+        const c = enCara(0, 0.87);
+        const tachon = new THREE.Group();
+        tachon.position.copy(v3(c.p).addScaledVector(v3(c.n), 0.05));
+        tachon.quaternion.setFromUnitVectors(Z, v3(c.n));
+        const aroT = sombra(new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.016, 12, 36), M.oro));
+        const fondoT = new THREE.Mesh(geoDisco(0.06, 0.03, 24), M.oroViejo);
+        const gemaT = new THREE.Mesh(new THREE.SphereGeometry(0.04, 18, 12), M.nucleo);
+        gemaT.position.z = 0.012;
+        tachon.add(fondoT, aroT, gemaT);
+        brillo(tachon, [0, 0, 0.05], 0.3, 0.4);
+        cab.add(pico, cera, tachon);
+        partes.cara.push(pico, cera, tachon);
     }
 
     // ------------------------------------------------------------ alas
@@ -595,7 +698,7 @@ export function construir(M, P) {
     // músculos y pistón del pecho al brazo: se estiran con el ala
     const actuadores = [];
     const geoFibra = tubo([[0, 0, 0], [0, 0.5, 0], [0, 1, 0]], q => 0.016 + 0.024 * Math.sin(PI * q), { seg: 12, rad: 7 });
-    const musculo = M.hueso;
+    const musculo = new THREE.MeshPhysicalMaterial({ color: '#5a1022', roughness: 0.34, clearcoat: 0.9, clearcoatRoughness: 0.2, envMapIntensity: 0.7 });
     alas.forEach((ala, i) => {
         const lado = i === 0 ? 1 : -1;
         for (let k = 0; k < 5; k++) {
@@ -614,7 +717,7 @@ export function construir(M, P) {
         vuelo.add(g);
         partes.garras.push(g);
         const L = (x, y, z) => [lado * x, y, z];
-        // muslo y pierna emplumados, como en un búho real
+        // muslo de marfil con hojas, rodilla de oro
         const muslo = sombra(new THREE.Mesh(tubo([L(-0.02, 0.1, -0.03), L(0.0, -0.14, 0.0), L(0.03, -0.3, 0.06), L(0.04, -0.41, 0.09)], q => 0.235 - 0.11 * q, { seg: 16, rad: 18 }), M.marfil));
         g.add(muslo);
         const hojasM = [];
@@ -632,20 +735,33 @@ export function construir(M, P) {
         lote(geoHoja, M.hojaAla, hojasM, g);
         const rodilla = new THREE.Group();
         rodilla.position.set(...L(0.05, -0.43, 0.11));
-        rodilla.add(sombra(new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), M.marfil)));
+        rodilla.add(sombra(new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), M.oro)));
+        const aroR = new THREE.Mesh(new THREE.TorusGeometry(0.102, 0.012, 8, 30).rotateY(PI / 2), M.luz);
+        rodilla.add(aroR);
+        const engR = new THREE.Mesh(geoEngrane(0.075, 14, 0.02).rotateY(PI / 2), M.oroViejo);
+        engR.position.x = lado * 0.096;
+        rodilla.add(engR);
+        giran.push({ obj: engR, v: 0.25, eje: 'x' });
         g.add(rodilla);
-        // espinilla: plumas al frente sobre la pierna emplumada
+        // espinilla: placa de marfil al frente, hueso de oro y pistón atrás
         const K = L(0.05, -0.43, 0.11);
         const T = L(0.06, -0.8, 0.16);
-        g.add(sombra(new THREE.Mesh(tubo([K, T], 0.066, { seg: 6, rad: 12 }), M.marfil)));
+        g.add(sombra(new THREE.Mesh(tubo([K, T], 0.052, { seg: 6, rad: 12 }), M.oroViejo)));
         const espinilla = sombra(new THREE.Mesh(cuchilla([[K[0], K[1] - 0.06, K[2] + 0.07], [(K[0] + T[0]) / 2, (K[1] + T[1]) / 2, (K[2] + T[2]) / 2 + 0.082], [T[0], T[1] + 0.05, T[2] + 0.07]], q => 0.022 + 0.078 * (1 - q) ** 0.7 * Math.min(1, q * 7 + 0.2), { grosor: 0.034, n: 12 }), M.placaAla));
         g.add(espinilla);
+        const camisa = sombra(new THREE.Mesh(tubo([[K[0], K[1] - 0.04, K[2] - 0.08], [K[0], K[1] - 0.2, K[2] - 0.075]], 0.028, { seg: 2, rad: 10 }), M.oro));
+        const vastago = new THREE.Mesh(tubo([[K[0], K[1] - 0.2, K[2] - 0.075], [T[0], T[1] + 0.04, T[2] - 0.05]], 0.013, { seg: 2, rad: 8 }), M.acero);
+        g.add(camisa, vastago);
+        for (const x of [-0.03, 0.03]) g.add(new THREE.Mesh(tubo([[K[0] + x, K[1] - 0.03, K[2] + 0.02], [T[0] + x, T[1], T[2] + 0.03]], 0.006, { seg: 3, rad: 5 }), M.neon));
         // tobillo y pie
         const pie = new THREE.Group();
         pie.position.set(...T);
         g.add(pie);
-        pie.add(sombra(new THREE.Mesh(new THREE.SphereGeometry(0.08, 18, 12), M.marfil)));
-        // Dedos: dos al frente, uno al lado y uno atrás, de piel gris; uñas de oro, la delantera abraza el canto del libro.
+        pie.add(sombra(new THREE.Mesh(new THREE.SphereGeometry(0.075, 18, 12), M.oro)));
+        const aroT = new THREE.Mesh(new THREE.TorusGeometry(0.066, 0.009, 8, 26).rotateX(PI / 2), M.luz);
+        aroT.position.y = 0.05;
+        pie.add(aroT);
+        // Dedos: dos al frente, uno al lado y uno atrás, de oro en tramos; la uña delantera abraza el canto del libro.
         const pisoLocal = LIBRO.tope - (g.position.y + T[1]);
         for (const [giro, largo, cuelga] of [[-0.36 * lado, 0.46, 1], [0.36 * lado, 0.46, 1], [1.4 * lado, 0.32, 0], [PI, 0.3, 0]]) {
             const d = new THREE.Vector3(Math.sin(giro), 0, Math.cos(giro));
@@ -654,8 +770,8 @@ export function construir(M, P) {
             const p1 = d.clone().multiplyScalar(largo * 0.42).setY(altura * 0.72);
             const p2 = d.clone().multiplyScalar(largo * 0.78).setY(altura);
             const p3 = d.clone().multiplyScalar(largo).setY(altura + 0.01);
-            pie.add(sombra(new THREE.Mesh(tubo([p0, p1, p2, p3], q => 0.05 - 0.016 * q, { seg: 14, rad: 10 }), M.dedo)));
-            for (const [q, r] of []) {
+            pie.add(sombra(new THREE.Mesh(tubo([p0, p1, p2, p3], q => 0.05 - 0.016 * q, { seg: 14, rad: 10 }), M.oroViejo)));
+            for (const [q, r] of [[0.32, 0.054], [0.62, 0.05], [0.92, 0.044]]) {
                 const c = p0.clone().lerp(p2, q);
                 if (q > 0.5) c.y = altura * Math.min(1, q + 0.25);
                 const anillo = sombra(new THREE.Mesh(new THREE.TorusGeometry(r, 0.011, 8, 20), M.oro));
@@ -698,11 +814,11 @@ export function construir(M, P) {
     partes.libro.push(libros.raiz);
     ancla('libro', libros.raiz, [0, LIBRO.tope - LIBRO.grueso * 1.5, LIBRO.ancho / 2 + 0.05]);
 
-    // Al desarmar, plumas sueltas que flotan alrededor.
+    // Órbitas de piezas sueltas al desarmar: tornillos, rodamientos y engranes pequeños.
     const sueltas = [];
-    const geoSueltas = [geoHoja];
+    const geoSueltas = [new THREE.CylinderGeometry(0.018, 0.018, 0.1, 8), new THREE.TorusGeometry(0.05, 0.016, 8, 20), geoEngrane(0.06, 9, 0.022)];
     for (let i = 0; i < 18; i++) {
-        const m = new THREE.Mesh(geoSueltas[0], i % 2 ? M.hojaAla : M.hojaPunta);
+        const m = new THREE.Mesh(geoSueltas[i % 3], i % 3 === 0 ? M.acero : M.oro);
         const a = hash(i + 7) * PI2;
         const r = 1.5 + hash(i + 19) * 1.0;
         m.userData = { hasta: new THREE.Vector3(Math.cos(a) * r, 0.2 + Math.sin(a) * r * 0.9, (hash(i + 31) - 0.4) * 1.4), h: hash(i + 43) };
@@ -714,8 +830,8 @@ export function construir(M, P) {
     // ------------------------------------------------------------ cada cuadro
     const blanco = new THREE.Color('#ffffff');
     const apagado = new THREE.Color('#cfc8bd');
-    const apagadoLama = new THREE.Color(COLOR_DISCO).multiplyScalar(0.72);
-    const COLOR_LAMA = new THREE.Color(COLOR_DISCO);
+    const apagadoLama = new THREE.Color('#d6cfc4');
+    const COLOR_LAMA = new THREE.Color('#f6f1e7');
     const COLOR_MARFIL = new THREE.Color(P.marfil);
     let adentroAntes = -1;
     let dAntes = -1;
@@ -731,14 +847,11 @@ export function construir(M, P) {
         vuelo.rotation.x = 0.05 * sube;
         for (const p of patas) p.rotation.x = -0.34 * sube;
 
-        // respira; al esponjarse el plumaje se abre y el cuerpo se sacude apenas
-        const es = e.esponja || 0;
-        torso.scale.set(1 + 0.012 * r + 0.03 * es, 1 + 0.005 * r + 0.012 * es, 1 + 0.018 * r + 0.03 * es);
-        vuelo.rotation.z = 0.008 * Math.sin(e.t * 0.6) + 0.02 * es * Math.sin(e.t * 26);
+        torso.scale.set(1 + 0.012 * r, 1 + 0.005 * r, 1 + 0.018 * r);
         for (const f of fuelles) f.scale.set(1 + 0.03 * r, 0.82 + 0.3 * r, 1 + 0.03 * r);
-        for (const l of [loteCuerpo, lotePunta, lotePecho]) {
+        for (const l of [loteCuerpo, lotePunta]) {
             colocar(l, it => {
-                const abre = r * 0.1 * (0.4 + 0.6 * it.h) + es * 0.32 * (0.5 + 0.5 * it.h) + d * (0.5 + 0.8 * it.h);
+                const abre = r * 0.1 * (0.4 + 0.6 * it.h) + d * (0.5 + 0.8 * it.h);
                 o3.position.copy(it.p).addScaledVector(it.n, d * (0.32 + 0.55 * it.h));
                 o3.quaternion.copy(it.q).multiply(qA.setFromAxisAngle(X, abre));
                 o3.scale.copy(it.s);
@@ -747,7 +860,7 @@ export function construir(M, P) {
 
         // cabeza: gira como búho
         const pr = 0.01 * Math.sin(e.t * 0.8);
-        cab.rotation.set(e.pitch + pr, e.yaw, 0.012 * Math.sin(e.t * 0.53) + (e.ladeo || 0));
+        cab.rotation.set(e.pitch + pr, e.yaw, 0.012 * Math.sin(e.t * 0.53));
         for (const p of penachos) p.rotation.z = p.userData.lado * 0.05 * e.penacho;
         if (d !== dAntes) {
             dAntes = d;
@@ -789,7 +902,7 @@ export function construir(M, P) {
 
         // luces: late con la respiración; de noche suben
         const fuerza = e.luz * (0.8 * e.latido + 0.12 * e.noche) * (1 + 0.12 * e.realce);
-        M.piel.color.copy(PLUMON).multiplyScalar(1 - 0.3 * e.noche);
+        M.piel.color.copy(M.luz.color).lerp(M.brillo, 0.6).multiplyScalar(0.42 + 0.24 * r + 0.4 * e.noche);
         M.resina.rLuz.value = (0.58 + 0.15 * r + 0.22 * e.noche) * e.luz * (1 + 0.5 * (e.latido - 1));
         M.nucleo.color.copy(M.luz.color).lerp(blanco, 0.42).multiplyScalar(0.84 + 0.2 * e.latido);
         for (const b of resplandores) {
@@ -841,7 +954,7 @@ export function construir(M, P) {
             if (!hayS) continue;
             const { hasta, h } = m.userData;
             m.position.copy(hasta).multiplyScalar(d);
-            m.scale.setScalar(Math.max(0.001, d) * 0.22);
+            m.scale.setScalar(Math.max(0.001, d));
             m.rotation.set(e.t * (0.5 + h), e.t * 0.4 + h * 4, h * 6);
         }
     }
@@ -867,17 +980,47 @@ function construirAla(M, lado, geoHoja, geoLarga, giran, brillo) {
     const huesos = { humero: brazo, radio: codo, mano: muneca };
     const largoDe = { humero: ALA.humero, radio: ALA.radio, mano: ALA.mano };
 
-    // huesos y cubiertas de pluma
+    // huesos, blindaje y línea de luz
     for (const [padre, L, ancho] of [[brazo, ALA.humero, 0.14], [codo, ALA.radio, 0.12], [muneca, ALA.mano, 0.1]]) {
-        padre.add(sombra(new THREE.Mesh(tubo([[0, 0, 0.02], [L, 0, 0.02]], 0.05, { seg: 3, rad: 10 }), M.hueso)));
-        for (const y of [0.052, -0.052]) padre.add(new THREE.Mesh(tubo([[0.04, y, 0.03], [L * 0.5, y * 1.5, 0.05], [L - 0.03, y, 0.03]], 0.018 + Math.abs(y) * 0.12, { seg: 12, rad: 7 }), M.hueso));
+        padre.add(sombra(new THREE.Mesh(tubo([[0, 0, 0.02], [L, 0, 0.02]], 0.05, { seg: 3, rad: 10 }), M.oroViejo)));
+        for (const y of [0.052, -0.052]) padre.add(new THREE.Mesh(tubo([[0.04, y, 0.03], [L * 0.5, y * 1.5, 0.05], [L - 0.03, y, 0.03]], 0.018 + Math.abs(y) * 0.12, { seg: 12, rad: 7 }), new THREE.MeshPhysicalMaterial({ color: '#5a1022', roughness: 0.36, clearcoat: 0.8, envMapIntensity: 0.7 })));
         const plancha = sombra(new THREE.Mesh(cuchilla([[-0.02, 0.0, 0.2], [L * 0.5, 0.05, 0.235], [L * 1.02, 0.0, 0.2]], q => 0.01 + ancho * Math.sin(PI * q ** 0.8) ** 0.5, { grosor: 0.032, n: 16 }), M.placaAla));
         padre.add(plancha);
+        padre.add(new THREE.Mesh(tubo([[0.08, 0.05, 0.268], [L * 0.5, 0.078, 0.272], [L - 0.05, 0.03, 0.262]], 0.006, { seg: 12, rad: 5 }), M.neon));
+        const nudo = new THREE.Group();
+        nudo.position.z = 0.16;
+        const disco = sombra(new THREE.Mesh(geoDisco(0.1, 0.05, 26), M.oro));
+        const aro = new THREE.Mesh(new THREE.TorusGeometry(0.066, 0.008, 6, 26), M.luz);
+        aro.position.z = 0.028;
+        nudo.add(disco, aro);
+        padre.add(nudo);
     }
 
-    // el hombro: solo el pivote (sin engrane ni gema)
+    // el engrane del hombro: discos concéntricos de oro, gema al centro
     const hombro = new THREE.Group();
     hombro.position.z = 0.25;
+    {
+        const fondo = sombra(new THREE.Mesh(geoDisco(0.285, 0.06, 48), M.oroViejo));
+        const eje = sombra(new THREE.Mesh(geoDisco(0.16, 0.42, 28), M.oroViejo));
+        eje.position.z = -0.23;
+        hombro.add(eje);
+        fondo.position.z = -0.03;
+        const aro1 = sombra(new THREE.Mesh(new THREE.TorusGeometry(0.285, 0.032, 14, 64), M.oro));
+        const engr = sombra(new THREE.Mesh(geoEngrane(0.245, 34, 0.03), M.oroViejo));
+        const aro2 = sombra(new THREE.Mesh(new THREE.TorusGeometry(0.168, 0.022, 12, 48), M.oro));
+        aro2.position.z = 0.032;
+        const aro3 = sombra(new THREE.Mesh(new THREE.TorusGeometry(0.108, 0.018, 12, 40), M.oro));
+        aro3.position.z = 0.05;
+        const luz = new THREE.Mesh(new THREE.TorusGeometry(0.138, 0.0065, 8, 44), M.luz);
+        luz.position.z = 0.036;
+        const gema = new THREE.Mesh(new THREE.SphereGeometry(0.066, 20, 14), M.nucleo);
+        gema.position.z = 0.05;
+        const bisel = sombra(new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.012, 8, 28), M.oroViejo));
+        bisel.position.z = 0.06;
+        hombro.add(fondo, aro1, engr, aro2, aro3, luz, gema, bisel);
+        brillo(hombro, [0, 0, 0.1], 0.42, 0.35);
+        giran.push({ obj: engr, v: 0.22 * lado });
+    }
     plano.add(hombro);
 
     // plumas por capas
@@ -887,7 +1030,7 @@ function construirAla(M, lado, geoHoja, geoLarga, giran, brillo) {
         const { clase, hueso } = lista[0];
         const items = lista.map((p, i) => ({ ...p, recoge: clase === 'larga' ? 0.76 : 1, i, n: lista.length, pos: new THREE.Vector3(p.f * largoDe[hueso], -0.02, 0.02 + p.z), esc: new THREE.Vector3(p.ancho, p.largo, p.largo * (clase === 'hoja' ? 0.8 : 0.75)), p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3(1, 1, 1) }));
         const geo = clase === 'hoja' ? geoHoja : geoLarga;
-        const mat = { larga: M.larga, guinda: M.plumaGuinda, cristal: M.larga, hoja: M.hojaAla }[clase];
+        const mat = { larga: M.larga, guinda: M.plumaGuinda, cristal: M.cristalPluma, hoja: M.hojaAla }[clase];
         const m = lote(geo, mat, items, huesos[hueso]);
         return { ...m, hueso };
     });

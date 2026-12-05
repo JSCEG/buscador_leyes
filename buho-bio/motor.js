@@ -75,10 +75,7 @@ export function montar(lienzo, op = {}) {
     const pide = { alas: 0, adentro: 0, desarme: 0, noche: op.noche ? 1 : 0 };
     const ve = { alas: 0, adentro: 0, desarme: 0, noche: pide.noche, luz: REDUCIR ? 1 : 0 };
     const cam = { az: 0, el: 4, k: 1, vaz: 0, vel: 0, auto: true };
-    const cabeza = { yaw: 0, pitch: 0, parpado: 0, show: 0, ladeo: 0 };
-    // vida en reposo: a ratos mira a un lado y ladea la cabeza; de vez en cuando se esponja
-    const curiosidad = { sig: 3, yaw: 0, pitch: 0, ladeo: 0 };
-    const esponjar = { sig: 9 + Math.random() * 8, t: -1 };
+    const cabeza = { yaw: 0, pitch: 0, parpado: 0, show: 0 };
     const puntero = { x: 0, y: 0 };
     let W = 1;
     let H = 1;
@@ -382,29 +379,8 @@ export function montar(lienzo, op = {}) {
             metaYaw = s < 1.4 ? 135 : s < 3.2 ? -135 : 0;
             metaPitch = 0;
         }
-        // curiosidad: solo cuando nadie le pide mirar algo
-        const libre = !enfoca && cabeza.show <= 0 && !REDUCIR;
-        curiosidad.sig -= dt;
-        if (curiosidad.sig <= 0) {
-            curiosidad.sig = 2.4 + Math.random() * 4.6;
-            const mira = Math.random() < 0.6;
-            curiosidad.yaw = mira ? (Math.random() * 2 - 1) * 38 : 0;
-            curiosidad.pitch = mira ? (Math.random() * 2 - 1) * 7 : 0;
-            curiosidad.ladeo = Math.random() < 0.5 ? (Math.random() < 0.5 ? -1 : 1) * (7 + Math.random() * 11) : 0;
-        }
-        if (libre) { metaYaw += curiosidad.yaw; metaPitch += curiosidad.pitch; }
         cabeza.yaw = seguir(cabeza.yaw, metaYaw, 4.8, dt);
         cabeza.pitch = seguir(cabeza.pitch, metaPitch, 4.8, dt);
-        cabeza.ladeo = seguir(cabeza.ladeo, libre ? curiosidad.ladeo : 0, 3.2, dt);
-        // se esponja: el plumaje se abre y se sacude un momento
-        esponjar.sig -= dt;
-        if (esponjar.sig <= 0 && !REDUCIR) { esponjar.t = 0; esponjar.sig = 12 + Math.random() * 14; }
-        let esponja = 0;
-        if (esponjar.t >= 0) {
-            esponjar.t += dt;
-            esponja = Math.sin(Math.PI * Math.min(1, esponjar.t / 1.5));
-            if (esponjar.t >= 1.5) esponjar.t = -1;
-        }
 
         // parpadeo y pupila
         parpadeo.sig -= dt;
@@ -422,7 +398,7 @@ export function montar(lienzo, op = {}) {
 
         const e = pose({
             alas: ve.alas, adentro: ve.adentro, desarme: ve.desarme * 0.999, noche: ve.noche, t,
-            yaw: cabeza.yaw, pitch: cabeza.pitch, ladeo: cabeza.ladeo, esponja, parpado, abre, luz: ve.luz, realce: señalada >= 0 ? 1 : 0,
+            yaw: cabeza.yaw, pitch: cabeza.pitch, parpado, abre, luz: ve.luz, realce: señalada >= 0 ? 1 : 0,
             camara: { mira, az, el, d, fov: 26 },
         });
         if (M.cristal.transmission) renderer.transmissionResolutionScale = ve.adentro > 0.02 ? 1 : 0.6;
