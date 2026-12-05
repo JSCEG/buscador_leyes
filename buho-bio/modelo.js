@@ -144,14 +144,14 @@ export const PARTES = [
 // ---------------------------------------------------------------- pose
 /**
  * Todo lo que necesita posar(): sale de los controles y del reloj. alas 0 plegadas · 1 abiertas; adentro 0 blindado · 1 se
- * ve la máquina; desarme 0 armado · 1 cada placa fuera por su eje; noche 0 día · 1 noche; yaw y pitch de la cabeza en
- * grados; parpado 0 abierto · 1 cerrado; abre la pupila; luz cuánto brillan los núcleos.
+ * ve la máquina; desarme 0 armado · 1 cada placa fuera por su eje; noche 0 día · 1 noche; yaw, pitch y ladeo de la cabeza en
+ * grados; esponja 0 a 1 cuando se esponja el plumaje; parpado 0 abierto · 1 cerrado; abre la pupila; luz cuánto brillan los núcleos.
  */
-export function pose({ alas = 0, adentro = 0, desarme = 0, noche = 0, t = 0, yaw = 0, pitch = 0, parpado = 0, abre = 0.55, luz = 1, realce = 0, camara = null } = {}) {
+export function pose({ alas = 0, adentro = 0, desarme = 0, noche = 0, t = 0, yaw = 0, pitch = 0, ladeo = 0, esponja = 0, parpado = 0, abre = 0.55, luz = 1, realce = 0, camara = null } = {}) {
     const respira = 0.5 - 0.5 * Math.cos(t * 1.35);
     const c = camara || { mira: [0, 0, 0], az: 0, el: 4, d: 14 };
     return {
-        t, alas, adentro, desarme, noche, yaw: yaw * D2R, pitch: pitch * D2R, parpado, abre, luz, realce,
+        t, alas, adentro, desarme, noche, yaw: yaw * D2R, pitch: pitch * D2R, ladeo: ladeo * D2R, esponja, parpado, abre, luz, realce,
         respira,
         latido: 1 + 0.1 * Math.sin(t * 2.2) + 0.05 * Math.sin(t * 5.1),
         penacho: Math.sin(t * 0.7) * Math.sin(t * 2.3),
