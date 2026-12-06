@@ -282,9 +282,10 @@ export function lienzo(w, h, pintar, { color = true, repetir = false } = {}) {
 /**
  * Placa con filo de oro: color y, aparte, rugosidad y metal, para que solo el filo brille como metal. u va a lo ancho y v a
  * lo largo de la lámina, así el filo sigue la silueta de la pieza. fondo: color; barras: cuántas barras de búho real; punta:
- * color de la punta; vena: oro al centro.
+ * color de la punta; vena: oro al centro. metal: toda la placa es metal (plata); filoColor: color del filo (oro por omisión);
+ * lineas: color de las barbas.
  */
-export function texOro(P, { fondo, filo = 0.05, vena = 0.014, barras = 0, punta = null, pie = 0 }) {
+export function texOro(P, { fondo, filo = 0.05, vena = 0.014, barras = 0, punta = null, pie = 0, metal = false, filoColor = null, lineas = null }) {
     const pintar = (x, w, h, oro, base, raya) => {
         x.fillStyle = base;
         x.fillRect(0, 0, w, h);
@@ -318,7 +319,7 @@ export function texOro(P, { fondo, filo = 0.05, vena = 0.014, barras = 0, punta 
                         x.moveTo(w * 0.5, raiz);
                         x.quadraticCurveTo(w * (0.5 + lado * 0.23), raiz - avance * 0.7, borde, raiz - avance);
                         x.lineWidth = i % 3 === 0 ? 1.5 : 1;
-                        x.strokeStyle = fondo === P.marfil ? 'rgba(97,65,39,.56)' : 'rgba(245,220,176,.48)';
+                        x.strokeStyle = lineas || (fondo === P.marfil ? 'rgba(97,65,39,.56)' : 'rgba(245,220,176,.48)');
                         x.stroke();
                     }
                 }
@@ -330,8 +331,9 @@ export function texOro(P, { fondo, filo = 0.05, vena = 0.014, barras = 0, punta 
         if (pie) x.fillRect(0, h * (1 - pie), w, h * pie);
         if (vena) x.fillRect(w * (0.5 - vena), 0, w * 2 * vena, h);
     };
-    const map = lienzo(128, 384, (x, w, h) => pintar(x, w, h, P.oro, fondo, true));
-    const rm = lienzo(128, 384, (x, w, h) => pintar(x, w, h, 'rgb(0,58,255)', 'rgb(0,108,0)', false), { color: false });
+    const map = lienzo(128, 384, (x, w, h) => pintar(x, w, h, filoColor || P.oro, fondo, true));
+    // metal: la placa entera es metal pulido (plata); si no, solo el filo
+    const rm = lienzo(128, 384, (x, w, h) => pintar(x, w, h, 'rgb(0,58,255)', metal ? 'rgb(0,72,255)' : 'rgb(0,108,0)', false), { color: false });
     return { map, roughnessMap: rm, metalnessMap: rm, roughness: 1, metalness: 1 };
 }
 
