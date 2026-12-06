@@ -318,8 +318,27 @@ export function construir(M, P) {
         fondo.position.z = -0.025;
         const corona = new THREE.Mesh(geoEngrane(0.118, 26, 0.012), M.oroViejo);
         corona.position.z = 0.003;
-        const gema = new THREE.Mesh(new THREE.IcosahedronGeometry(0.07, 2), M.nucleo);
+        // núcleo tipo reactor: centro blanco que late, bobinas en anillo y una onda de luz en cada pulso
+        const luzReactor = new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false });
+        const gema = new THREE.Mesh(new THREE.IcosahedronGeometry(0.07, 2), luzReactor);
         gema.position.z = 0.035;
+        const bobinaMat = new THREE.MeshBasicMaterial({ color: M.luz.color.clone(), toneMapped: false });
+        const bobinas = new THREE.Group();
+        for (let i = 0; i < 10; i++) {
+            const b = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.04, 0.014), bobinaMat);
+            const a = (i / 10) * PI2;
+            b.position.set(Math.cos(a) * 0.098, Math.sin(a) * 0.098, 0.03);
+            b.rotation.z = a;
+            bobinas.add(b);
+        }
+        const ondaMat = new THREE.SpriteMaterial({ map: M.resplandor, color: M.luz.color.clone(), transparent: true, depthWrite: false, toneMapped: false, opacity: 0 });
+        const onda = new THREE.Sprite(ondaMat);
+        onda.position.z = 0.08;
+        const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: M.resplandor, color: '#ffffff', transparent: true, depthWrite: false, toneMapped: false, opacity: 0.5 }));
+        halo.position.z = 0.09;
+        halo.renderOrder = 7;
+        onda.renderOrder = 7;
+        reactor.add(bobinas, onda, halo);
         const aro = new THREE.Mesh(new THREE.TorusGeometry(0.094, 0.0055, 8, 48), M.luz);
         aro.position.z = 0.024;
         const lente = new THREE.Mesh(new THREE.SphereGeometry(0.118, 32, 14, 0, PI2, 0, PI * 0.42).rotateX(PI / 2).scale(1, 1, 0.75), M.pelicula);
@@ -328,7 +347,7 @@ export function construir(M, P) {
         reactor.add(fondo, bisel, corona, gema, aro, lente);
         brillo(reactor, [0, 0, 0.1], 0.72, 0.62);
         giran.push({ obj: corona, v: 0.5 });
-        reactor.userData = { p0: reactor.position.clone(), dir: new THREE.Vector3(0, 0.1, 1), h: 0.2, gema };
+        reactor.userData = { p0: reactor.position.clone(), dir: new THREE.Vector3(0, 0.1, 1), h: 0.2, gema, luzReactor, bobinaMat, bobinas, onda, halo };
         placas.push(reactor);
         torso.add(reactor);
         partes.nucleo.push(reactor);
@@ -892,6 +911,7 @@ export function construir(M, P) {
 
     // ------------------------------------------------------------ cada cuadro
     const blanco = new THREE.Color('#ffffff');
+    const hsl = { h: 0, s: 0, l: 0 };
     const apagado = new THREE.Color('#cfc8bd');
     const apagadoLama = new THREE.Color('#d6cfc4');
     const COLOR_LAMA = new THREE.Color('#f6f1e7');
@@ -956,7 +976,23 @@ export function construir(M, P) {
             if (g === reactor || ojos.includes(g)) continue;
             g.rotation.set(d * (h - 0.5) * 0.6, d * (hash(h * 9) - 0.5) * 0.6, d * (h - 0.4) * 0.4);
         }
-        reactor.userData.gema.scale.setScalar(1 + 0.06 * (e.latido - 1) * 4);
+        {
+            // pulso de reactor: subida rápida y caída suave cada 1.6 s, con un eco corto
+            const R = reactor.userData;
+            const f = (e.t % 1.6) / 1.6;
+            const pulso = Math.exp(-f * 9) + 0.45 * Math.exp(-Math.max(0, f - 0.18) * 14) * (f > 0.18 ? 1 : 0);
+            const noche = 1 + 0.8 * e.noche;
+            R.gema.scale.setScalar(1 + 0.18 * pulso);
+            R.luzReactor.color.copy(M.luz.color).lerp(blanco, 0.55 + 0.45 * pulso).multiplyScalar((1 + 0.8 * pulso) * noche * e.luz);
+            M.luz.color.getHSL(hsl);
+            R.bobinaMat.color.setHSL(hsl.h, 1, Math.min(0.62, (0.3 + 0.22 * pulso) * (0.85 + 0.25 * e.noche)) * e.luz);
+            R.bobinas.rotation.z = -e.t * 0.6;
+            R.halo.material.opacity = (0.35 + 0.5 * pulso) * (0.7 + 0.5 * e.noche) * e.luz;
+            R.halo.scale.setScalar(0.36 + 0.14 * pulso);
+            R.onda.material.color.setHSL(hsl.h, 1, 0.55);
+            R.onda.material.opacity = 0.9 * (1 - f) ** 2 * (0.7 + 0.6 * e.noche) * e.luz;
+            R.onda.scale.setScalar(0.3 + 1.3 * f);
+        }
         corazon.scale.setScalar(1 + 0.05 * Math.sin(e.t * 2.2));
         adentro.visible = ad > 0.01 || d > 0.02;
         for (const c of celdas) c.scale.setScalar(1);
