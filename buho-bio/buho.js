@@ -279,9 +279,9 @@ export function construir(M, P) {
     for (const s of [1, -1]) {
         const ruta = r => r.map(([a, t]) => [s * a, t]);
         bandaEn(torso, cuerpo, ruta([[0.1, 0.33], [0.46, 0.22], [0.92, 0.17], [1.34, 0.21]]), hojaAncho(0.14), { k: 1.1, grosor: 0.034, n: 26 });
-        bandaEn(torso, cuerpo, ruta([[0.07, 0.56], [0.36, 0.46], [0.78, 0.37], [1.2, 0.36]]), hojaAncho(0.078), { k: 1.1, grosor: 0.03 });
+        bandaEn(torso, cuerpo, ruta([[0.07, 0.56], [0.36, 0.46], [0.78, 0.37], [1.2, 0.36]]), hojaAncho(0.078), { k: 1.1, grosor: 0.03, mat: M.cristal, tinta: false });
         bandaEn(torso, cuerpo, ruta([[0.06, 0.71], [0.32, 0.62], [0.72, 0.53], [1.14, 0.53]]), hojaAncho(0.07), { k: 1.1, grosor: 0.03 });
-        bandaEn(torso, cuerpo, ruta([[0.05, 0.85], [0.28, 0.77], [0.64, 0.69], [1.06, 0.7]]), hojaAncho(0.062), { k: 1.09, grosor: 0.028 });
+        bandaEn(torso, cuerpo, ruta([[0.05, 0.85], [0.28, 0.77], [0.64, 0.69], [1.06, 0.7]]), hojaAncho(0.062), { k: 1.09, grosor: 0.028, mat: M.cristal, tinta: false });
     }
 
     // Colgante del pecho: V de oro con esmalte guinda y, arriba, el núcleo de energía tras su lente.
@@ -456,6 +456,8 @@ export function construir(M, P) {
     ancla('columna', vuelo, cuerpo(0.42, PI, 1.1));
 
     // ------------------------------------------------------------ cabeza
+    const mandibula = new THREE.Group();
+    let habla = 0;
     const cab = new THREE.Group();
     cab.position.set(...CUELLO);
     cab.rotation.order = 'YXZ';
@@ -683,11 +685,22 @@ export function construir(M, P) {
         cab.add(m);
         partes.cara.push(m);
     }
-    // puente y pico de oro
+    // puente y pico de cromo, con mandíbula
     {
         const f0 = enCara(0, 0.5);
-        const pico = sombra(new THREE.Mesh(tubo([[0, 0.53, f0.p[2] - 0.02], [0, 0.45, f0.p[2] + 0.075], [0, 0.31, f0.p[2] + 0.145], [0, 0.17, f0.p[2] + 0.125], [0, 0.07, f0.p[2] + 0.05]], q => 0.004 + 0.15 * (1 - q) ** 0.7, { seg: 24, rad: 14 }), M.marfil));
-        pico.scale.x = 0.92;
+        const z = f0.p[2];
+        // pico superior: sale de la frente, se abomba y termina en gancho hacia abajo y atrás
+        const pico = sombra(new THREE.Mesh(tubo([[0, 0.54, z - 0.02], [0, 0.44, z + 0.08], [0, 0.31, z + 0.155], [0, 0.18, z + 0.15], [0, 0.08, z + 0.1], [0, 0.03, z + 0.045]], q => 0.004 + 0.14 * (1 - q) ** 0.85, { seg: 32, rad: 16 }), M.marfil));
+        pico.scale.x = 0.86;
+        const arista = new THREE.Mesh(tubo([[0, 0.5, z + 0.04], [0, 0.4, z + 0.13], [0, 0.28, z + 0.188], [0, 0.16, z + 0.175], [0, 0.07, z + 0.11]], q => 0.011 * (1 - q * 0.7), { seg: 30, rad: 6 }), M.acero);
+        // mandíbula: gira desde su bisagra, bajo el pico; al abrir se asoma la boca oscura
+        mandibula.position.set(0, 0.24, z + 0.03);
+        mandibula.add(sombra(new THREE.Mesh(tubo([[0, 0, 0], [0, -0.06, 0.06], [0, -0.13, 0.095], [0, -0.19, 0.085]], q => 0.008 + 0.072 * (1 - q) ** 0.9, { seg: 18, rad: 12 }), M.acero)));
+        const boca = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), M.grafito);
+        boca.position.set(0, 0.16, z + 0.075);
+        boca.scale.set(0.065, 0.08, 0.06);
+        cab.add(mandibula, boca, arista);
+        partes.cara.push(mandibula, arista);
         const cera = sombra(new THREE.Mesh(cuchilla([[0, 0.66, f0.p[2] + 0.03], [0, 0.57, f0.p[2] + 0.05], [0, 0.45, f0.p[2] + 0.09]], q => 0.02 + 0.058 * Math.sin(PI * q) ** 0.8, { grosor: 0.02, n: 12 }), M.placa));
         // tachón de la frente: aro de oro y gema
         const c = enCara(0, 0.87);
@@ -878,6 +891,9 @@ export function construir(M, P) {
         // cabeza: gira como búho
         const pr = 0.01 * Math.sin(e.t * 0.8);
         cab.rotation.set(e.pitch + pr, e.yaw, 0.012 * Math.sin(e.t * 0.53));
+        // el pico se entreabre, con suavidad, mientras explica una sección
+        habla += ((e.realce ? 1 : 0) - habla) * 0.08;
+        mandibula.rotation.x = 0.06 + habla * (0.3 + 0.06 * Math.sin(e.t * 6));
         for (const p of penachos) p.rotation.z = p.userData.lado * 0.05 * e.penacho;
         if (d !== dAntes) {
             dAntes = d;
