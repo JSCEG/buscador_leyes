@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { D2R, lerp, clamp01, sale, suave, hash, LIBRO, CUELLO, CABEZA, OJOS, R_OJO, R_DISCO, ALA, PLUMAS_ALA, angulosAla, cuerpo, cabeza, normal, enCara } from './modelo.js';
-import { v3, sombra, entintar, orientar, lamina, parche, casco, tubo, cuchilla, banda, pluma, geoEngrane, geoDisco, geoPernos, texOro, texPiel, texPulso, texResplandor } from './geo.js';
+import { v3, sombra, entintar, orientar, lamina, parche, casco, tubo, cuchilla, banda, pluma, geoEngrane, geoDisco, geoPernos, texOro, texPiel, texPulso, texLiquido, texResplandor } from './geo.js';
 import { aplicarResina, uniformesResina, texResina } from './resina.js';
 import { construirLibros } from './libros.js';
 
@@ -99,6 +99,8 @@ export function materiales(P, { movil = false, vidrio = 'ambar' } = {}) {
     const pelicula = fis({ color: '#ffffff', transparent: true, opacity: 0.18, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.5, depthWrite: false });
     const pulso = texPulso();
     const neon = new THREE.MeshBasicMaterial({ map: pulso, color: V.luz, toneMapped: false });
+    // líquido de la tubería: avanza a pulsos con el latido (posar mueve su textura)
+    const liquido = new THREE.MeshBasicMaterial({ map: texLiquido(), color: V.luz, toneMapped: false });
     const luz = new THREE.MeshBasicMaterial({ color: V.luz, toneMapped: false });
     const nucleo = new THREE.MeshBasicMaterial({ color: '#ffd98e', toneMapped: false });
     const piel = new THREE.MeshBasicMaterial({ map: texPiel(hash), color: V.brillo, toneMapped: false });
@@ -113,7 +115,7 @@ export function materiales(P, { movil = false, vidrio = 'ambar' } = {}) {
     });
     return {
         movil, oro, oroViejo, grafito, acero, marfil, lama, placa, placaAla, hoja, hojaAla, hojaPunta, larga, plumaGuinda,
-        tono, esmalte, cristal, cristalPluma, resina, brillo: new THREE.Color(V.brillo), domo, pelicula, neon, luz, nucleo, piel, caparazon, tinta, resplandor, iris, pulso,
+        tono, esmalte, cristal, cristalPluma, resina, brillo: new THREE.Color(V.brillo), domo, pelicula, neon, liquido, luz, nucleo, piel, caparazon, tinta, resplandor, iris, pulso,
         // lo que se apaga de noche (el color multiplica su textura)
         marfiles: [marfil, lama, placa, placaAla, hoja, hojaAla, hojaPunta, larga],
         // lo que se vuelve transparente con «Ver por dentro»
@@ -331,6 +333,37 @@ export function construir(M, P) {
         torso.add(reactor);
         partes.nucleo.push(reactor);
         ancla('nucleo', torso, c);
+    }
+
+    // Tubería: tubos de vidrio con líquido luminoso que bombea, del núcleo a los hombros, por los costados y alrededor del cuello.
+    const tuberia = (puntos, r = 0.024) => {
+        const g = new THREE.Group();
+        g.add(new THREE.Mesh(tubo(puntos, r, { seg: 48, rad: 10 }), M.liquido));
+        const funda = new THREE.Mesh(tubo(puntos, r * 1.6, { seg: 48, rad: 14 }), M.pelicula);
+        funda.renderOrder = 5;
+        g.add(funda);
+        const curva = new THREE.CatmullRomCurve3(puntos.map(v3));
+        for (const u of [0, 1]) {
+            const abrazadera = sombra(new THREE.Mesh(new THREE.TorusGeometry(r * 2.1, r * 0.55, 10, 24), M.oro));
+            abrazadera.position.copy(curva.getPointAt(u));
+            abrazadera.quaternion.setFromUnitVectors(Z, curva.getTangentAt(u));
+            g.add(abrazadera);
+        }
+        for (const u of [0.3, 0.62]) {
+            const cuenta = new THREE.Mesh(new THREE.SphereGeometry(r * 1.5, 14, 10), M.luz);
+            cuenta.position.copy(curva.getPointAt(u));
+            g.add(cuenta);
+            brillo(g, cuenta.position.toArray(), 0.28, 0.35);
+        }
+        torso.add(g);
+        partes.nucleo.push(g);
+        return g;
+    };
+    for (const s of [1, -1]) {
+        // del núcleo al hombro, por encima de las hojas del pecho
+        tuberia([cuerpo(0.35, s * 0.2, 1.24), cuerpo(0.39, s * 0.5, 1.3), cuerpo(0.36, s * 0.86, 1.28), cuerpo(0.3, s * 1.14, 1.22), cuerpo(0.26, s * 1.32, 1.16)], 0.03);
+        // del núcleo hacia las patas
+        tuberia([cuerpo(0.44, s * 0.1, 1.24), cuerpo(0.58, s * 0.26, 1.3), cuerpo(0.74, s * 0.4, 1.27), cuerpo(0.88, s * 0.46, 1.16)], 0.026);
     }
 
     // Hojas del cuerpo: hombros, costados, vientre y espalda; el frente lleva vidrio y la espalda abre paso a la columna.
@@ -932,15 +965,20 @@ export function construir(M, P) {
             else it.obj.rotation.z = e.t * it.v;
         }
         M.pulso.offset.x = -e.t * 0.34;
+        // bombeo: avanza siempre, con un empujón en cada latido
+        M.liquido.map.offset.x = -(e.t * 0.55 + 0.12 * Math.sin(e.t * 2.2));
 
         // luces: late con la respiración; de noche suben
         const fuerza = e.luz * (0.8 * e.latido + 0.12 * e.noche) * (1 + 0.12 * e.realce);
         M.piel.color.copy(M.luz.color).lerp(M.brillo, 0.6).multiplyScalar(0.42 + 0.24 * r + 0.4 * e.noche);
         M.resina.rLuz.value = (0.58 + 0.15 * r + 0.22 * e.noche) * e.luz * (1 + 0.5 * (e.latido - 1));
         M.nucleo.color.copy(M.luz.color).lerp(blanco, 0.42).multiplyScalar(0.84 + 0.2 * e.latido);
+        // de noche se enciende: líquido, líneas de luz y cuentas brillan más
+        M.liquido.color.copy(M.luz.color).offsetHSL(0, 0.4, 0.04).multiplyScalar((1.1 + 1.1 * e.noche) * (0.9 + 0.25 * (e.latido - 1) * 5) * e.luz);
+        M.neon.color.copy(M.luz.color).multiplyScalar(1 + 0.9 * e.noche);
         for (const b of resplandores) {
-            b.s.material.opacity = b.fuerza * clamp01(fuerza) * (0.8 + 0.5 * e.noche);
-            b.s.scale.setScalar(b.escala * (0.96 + 0.1 * (e.latido - 1) * 5));
+            b.s.material.opacity = b.fuerza * clamp01(fuerza) * (0.8 + 1.1 * e.noche);
+            b.s.scale.setScalar(b.escala * (0.96 + 0.1 * (e.latido - 1) * 5) * (1 + 0.45 * e.noche));
         }
 
         // de noche se apagan las placas para que el brillo se lea por contraste
