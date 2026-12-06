@@ -8,6 +8,8 @@ html.dark-mode #law-detail-container{
     --lr-guinda:var(--col-ley);--lr-guinda-bg:color-mix(in srgb,var(--col-ley) 8%,transparent)
 }
 #law-detail-container :is(.lr-header,.lr-tabs,.lr-panel) :is(p,span,h1,h2,button,li){hyphens:manual!important}
+/* The article text of the cards is justified, so it keeps hyphenation. */
+#law-detail-container #law-articles-list :is(p.reader-preview,.reader-preview :is(p,li)){hyphens:auto!important;-webkit-hyphens:auto!important}
 #law-detail-container [data-category=leyes]{--lr-dot:var(--lr-guinda)}
 #law-detail-container :is([data-category=reglamentos],[data-category=dacg]){--lr-dot:var(--lr-green)}
 #law-detail-container [data-category=acuerdos]{--lr-dot:var(--lr-guinda)}

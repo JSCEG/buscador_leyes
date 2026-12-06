@@ -21,7 +21,7 @@ export const VIDRIOS = {
 const PI = Math.PI;
 const PI2 = PI * 2;
 
-// Iris de lente: profundo en el centro, rayas radiales, aro encendido y un diafragma de siete hojas que abre, cierra y parpadea.
+// Iris de lente: ámbar por fuera y azul profundo al centro, rayas radiales y un diafragma de siete hojas que abre, cierra y parpadea.
 const irisGLSL = `
 varying vec2 vUv;
 uniform float abre, parpado, luz, giro;
@@ -31,13 +31,15 @@ void main() {
     vec2 p = vUv * 2.0 - 1.0;
     float r = length(p);
     float a = atan(p.y, p.x);
-    vec3 perla = vec3(0.82, 0.77, 0.65);
+    vec3 perla = vec3(0.86, 0.84, 0.8);
+    vec3 ambar = vec3(0.93, 0.54, 0.1);
+    vec3 azul = vec3(0.07, 0.3, 0.44);
     float fibras = 0.5 + 0.5 * sin(a * 39.0 + r * 6.0);
-    vec3 c = mix(brillo, perla, 0.25 + 0.16 * fibras);
-    c = mix(c, mix(tinte, perla, 0.14), 0.68 * smoothstep(0.78, 0.98, r));
+    vec3 c = mix(azul * (0.75 + 0.35 * fibras), ambar * (0.82 + 0.28 * fibras), smoothstep(0.48, 0.64, r));
+    c = mix(c, ambar * 0.42, smoothstep(0.86, 0.99, r));
     float d = ngon(p, 7.0, giro);
     float pup = mix(0.15, 0.44, abre);
-    c = mix(mix(tinte * 0.18, vec3(0.025), 0.45), c, smoothstep(pup, pup + 0.025, d));
+    c = mix(mix(azul * 0.18, vec3(0.02), 0.5), c, smoothstep(pup, pup + 0.025, d));
     float reflejo = 1.0 - smoothstep(0.045, 0.105, length(p - vec2(-0.14, 0.19)));
     c = mix(c, perla, reflejo * 0.78 * luz);
     float lim = mix(1.45, -0.02, parpado);
@@ -56,19 +58,24 @@ export function materiales(P, { movil = false, vidrio = 'ambar' } = {}) {
     const oroViejo = new THREE.MeshStandardMaterial({ color: '#a67c35', metalness: 1, roughness: 0.44, envMapIntensity: 1.1 });
     const grafito = new THREE.MeshStandardMaterial({ color: P.grafito, metalness: 0.65, roughness: 0.46, ...env });
     const acero = new THREE.MeshStandardMaterial({ color: P.acero, metalness: 0.9, roughness: 0.34, ...env });
-    const marfil = fis({ color: P.marfil, roughness: 0.42, metalness: 0.02 });
-    const lama = fis({ color: '#f6f1e7', roughness: 0.46, metalness: 0, clearcoat: 0.3 });
-    const placaT = texOro(P, { fondo: P.marfil, filo: 0.032, vena: 0 });
-    const hojaT = texOro(P, { fondo: P.marfil, filo: 0.05, vena: 0.016 });
+    // biomecánico de plata: placas de metal pulido con filo de acero; el latón queda en los engranes
+    const PLATA = '#d3d7dd';
+    const FILO = '#6f757e';
+    const BARBAS = 'rgba(28,32,38,.42)';
+    const marfil = fis({ color: PLATA, roughness: 0.2, metalness: 1, clearcoat: 0.4, envMapIntensity: 1.25 });
+    const lama = fis({ color: '#e2e5e9', roughness: 0.32, metalness: 0.92, clearcoat: 0.2, envMapIntensity: 1.1 });
+    const plata = { fondo: PLATA, metal: true, filoColor: FILO, lineas: BARBAS };
+    const placaT = texOro(P, { ...plata, filo: 0.032, vena: 0 });
+    const hojaT = texOro(P, { ...plata, filo: 0.05, vena: 0.016 });
     // lo que acompaña al vidrio se pinta por color y se guarda: guinda con ámbar y guinda, azul y verde con los suyos
     const tonos = {};
     const tono = nombre => {
         const fondo = VIDRIOS[nombre].fondo;
-        tonos[fondo] ||= { punta: texOro(P, { fondo: P.marfil, filo: 0.05, vena: 0.016, punta: fondo }), pluma: texOro(P, { fondo, filo: 0.05, vena: 0.012 }) };
+        tonos[fondo] ||= { punta: texOro(P, { ...plata, filo: 0.05, vena: 0.016, punta: fondo }), pluma: texOro(P, { fondo, filo: 0.05, vena: 0.012 }) };
         return tonos[fondo];
     };
     const puntaT = tono(vidrio).punta;
-    const largaT = texOro(P, { fondo: P.marfil, filo: 0.042, vena: 0.012, barras: 4 });
+    const largaT = texOro(P, { ...plata, filo: 0.042, vena: 0.012, barras: 4 });
     const guindaT = tono(vidrio).pluma;
     // las del cuerpo se vuelven transparentes con «Ver por dentro»; las del ala no
     const placa = fis(placaT);
@@ -143,8 +150,6 @@ export function cambiarVidrio(M, nombre) {
     M.neon.color.set(V.luz);
     M.luz.color.set(V.luz);
     M.piel.color.set(V.brillo);
-    M.iris.uniforms.tinte.value.set(V.tinte);
-    M.iris.uniforms.brillo.value.set(V.brillo);
 }
 
 // ---------------------------------------------------------------- lotes: muchas piezas iguales en una sola llamada de dibujo
@@ -253,18 +258,30 @@ export function construir(M, P) {
         }
     }
 
-    // Vidrio del pecho: dos pulmones que se ven por entre las hojas de marfil.
+    // Pecho abierto: entre las placas de plata se ven engranes de latón y acero que giran, como un mecanismo de reloj.
     for (const s of [1, -1]) {
-        const [a0, a1] = s > 0 ? [0.03, 1.2] : [-1.2, -0.03];
-        placa(torso, cuerpo, 0.2, 0.86, a0, a1, { k: 1.01, grosor: 0.03, mat: M.cristal, n: 22, m: 18, e: 0.28, corte: 0.32, tinta: false });
+        for (const [t, a, r, mat] of [[0.32, 0.3, 0.11, 'oro'], [0.4, 0.62, 0.085, 'oroViejo'], [0.5, 0.36, 0.13, 'oroViejo'], [0.56, 0.78, 0.07, 'acero'],
+            [0.64, 0.5, 0.1, 'oro'], [0.72, 0.26, 0.075, 'acero'], [0.78, 0.7, 0.09, 'oroViejo'], [0.45, 0.95, 0.06, 'oro']]) {
+            const R = r * 1.4;
+            const p = v3(cuerpo(t, s * a, 1.0));
+            const e = sombra(new THREE.Mesh(geoEngrane(R, Math.max(8, Math.round(R * 120)), 0.03), M[mat]));
+            e.position.copy(p);
+            orientar(e, v3(normal(cuerpo, t, s * a, 1.0)), Y);
+            torso.add(e);
+            giran.push({ obj: e, v: s * (t * 10 % 2 > 1 ? 1 : -1) * (0.035 / R) });
+            const eje = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.22, R * 0.22, 0.06, 14).rotateX(PI / 2), M.acero);
+            eje.position.copy(p);
+            eje.quaternion.copy(e.quaternion);
+            torso.add(eje);
+        }
     }
     // Hojas de marfil que barren del centro hacia afuera: forman la V del pecho.
     for (const s of [1, -1]) {
         const ruta = r => r.map(([a, t]) => [s * a, t]);
         bandaEn(torso, cuerpo, ruta([[0.1, 0.33], [0.46, 0.22], [0.92, 0.17], [1.34, 0.21]]), hojaAncho(0.14), { k: 1.1, grosor: 0.034, n: 26 });
-        bandaEn(torso, cuerpo, ruta([[0.07, 0.56], [0.36, 0.46], [0.78, 0.37], [1.2, 0.36]]), hojaAncho(0.078), { k: 1.1, grosor: 0.03 });
+        bandaEn(torso, cuerpo, ruta([[0.07, 0.56], [0.36, 0.46], [0.78, 0.37], [1.2, 0.36]]), hojaAncho(0.078), { k: 1.1, grosor: 0.03, mat: M.cristal, tinta: false });
         bandaEn(torso, cuerpo, ruta([[0.06, 0.71], [0.32, 0.62], [0.72, 0.53], [1.14, 0.53]]), hojaAncho(0.07), { k: 1.1, grosor: 0.03 });
-        bandaEn(torso, cuerpo, ruta([[0.05, 0.85], [0.28, 0.77], [0.64, 0.69], [1.06, 0.7]]), hojaAncho(0.062), { k: 1.09, grosor: 0.028 });
+        bandaEn(torso, cuerpo, ruta([[0.05, 0.85], [0.28, 0.77], [0.64, 0.69], [1.06, 0.7]]), hojaAncho(0.062), { k: 1.09, grosor: 0.028, mat: M.cristal, tinta: false });
     }
 
     // Colgante del pecho: V de oro con esmalte guinda y, arriba, el núcleo de energía tras su lente.
@@ -280,7 +297,7 @@ export function construir(M, P) {
     });
     {
         const g = new THREE.Group();
-        const oro = sombra(new THREE.Mesh(colgante(1.125, 0.024, 1, null), M.oro));
+        const oro = sombra(new THREE.Mesh(colgante(1.125, 0.024, 1, null), M.marfil));
         const esmalte = new THREE.Mesh(colgante(1.145, 0.012, 0.66, null), M.esmalte);
         g.add(oro, esmalte);
         g.userData = { p0: new THREE.Vector3(), dir: new THREE.Vector3(0, 0, 1), h: 0.5 };
@@ -294,7 +311,7 @@ export function construir(M, P) {
         const c = cuerpo(t, 0, 1.17);
         reactor.position.set(...c);
         orientar(reactor, v3(normal(cuerpo, t, 0, 1.17)), Y);
-        const bisel = sombra(new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.026, 14, 56), M.oro));
+        const bisel = sombra(new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.026, 14, 56), M.marfil));
         const fondo = sombra(new THREE.Mesh(geoDisco(0.135, 0.05, 40), M.grafito));
         fondo.position.z = -0.025;
         const corona = new THREE.Mesh(geoEngrane(0.118, 26, 0.012), M.oroViejo);
@@ -439,6 +456,8 @@ export function construir(M, P) {
     ancla('columna', vuelo, cuerpo(0.42, PI, 1.1));
 
     // ------------------------------------------------------------ cabeza
+    const mandibula = new THREE.Group();
+    let habla = 0;
     const cab = new THREE.Group();
     cab.position.set(...CUELLO);
     cab.rotation.order = 'YXZ';
@@ -469,10 +488,10 @@ export function construir(M, P) {
     partes.cara.push(corona);
     const orilla = [];
     for (let q = 0; q <= 40; q++) { const a = lerp(-1.72, 1.72, q / 40); orilla.push(cabeza(borde(a) + 0.002, a, 1.024)); }
-    cab.add(new THREE.Mesh(tubo(orilla, 0.016, { seg: 90, rad: 6 }), M.oro));
+    cab.add(new THREE.Mesh(tubo(orilla, 0.016, { seg: 90, rad: 6 }), M.acero));
     const costura = [];
     for (let q = 0; q <= 12; q++) costura.push(cabeza(0.015 + (q / 12) * 0.43, 0, 1.03));
-    cab.add(new THREE.Mesh(tubo(costura, 0.013, { seg: 30, rad: 6 }), M.oro));
+    cab.add(new THREE.Mesh(tubo(costura, 0.013, { seg: 30, rad: 6 }), M.acero));
     // hojitas de los lados y la nuca
     const hojasCab = [];
     const hojasCabPunta = [];
@@ -546,7 +565,7 @@ export function construir(M, P) {
             const a = (q / 64) * PI2;
             filo.push(enPlato(ox, oy, ox + Math.cos(a) * R_DISCO, oy + Math.sin(a) * R_DISCO, 0.026).p);
         }
-        const aroDisco = sombra(new THREE.Mesh(tubo(filo, 0.013, { seg: 120, rad: 8 }), M.oro));
+        const aroDisco = sombra(new THREE.Mesh(tubo(filo, 0.013, { seg: 120, rad: 8 }), M.acero));
         const filoAncho = [];
         for (let q = 0; q <= 64; q++) {
             const a = (q / 64) * PI2;
@@ -583,7 +602,7 @@ export function construir(M, P) {
         g.quaternion.setFromUnitVectors(Z, nn);
         const tambor = sombra(new THREE.Mesh(geoDisco(R_OJO, 0.14, 56), M.grafito));
         tambor.position.z = -0.05;
-        const bisel = sombra(new THREE.Mesh(new THREE.TorusGeometry(R_OJO, 0.032, 16, 72), M.oro));
+        const bisel = sombra(new THREE.Mesh(new THREE.TorusGeometry(R_OJO, 0.032, 16, 72), M.marfil));
         bisel.position.z = 0.02;
         const filete = new THREE.Mesh(new THREE.TorusGeometry(R_OJO - 0.036, 0.009, 8, 64), M.oroViejo);
         filete.position.z = 0.03;
@@ -613,7 +632,7 @@ export function construir(M, P) {
         const sobreCara = (x, y, sube) => { const c = enCara(x, y); return v3(c.p).addScaledVector(v3(c.n), sube); };
         const puntos = sube => [sobreCara(0, 0.53, sube), sobreCara(s * 0.2, 0.67, sube), sobreCara(s * 0.48, 0.82, sube), sobreCara(s * 0.72, 0.92, sube), [s * 0.98, 1.08, 0.14], [s * 1.2, 1.34, 0.03]];
         const anchoCeja = q => 0.012 + 0.125 * Math.sin(PI * q ** 0.62) * (1 - q * 0.2);
-        const cejaOro = sombra(new THREE.Mesh(cuchilla(puntos(0.05).map(p => (p.isVector3 ? p.clone().setY(p.y - 0.045) : [p[0], p[1] - 0.05, p[2]])), q => anchoCeja(q) * 0.92, { grosor: 0.024, n0: [s * 0.25, -0.05, 1] }), M.oro));
+        const cejaOro = sombra(new THREE.Mesh(cuchilla(puntos(0.05).map(p => (p.isVector3 ? p.clone().setY(p.y - 0.045) : [p[0], p[1] - 0.05, p[2]])), q => anchoCeja(q) * 0.92, { grosor: 0.024, n0: [s * 0.25, -0.05, 1] }), M.acero));
         const ceja = sombra(new THREE.Mesh(cuchilla(puntos(0.075), anchoCeja, { grosor: 0.04, n0: [s * 0.25, 0.05, 1] }), M.placa));
         const grupo = new THREE.Group();
         grupo.add(cejaOro, ceja);
@@ -639,7 +658,7 @@ export function construir(M, P) {
             const lado = new THREE.Vector3().crossVectors(T, Z).normalize();
             filoC.push(c.addScaledVector(lado, -s * anchoCuerno(u)));
         }
-        const filoOro = new THREE.Mesh(tubo(filoC, q => 0.015 * (1 - q) + 0.003, { seg: 30, rad: 6 }), M.oro);
+        const filoOro = new THREE.Mesh(tubo(filoC, q => 0.015 * (1 - q) + 0.003, { seg: 30, rad: 6 }), M.acero);
         penacho.add(cuerno, filoOro);
         cab.add(penacho);
         penacho.userData = { lado: s, p0: penacho.position.clone(), h: 0.6, dir: new THREE.Vector3(s * 0.6, 0.6, -0.2) };
@@ -666,18 +685,29 @@ export function construir(M, P) {
         cab.add(m);
         partes.cara.push(m);
     }
-    // puente y pico de oro
+    // puente y pico de cromo, con mandíbula
     {
         const f0 = enCara(0, 0.5);
-        const pico = sombra(new THREE.Mesh(tubo([[0, 0.53, f0.p[2] - 0.02], [0, 0.45, f0.p[2] + 0.075], [0, 0.31, f0.p[2] + 0.145], [0, 0.17, f0.p[2] + 0.125], [0, 0.07, f0.p[2] + 0.05]], q => 0.004 + 0.15 * (1 - q) ** 0.7, { seg: 24, rad: 14 }), M.oro));
-        pico.scale.x = 0.92;
+        const z = f0.p[2];
+        // pico superior: sale de la frente, se abomba y termina en gancho hacia abajo y atrás
+        const pico = sombra(new THREE.Mesh(tubo([[0, 0.54, z - 0.02], [0, 0.44, z + 0.08], [0, 0.31, z + 0.155], [0, 0.18, z + 0.15], [0, 0.08, z + 0.1], [0, 0.03, z + 0.045]], q => 0.004 + 0.14 * (1 - q) ** 0.85, { seg: 32, rad: 16 }), M.marfil));
+        pico.scale.x = 0.86;
+        const arista = new THREE.Mesh(tubo([[0, 0.5, z + 0.04], [0, 0.4, z + 0.13], [0, 0.28, z + 0.188], [0, 0.16, z + 0.175], [0, 0.07, z + 0.11]], q => 0.011 * (1 - q * 0.7), { seg: 30, rad: 6 }), M.acero);
+        // mandíbula: gira desde su bisagra, bajo el pico; al abrir se asoma la boca oscura
+        mandibula.position.set(0, 0.24, z + 0.03);
+        mandibula.add(sombra(new THREE.Mesh(tubo([[0, 0, 0], [0, -0.06, 0.06], [0, -0.13, 0.095], [0, -0.19, 0.085]], q => 0.008 + 0.072 * (1 - q) ** 0.9, { seg: 18, rad: 12 }), M.acero)));
+        const boca = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), M.grafito);
+        boca.position.set(0, 0.16, z + 0.075);
+        boca.scale.set(0.065, 0.08, 0.06);
+        cab.add(mandibula, boca, arista);
+        partes.cara.push(mandibula, arista);
         const cera = sombra(new THREE.Mesh(cuchilla([[0, 0.66, f0.p[2] + 0.03], [0, 0.57, f0.p[2] + 0.05], [0, 0.45, f0.p[2] + 0.09]], q => 0.02 + 0.058 * Math.sin(PI * q) ** 0.8, { grosor: 0.02, n: 12 }), M.placa));
         // tachón de la frente: aro de oro y gema
         const c = enCara(0, 0.87);
         const tachon = new THREE.Group();
         tachon.position.copy(v3(c.p).addScaledVector(v3(c.n), 0.05));
         tachon.quaternion.setFromUnitVectors(Z, v3(c.n));
-        const aroT = sombra(new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.016, 12, 36), M.oro));
+        const aroT = sombra(new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.016, 12, 36), M.marfil));
         const fondoT = new THREE.Mesh(geoDisco(0.06, 0.03, 24), M.oroViejo);
         const gemaT = new THREE.Mesh(new THREE.SphereGeometry(0.04, 18, 12), M.nucleo);
         gemaT.position.z = 0.012;
@@ -861,6 +891,9 @@ export function construir(M, P) {
         // cabeza: gira como búho
         const pr = 0.01 * Math.sin(e.t * 0.8);
         cab.rotation.set(e.pitch + pr, e.yaw, 0.012 * Math.sin(e.t * 0.53));
+        // el pico se entreabre, con suavidad, mientras explica una sección
+        habla += ((e.realce ? 1 : 0) - habla) * 0.08;
+        mandibula.rotation.x = 0.06 + habla * (0.3 + 0.06 * Math.sin(e.t * 6));
         for (const p of penachos) p.rotation.z = p.userData.lado * 0.05 * e.penacho;
         if (d !== dAntes) {
             dAntes = d;
