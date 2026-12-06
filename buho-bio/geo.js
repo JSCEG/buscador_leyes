@@ -376,6 +376,24 @@ export const texPulso = () => {
     return t;
 };
 
+/** Líquido que bombea: tres burbujas de luz por tramo sobre un fondo tenue; se repite a lo largo del tubo (u). */
+export const texLiquido = () => {
+    const t = lienzo(256, 4, (x, w, h) => {
+        x.fillStyle = '#4a4a4a';
+        x.fillRect(0, 0, w, h);
+        for (const c of [0.17, 0.5, 0.83]) {
+            const g = x.createLinearGradient(w * (c - 0.14), 0, w * (c + 0.1), 0);
+            g.addColorStop(0, 'rgba(255,255,255,0)');
+            g.addColorStop(0.62, 'rgba(255,255,255,1)');
+            g.addColorStop(1, 'rgba(255,255,255,0)');
+            x.fillStyle = g;
+            x.fillRect(w * (c - 0.14), 0, w * 0.24, h);
+        }
+    }, { repetir: true });
+    t.repeat.set(2, 1);
+    return t;
+};
+
 export const texResplandor = () => lienzo(128, 128, x => {
     const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
     g.addColorStop(0, 'rgba(255,255,255,0.85)');
