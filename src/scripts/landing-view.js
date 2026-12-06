@@ -66,7 +66,7 @@ ${section({ id: 'como-funciona', nav: 'nav-como-funciona', title: 'Aprende', tex
         <button type="button" class="bu-btn bu-btn-primario" data-abrir-buho>Abrir la guía</button>
     </div>
     <div class="lp-owl-stage" data-owl-stage>
-        <img class="lp-owl-photo" src="/img/buho-bio-${vidrioDelBuho()}.webp" alt="Búho de plumaje marfil y oro sobre tres libros" width="900" height="900" loading="lazy" decoding="async">
+        <img class="lp-owl-photo" src="/img/buho-bio-${vidrioDelBuho()}.webp" alt="Búho biomecánico de plata con ojos ámbar sobre tres libros" width="900" height="900" loading="lazy" decoding="async">
     </div>
 </section>`;
 
