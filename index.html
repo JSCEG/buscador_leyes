@@ -84,7 +84,7 @@
             border-collapse: separate;
             border-spacing: 0;
             margin: 1.5rem 0;
-            border: 1px solid #e5e7eb;
+            border: 1px solid var(--hairline);
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
@@ -102,19 +102,20 @@
         }
         .prose td {
             padding: 12px 16px !important;
-            border-bottom: 1px solid #f3f4f6;
+            border-bottom: 1px solid var(--hairline);
             font-size: 0.85rem;
-            color: #374151;
+            color: var(--ink-2);
             line-height: 1.5;
         }
         .prose tr:last-child td {
             border-bottom: none;
         }
+        /* Theme tokens, not literal light greys: in dark mode those painted white rows under light text. */
         .prose tr:nth-child(even) {
-            background-color: #f9fafb;
+            background-color: var(--surface-2);
         }
         .prose tr:hover td {
-            background-color: #f3f4f6;
+            background-color: var(--surface-2);
         }
         /* Custom scrollbar for tables in mobile */
         .prose-container {
@@ -122,8 +123,8 @@
             scrollbar-width: thin;
         }
     </style>
-  <script type="module" crossorigin src="/assets/index-Bl35M1dI.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DPcgVUcx.css">
+  <script type="module" crossorigin src="/assets/index-BUd9g5pb.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CFCMA3Ii.css">
 </head>
 
 <body class="bu-escena font-body min-h-screen flex flex-col antialiased">
@@ -718,7 +719,7 @@
         class="fixed inset-0 z-50 bg-white/80 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8 transition-opacity duration-300">
         <div class="bg-white w-full max-w-2xl max-h-full rounded-2xl shadow-2xl border border-gray-100 flex flex-col transform scale-95 opacity-0 transition-all duration-300"
             id="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
-            <div class="flex items-center justify-between px-6 pt-5 pb-4 border-b border-gray-50/80">
+            <div class="reader-top flex items-center justify-between px-6 pt-5 pb-4 border-b border-gray-50/80">
                 <span class="reader-progress" aria-hidden="true"><span id="modal-progress"></span></span>
                 <div class="reader-head">
                     <div class="reader-head-kicker">
@@ -728,7 +729,7 @@
                     <h3 id="modal-title" class="reader-num">Artículo 00</h3>
                     <p id="modal-published" class="reader-published" hidden></p>
                 </div>
-                <div class="flex items-center gap-1">
+                <div class="reader-actions flex items-center gap-1">
                     <button type="button" class="reader-idx bu-doc-idx" data-doc-picker title="Ir a un artículo" aria-label="Ir a un artículo"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
                     <button id="modal-edit-btn"
                         class="hidden p-2 text-amber-500 hover:text-amber-600 hover:bg-amber-50 rounded-full transition-colors"
