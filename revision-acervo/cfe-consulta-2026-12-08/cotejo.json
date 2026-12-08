@@ -1,0 +1,53 @@
+[
+  {
+    "nota": 5807078,
+    "id": "1a781b20-0303-5483-829c-36fd21a1361f",
+    "apartado": "Convocatoria · CFE-0001-CAAAT-0217-2026",
+    "paginas": [
+      337
+    ],
+    "celdas": 16,
+    "lineas": 43
+  },
+  {
+    "nota": 5806910,
+    "id": "7f9c5619-35ff-564e-b3a8-f33403a18cf8",
+    "apartado": "Aviso de consulta pública y fundamento",
+    "paginas": [
+      45,
+      46
+    ],
+    "celdas": 0,
+    "lineas": 20
+  },
+  {
+    "nota": 5806910,
+    "id": "6557b285-8c87-5ab1-a2d5-870698f8853c",
+    "apartado": "Plazo, recepción de comentarios y acceso al proyecto",
+    "paginas": [
+      46
+    ],
+    "celdas": 0,
+    "lineas": 13
+  },
+  {
+    "nota": 5806910,
+    "id": "f8004c93-392e-5f68-891e-402963c4b4c9",
+    "apartado": "Ficha del proyecto · Objeto, campo de aplicación y concordancia",
+    "paginas": [
+      46
+    ],
+    "celdas": 10,
+    "lineas": 21
+  },
+  {
+    "nota": 5806910,
+    "id": "1185c3b0-68c4-57c9-9c19-7303dd67a0ed",
+    "apartado": "Firma",
+    "paginas": [
+      46
+    ],
+    "celdas": 0,
+    "lineas": 3
+  }
+]

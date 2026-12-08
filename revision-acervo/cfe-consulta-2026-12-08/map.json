@@ -1,0 +1,3007 @@
+{
+  "sources": {
+    "dof-matutina-20261208-0d03f301de88": {
+      "id": "dof-matutina-20261208-0d03f301de88",
+      "title": "DOF · 8 de diciembre de 2026",
+      "instrumentIds": [
+        "6538b219-5e9e-5d60-8408-a1f52207038e",
+        "9a43751d-eb2c-5d72-88fe-8f59cc040853"
+      ],
+      "sha256": "0d03f301de88c937068027395f99d03771f6ea36ab694cc974541dd3cd243bef",
+      "transport": "remote-pdf",
+      "originalUrl": "https://sidof.segob.gob.mx/notas/getNewsletter/08-12-2026/Matutina/331366",
+      "pdfUrl": "/api/reader/dof-matutina-20261208-0d03f301de88",
+      "pageCount": 406,
+      "pages": [
+        {
+          "number": 1,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 2,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 3,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 4,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 5,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 6,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 7,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 8,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 9,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 10,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 11,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 12,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 13,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 14,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 15,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 16,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 17,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 18,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 19,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 20,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 21,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 22,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 23,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 24,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 25,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 26,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 27,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 28,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 29,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 30,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 31,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 32,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 33,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 34,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 35,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 36,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 37,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 38,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 39,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 40,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 41,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 42,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 43,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 44,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 45,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 46,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 47,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 48,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 49,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 50,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 51,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 52,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 53,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 54,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 55,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 56,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 57,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 58,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 59,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 60,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 61,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 62,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 63,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 64,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 65,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 66,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 67,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 68,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 69,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 70,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 71,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 72,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 73,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 74,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 75,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 76,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 77,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 78,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 79,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 80,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 81,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 82,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 83,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 84,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 85,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 86,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 87,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 88,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 89,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 90,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 91,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 92,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 93,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 94,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 95,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 96,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 97,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 98,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 99,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 100,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 101,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 102,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 103,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 104,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 105,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 106,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 107,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 108,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 109,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 110,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 111,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 112,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 113,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 114,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 115,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 116,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 117,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 118,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 119,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 120,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 121,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 122,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 123,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 124,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 125,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 126,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 127,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 128,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 129,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 130,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 131,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 132,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 133,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 134,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 135,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 136,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 137,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 138,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 139,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 140,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 141,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 142,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 143,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 144,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 145,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 146,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 147,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 148,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 149,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 150,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 151,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 152,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 153,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 154,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 155,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 156,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 157,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 158,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 159,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 160,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 161,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 162,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 163,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 164,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 165,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 166,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 167,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 168,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 169,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 170,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 171,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 172,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 173,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 174,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 175,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 176,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 177,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 178,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 179,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 180,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 181,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 182,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 183,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 184,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 185,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 186,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 187,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 188,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 189,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 190,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 191,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 192,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 193,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 194,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 195,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 196,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 197,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 198,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 199,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 200,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 201,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 202,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 203,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 204,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 205,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 206,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 207,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 208,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 209,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 210,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 211,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 212,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 213,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 214,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 215,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 216,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 217,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 218,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 219,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 220,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 221,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 222,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 223,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 224,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 225,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 226,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 227,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 228,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 229,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 230,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 231,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 232,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 233,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 234,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 235,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 236,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 237,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 238,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 239,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 240,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 241,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 242,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 243,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 244,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 245,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 246,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 247,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 248,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 249,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 250,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 251,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 252,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 253,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 254,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 255,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 256,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 257,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 258,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 259,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 260,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 261,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 262,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 263,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 264,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 265,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 266,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 267,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 268,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 269,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 270,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 271,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 272,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 273,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 274,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 275,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 276,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 277,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 278,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 279,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 280,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 281,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 282,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 283,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 284,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 285,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 286,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 287,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 288,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 289,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 290,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 291,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 292,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 293,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 294,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 295,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 296,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 297,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 298,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 299,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 300,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 301,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 302,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 303,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 304,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 305,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 306,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 307,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 308,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 309,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 310,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 311,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 312,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 313,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 314,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 315,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 316,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 317,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 318,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 319,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 320,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 321,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 322,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 323,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 324,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 325,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 326,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 327,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 328,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 329,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 330,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 331,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 332,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 333,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 334,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 335,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 336,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 337,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 338,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 339,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 340,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 341,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 342,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 343,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 344,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 345,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 346,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 347,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 348,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 349,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 350,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 351,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 352,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 353,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 354,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 355,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 356,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 357,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 358,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 359,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 360,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 361,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 362,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 363,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 364,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 365,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 366,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 367,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 368,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 369,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 370,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 371,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 372,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 373,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 374,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 375,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 376,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 377,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 378,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 379,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 380,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 381,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 382,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 383,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 384,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 385,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 386,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 387,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 388,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 389,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 390,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 391,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 392,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 393,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 394,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 395,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 396,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 397,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 398,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 399,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 400,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 401,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 402,
+          "width": 612.0,
+          "height": 792.0
+        },
+        {
+          "number": 403,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 404,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 405,
+          "width": 792.0,
+          "height": 612.0
+        },
+        {
+          "number": 406,
+          "width": 612.0,
+          "height": 792.0
+        }
+      ]
+    }
+  },
+  "articles": {
+    "1a781b20-0303-5483-829c-36fd21a1361f": {
+      "sourceId": "dof-matutina-20261208-0d03f301de88",
+      "label": "Convocatoria · CFE-0001-CAAAT-0217-2026",
+      "type": "convocatoria",
+      "contentSha256": "43adff633ceda4c61e72881f6a91200379cd208c3d46e1724ae23a30e2e1f583",
+      "pageNumbers": [
+        337
+      ],
+      "anchors": [
+        {
+          "page": 337,
+          "bbox": [
+            166.1999969482422,
+            58.223812103271484,
+            449.3452453613281,
+            73.69967651367188
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95999908447266,
+            80.23201751708984,
+            529.6195678710938,
+            90.27601623535156
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95999145507812,
+            89.83504486083984,
+            529.6734619140625,
+            99.87904357910156
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95999145507812,
+            99.43807220458984,
+            529.7653198242188,
+            109.48207092285156
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95999145507812,
+            109.04109954833984,
+            529.65380859375,
+            119.08509826660156
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95999145507812,
+            118.64412689208984,
+            529.6050415039062,
+            128.68812561035156
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95999145507812,
+            128.2471466064453,
+            152.46446228027344,
+            138.29115295410156
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            91.13999938964844,
+            145.33497619628906,
+            190.67095947265625,
+            155.3789825439453
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            290.5169982910156,
+            145.33497619628906,
+            410.5697326660156,
+            155.3789825439453
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            91.13999938964844,
+            155.4149932861328,
+            210.658203125,
+            165.45899963378906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            290.5169982910156,
+            155.4149932861328,
+            521.4005737304688,
+            165.45899963378906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            290.5169982910156,
+            165.0180206298828,
+            521.3888549804688,
+            175.06202697753906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            290.5169982910156,
+            174.6210479736328,
+            304.4913330078125,
+            184.66505432128906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            313.09442138671875,
+            174.6210479736328,
+            354.1353759765625,
+            184.66505432128906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            362.6754455566406,
+            174.6210479736328,
+            429.1719970703125,
+            184.66505432128906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            437.77508544921875,
+            174.6210479736328,
+            464.7247009277344,
+            184.66505432128906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            473.38177490234375,
+            174.6210479736328,
+            501.8434143066406,
+            184.66505432128906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            510.4465026855469,
+            174.6210479736328,
+            521.4246826171875,
+            184.66505432128906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            290.5169982910156,
+            184.2240753173828,
+            355.0019836425781,
+            194.26808166503906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            91.13999938964844,
+            194.35499572753906,
+            246.1523895263672,
+            204.3990020751953
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            290.5199890136719,
+            194.35499572753906,
+            330.4746398925781,
+            204.3990020751953
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            91.13999938964844,
+            204.4350128173828,
+            277.62908935546875,
+            214.47901916503906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            290.5169982910156,
+            204.4350128173828,
+            380.546875,
+            214.47901916503906
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            91.13999938964844,
+            214.5149688720703,
+            246.1154327392578,
+            224.55897521972656
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            290.5169982910156,
+            214.5149688720703,
+            380.546875,
+            224.55897521972656
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            91.13999938964844,
+            224.6549835205078,
+            170.1482696533203,
+            234.69898986816406
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            290.5169982910156,
+            224.6549835205078,
+            380.546875,
+            234.69898986816406
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            91.13999938964844,
+            234.73500061035156,
+            184.6229705810547,
+            244.7790069580078
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            290.5169982910156,
+            234.73500061035156,
+            380.546875,
+            244.7790069580078
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            91.13999938964844,
+            244.8150177001953,
+            117.64319610595703,
+            254.85902404785156
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            290.5169982910156,
+            244.8150177001953,
+            380.546875,
+            254.85902404785156
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95999908447266,
+            261.9179992675781,
+            529.6373901367188,
+            271.96197509765625
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95999145507812,
+            271.5210266113281,
+            529.6231079101562,
+            281.56500244140625
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95999145507812,
+            281.1240234375,
+            529.6591186523438,
+            291.1679992675781
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95101928710938,
+            290.7270202636719,
+            529.6481323242188,
+            300.77099609375
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95101928710938,
+            300.33001708984375,
+            529.6356811523438,
+            310.3739929199219
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95101928710938,
+            309.9330139160156,
+            529.6033935546875,
+            319.97698974609375
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            84.95101928710938,
+            319.5360107421875,
+            492.613525390625,
+            329.5799865722656
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            199.25100708007812,
+            336.1500244140625,
+            415.2906799316406,
+            346.1940002441406
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            230.51699829101562,
+            345.7530212402344,
+            384.0479431152344,
+            355.7969970703125
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            211.0139923095703,
+            355.35601806640625,
+            403.5652160644531,
+            365.3999938964844
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            257.5169982910156,
+            364.9590148925781,
+            357.0462646484375,
+            375.00299072265625
+          ]
+        },
+        {
+          "page": 337,
+          "bbox": [
+            476.6400146484375,
+            374.61602783203125,
+            529.6248168945312,
+            384.6600036621094
+          ]
+        }
+      ]
+    },
+    "7f9c5619-35ff-564e-b3a8-f33403a18cf8": {
+      "sourceId": "dof-matutina-20261208-0d03f301de88",
+      "label": "Aviso de consulta pública y fundamento",
+      "type": "apartado",
+      "contentSha256": "2e7f6033679dbd90274f002f4f668486062a13f0ae952dec6a0a4015d3cfc3c0",
+      "pageNumbers": [
+        45,
+        46
+      ],
+      "anchors": [
+        {
+          "page": 45,
+          "bbox": [
+            84.9599838256836,
+            614.718017578125,
+            529.3480834960938,
+            624.6809692382812
+          ]
+        },
+        {
+          "page": 45,
+          "bbox": [
+            84.95999145507812,
+            625.0950317382812,
+            529.287353515625,
+            635.0579833984375
+          ]
+        },
+        {
+          "page": 45,
+          "bbox": [
+            84.95999145507812,
+            635.4719848632812,
+            507.6379699707031,
+            645.4349365234375
+          ]
+        },
+        {
+          "page": 45,
+          "bbox": [
+            84.95999908447266,
+            651.375,
+            529.5042724609375,
+            661.4190063476562
+          ]
+        },
+        {
+          "page": 45,
+          "bbox": [
+            84.95999908447266,
+            661.7550048828125,
+            488.597412109375,
+            671.7990112304688
+          ]
+        },
+        {
+          "page": 45,
+          "bbox": [
+            99.36000061035156,
+            679.298095703125,
+            529.2857055664062,
+            688.2037963867188
+          ]
+        },
+        {
+          "page": 45,
+          "bbox": [
+            84.96408081054688,
+            691.2999877929688,
+            529.2808227539062,
+            700.2056884765625
+          ]
+        },
+        {
+          "page": 45,
+          "bbox": [
+            84.96408081054688,
+            703.3019409179688,
+            529.2943115234375,
+            712.2076416015625
+          ]
+        },
+        {
+          "page": 45,
+          "bbox": [
+            84.96408081054688,
+            715.3038330078125,
+            350.27984619140625,
+            724.2095336914062
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            99.36000061035156,
+            59.41499710083008,
+            529.3568725585938,
+            69.45899963378906
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.95999908447266,
+            71.8979721069336,
+            529.5943603515625,
+            81.94197082519531
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96000671386719,
+            84.31795501708984,
+            529.5852661132812,
+            94.36195373535156
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96000671386719,
+            96.7379379272461,
+            529.4628295898438,
+            106.78193664550781
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96002197265625,
+            109.22090911865234,
+            529.5963745117188,
+            119.26490783691406
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96005249023438,
+            121.6408920288086,
+            529.5169067382812,
+            131.6848907470703
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96005249023438,
+            134.1238555908203,
+            529.4190063476562,
+            144.16786193847656
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96003723144531,
+            146.54383850097656,
+            529.4107055664062,
+            156.5878448486328
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96003723144531,
+            159.0268096923828,
+            529.5115966796875,
+            169.07081604003906
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96003723144531,
+            171.44679260253906,
+            529.4854125976562,
+            181.4907989501953
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96003723144531,
+            183.9297637939453,
+            337.1220703125,
+            193.97377014160156
+          ]
+        }
+      ]
+    },
+    "6557b285-8c87-5ab1-a2d5-870698f8853c": {
+      "sourceId": "dof-matutina-20261208-0d03f301de88",
+      "label": "Plazo, recepción de comentarios y acceso al proyecto",
+      "type": "apartado",
+      "contentSha256": "f65376d80e5e69b8a5feee050ad773ab79b678168c55e6d69bda972f5674cc7c",
+      "pageNumbers": [
+        46
+      ],
+      "anchors": [
+        {
+          "page": 46,
+          "bbox": [
+            99.36006164550781,
+            201.45277404785156,
+            529.364013671875,
+            211.4967803955078
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.9600601196289,
+            213.8727569580078,
+            529.6807250976562,
+            223.91676330566406
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96006774902344,
+            226.35572814941406,
+            529.481689453125,
+            236.3997344970703
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.9600830078125,
+            238.7757110595703,
+            529.37841796875,
+            248.81971740722656
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.9600830078125,
+            251.25868225097656,
+            529.4989624023438,
+            261.30267333984375
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.9600830078125,
+            263.6786804199219,
+            529.3974609375,
+            273.72265625
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.9600830078125,
+            276.16168212890625,
+            254.07997131347656,
+            286.2056579589844
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            99.3600845336914,
+            293.6216735839844,
+            529.4962158203125,
+            303.6656494140625
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.9600830078125,
+            306.10467529296875,
+            529.5430297851562,
+            316.1486511230469
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.9600830078125,
+            318.5246887207031,
+            529.4932861328125,
+            328.56866455078125
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.9600830078125,
+            331.0076904296875,
+            529.4204711914062,
+            341.0516662597656
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.9600830078125,
+            343.4277038574219,
+            154.97830200195312,
+            353.4716796875
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            99.3600845336914,
+            360.9507141113281,
+            307.9261169433594,
+            370.99468994140625
+          ]
+        }
+      ]
+    },
+    "f8004c93-392e-5f68-891e-402963c4b4c9": {
+      "sourceId": "dof-matutina-20261208-0d03f301de88",
+      "label": "Ficha del proyecto · Objeto, campo de aplicación y concordancia",
+      "type": "apartado",
+      "contentSha256": "530f4e488e29a8522ae5738d26385fd3551ac0c72a28734207528fdb329d1dd7",
+      "pageNumbers": [
+        46
+      ],
+      "anchors": [
+        {
+          "page": 46,
+          "bbox": [
+            139.02000427246094,
+            380.0780944824219,
+            162.59292602539062,
+            388.9837646484375
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            363.4800109863281,
+            380.0780944824219,
+            387.47589111328125,
+            388.9837646484375
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            102.83999633789062,
+            417.0381164550781,
+            198.8314666748047,
+            425.94378662109375
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            221.7021026611328,
+            398.3170471191406,
+            529.2449951171875,
+            407.22271728515625
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            221.7021026611328,
+            410.7977600097656,
+            529.2400512695312,
+            419.70343017578125
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            221.7021026611328,
+            423.2146301269531,
+            529.2243041992188,
+            432.12030029296875
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            221.7021026611328,
+            435.6953430175781,
+            439.4702453613281,
+            444.60101318359375
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            249.5399932861328,
+            453.9381103515625,
+            364.70416259765625,
+            462.8437805175781
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.95999908447266,
+            472.1781005859375,
+            529.2227783203125,
+            481.0837707519531
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96000671386719,
+            484.6588134765625,
+            529.2207641601562,
+            493.5644836425781
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96002197265625,
+            497.07568359375,
+            529.1572875976562,
+            505.9813537597656
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96002197265625,
+            509.5564270019531,
+            505.5723571777344,
+            518.4620971679688
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96002197265625,
+            527.0166015625,
+            529.1856079101562,
+            535.9223022460938
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.96000671386719,
+            539.497314453125,
+            529.20751953125,
+            548.4030151367188
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.9520263671875,
+            551.9141845703125,
+            154.7195587158203,
+            560.8198852539062
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            236.63999938964844,
+            570.157958984375,
+            377.582763671875,
+            579.0636596679688
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.95999908447266,
+            588.4580078125,
+            529.2384033203125,
+            597.3637084960938
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.95999145507812,
+            600.8748779296875,
+            314.7823486328125,
+            609.7805786132812
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            198.66000366210938,
+            619.1180419921875,
+            415.556396484375,
+            628.0237426757812
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.95999908447266,
+            637.3580932617188,
+            529.2384643554688,
+            646.2637939453125
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.9599609375,
+            649.8388061523438,
+            196.5769805908203,
+            658.7445068359375
+          ]
+        }
+      ]
+    },
+    "1185c3b0-68c4-57c9-9c19-7303dd67a0ed": {
+      "sourceId": "dof-matutina-20261208-0d03f301de88",
+      "label": "Firma",
+      "type": "apartado",
+      "contentSha256": "8905f4973d4cbaeb9cd2bff407d8587dc28ff6b6d8e4a9d9a5e22c3dcdaebf7b",
+      "pageNumbers": [
+        46
+      ],
+      "anchors": [
+        {
+          "page": 46,
+          "bbox": [
+            99.36000061035156,
+            684.677978515625,
+            152.90818786621094,
+            694.7219848632812
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            99.36000061035156,
+            702.1380004882812,
+            529.53662109375,
+            712.1820068359375
+          ]
+        },
+        {
+          "page": 46,
+          "bbox": [
+            84.95999145507812,
+            714.6209716796875,
+            162.4697723388672,
+            724.6649780273438
+          ]
+        }
+      ]
+    }
+  }
+}
