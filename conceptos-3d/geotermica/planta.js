@@ -1,53 +1,24 @@
 // La central geotérmica, hecha con código. Sistema Búho: cubiertas de marfil sobre estructura de grafito y acero, y abajo un
 // bloque de tierra cortado de frente para ver el yacimiento. Cada fluido tiene su color y corre visible por tubos de vidrio.
-// Las cubiertas se vuelven vidrio (adentro = 1) y cada equipo se separa en sus piezas (desarme = 1).
+// Las cubiertas se vuelven vidrio (adentro = 1) y cada equipo se separa en sus piezas (desarme = 1). Las formas, los materiales de
+// siempre, la luz y el ayudante (partes, desarme, cubiertas, lo que gira, brillos y letreros) vienen de planta-comun/piezas.js; aquí
+// queda lo geotérmico: el corte de la tierra, los pozos, el remolino del separador, el vaho y los tubos que cambian de color con el modo.
 //
 //   materiales(P, { movil })                  estudio(renderer, scene, M, { movil, oscuro })
 //   construir(M, P, { movil }) → { raiz, posar(e), partes, anclas, giran, repintar }
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { azar, clamp01, fract, lerp, sale } from '../planta-comun/ayudas.js';
 import { crearLineasAereas } from '../planta-comun/conductores.js';
+import { aro, aroX, caja, cil, cilX, cilZ, crearAyudante, en, entre, estudio as estudioComun, geoTorre, materialesBase, mediaCarcasa, recipienteGeo, sombra } from '../planta-comun/piezas.js';
 import { BLOQUE, BORNES, CIRCULACION, DUCTO, EQUIPOS, FLUIDOS, FRONTERA, KM, LINEAS, PARTES, POSTES_RGD, REDUCTORA, TORRES, X_INYECTORES, X_PRODUCTORES } from './modelo.js';
 
 const PI = Math.PI;
-const clamp01 = x => Math.min(1, Math.max(0, x));
-const lerp = (a, b, k) => a + (b - a) * k;
-const sale = x => 1 - (1 - clamp01(x)) ** 3;
-const fract = x => x - Math.floor(x);
-const azar = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
 
 export const P_PLANTA = {
     papel: '#fafafa', noche: '#0a0e12', tinta: '#171317', marfil: '#f3f1ec', grafito: '#303137', acero: '#a7abb3', guinda: '#9b2247', rosa: '#e57a9a',
     tierraDia: '#c8c5be', tierraNoche: '#23272c', losaDia: '#dcdcda', losaNoche: '#2c3036',
     suelo: '#b7a78b', sello: '#5c5753', yacimiento: '#96664a', roca: '#54302a',
 };
-
-function texturaBrillo() {
-    const c = document.createElement('canvas');
-    c.width = c.height = 128;
-    const x = c.getContext('2d');
-    const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
-    g.addColorStop(0, 'rgba(255,255,255,0.95)');
-    g.addColorStop(0.28, 'rgba(255,255,255,0.32)');
-    g.addColorStop(0.6, 'rgba(255,255,255,0.07)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = g;
-    x.fillRect(0, 0, 128, 128);
-    return new THREE.CanvasTexture(c);
-}
-function texturaVaho() {
-    const c = document.createElement('canvas');
-    c.width = c.height = 128;
-    const x = c.getContext('2d');
-    const g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
-    g.addColorStop(0, 'rgba(255,255,255,0.75)');
-    g.addColorStop(0.55, 'rgba(255,255,255,0.32)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = g;
-    x.fillRect(0, 0, 128, 128);
-    return new THREE.CanvasTexture(c);
-}
 
 // El corte de frente, pintado: capas, grietas, regla de profundidad y nombres. El ancho y el alto son los del bloque.
 const [X0, X1] = BLOQUE.x;
@@ -135,29 +106,6 @@ function pintarCorte(ctx, w, h, P) {
         }
     }
 }
-/** Letrero de una capa: una tira transparente con su nombre, por encima de lo que brilla. */
-function letrero(texto, color, movil) {
-    const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 96;
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    const pintar = () => {
-        const x = c.getContext('2d');
-        x.clearRect(0, 0, 512, 96);
-        x.font = `600 ${movil ? 66 : 58}px Fraunces, Georgia, serif`;
-        x.textAlign = 'center';
-        x.textBaseline = 'middle';
-        x.fillStyle = color;
-        x.fillText(texto, 256, 50);
-        t.needsUpdate = true;
-    };
-    pintar();
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.45), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }));
-    m.renderOrder = 2;
-    return { m, pintar };
-}
 function texturaCorte(P, movil) {
     const c = document.createElement('canvas');
     c.width = movil ? 1024 : 2048;
@@ -169,22 +117,6 @@ function texturaCorte(P, movil) {
     const repintar = () => { pintarCorte(c.getContext('2d'), c.width, c.height, P); t.needsUpdate = true; };
     return { t, repintar };
 }
-function texturaGrano(base, oscuro, repite) {
-    const c = document.createElement('canvas');
-    c.width = c.height = 256;
-    const x = c.getContext('2d');
-    x.fillStyle = base;
-    x.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 2400; i++) {
-        x.fillStyle = azar(i, 31) > 0.5 ? 'rgba(255,255,255,0.09)' : oscuro;
-        x.fillRect(azar(i, 32) * 256, azar(i, 33) * 256, 1 + azar(i, 34) * 2, 1 + azar(i, 35) * 2);
-    }
-    const t = new THREE.CanvasTexture(c);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(...repite);
-    t.colorSpace = THREE.SRGBColorSpace;
-    return t;
-}
 function texturaYacimiento(pinta) {
     const c = document.createElement('canvas');
     c.width = 512;
@@ -193,23 +125,15 @@ function texturaYacimiento(pinta) {
     return new THREE.CanvasTexture(c);
 }
 
+// los materiales de siempre (planta-comun) y los de la tierra, el agua y lo que brilla en el corte
 export function materiales(P, { movil = false } = {}) {
     const env = { envMapIntensity: 0.8 };
     const corte = texturaCorte(P, movil);
-    const M = {
-        P, brillo: texturaBrillo(), vaho: texturaVaho(), corte,
-        marfil: new THREE.MeshPhysicalMaterial({ color: P.marfil, roughness: 0.5, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.4, ...env }),
-        cubierta: new THREE.MeshPhysicalMaterial({ color: P.marfil, roughness: 0.48, metalness: 0.05, clearcoat: 0.4, clearcoatRoughness: 0.35, transparent: true, side: THREE.DoubleSide, ...env }),
-        grafito: new THREE.MeshStandardMaterial({ color: P.grafito, roughness: 0.5, metalness: 0.65, ...env }),
-        acero: new THREE.MeshStandardMaterial({ color: P.acero, roughness: 0.34, metalness: 0.9, envMapIntensity: 1 }),
-        torre: new THREE.MeshStandardMaterial({ color: P.grafito, roughness: 0.5, metalness: 0.65, ...env }),
-        cobre: new THREE.MeshStandardMaterial({ color: '#c8743c', roughness: 0.34, metalness: 0.9, envMapIntensity: 1 }),
-        guinda: new THREE.MeshPhysicalMaterial({ color: P.guinda, roughness: 0.45, metalness: 0.1, clearcoat: 0.5, ...env }),
+    const M = materialesBase(P, FLUIDOS);
+    M.tierra.map.repeat.set(5, 3.2);
+    return Object.assign(M, {
+        corte,
         azul: new THREE.MeshPhysicalMaterial({ color: FLUIDOS.regresa.color, roughness: 0.45, metalness: 0.1, clearcoat: 0.5, ...env }),
-        losa: new THREE.MeshStandardMaterial({ color: P.losaDia, roughness: 0.9, envMapIntensity: 0.3 }),
-        tierra: new THREE.MeshStandardMaterial({ color: '#ffffff', map: texturaGrano('#ffffff', 'rgba(0,0,0,0.05)', [5, 3.2]), roughness: 0.95, envMapIntensity: 0.25 }),
-        madera: new THREE.MeshStandardMaterial({ color: '#7a6248', roughness: 0.85, envMapIntensity: 0.3 }),
-        hoja: new THREE.MeshStandardMaterial({ color: '#3f5d44', roughness: 0.9, envMapIntensity: 0.3 }),
         capaCorte: new THREE.MeshStandardMaterial({ map: corte.t, roughness: 0.95, envMapIntensity: 0.25 }),
         lado: {
             suelo: new THREE.MeshStandardMaterial({ color: P.suelo, roughness: 0.95, envMapIntensity: 0.25 }),
@@ -217,190 +141,46 @@ export function materiales(P, { movil = false } = {}) {
             yacimiento: new THREE.MeshStandardMaterial({ color: P.yacimiento, roughness: 0.95, envMapIntensity: 0.25 }),
             roca: new THREE.MeshStandardMaterial({ color: P.roca, roughness: 0.95, envMapIntensity: 0.25 }),
         },
-        vidrio: new THREE.MeshPhysicalMaterial({ color: '#dff2ff', roughness: 0.08, transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.05, depthWrite: false, side: THREE.DoubleSide }),
         tuberia: new THREE.MeshPhysicalMaterial({ color: P.acero, roughness: 0.3, metalness: 0.6, transparent: true, opacity: 0.34, clearcoat: 0.6, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 0.8 }),
         agua: new THREE.MeshPhysicalMaterial({ color: FLUIDOS.enfriamiento.color, roughness: 0.15, transparent: true, opacity: 0.6, clearcoat: 1, depthWrite: false }),
         aguaSep: new THREE.MeshPhysicalMaterial({ color: FLUIDOS.separada.color, roughness: 0.15, transparent: true, opacity: 0.62, clearcoat: 1, depthWrite: false }),
         laguna: new THREE.MeshPhysicalMaterial({ color: '#7fb6a8', roughness: 0.12, metalness: 0.1, clearcoat: 1, envMapIntensity: 1.1 }),
-        ventana: new THREE.MeshBasicMaterial({ color: '#ffc77a', toneMapped: false }),
-        lampara: new THREE.MeshBasicMaterial({ color: '#ffe2ad', toneMapped: false }),
-        neonElec: new THREE.MeshBasicMaterial({ color: FLUIDOS.elec.color, toneMapped: false }),
-        neonGuinda: new THREE.MeshBasicMaterial({ color: P.rosa, toneMapped: false }),
         neonIso: new THREE.MeshBasicMaterial({ color: FLUIDOS.isopentano.color, toneMapped: false }),
         magma: new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, map: texturaYacimiento((x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,120,40,0)'); g.addColorStop(0.55, 'rgba(255,110,30,0.75)'); g.addColorStop(1, 'rgba(255,190,70,1)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }) }),
         calor: new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, map: texturaYacimiento((x, w, h) => { const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(255,92,40,0.85)'); g.addColorStop(0.72, 'rgba(255,92,40,0.62)'); g.addColorStop(1, 'rgba(255,92,40,0.28)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }) }),
         frio: new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, map: texturaYacimiento((x, w, h) => { x.clearRect(0, 0, w, h); for (const u of [0.795, 0.912]) { const g = x.createRadialGradient(u * w, h * 0.72, 2, u * w, h * 0.72, 64); g.addColorStop(0, 'rgba(70,120,255,0.95)'); g.addColorStop(1, 'rgba(70,120,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); } }) }),
-        particula: new THREE.MeshBasicMaterial({ toneMapped: false }),
-        fluido: {},
-    };
-    for (const [k, f] of Object.entries(FLUIDOS)) M.fluido[k] = new THREE.MeshBasicMaterial({ color: f.color, toneMapped: false });
-    return M;
+    });
 }
 
-// ------------------------------------------------------------------ estudio
+// ------------------------------------------------------------------ estudio: el de planta-comun, con el piso al fondo del bloque
+// y la tierra, las losas y el corte que se oscurecen de noche
 export function estudio(renderer, scene, M, { movil = false, oscuro = false } = {}) {
     const P = M.P;
-    renderer.setClearColor(0x000000, 0);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.NeutralToneMapping;
-    renderer.toneMappingExposure = 1;
-    renderer.shadowMap.enabled = !movil;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-
-    const cielo = new THREE.HemisphereLight('#ffffff', '#b8b2a8', 0.7);
-    const sol = new THREE.DirectionalLight('#ffffff', 2.2);
-    sol.castShadow = !movil;
-    Object.assign(sol.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 46 });
-    sol.shadow.mapSize.set(2048, 2048);
-    sol.shadow.bias = -0.0006;
-    sol.shadow.normalBias = 0.025;
-    const reflector = new THREE.DirectionalLight('#ffffff', 0.1);
-    reflector.position.set(3, 8, 9);
-    scene.add(cielo, sol, reflector);
-
-    // como en las demás figuras de Aprende: solo recibe sombra y deja ver el papel del sitio
-    const suelo = new THREE.Mesh(new THREE.CircleGeometry(30, 64).rotateX(-PI / 2), new THREE.ShadowMaterial({ color: '#000000', opacity: oscuro ? 0.35 : 0.14 }));
-    suelo.position.y = Y0 - 0.02;
-    suelo.receiveShadow = true;
-    scene.add(suelo);
-
-    const estrellas = (() => {
-        const n = 110;
-        const pos = new Float32Array(n * 3);
-        for (let i = 0; i < n; i++) {
-            const a = azar(i, 1) * PI * 2;
-            const r = 26 + azar(i, 2) * 10;
-            pos.set([Math.cos(a) * r, 4 + azar(i, 3) * 18, Math.sin(a) * r], i * 3);
-        }
-        const g = new THREE.BufferGeometry();
-        g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        const m = new THREE.Points(g, new THREE.PointsMaterial({ color: '#dfe9ff', size: 0.09, transparent: true, depthWrite: false, toneMapped: false }));
-        m.frustumCulled = false;
-        scene.add(m);
-        return m;
-    })();
-
-    const dia = { sol: new THREE.Color('#ffffff'), tierra: new THREE.Color(oscuro ? '#8f8c86' : P.tierraDia), losa: new THREE.Color(oscuro ? '#9a9b9a' : P.losaDia) };
     if (oscuro) M.torre.color.set('#8f929a');
-    const noche = { sol: new THREE.Color('#9db6ff'), tierra: new THREE.Color(P.tierraNoche), losa: new THREE.Color(P.losaNoche) };
-    const capaDia = new THREE.Color('#ffffff');
-    const capaNoche = new THREE.Color('#7c7f88');
-    const v = new THREE.Vector3();
-    function actualizar(e) {
-        const n = e.noche;
-        const a = lerp(0.95, -0.2, n);
-        v.set(3.5 + 3 * n, 8 + 8 * Math.max(0, Math.sin(a * 1.1 + 0.6)), 12 - 15 * n);
-        sol.position.copy(v);
-        sol.intensity = lerp(2, 0.32, n);
-        sol.color.copy(dia.sol).lerp(noche.sol, n);
-        cielo.intensity = lerp(0.72, 0.18, n);
-        reflector.intensity = lerp(0.1, 0.55, n);
-        scene.environmentIntensity = lerp(0.5, 0.22, n);
-        M.tierra.color.copy(dia.tierra).lerp(noche.tierra, n);
-        M.losa.color.copy(dia.losa).lerp(noche.losa, n);
-        M.capaCorte.color.copy(capaDia).lerp(capaNoche, n);
-        estrellas.material.opacity = clamp01((n - 0.3) * 1.5);
-        estrellas.visible = estrellas.material.opacity > 0.01;
-    }
-    return { actualizar };
-}
-
-// ------------------------------------------------------------------ piezas sueltas
-const sombra = m => { m.castShadow = true; m.receiveShadow = true; return m; };
-const caja = (w, h, d, m) => sombra(new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), m));
-const cil = (r, h, m, rTop = r, seg = 24) => sombra(new THREE.Mesh(new THREE.CylinderGeometry(rTop, r, h, seg).translate(0, h / 2, 0), m));
-const cilX = (r, l, m, seg = 20) => sombra(new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, seg).rotateZ(PI / 2), m));
-const cilZ = (r, l, m, seg = 16) => sombra(new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, seg).rotateX(PI / 2), m));
-const aro = (r, t, m) => new THREE.Mesh(new THREE.TorusGeometry(r, t, 8, 36).rotateX(PI / 2), m);
-const aroX = (r, t, m) => new THREE.Mesh(new THREE.TorusGeometry(r, t, 8, 36).rotateY(PI / 2), m);
-const en = (o, x, y, z) => { o.position.set(x, y, z); return o; };
-/** Cilindro entre dos puntos, como geometría suelta para juntarla después. */
-function geoEntre(a, b, r) {
-    const A = new THREE.Vector3(...a);
-    const B = new THREE.Vector3(...b);
-    const d = B.clone().sub(A);
-    const g = new THREE.CylinderGeometry(r, r, d.length(), 5);
-    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()));
-    g.translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2);
-    return g;
-}
-const entre = (a, b, r, m) => sombra(new THREE.Mesh(geoEntre(a, b, r), m));
-/** Recipiente vertical con tapas abombadas, base en y = 0. */
-function recipienteGeo(r, h) {
-    const puntos = [];
-    const tapa = r * 0.55;
-    for (let i = 0; i <= 8; i++) { const a = (i / 8) * (PI / 2); puntos.push(new THREE.Vector2(Math.sin(a) * r, tapa - Math.cos(a) * tapa)); }
-    for (let i = 0; i <= 8; i++) { const a = (i / 8) * (PI / 2); puntos.push(new THREE.Vector2(Math.cos(a) * r, h - tapa + Math.sin(a) * tapa)); }
-    return new THREE.LatheGeometry(puntos, 32);
-}
-/** Media carcasa a lo largo de x: mitad de arriba o de abajo, según un perfil [[x, r], …]. */
-function mediaCarcasa(perfil, arriba) {
-    const puntos = perfil.map(([x, r]) => new THREE.Vector2(r, x));
-    return new THREE.LatheGeometry(puntos, 28, arriba ? PI : 0, PI).rotateZ(-PI / 2);
-}
-/** Torre de transmisión: cuatro patas y arriostrado en X. Con su punta en y = h. */
-function geoTorre(h, base = 0.36) {
-    const g = [];
-    const ancho = y => lerp(base, 0.07, Math.min(1, y / (h * 0.82)));
-    const nudos = [0, 0.3, 0.55, 0.76, 0.86, 0.94].map(k => k * h);
-    for (let i = 0; i < nudos.length - 1; i++) {
-        const [y0, y1] = [nudos[i], nudos[i + 1]];
-        const [a0, a1] = [ancho(y0), ancho(y1)];
-        for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.push(geoEntre([sx * a0, y0, sz * a0], [sx * a1, y1, sz * a1], 0.012));
-        for (const [a, b, c, d] of [[[-1, -1], [1, -1], [1, -1], [-1, -1]], [[1, -1], [1, 1], [1, 1], [1, -1]], [[1, 1], [-1, 1], [-1, 1], [1, 1]], [[-1, 1], [-1, -1], [-1, -1], [-1, 1]]]) {
-            g.push(geoEntre([a[0] * a0, y0, a[1] * a0], [b[0] * a1, y1, b[1] * a1], 0.006));
-            g.push(geoEntre([c[0] * a0, y0, c[1] * a0], [d[0] * a1, y1, d[1] * a1], 0.006));
-        }
-    }
-    const brazoY = h * 0.92;
-    g.push(geoEntre([-0.3, brazoY, 0], [0.3, brazoY, 0], 0.012));
-    g.push(geoEntre([0, brazoY, -0.3], [0, brazoY, 0.3], 0.012));
-    g.push(geoEntre([0, h * 0.86, 0], [0, h * 1.0, 0], 0.012));
-    return mergeGeometries(g);
+    const dia = { tierra: new THREE.Color(oscuro ? '#8f8c86' : P.tierraDia), losa: new THREE.Color(oscuro ? '#9a9b9a' : P.losaDia), capa: new THREE.Color('#ffffff') };
+    const noche = { tierra: new THREE.Color(P.tierraNoche), losa: new THREE.Color(P.losaNoche), capa: new THREE.Color('#7c7f88') };
+    return estudioComun(renderer, scene, {
+        movil, oscuro, y0: Y0, alcance: 11,
+        alActualizar: n => {
+            M.tierra.color.copy(dia.tierra).lerp(noche.tierra, n);
+            M.losa.color.copy(dia.losa).lerp(noche.losa, n);
+            M.capaCorte.color.copy(dia.capa).lerp(noche.capa, n);
+        },
+    });
 }
 
 // ------------------------------------------------------------------ la central
 export function construir(M, P, { movil = false } = {}) {
     const raiz = new THREE.Group();
-    const partes = Object.fromEntries(PARTES.map(p => [p.id, []]));
-    const movibles = [];
-    const giran = [];
-    const brillos = [];
-    const luces = [];
+    // partes, lo que se separa al desarmar, las cubiertas que se vuelven vidrio, lo que gira, brillos, luces y letreros
+    const kit = crearAyudante(M, raiz, PARTES.map(p => p.id), { movil });
+    const { partes, giran, brillos, unidad, mover, brillo, luz, cub } = kit;
     const vahos = [];
     const lampNoche = new THREE.Color('#ffe2ad');
     const ventanaNoche = new THREE.Color('#ffc77a');
-    const cubiertas = {};
+    // ventanas, puerta y persianas: se apagan cuando la pared de su cubierta se vuelve vidrio
     const enCubierta = {};
-    const unidad = (id, x = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, 0, z); raiz.add(g); partes[id].push(g); return g; };
-    const mover = (obj, d, k = 0) => { movibles.push({ obj, p0: obj.position.clone(), d: new THREE.Vector3(...d), k }); return obj; };
-    const brillo = (padre, x, y, z, esc, color, proceso = null, fuerza = 1, noche = true) => {
-        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: M.brillo, color, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
-        s.position.set(x, y, z);
-        s.scale.setScalar(esc);
-        s.renderOrder = 6;
-        padre.add(s);
-        brillos.push({ s, proceso, fuerza, noche });
-        return s;
-    };
-    const luz = (padre, x, y, z, color, fuerza, proceso, alcance = 5) => {
-        const l = new THREE.PointLight(color, 0, alcance, 2);
-        l.position.set(x, y, z);
-        padre.add(l);
-        luces.push({ l, fuerza, proceso });
-    };
-    // Una cubierta se vuelve vidrio cuando se elige alguna de estas partes, o con «Ver por dentro».
-    const cub = (nombre, abre, opciones = {}) => {
-        if (!cubiertas[nombre]) {
-            const mat = M.cubierta.clone();
-            if (opciones.color) mat.color.set(opciones.color);
-            if (opciones.metal !== undefined) mat.metalness = opciones.metal;
-            cubiertas[nombre] = { mat, abre };
-        }
-        return cubiertas[nombre].mat;
-    };
-    // gotas y burbujas: en coordenadas de la central; se apagan con su proceso
+    // gotas y burbujas: en coordenadas de la central; se apagan con su proceso. Llevan su propio paso, más vivo que el del ayudante.
     const gotas = { vapor: [], enfriamiento: [], isopentano: [], separada: [] };
     const gota = (fluido, proceso, x, z, y0, y1, vel = 0.4, r = 0.02, abre = 0.02) => gotas[fluido].push({ proceso, x, z, y0, y1, vel, r, abre, h: azar(gotas[fluido].length, x + z) });
 
@@ -471,13 +251,7 @@ export function construir(M, P, { movil = false } = {}) {
     capas.roca.add(planoMagma);
     luz(capas.roca, 0, -4.3, BLOQUE.z[1] + 1, '#ff7a3a', 7, 'magma', 7);
 
-    const rotulos = [];
-    const rotular = (capa, texto, x, y, color) => {
-        const l = letrero(texto, color, movil);
-        l.m.position.set(x, y, BLOQUE.z[1] + 0.008);
-        capa.add(l.m);
-        rotulos.push(l);
-    };
+    const rotular = (capa, texto, x, y, color) => kit.rotular(capa, texto, x, y, BLOQUE.z[1] + 0.008, color);
     rotular(capas.suelo, 'Suelo y roca', 1.75, -0.62, 'rgba(50,38,22,0.86)');
     rotular(capas.sello, 'Capa sello', 2.05, -1.44, 'rgba(255,255,255,0.92)');
     rotular(capas.yacimiento, 'Yacimiento', 1.95, -2.32, 'rgba(255,255,255,0.96)');
@@ -1204,22 +978,16 @@ export function construir(M, P, { movil = false } = {}) {
         const n = e.noche;
         const L = e.encendido;
         const act = p => (p === 'noche' ? n : p === 'magma' ? 1 : p ? (e.activo[p] ?? 0) : 1);
+        const a = sale(e.desarme * 3);
+        // lo que se separa, las cubiertas (cada una se abre con sus partes), lo que gira, los brillos y las luces
+        kit.posar(e, act, e.abierta ?? {}, { apagar: a });
+        for (const [nombre, lista] of Object.entries(enCubierta)) {
+            const op = kit.cubiertas[nombre].mat.opacity;
+            lista.forEach(o => o.scale.setScalar(Math.max(0.0001, clamp01((op - 0.12) / 0.45))));
+        }
         pintarFluidos(e.modo);
         lineas.forEach((l, i) => { fasesLinea[i] += e.dt * (0.25 + 0.75 * (e.flujos[l.L.id] ?? 0)) * 0.35; l.fase = fasesLinea[i]; });
         for (const p of ['vapor', 'torre', 'binaria']) fasesGota[p] = (fasesGota[p] ?? 0) + e.dt * (0.4 + act(p));
-        const d = e.desarme;
-        movibles.forEach(({ obj, p0, d: dir, k }) => {
-            const x = sale(clamp01((d * (1 + k) - k) * 1.05));
-            obj.position.copy(p0).addScaledVector(dir, x);
-        });
-        // cubiertas: cada una se abre con sus partes
-        for (const [nombre, { mat, abre }] of Object.entries(cubiertas)) {
-            const op = 1 - 0.93 * Math.max(e.adentro, ...abre.map(p => e.abierta?.[p] ?? 0));
-            mat.opacity = op;
-            mat.depthWrite = op > 0.6;
-            (enCubierta[nombre] ?? []).forEach(o => o.scale.setScalar(Math.max(0.0001, clamp01((op - 0.12) / 0.45))));
-        }
-        const a = sale(d * 3);
         // tubos y partículas
         ademe.visible = a < 0.98;
         M.tuberia.opacity = 0.34 * (1 - a);
@@ -1272,9 +1040,6 @@ export function construir(M, P, { movil = false } = {}) {
             remolino.setMatrixAt(i, m4.compose(v, q0, s3));
         }
         remolino.instanceMatrix.needsUpdate = true;
-        // lo que gira
-        const fases = e.fases || {};
-        giran.forEach((g, i) => { g.obj.rotation[g.eje] = fases[i] ?? 0; });
         // yacimiento: más caliente, más rojo; donde entra el agua fría, azul
         const T = e.tempYacimiento;
         M.calor.opacity = clamp01(0.08 + ((T - 90) / 250) * 0.5) * (1 - a * 0.6);
@@ -1329,15 +1094,6 @@ export function construir(M, P, { movil = false } = {}) {
         M.neonIso.color.set(FLUIDOS.isopentano.color).multiplyScalar((0.25 + 0.75 * e.activo.binaria) * L);
         M.lampara.color.set('#9a9c9f').lerp(lampNoche, n);
         M.ventana.color.set('#3f4a57').lerp(ventanaNoche, n).multiplyScalar(lerp(1, clamp01(0.25 + e.activo.red * 1.6), n) * L);
-        // brillos y luces
-        const adit = n > 0.5 ? THREE.AdditiveBlending : THREE.NormalBlending;
-        brillos.forEach(b => {
-            const val = act(b.proceso) * b.fuerza * (b.noche ? 0.15 + 0.85 * n : 1) * L * (1 - a);
-            b.s.material.opacity = Math.min(1, val);
-            b.s.visible = val > 0.005;
-            if (!b.charco && b.s.material.blending !== adit) b.s.material.blending = adit;
-        });
-        luces.forEach(({ l, fuerza, proceso }) => { l.intensity = fuerza * act(proceso) * (0.15 + 0.85 * n) * L * (1 + 0.5 * e.adentro); });
     }
-    return { raiz, posar, partes, anclas, giran, repintar: () => { M.corte.repintar(); rotulos.forEach(r => r.pintar()); }, equipos: EQUIPOS };
+    return { raiz, posar, partes, anclas, giran, repintar: () => { M.corte.repintar(); kit.repintar(); }, equipos: EQUIPOS };
 }

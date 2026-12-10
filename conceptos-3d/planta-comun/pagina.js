@@ -668,7 +668,8 @@ export function crearPagina(cfg) {
         let az = camara.az + (camara.auto && !REDUCIR ? Math.sin(t * 0.25) * 5 : 0);
         let el = camara.el + (camara.auto && !REDUCIR ? Math.sin(t * 0.19) * 1.2 : 0);
         let d = distanciaGeneral(az, el) * camara.k * (1 + 0.45 * (1 - sale(entrada / 2.4))) * (1 + (GEN.alejarDesarme ?? 0.26) * sale(ve.desarme));
-        miraV.set(GEN.mira[0], GEN.mira[1] - 0.3 * sale(ve.desarme), GEN.mira[2]);
+        // al desarmar, la vista baja un poco (general.bajarDesarme) para que quepa lo que se separa hacia abajo
+        miraV.set(GEN.mira[0], GEN.mira[1] - (GEN.bajarDesarme ?? 0.3) * sale(ve.desarme), GEN.mira[2]);
 
         const enfoca = elegida >= 0 && elegida < FINAL;
         apuntarZoom();
