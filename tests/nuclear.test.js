@@ -202,7 +202,7 @@ describe('Central nuclear', () => {
         expect(c.partes).toHaveLength(PARTES.length);
         // Aprende y la figura se hablan por el número de la parte, así que el orden debe ser el mismo en los tres lugares
         const fuente = readFileSync('conceptos-3d/nuclear/main.js', 'utf8');
-        const fichas = fuente.slice(fuente.indexOf('const FICHAS = ['), fuente.indexOf('const PARTES = FICHAS'));
+        const fichas = fuente.slice(fuente.indexOf('const FICHAS = ['), fuente.indexOf('const VISTAS ='));
         const enFigura = [...fichas.matchAll(/\{ parte: '([a-z]+)', nombre: '([^']+)'/g)];
         expect(enFigura.map(f => f[1])).toEqual(PARTES.map(p => p.id));
         expect(enFigura.map(f => f[2])).toEqual(c.partes.map(p => p.nombre));

@@ -10,6 +10,7 @@
 // fichas[i]: { parte, nombre, modo, abrir, accion, eq, icono, texto, recorrido: { noche, adentro } }
 // botones[i]: { id, visible(pide), pulsado(pide), texto(pide), alTocar(pide, pagina) }
 // acciones[id]: { texto(pide), hacer(pide, pagina) } además de 'noche' y 'desarme', que ya vienen.
+// alElegir(pide, ficha, pagina): opcional, al abrir la ficha de un punto y ya en su modo; por ejemplo, para llevarlo a su mes o a su hora.
 import * as THREE from 'three';
 import { brandMarkSvg } from '../../src/lib/brand-mark.js';
 import { D2R, ICONO_TOCAR, ICONOS, clamp, clamp01, sale, suave, svgIcono } from './ayudas.js';
@@ -378,6 +379,7 @@ export function crearPagina(cfg) {
             const chip = tira.querySelector(`[data-parte="${elegida}"]`);
             if (completa && chip) tira.scrollTo({ left: chip.offsetLeft - tira.clientWidth / 2 + chip.offsetWidth / 2, behavior: REDUCIR ? 'auto' : 'smooth' });
             cambiarModo(f.modo);
+            cfg.alElegir?.(pide, f, pagina);
             if (solo && f.recorrido) {
                 if (f.recorrido.noche !== undefined) pide.noche = f.recorrido.noche;
                 if (f.recorrido.adentro !== undefined) pide.adentro = f.recorrido.adentro;
