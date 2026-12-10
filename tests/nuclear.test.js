@@ -1,6 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { CONCEPTO } from '../src/data/como-funciona.js';
+import { renderComoFuncionaView } from '../src/scripts/como-funciona-view.js';
 import { AEREAS, BLOQUE, BORNES, DEF, EQUIPOS, FLUJO_NUCLEO, LIMITES, LINEAS, MESES_DENTRO, NUCLEO, PARTES, REMATE, T_UNO, UNIDAD, aguaAPresion, aguaParaEnfriar, calcular, calorResidual, calorTotal, cicloVapor, composicion, enElCiclo, equilibrio, estadoReactor, kwPorTonelada, pasoReactor, pose, puntasSueltas, rejillaNucleo, revisar, sat, tSat, AGUA, P_DOMO } from '../conceptos-3d/nuclear/modelo.js';
 import { FUENTES } from '../conceptos-3d/nuclear/fuentes.js';
 import { cablesSueltos, colgar } from '../conceptos-3d/planta-comun/lineas.js';
@@ -189,6 +190,7 @@ describe('Central nuclear', () => {
         }
         const acervos = CONCEPTO.nuclear.fuentes.map(f => f.acervo);
         expect(acervos).toContain('LSE');
+        expect(acervos).toContain('LR27MN');
         // las Bases del Mercado de 2015 no están en el acervo y el sitio las trata como referencia heredada
         expect(acervos).not.toContain('BME');
         expect(acervos).toContain('RISENER');
@@ -210,9 +212,23 @@ describe('Central nuclear', () => {
         expect(c.revisado).toBeNull();
     });
 
+    it('abre la ley nuclear desde su ficha cuando está en el acervo', () => {
+        const container = document.createElement('div');
+        document.body.append(container);
+        const ley = { id: 'nuclear-ley', siglas: 'LR27MN', titulo: 'Ley nuclear' };
+        const abrir = vi.fn();
+        const vista = renderComoFuncionaView(container, [ley], { id: 'nuclear', onOpenLaw: abrir, onRoute: vi.fn() });
+        const chip = container.querySelector('.cf-art-list button.cf-chip-law[data-law="nuclear-ley"]');
+        expect(chip?.textContent).toBe('LR27MN');
+        chip.click();
+        expect(abrir).toHaveBeenCalledWith(ley);
+        vista.destroy();
+        container.remove();
+    });
+
     it('la ficha cita la ley nuclear y la LSE, y explica las siglas de la red', () => {
         const c = CONCEPTO.nuclear;
-        expect(c.ley.ficha.articulos.some(a => a.siglas === 'Ley nuclear' && a.refs.includes('15'))).toBe(true);
+        expect(c.ley.ficha.articulos.some(a => a.siglas === 'LR27MN' && a.refs.includes('15'))).toBe(true);
         expect(c.ley.ficha.articulos.some(a => a.siglas === 'LSE' && a.refs.includes('XXI'))).toBe(true);
         const texto = JSON.stringify(c);
         expect(texto).toContain('Red Nacional de Transmisión');
