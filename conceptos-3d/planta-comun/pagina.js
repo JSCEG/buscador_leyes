@@ -7,7 +7,9 @@
 //                 alActualizar, firma, crearDiagrama, ... }) → pagina
 //
 // modos[id]: { nombre, corto, resumen, aclara, mando: { nombre, campo, rango, texto(v) }, mando2: igual, reloj: { texto, avanzar(pide, dt), alSeguir(pide) } }
-// fichas[i]: { parte, nombre, modo, abrir, accion, eq, icono, texto, recorrido: { noche, adentro } }
+// fichas[i]: { parte, nombre, modo, abrir, accion, eq, icono, texto, recorrido: { noche, adentro }, alElegir(pide, pagina) }
+// general: { Lx, Lz, alto, mira, az, el, azVertical, elVertical, alejarDesarme, miraDesarme (cuánto sube la mira al desarmar; −0.3) }
+// metaNoche(pide) → [meta 0–1, rapidez] o nada: la noche que busca la escena, si no es la del botón (por ejemplo, la de la hora de un reloj).
 // botones[i]: { id, visible(pide), pulsado(pide), texto(pide), alTocar(pide, pagina) }
 // acciones[id]: { texto(pide), hacer(pide, pagina) } además de 'noche' y 'desarme', que ya vienen.
 import * as THREE from 'three';
@@ -378,6 +380,7 @@ export function crearPagina(cfg) {
             const chip = tira.querySelector(`[data-parte="${elegida}"]`);
             if (completa && chip) tira.scrollTo({ left: chip.offsetLeft - tira.clientWidth / 2 + chip.offsetWidth / 2, behavior: REDUCIR ? 'auto' : 'smooth' });
             cambiarModo(f.modo);
+            f.alElegir?.(pide, pagina);
             if (solo && f.recorrido) {
                 if (f.recorrido.noche !== undefined) pide.noche = f.recorrido.noche;
                 if (f.recorrido.adentro !== undefined) pide.adentro = f.recorrido.adentro;
@@ -641,7 +644,8 @@ export function crearPagina(cfg) {
         ve.adentro = seguir(ve.adentro, pide.adentro ? 1 : 0, 2.6);
         PARTES.forEach((p, i) => { ve.partes[p] = seguir(ve.partes[p], i === elegida && FICHAS[i].abrir ? 1 : 0, 2.6); });
         ve.desarme += clamp(pide.desarme - ve.desarme, -dt / 1.5, dt / 1.5);
-        ve.noche = seguir(ve.noche, pide.noche ? 1 : 0, 2.2);
+        const [metaNoche, rapidezNoche] = cfg.metaNoche?.(pide) ?? [pide.noche ? 1 : 0, 2.2];
+        ve.noche = seguir(ve.noche, metaNoche, rapidezNoche);
         cielo.style.opacity = ve.noche.toFixed(3);
 
         // cámara
@@ -668,7 +672,7 @@ export function crearPagina(cfg) {
         let az = camara.az + (camara.auto && !REDUCIR ? Math.sin(t * 0.25) * 5 : 0);
         let el = camara.el + (camara.auto && !REDUCIR ? Math.sin(t * 0.19) * 1.2 : 0);
         let d = distanciaGeneral(az, el) * camara.k * (1 + 0.45 * (1 - sale(entrada / 2.4))) * (1 + (GEN.alejarDesarme ?? 0.26) * sale(ve.desarme));
-        miraV.set(GEN.mira[0], GEN.mira[1] - 0.3 * sale(ve.desarme), GEN.mira[2]);
+        miraV.set(GEN.mira[0], GEN.mira[1] + (GEN.miraDesarme ?? -0.3) * sale(ve.desarme), GEN.mira[2]);
 
         const enfoca = elegida >= 0 && elegida < FINAL;
         apuntarZoom();
