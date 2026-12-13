@@ -1,0 +1,422 @@
+import { markWelcomeSeen } from './onboarding.js';
+
+/** One guide per application. Navigation only replaces the 3D frame, never the stage. */
+export function initLandingGuide(goHome) {
+    if (!document.querySelector('.plata-owl [data-owl-stage]') || !document.querySelector('.bu-riel__nav')) return;
+    const root = document.documentElement,
+        sel = (q, el = document) => el.querySelector(q);
+    const items = [
+        [
+            'buscar',
+            'Buscar',
+            'Ojos',
+            'Encuentra una palabra en todos los artículos. Prueba con “interconexión” para ver qué leyes la mencionan.',
+            'nav-inicio',
+            'Ir al buscador',
+        ],
+        [
+            'acervo',
+            'Acervo',
+            'Libros',
+            'Consulta leyes, reglamentos y acuerdos por tipo o dependencia. Abre un documento para leerlo por artículos o como libro.',
+            'nav-leyes',
+            'Explorar el acervo',
+        ],
+        [
+            'cronologia',
+            'Cronología',
+            'Columna',
+            'Sigue las publicaciones por fecha y ubica cuándo apareció cada ley, reglamento o acuerdo.',
+            'nav-cronologia',
+            'Ver la cronología',
+        ],
+        [
+            'permisos',
+            'Permisos',
+            'Garras',
+            'Localiza en el mapa los permisos del sector energético. Consulta quién los tiene, su actividad y su ubicación.',
+            'nav-permisos',
+            'Consultar permisos',
+        ],
+        [
+            'polos',
+            'Polos',
+            'Alas',
+            'Recorre el mapa de México y descubre dónde están los polos de desarrollo y qué actividades se proyectan en cada uno.',
+            'nav-polos',
+            'Explorar los polos',
+        ],
+        [
+            'analisis',
+            'Análisis',
+            'Rostro',
+            'Sigue un tema a través de varias leyes. Compara los artículos donde aparece y explora los vínculos entre conceptos.',
+            'nav-analisis',
+            'Ver temas transversales',
+        ],
+        [
+            'aprende',
+            'Aprende',
+            'Núcleo',
+            'Gira y desarma modelos 3D para descubrir cómo funcionan una central solar, una refinería o un transformador.',
+            'nav-como-funciona',
+            'Abrir modelos 3D',
+        ],
+    ];
+    const index = (key) => items.findIndex((o) => o[0] === key);
+    const pad = (n) => String(n).padStart(2, '0');
+    const icon = (path, fill = false) =>
+        '<svg class="bu-i" aria-hidden="true" viewBox="0 0 24 24"><path ' +
+        (fill ? 'fill="currentColor" ' : '') +
+        'd="' +
+        path +
+        '"/></svg>';
+    const play = icon('M7 4.8 19 12 7 19.2Z', true),
+        pause = icon('M7 5h3v14H7ZM14 5h3v14h-3Z', true);
+    const again = icon('M3 12a9 9 0 1 1 2.7 6.45M3 5v7h7'),
+        x = icon('M6 6l12 12M18 6 6 18');
+    const owlMark = icon(
+        'M3 3l4.4 2.5A13 13 0 0 1 12 4.6c1.7 0 3.2.3 4.6.9L21 3l-.9 6.4c1.4 6-3.3 10-8.1 11.6-4.8-1.6-9.5-5.6-8.1-11.6L3 3Zm3.4 8a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0Zm6.2 0a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0Zm-2.1 3.2L12 16l1.5-1.8',
+    );
+    const rootHome = () => root.classList.contains('landing-on');
+    const reduced = window.matchMedia?.('(prefers-reduced-motion:reduce)') || { matches: true };
+    const duration = 7000;
+    let panel,
+        hero,
+        stage,
+        trigger,
+        rail,
+        nav,
+        prev,
+        next,
+        autoplay,
+        title,
+        description,
+        link,
+        part,
+        tabs,
+        live,
+        idx = -1,
+        playing = false,
+        finished = false,
+        elapsed = 0,
+        frameId = 0,
+        last = 0,
+        hoverTimer = 0,
+        onScreen = true,
+        loaded = false,
+        hovering = null;
+    const frame = () => sel('iframe', stage || document);
+    const send = (data) => {
+        if (stage) frame()?.contentWindow?.postMessage(data, location.origin);
+    };
+    const camera = (key, tour = false) => send({ type: 'guia-plano', key, tour, still: reduced.matches });
+    const mark = (key) =>
+        document
+            .querySelectorAll('.bu-riel [data-nav]')
+            .forEach((n) => n.classList.toggle('ruta-activa', n.dataset.nav === key));
+    function paintProgress() {
+        if (idx >= 0) tabs[idx].style.setProperty('--llenado', Math.min(100, (100 * elapsed) / duration) + '%');
+    }
+    function tick(now) {
+        frameId = 0;
+        if (!playing || document.hidden || !onScreen || idx < 0 || (!loaded && frame())) {
+            last = 0;
+            return;
+        }
+        if (last) elapsed += Math.min(200, now - last);
+        last = now;
+        paintProgress();
+        if (elapsed >= duration) {
+            if (idx === items.length - 1) {
+                terminar();
+                return;
+            }
+            paso(idx + 1, true);
+        }
+        schedule();
+    }
+    function schedule() {
+        if (playing && !frameId && !document.hidden && onScreen) frameId = requestAnimationFrame(tick);
+    }
+    function setPlay(v) {
+        playing = v;
+        last = 0;
+        if (!v) {
+            cancelAnimationFrame(frameId);
+            frameId = 0;
+        }
+        if (!panel) return;
+        const label = finished ? 'Repetir recorrido' : v ? 'Pausar recorrido' : 'Reproducir recorrido';
+        autoplay.setAttribute('aria-label', label);
+        autoplay.title = label;
+        autoplay.innerHTML = finished ? again : v ? pause : play;
+        panel.classList.toggle('avanza', v);
+        schedule();
+    }
+    function paso(i, auto = false) {
+        if (i < 0 || i >= items.length) return;
+        const s = items[i];
+        idx = i;
+        elapsed = 0;
+        finished = false;
+        title.textContent = s[1];
+        description.textContent = s[3];
+        part.textContent = s[2];
+        link.querySelector('span').textContent = s[5];
+        sel('.ruta-num', panel).textContent = pad(i + 1) + ' / ' + pad(items.length);
+        for (const [j, t] of tabs.entries()) {
+            t.classList.toggle('pasado', j < i);
+            t.setAttribute('aria-current', i === j ? 'step' : 'false');
+            t.style.removeProperty('--llenado');
+        }
+        live.textContent = 'Parada ' + (i + 1) + ' de ' + items.length + '. ' + s[1] + '. ' + s[3];
+        prev.disabled = i === 0;
+        const end = i === items.length - 1;
+        next.title = end ? 'Terminar recorrido' : 'Siguiente parada';
+        next.setAttribute('aria-label', next.title);
+        next.innerHTML = end ? icon('M5 12l5 5L20 7') : icon('m9 5 7 7-7 7');
+        mark(s[0]);
+        camera(s[0], true);
+        setPlay(auto);
+    }
+    function terminar() {
+        finished = true;
+        setPlay(false);
+        camera(null, true);
+        mark('');
+        title.textContent = '¿Qué buscas?';
+        description.textContent =
+            'Toca una pieza del búho para volver a su sección o inicia una consulta en el buscador.';
+        link.querySelector('span').textContent = 'Hacer una búsqueda';
+        part.textContent = '';
+        sel('.ruta-num', panel).textContent = '7 de 7';
+        live.textContent = 'Fin del recorrido. ' + description.textContent;
+        for (const t of tabs) {
+            t.classList.add('pasado');
+            t.setAttribute('aria-current', 'false');
+        }
+        next.title = 'Cerrar recorrido';
+        next.setAttribute('aria-label', next.title);
+    }
+    function abrir(i = 0, auto = !reduced.matches, focus = true) {
+        clearTimeout(hoverTimer);
+        hovering = null;
+        if (!rootHome()) goHome();
+        const starting = idx < 0;
+        hero.classList.add('con-guia');
+        panel.hidden = false;
+        sel('.lp-copy', hero).inert = true;
+        trigger.setAttribute('aria-expanded', 'true');
+        trigger.innerHTML = x + '<span>Cerrar guía</span>';
+        paso(i, auto);
+        if (starting) {
+            markWelcomeSeen();
+            if (focus) autoplay.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+    }
+    function cerrar(restore = true) {
+        if (idx < 0) return;
+        setPlay(false);
+        idx = -1;
+        finished = false;
+        hero.classList.remove('con-guia');
+        panel.hidden = true;
+        sel('.lp-copy', hero).inert = false;
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.innerHTML = play + '<span>Iniciar recorrido</span>';
+        mark('');
+        camera(null);
+        if (restore) trigger.focus({ preventScroll: true });
+    }
+    function clearPreview() {
+        clearTimeout(hoverTimer);
+        if (idx >= 0 || !hovering) return;
+        hovering = null;
+        mark('');
+        send({ type: 'guia-reposo' });
+    }
+    function releasePreview() {
+        clearTimeout(hoverTimer);
+        if (idx < 0) hoverTimer = setTimeout(clearPreview, 200);
+    }
+    function tecla(key) {
+        if (idx < 0) return;
+        if (key === 'Escape') cerrar();
+        if (key === 'ArrowRight') next.click();
+        if (key === 'ArrowLeft') prev.click();
+    }
+    function create() {
+        hero = sel('#landing-view .lp-first');
+        nav = sel('.bu-riel__nav');
+        const copy = sel('.lp-copy', hero);
+        trigger = sel('.ruta-start', hero);
+        rail = document.createElement('button');
+        rail.type = 'button';
+        rail.className = 'bu-riel__it ruta-rail';
+        rail.title = 'Guía del búho';
+        rail.setAttribute('aria-label', rail.title);
+        rail.innerHTML = owlMark + '<span>Guía del búho</span>';
+        nav.append(rail);
+        rail.onclick = () => abrir();
+        panel = document.createElement('section');
+        panel.id = 'guia-plata';
+        panel.hidden = true;
+        panel.setAttribute('aria-label', 'Recorrido por las secciones');
+        panel.innerHTML =
+            '<div class="ruta-meta">' +
+            owlMark +
+            'Guía del búho <span class="ruta-num"></span></div>' +
+            '<div class="ruta-tramos" role="group" aria-label="Elegir parada">' +
+            items
+                .map(
+                    ([k, s], j) =>
+                        '<button type="button" aria-label="Parada ' +
+                        (j + 1) +
+                        ' · ' +
+                        s +
+                        '" title="' +
+                        s +
+                        '"><i></i></button>',
+                )
+                .join('') +
+            '</div>' +
+            '<h1 class="ruta-titulo"></h1><p class="ruta-texto"></p>' +
+            '<div class="ruta-acciones"><button type="button" class="ruta-ir"><span></span>' +
+            icon('M4 12h16M13 5l7 7-7 7') +
+            '</button>' +
+            '<div class="ruta-mando"><button type="button" aria-label="Parada anterior" title="Parada anterior" data-prev>' +
+            icon('m15 5-7 7 7 7') +
+            '</button><button type="button" data-play></button><button type="button" data-next></button></div></div>' +
+            '<div class="sr-only" aria-live="polite" aria-atomic="true" data-live></div>';
+        copy.after(panel);
+        part = document.createElement('span');
+        part.className = 'ruta-pieza';
+        sel('.plata-owl', hero).append(part);
+        tabs = Array.from(panel.querySelectorAll('.ruta-tramos button'));
+        title = sel('.ruta-titulo', panel);
+        description = sel('.ruta-texto', panel);
+        link = sel('.ruta-ir', panel);
+        prev = sel('[data-prev]', panel);
+        next = sel('[data-next]', panel);
+        autoplay = sel('[data-play]', panel);
+        live = sel('[data-live]', panel);
+        trigger.onclick = () => (idx >= 0 ? cerrar() : abrir());
+        for (const [j, t] of tabs.entries()) t.onclick = () => paso(j);
+        autoplay.onclick = () => {
+            if (finished) paso(0, true);
+            else setPlay(!playing);
+        };
+        prev.onclick = () => paso(finished ? idx : idx - 1);
+        next.onclick = () => (finished ? cerrar() : idx === items.length - 1 ? terminar() : paso(idx + 1));
+        link.onclick = () => {
+            if (finished) {
+                cerrar(false);
+                sel('#landing-search input').focus({ preventScroll: true });
+                return;
+            }
+            const to = items[idx][4];
+            cerrar(false);
+            document.getElementById(to)?.click();
+        };
+        nav.addEventListener('pointerleave', releasePreview);
+        nav.addEventListener('focusout', (e) => {
+            if (!nav.contains(e.relatedTarget)) releasePreview();
+        });
+        nav.addEventListener('pointerover', (e) => {
+            if (!e.target.closest('[data-nav]')) releasePreview();
+        });
+        hero.addEventListener('focusin', (e) => {
+            if (idx < 0 && copy.contains(e.target)) clearPreview();
+        });
+    }
+    create();
+    stage = sel('[data-owl-stage]', hero);
+    if (typeof IntersectionObserver === 'function') {
+        const observer = new IntersectionObserver(
+            (list) => {
+                onScreen = list[list.length - 1].isIntersecting;
+                last = 0;
+                if (onScreen) schedule();
+                else clearPreview();
+            },
+            { threshold: 0.03 },
+        );
+        observer.observe(stage);
+    }
+    stage.addEventListener('owl:removed', () => {
+        loaded = false;
+        schedule();
+    });
+    window.addEventListener('message', (e) => {
+        if (!stage || e.origin !== location.origin || e.source !== frame()?.contentWindow) return;
+        const { type, key } = e.data || {};
+        if (type === 'buho-listo' || type === 'buho-error') {
+            loaded = true;
+            if (idx >= 0 && !finished) camera(items[idx][0], true);
+            schedule();
+        }
+        if (type === 'guia-vista' && idx < 0 && index(key) >= 0) {
+            clearTimeout(hoverTimer);
+            hovering = key;
+            mark(key);
+            part.textContent = items[index(key)][2];
+            if (!nav.matches(':hover,:focus-within')) releasePreview();
+        }
+        if (type === 'guia-elegir' && index(key) >= 0) abrir(index(key), false, false);
+        if (type === 'guia-pausar' && idx >= 0) setPlay(false);
+        if (type === 'guia-tecla') tecla(key);
+    });
+    document.addEventListener(
+        'keydown',
+        (e) => {
+            if (
+                idx < 0 ||
+                e.ctrlKey ||
+                e.metaKey ||
+                e.altKey ||
+                e.target.closest('input,textarea,select,[contenteditable=true]')
+            )
+                return;
+            if (!['Escape', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+            if (!hero.contains(e.target) && e.target !== document.body && e.key !== 'Escape') return;
+            e.preventDefault();
+            e.stopPropagation();
+            tecla(e.key);
+        },
+        true,
+    );
+    document.addEventListener('visibilitychange', () => {
+        last = 0;
+        schedule();
+    });
+    document.addEventListener('landing:guide', (event) => {
+        event.preventDefault();
+        abrir(0, event.detail.tour && !reduced.matches);
+    });
+    document.addEventListener(
+        'pointermove',
+        (event) => {
+            if (event.pointerType !== 'mouse' || event.buttons || !rootHome() || !onScreen || !loaded) return;
+            const box = stage.getBoundingClientRect();
+            if (box.width && box.height)
+                send({
+                    type: 'plata-mouse',
+                    x: Math.max(-1, Math.min(1, ((event.clientX - box.left) * 2) / box.width - 1)),
+                    y: ((event.clientY - box.top) * 2) / box.height - 1,
+                });
+        },
+        { passive: true },
+    );
+    const initialLink = new URLSearchParams(location.search).get('guia');
+    if (initialLink && rootHome()) {
+        const n = index(initialLink);
+        abrir(Math.max(0, n), n < 0 && !reduced.matches, false);
+    }
+    return function resetGuide() {
+        cerrar(false);
+        clearPreview();
+        send({ type: 'guia-plano', key: null, tour: false, still: true });
+    };
+}

@@ -133,6 +133,8 @@ function startFilm(layer) {
  * instead.
  */
 export function openOwlGuide({ tour = true } = {}) {
+    const request = new CustomEvent('landing:guide', { cancelable: true, detail: { tour } });
+    if (!document.dispatchEvent(request)) return null;
     if (document.getElementById('site-intro')) return null;
     // as a guide, the owl is a way to pick a section: «Entrar al sitio» becomes «Cerrar guía»
     return playIntro({ kind: 'buho3d', tour, guide: true, onUnavailable: startWelcomeTour });

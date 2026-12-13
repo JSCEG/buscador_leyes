@@ -16,13 +16,16 @@ export function renderSearchGraph(host, { query, lawCounts, summaries, activeLaw
     const d3 = globalThis.d3;
     const graph = buildSearchGraph({ query, lawCounts, summaries });
     const laws = graph.nodes.filter(node => node.kind === 'law');
+    const groups = graph.nodes.filter(node => node.kind === 'group').length;
     const cites = graph.links.filter(link => link.kind === 'cites').length;
+    const documents = `${laws.length} ${laws.length === 1 ? 'documento' : 'documentos'}`;
+    const matches = count => `${count} ${count === 1 ? 'coincidencia' : 'coincidencias'}`;
     host.innerHTML = `<div class="sg-head">
-            <p class="sg-summary"><strong>${laws.length}</strong> documentos en <strong>${graph.nodes.filter(n => n.kind === 'group').length}</strong> colecciones${cites ? ` · <strong>${cites}</strong> relaciones entre ellos` : ''}${graph.hidden ? ` · se muestran los ${laws.length} con más coincidencias` : ''}</p>
+            <p class="sg-summary"><strong>${documents}</strong> en ${groups} ${groups === 1 ? 'colección' : 'colecciones'}${cites ? ` · ${cites} ${cites === 1 ? 'relación' : 'relaciones'}` : ''}${graph.hidden ? ` · se muestran los ${laws.length} con más coincidencias` : ''}</p>
             <button type="button" class="sg-reset" data-sg-reset>Reacomodar</button>
         </div>
-        <div class="sg-canvas" role="img" aria-label="Mapa de relaciones de «${esc(query)}»: ${laws.length} documentos agrupados por colección"></div>
-        <p class="sg-hint">Clic en una colección o documento: ve sus resultados · Arrastra: mueve · Rueda o pellizco: acerca y aleja</p>`;
+        <div class="sg-canvas" role="group" aria-label="Mapa de relaciones de «${esc(query)}», ${documents}"></div>
+        <p class="sg-hint">Selecciona una colección o un documento para ver sus resultados. Arrastra para mover y usa la rueda o dos dedos para acercar.</p>`;
     const canvas = host.querySelector('.sg-canvas');
     if (!d3 || !laws.length) {
         canvas.innerHTML = `<p class="sg-empty">${laws.length ? 'El mapa no pudo cargarse.' : 'Sin documentos para mostrar.'}</p>`;
@@ -37,7 +40,9 @@ export function renderSearchGraph(host, { query, lawCounts, summaries, activeLaw
     const zoom = d3.zoom().scaleExtent([0.3, 3]).on('zoom', event => zoomLayer.attr('transform', event.transform));
     svg.call(zoom);
     // Narrow screens start zoomed out so the whole map fits; pinch brings details back.
-    if (width < 600) svg.call(zoom.transform, d3.zoomIdentity.scale(Math.max(0.5, width / 600)));
+    const scale = width < 600 ? Math.min(1, Math.max(0.5, width / (laws.length <= 5 ? 380 : 600))) : 1;
+    const initialZoom = d3.zoomIdentity.scale(scale);
+    svg.call(zoom.transform, initialZoom);
 
     const nodes = graph.nodes.map(node => ({ ...node }));
     const links = graph.links.map(link => ({ ...link }));
@@ -74,7 +79,7 @@ export function renderSearchGraph(host, { query, lawCounts, summaries, activeLaw
         .attr('class', d => `sg-node sg-node-${d.kind}${d.kind === 'law' && d.weight < minorBelow ? ' is-minor' : ''}${d.lawId && String(d.lawId) === String(activeLaw) ? ' is-active' : ''}`)
         .attr('tabindex', d => d.kind === 'term' ? null : 0)
         .attr('role', d => d.kind === 'term' ? null : 'button')
-        .attr('aria-label', d => d.kind === 'law' ? `${d.title}: ${d.count} coincidencias. Ver sus resultados` : d.kind === 'group' ? `${d.label}: ${d.count} coincidencias. Ver sus resultados` : null);
+        .attr('aria-label', d => d.kind === 'term' ? null : `${d.title || d.label}, ${matches(d.count)}. Ver sus resultados`);
     node.append('circle').attr('r', radius)
         .attr('fill', d => d.kind === 'term' ? 'var(--accion)' : COLORS[d.group] || 'var(--col-otros)')
         .attr('fill-opacity', d => d.kind === 'group' ? 0.18 : 1)
@@ -82,7 +87,7 @@ export function renderSearchGraph(host, { query, lawCounts, summaries, activeLaw
     node.append('text').attr('class', 'sg-label')
         .attr('dy', d => d.kind === 'term' ? radius(d) + 17 : radius(d) + 13)
         .text(d => d.kind === 'term' ? `«${d.label.length > 28 ? `${d.label.slice(0, 27)}…` : d.label}»` : d.kind === 'group' ? `${d.label} (${d.count})` : d.label.length > 22 ? `${d.label.slice(0, 21)}…` : d.label);
-    node.filter(d => d.kind === 'law').append('title').text(d => `${d.title}\n${d.count} coincidencias`);
+    node.filter(d => d.kind === 'law').append('title').text(d => `${d.title}\n${matches(d.count)}`);
 
     // Neighbours light up; the rest steps back.
     const neighbours = new Map(nodes.map(n => [n.id, new Set([n.id])]));
@@ -110,6 +115,7 @@ export function renderSearchGraph(host, { query, lawCounts, summaries, activeLaw
     });
     if (reduced) { simulation.stop(); for (let i = 0; i < 300; i++) simulation.tick(); simulation.on('tick')(); }
     host.querySelector('[data-sg-reset]').addEventListener('click', () => {
+        svg.call(zoom.transform, initialZoom);
         nodes.forEach(n => { if (n.kind === 'law') { n.x = (hubOf.get(n.group)?.hx || 0) + (Math.random() - 0.5) * 40; n.y = (hubOf.get(n.group)?.hy || 0) + (Math.random() - 0.5) * 40; } });
         simulation.alpha(1).restart();
     });

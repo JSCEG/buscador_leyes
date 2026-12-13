@@ -322,12 +322,12 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
 
 /* Sistema Búho. Los nombres anteriores quedan como alias mientras cada hoja migra. */
 :root, [data-theme="light"] {
-  --papel: #fafafa; --papel-alto: #ffffff; --ceniza: #ebebe9; --linea: #d9dbdb; --enlace: #8a8d93;
-  --tinta: #0a0707; --tinta-suave: #5b5e63;
-  --rojo: #9b2247; --rojo-suave: #9b224714; --rojo-halo: #9b224733;
-  --accion: #0a0707; --on-accion: #f4f4f2; --exito: #2e6b3f; --error: #b3261e; --info-b: #0f6e82;
+  --papel: #f6f6f3; --papel-alto: #ffffff; --ceniza: #eceeec; --linea: #d8dcd9; --enlace: #69737a;
+  --tinta: #222831; --tinta-suave: #505d69;
+  --rojo: #902445; --rojo-suave: #90244512; --rojo-halo: #90244538;
+  --accion: #902445; --on-accion: #ffffff; --exito: #2e6b3f; --error: #b3261e; --info-b: #0f6e82;
   --gris-50: #f7f7f5; --gris-100: #eeeeec; --gris-200: #dcdcd9; --gris-300: #c4c4c0; --gris-400: #a5a5a1; --gris-500: #85857f; --gris-600: #64645f; --gris-700: #454541; --gris-800: #2b2b28; --gris-900: #161614;
-  --cristal: #ffffff8c; --cristal-fuerte: #fbfaf7db; --cristal-borde: #0a07071a; --cristal-borde-hover: #0a070766; --cristal-brillo: #ffffffb3;
+  --cristal: #ffffffd9; --cristal-fuerte: #fcfcfaf5; --cristal-borde: #23334820; --cristal-borde-hover: #0a070766; --cristal-brillo: #ffffffb3;
   --sombra-cristal: 0 1px 2px #0a07070d, 0 12px 32px -14px #0a070726; --sombra-flotante: 0 2px 4px #0a07070f, 0 24px 56px -20px #0a070740;
   --blur-cristal: 18px; --blur-flotante: 28px; --escena: 1;
   --lb-bg: #ffffff; --lb-bg2: #f4f4f2; --lb-ink: #0a0707; --lb-suave: #5b5e63; --lb-edge: #0a07072e; --lb-logo-plate: transparent;
@@ -336,10 +336,10 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
   --brand-hover: #7a1b38; --on-brand: #ffffff; --brand-soft: #f3e3e8; --primary-hover: #2b2b28; --ink-2: #454541; --surface-2: #f7f7f5; --border: #85857f; --on-primary: #f4f4f2;
 }
 [data-theme="dark"] {
-  --papel: #080a19; --papel-alto: #13151f; --ceniza: #1c1f2a; --linea: #262a36; --enlace: #6b6f7a;
-  --tinta: #f1efea; --tinta-suave: #a4a7ae;
-  --rojo: #e57a9a; --rojo-suave: #e57a9a24; --rojo-halo: #e57a9a38;
-  --accion: #e9e9e9; --on-accion: #0a0707; --exito: #7cc48f; --error: #f08a82; --info-b: #5cc3db;
+  --papel: #0b111d; --papel-alto: #151f2e; --ceniza: #202b3b; --linea: #344154; --enlace: #6b6f7a;
+  --tinta: #f1f3f7; --tinta-suave: #bcc7d6;
+  --rojo: #efc581; --rojo-suave: #efc58117; --rojo-halo: #efc58159;
+  --accion: #efc581; --on-accion: #171d26; --exito: #7cc48f; --error: #f08a82; --info-b: #5cc3db;
   --gris-50: #161614; --gris-100: #2b2b28; --gris-200: #454541; --gris-300: #64645f; --gris-400: #85857f; --gris-500: #a5a5a1; --gris-600: #c4c4c0; --gris-700: #dcdcd9; --gris-800: #eeeeec; --gris-900: #f7f7f5;
   --cristal: #13151f8c; --cristal-fuerte: #0b0d1df0; --cristal-borde: #ffffff1a; --cristal-borde-hover: #ffffff66; --cristal-brillo: #ffffff0f;
   --sombra-cristal: 0 1px 2px #00000040, 0 12px 32px -14px #00000080; --sombra-flotante: 0 2px 4px #00000050, 0 24px 56px -20px #000000a0;
@@ -379,10 +379,10 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --papel: #080a19; --papel-alto: #13151f; --ceniza: #1c1f2a; --linea: #262a36; --enlace: #6b6f7a;
-    --tinta: #f1efea; --tinta-suave: #a4a7ae;
-    --rojo: #e57a9a; --rojo-suave: #e57a9a24; --rojo-halo: #e57a9a38;
-    --accion: #e9e9e9; --on-accion: #0a0707; --exito: #7cc48f; --error: #f08a82; --info-b: #5cc3db;
+    --papel: #0b111d; --papel-alto: #151f2e; --ceniza: #202b3b; --linea: #344154; --enlace: #6b6f7a;
+    --tinta: #f1f3f7; --tinta-suave: #bcc7d6;
+    --rojo: #efc581; --rojo-suave: #efc58117; --rojo-halo: #efc58159;
+    --accion: #efc581; --on-accion: #171d26; --exito: #7cc48f; --error: #f08a82; --info-b: #5cc3db;
     --cristal: #13151f8c; --cristal-fuerte: #0b0d1df0; --cristal-borde: #ffffff1a; --cristal-brillo: #ffffff0f;
     --lb-bg: #171a26; --lb-bg2: #10121c; --lb-ink: #f1efea; --lb-suave: #b4b6bd; --lb-edge: #ffffff2e; --lb-logo-plate: #ffffff;
     --col-leyes: #e57a9a; --col-reglamentos: #6ea8e0; --col-acuerdos: #3ba98c; --col-dacg: #39b5d1; --col-convocatorias: #e0a12e; --col-normas: #e0784f; --col-otros: #9aa3ae;
@@ -416,3 +416,21 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
 [data-category="convocatorias"] { --ac: var(--col-convocatorias); }
 [data-category="normas"] { --ac: var(--col-normas); }
 [data-category="otros"], [data-category="all"] { --ac: var(--col-otros); }
+
+/* Plata satinada, detalles de latón y ojo de la marca. Los colores de las colecciones conservan su significado. */
+:root, [data-theme="light"] {
+  --laton: #815b21; --laton-claro: #f7eace; --laton-filo: #bb914e;
+  --ojo-buho: #c51e3e; --pupila-buho: #181c22; --ink-2: #333d47;
+}
+[data-theme="dark"] {
+  --laton: #efc581; --laton-claro: #403427; --laton-filo: #cfa76c;
+  --ojo-buho: #ff5561; --pupila-buho: #140f17; --ink-2: #e3e8f0; --on-brand: #171d26;
+}
+[data-theme="sepia"] {
+  --laton: #714b1b; --laton-claro: #f0dfb9; --laton-filo: #986c32;
+  --ojo-buho: #ac1e35; --ink-2: #3c2e20;
+}
+[data-theme="contraste"] {
+  --laton: #000000; --laton-claro: #ffea72; --laton-filo: #000000;
+  --ojo-buho: #bb0029; --ink-2: #000000;
+}

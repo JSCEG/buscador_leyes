@@ -53,6 +53,14 @@ describe('design tokens', () => {
     expect(ratio(t[token], t['--lb-bg'])).toBeGreaterThanOrEqual(3);
   });
 
+  it.each(THEMES)('%s keeps search highlights, metadata and the owl eye legible', theme => {
+    const t = themeTokens(theme);
+    expect(ratio(t['--tinta'], t['--laton-claro'])).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(t['--laton'], t['--papel-alto'])).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(t['--ojo-buho'], t['--papel'])).toBeGreaterThanOrEqual(3);
+    expect(ratio(t['--ojo-buho'], t['--papel-alto'])).toBeGreaterThanOrEqual(3);
+  });
+
   it.each(THEMES)('%s keeps the names the older sheets read', theme => {
     const t = themeTokens(theme);
     expect(t['--surface-0']).toBe(t['--papel']);

@@ -33,12 +33,12 @@ afterEach(() => {
   delete document.documentElement.dataset.theme;
 });
 
-describe('the owl at the bottom of the landing', () => {
+describe('the silver owl at the top of the landing', () => {
   it('weighs nothing until its section comes near', () => {
     owl = mountLandingOwl(stage);
     expect(frame()).toBeNull();
     comeNear();
-    expect(frame().getAttribute('src')).toMatch(/^\/intro\/buho-bio\.html\?tema=claro&vidrio=(azul|verde)&modo=portada$/);
+    expect(frame().getAttribute('src')).toBe('/intro/plata/visor.html?tema=claro&modo=portada&inicio=1&ruta=1');
     expect(stage.classList.contains('is-on')).toBe(false);
   });
   it('takes the theme of the site', () => {
@@ -54,6 +54,10 @@ describe('the owl at the bottom of the landing', () => {
     expect(stage.classList.contains('is-on')).toBe(false);
     say({ type: 'buho-listo' });
     expect(stage.classList.contains('is-on')).toBe(true);
+    say({ type: 'buho-recuperando' });
+    expect(stage.classList.contains('is-on')).toBe(false);
+    say({ type: 'buho-listo' });
+    expect(stage.classList.contains('is-on')).toBe(true);
   });
   it('goes to the section the visitor picks', () => {
     const click = vi.fn();
@@ -66,7 +70,7 @@ describe('the owl at the bottom of the landing', () => {
   it('keeps the picture when the owl does not answer in time or has no WebGL', () => {
     owl = mountLandingOwl(stage);
     comeNear();
-    vi.advanceTimersByTime(7100);
+    vi.advanceTimersByTime(30100);
     expect(frame()).toBeNull();
     expect(stage.querySelector('img')).toBeTruthy();
     owl.destroy();

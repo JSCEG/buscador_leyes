@@ -9,7 +9,8 @@
         // Tema antes del primer pintado para evitar el destello claro.
         (function () {
             try {
-                var t = localStorage.getItem('app-theme') || (localStorage.getItem('app-dark-mode') === 'true' ? 'dark' : 'light');
+                var requested = new URLSearchParams(location.search).get('tema');
+                var t = requested === 'claro' ? 'light' : requested === 'oscuro' ? 'dark' : localStorage.getItem('app-theme') || (localStorage.getItem('app-dark-mode') === 'true' ? 'dark' : 'light');
                 document.documentElement.dataset.theme = t;
                 if (t === 'dark') document.documentElement.classList.add('dark-mode');
             } catch (e) { document.documentElement.dataset.theme = 'light'; }
@@ -19,7 +20,10 @@
         // La landing se pinta sola, antes del JavaScript: esto la muestra solo en la dirección de inicio,
         // y guarda lo que alguien busque antes de que arranque la aplicación.
         (function () {
-            var home = location.pathname === '/' || location.pathname === '/index.html';
+            // Los enlaces de las primeras vistas previas comparten el inicio y conservan su destino.
+            var preview = ['/inicio-2027.html', '/inicio-plata.html', '/buho-app.html'].includes(location.pathname);
+            if (preview && window.history) window.history.replaceState(window.history.state, '', '/' + location.search + location.hash);
+            var home = preview || location.pathname === '/' || location.pathname === '/index.html';
             // Volver de un correo de acceso trae un token en la dirección, y sigue siendo el inicio.
             var authReturn = /access_token|error_description|(^|[#&])type=/.test(location.hash);
             if (home && (!location.hash || authReturn)) document.documentElement.classList.add('landing-on');
@@ -128,26 +132,26 @@
 
 <body class="bu-escena font-body min-h-screen flex flex-col antialiased">
 
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="buho-mark" viewBox="33 24 379 448"><path d="M279.0,465.7C276.5,464.0 258.5,450.8 239.0,436.5C165.3,382.3 129.1,358.1 100.3,343.6C83.7,335.3 76.1,333.0 62.7,332.3C52.9,331.8 50.8,332.0 45.5,333.9C37.3,336.8 37.5,336.8 37.8,334.0C38.9,325.8 57.5,312.6 76.5,306.7C92.9,301.5 118.1,300.7 133.5,304.8C152.6,309.9 169.2,318.5 193.5,335.8C222.9,356.9 275.6,394.9 298.6,411.7C312.5,421.7 324.2,430.0 324.7,430.0C325.8,430.0 344.4,411.0 351.1,403.0C361.1,391.2 371.1,372.8 374.5,360.4C378.0,347.1 377.4,326.6 372.9,309.5C367.2,287.7 353.6,268.6 334.9,256.1C321.8,247.3 309.7,243.5 287.0,241.0C274.8,239.6 267.2,240.1 238.5,244.0C209.8,247.9 202.2,248.4 190.2,247.0C157.1,243.4 134.9,229.6 122.0,205.0C114.0,189.4 111.1,169.5 114.4,152.0C119.1,127.2 142.3,97.8 166.9,85.4C176.1,80.8 175.3,83.0 163.6,94.1C153.6,103.7 148.6,111.4 145.6,122.0C137.6,150.8 151.0,172.2 184.4,183.6C202.3,189.8 227.2,191.5 257.0,188.5C276.2,186.6 300.0,186.6 312.0,188.5C349.2,194.6 382.5,218.8 398.6,251.5C407.9,270.6 411.4,297.6 407.4,321.1C400.0,365.3 371.7,402.1 306.9,452.1C295.5,460.8 285.6,468.2 284.9,468.4C284.1,468.7 281.5,467.5 279.0,465.7Z" fill="currentColor"/><path d="M304.6,153.2C302.0,143.8 298.9,139.0 290.0,130.0C282.8,122.7 280.0,120.7 272.0,116.8C259.9,110.9 247.6,106.6 221.8,99.0C179.5,86.5 162.2,77.6 144.3,58.6C133.0,46.7 122.7,29.0 127.0,29.0C127.5,29.0 131.0,31.6 134.7,34.8C148.7,46.8 161.2,56.0 169.0,59.9C197.6,74.2 239.8,80.0 295.0,77.2C329.0,75.4 344.9,71.5 360.9,61.0C371.2,54.3 377.3,48.4 386.1,37.0C389.6,32.3 393.0,28.7 393.5,29.0C395.6,30.1 394.1,36.2 389.7,45.3C384.0,56.9 374.4,67.5 358.3,80.0C344.5,90.7 338.3,96.6 330.6,106.5C322.9,116.5 318.9,122.8 315.5,130.5C312.7,136.7 309.1,151.4 309.0,156.2C309.0,161.2 306.3,159.4 304.6,153.2Z" fill="currentColor"/><path d="M242.2,151.5C232.3,149.1 223.4,140.6 222.3,132.3C221.8,128.4 221.9,128.2 228.5,122.6C232.1,119.5 236.4,116.3 238.0,115.5L240.9,114.0L240.8,122.4C240.7,131.6 242.1,136.9 245.7,141.8C249.0,146.2 252.9,148.0 259.0,148.0C265.0,148.0 265.4,149.6 259.9,151.6C255.5,153.2 248.9,153.2 242.2,151.5Z" fill="var(--rojo)"/></symbol></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="buho-mark" viewBox="33 24 379 448"><path d="M279.0,465.7C276.5,464.0 258.5,450.8 239.0,436.5C165.3,382.3 129.1,358.1 100.3,343.6C83.7,335.3 76.1,333.0 62.7,332.3C52.9,331.8 50.8,332.0 45.5,333.9C37.3,336.8 37.5,336.8 37.8,334.0C38.9,325.8 57.5,312.6 76.5,306.7C92.9,301.5 118.1,300.7 133.5,304.8C152.6,309.9 169.2,318.5 193.5,335.8C222.9,356.9 275.6,394.9 298.6,411.7C312.5,421.7 324.2,430.0 324.7,430.0C325.8,430.0 344.4,411.0 351.1,403.0C361.1,391.2 371.1,372.8 374.5,360.4C378.0,347.1 377.4,326.6 372.9,309.5C367.2,287.7 353.6,268.6 334.9,256.1C321.8,247.3 309.7,243.5 287.0,241.0C274.8,239.6 267.2,240.1 238.5,244.0C209.8,247.9 202.2,248.4 190.2,247.0C157.1,243.4 134.9,229.6 122.0,205.0C114.0,189.4 111.1,169.5 114.4,152.0C119.1,127.2 142.3,97.8 166.9,85.4C176.1,80.8 175.3,83.0 163.6,94.1C153.6,103.7 148.6,111.4 145.6,122.0C137.6,150.8 151.0,172.2 184.4,183.6C202.3,189.8 227.2,191.5 257.0,188.5C276.2,186.6 300.0,186.6 312.0,188.5C349.2,194.6 382.5,218.8 398.6,251.5C407.9,270.6 411.4,297.6 407.4,321.1C400.0,365.3 371.7,402.1 306.9,452.1C295.5,460.8 285.6,468.2 284.9,468.4C284.1,468.7 281.5,467.5 279.0,465.7Z" fill="currentColor"/><path d="M304.6,153.2C302.0,143.8 298.9,139.0 290.0,130.0C282.8,122.7 280.0,120.7 272.0,116.8C259.9,110.9 247.6,106.6 221.8,99.0C179.5,86.5 162.2,77.6 144.3,58.6C133.0,46.7 122.7,29.0 127.0,29.0C127.5,29.0 131.0,31.6 134.7,34.8C148.7,46.8 161.2,56.0 169.0,59.9C197.6,74.2 239.8,80.0 295.0,77.2C329.0,75.4 344.9,71.5 360.9,61.0C371.2,54.3 377.3,48.4 386.1,37.0C389.6,32.3 393.0,28.7 393.5,29.0C395.6,30.1 394.1,36.2 389.7,45.3C384.0,56.9 374.4,67.5 358.3,80.0C344.5,90.7 338.3,96.6 330.6,106.5C322.9,116.5 318.9,122.8 315.5,130.5C312.7,136.7 309.1,151.4 309.0,156.2C309.0,161.2 306.3,159.4 304.6,153.2Z" fill="currentColor"/><circle class="bu-marca__ojo" cx="234" cy="142" r="33" fill="var(--ojo-buho)"/><circle cx="239" cy="140" r="12" fill="var(--pupila-buho)"/></symbol></svg>
 
     <!-- Riel de navegación (tablet y escritorio) -->
     <aside class="bu-riel bu-cristal" aria-label="Navegación principal">
         <a href="/" id="brand-home" class="bu-marca brand-link" aria-label="Buscador Jurídico · ir al inicio"><svg class="bu-marca__s" width="26" height="30" viewBox="33 24 379 448" aria-hidden="true"><use href="#buho-mark"/></svg><span>Buscador Jurídico</span></a>
         <nav class="bu-riel__nav" aria-label="Secciones">
-            <div data-nav="buscar"><a href="#buscar" id="nav-inicio" class="bu-riel__it" title="Buscar"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>Buscar</span></a></div>
-            <div data-nav="acervo"><a href="#acervo" id="nav-leyes" class="bu-riel__it" title="Acervo"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Acervo</span></a></div>
-            <div data-nav="cronologia"><a href="#cronologia" id="nav-cronologia" class="bu-riel__it" title="Cronología"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Cronología</span></a></div>
+            <div data-nav="buscar"><a href="#buscar" id="nav-inicio" class="bu-riel__it" title="Buscar"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5 5"/></svg><span>Buscar</span></a></div>
+            <div data-nav="acervo"><a href="#acervo" id="nav-leyes" class="bu-riel__it" title="Acervo"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="7" y="4" width="4" height="16" rx="1"/><path d="M3 16h8m3-11 3.8-1 3.5 15-3.9 1z"/></svg><span>Acervo</span></a></div>
+            <div data-nav="cronologia"><a href="#cronologia" id="nav-cronologia" class="bu-riel__it" title="Cronología"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 10A9 9 0 1 1 4.1 16M3 5v5h5m4-3v5l3.5 2"/></svg><span>Cronología</span></a></div>
             <details class="bu-riel__grupo" data-nav="permisos">
-                    <summary class="bu-riel__it" title="Permisos"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><circle cx="12" cy="14" r="2.6"/><path d="m10.6 16.2-.9 3.3 2.3-1.1 2.3 1.1-.9-3.3"/></svg><span>Permisos</span><svg class="bu-i bu-riel__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+                    <summary class="bu-riel__it" title="Permisos"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v3m-6-8v6h6M8 9h2m-2 4h3m-3 4h2"/><circle cx="17.5" cy="16.5" r="4.6"/><path d="m15.6 16.5 1.3 1.3 2.4-2.6"/></svg><span>Permisos</span><svg class="bu-i bu-riel__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
                     <div class="bu-riel__subs"><a href="#permisos" id="nav-permisos" class="bu-riel__sub">CNE</a><a href="#sener" id="nav-permisos-sener" class="bu-riel__sub">SENER</a></div>
                 </details>
-            <div data-nav="polos"><a href="#polos" id="nav-polos" class="bu-riel__it" title="Polos"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Polos</span></a></div>
+            <div data-nav="polos"><a href="#polos" id="nav-polos" class="bu-riel__it" title="Polos"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 10c0 5.2-7.4 11-7.4 11S4.6 15.2 4.6 10a7.4 7.4 0 1 1 14.8 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>Polos</span></a></div>
             <details class="bu-riel__grupo" data-nav="analisis">
-                    <summary class="bu-riel__it" title="Análisis"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.4 6.4 7.2 1.2M6.9 8.4l2.2 7.2M16.6 10.1l-5 6"/></svg><span>Análisis</span><svg class="bu-i bu-riel__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+                    <summary class="bu-riel__it" title="Análisis"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="3"/><circle cx="17.5" cy="5.5" r="3"/><circle cx="17.5" cy="18.5" r="3"/><path d="m8.2 10.5 6.6-3.6M8.2 13.5l6.6 3.6m2.7-8.4v6"/></svg><span>Análisis</span><svg class="bu-i bu-riel__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
                     <div class="bu-riel__subs"><a href="#" id="nav-analisis" class="bu-riel__sub">Temas transversales</a><a href="#" id="nav-stats" class="bu-riel__sub">Estadísticas</a></div>
                 </details>
             <details class="bu-riel__grupo" data-nav="aprende">
-                    <summary class="bu-riel__it" title="Aprende"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5V20"/></svg><span>Aprende</span><svg class="bu-i bu-riel__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+                    <summary class="bu-riel__it" title="Aprende"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9 4.5 5.8 4 2.5 4.5V19c3.3-.5 6.5 0 9.5 2 3-2 6.2-2.5 9.5-2V4.5C18.2 4 15 4.5 12 6.5ZM12 6.5V21m4-11.5 2-.5m-2 4 2-.5"/></svg><span>Aprende</span><svg class="bu-i bu-riel__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
                     <div class="bu-riel__subs"><a href="#como-funciona" id="nav-como-funciona" class="bu-riel__sub">¿Cómo funciona?</a><a href="#reto" id="nav-reto" class="bu-riel__sub">Reto</a><a href="#" class="bu-riel__sub" data-abrir-buho>Guía rápida</a><a href="#" id="nav-ayuda" class="bu-riel__sub">Ayuda</a></div>
                 </details>
             <div data-nav="calculadora"><a href="#calculadora" id="nav-calculadora" class="bu-riel__it" title="Calculadora"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span>Calculadora</span></a></div>
@@ -194,15 +198,15 @@
             <button type="button" id="close-mobile-menu" class="bu-btn bu-btn-fantasma bu-btn-sm" aria-label="Cerrar menú">Cerrar</button>
         </div>
         <nav class="bu-mas__cuerpo" aria-label="Menú">
-            <a href="#buscar" id="mobile-nav-inicio" class="bu-mas__it is-en-barra"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>Buscar</span></a>
-            <a href="#acervo" id="mobile-nav-leyes" class="bu-mas__it is-en-barra"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Acervo</span></a>
-            <a href="#cronologia" id="mobile-nav-cronologia" class="bu-mas__it is-en-barra"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Cronología</span></a>
-            <a href="#permisos" id="mobile-nav-permisos" class="bu-mas__it is-en-barra"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><circle cx="12" cy="14" r="2.6"/><path d="m10.6 16.2-.9 3.3 2.3-1.1 2.3 1.1-.9-3.3"/></svg><span>Permisos</span></a>
+            <a href="#buscar" id="mobile-nav-inicio" class="bu-mas__it is-en-barra"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5 5"/></svg><span>Buscar</span></a>
+            <a href="#acervo" id="mobile-nav-leyes" class="bu-mas__it is-en-barra"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="7" y="4" width="4" height="16" rx="1"/><path d="M3 16h8m3-11 3.8-1 3.5 15-3.9 1z"/></svg><span>Acervo</span></a>
+            <a href="#cronologia" id="mobile-nav-cronologia" class="bu-mas__it is-en-barra"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 10A9 9 0 1 1 4.1 16M3 5v5h5m4-3v5l3.5 2"/></svg><span>Cronología</span></a>
+            <a href="#permisos" id="mobile-nav-permisos" class="bu-mas__it is-en-barra"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v3m-6-8v6h6M8 9h2m-2 4h3m-3 4h2"/><circle cx="17.5" cy="16.5" r="4.6"/><path d="m15.6 16.5 1.3 1.3 2.4-2.6"/></svg><span>Permisos</span></a>
             <a href="#sener" id="mobile-nav-permisos-sener" class="bu-mas__it"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><circle cx="12" cy="14" r="2.6"/><path d="m10.6 16.2-.9 3.3 2.3-1.1 2.3 1.1-.9-3.3"/></svg><span>Permisos de la SENER</span></a>
-            <a href="#polos" id="mobile-nav-polos" class="bu-mas__it"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Polos</span></a>
-            <a href="#" id="mobile-nav-analisis" class="bu-mas__it"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.4 6.4 7.2 1.2M6.9 8.4l2.2 7.2M16.6 10.1l-5 6"/></svg><span>Temas transversales</span></a>
+            <a href="#polos" id="mobile-nav-polos" class="bu-mas__it"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 10c0 5.2-7.4 11-7.4 11S4.6 15.2 4.6 10a7.4 7.4 0 1 1 14.8 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>Polos</span></a>
+            <a href="#" id="mobile-nav-analisis" class="bu-mas__it"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="3"/><circle cx="17.5" cy="5.5" r="3"/><circle cx="17.5" cy="18.5" r="3"/><path d="m8.2 10.5 6.6-3.6M8.2 13.5l6.6 3.6m2.7-8.4v6"/></svg><span>Temas transversales</span></a>
             <a href="#" id="mobile-nav-stats" class="bu-mas__it"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg><span>Estadísticas</span></a>
-            <a href="#como-funciona" id="mobile-nav-como-funciona" class="bu-mas__it"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5"/><path d="M12 17h.01"/></svg><span>¿Cómo funciona?</span></a>
+            <a href="#como-funciona" id="mobile-nav-como-funciona" class="bu-mas__it"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9 4.5 5.8 4 2.5 4.5V19c3.3-.5 6.5 0 9.5 2 3-2 6.2-2.5 9.5-2V4.5C18.2 4 15 4.5 12 6.5ZM12 6.5V21m4-11.5 2-.5m-2 4 2-.5"/></svg><span>¿Cómo funciona?</span></a>
             <a href="#reto" id="mobile-nav-reto" class="bu-mas__it"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Reto</span></a>
             <a href="#" class="bu-mas__it" data-abrir-buho><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m14.8 9.2-1.7 3.9-3.9 1.7 1.7-3.9Z"/></svg><span>Guía rápida</span></a>
             <a href="#calculadora" id="mobile-nav-calculadora" class="bu-mas__it"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span>Calculadora</span></a>
@@ -322,45 +326,67 @@
     </div>
 
     <!-- Landing: la primera pantalla viene en el HTML para pintarse sin esperar al JavaScript (landing-view.js la conecta) -->
-    <section id="landing-view" class="lp" role="main" aria-label="Inicio">
+    <section id="landing-view" class="lp inicio-plata" role="main" aria-label="Inicio">
         <div class="lp-first">
+            <div class="plata-top">
+                <a href="#acervo" data-landing-go="nav-leyes" aria-label="Explorar el acervo" class="plata-census"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="7" y="4" width="4" height="16" rx="1"/><path d="M3 16h8m3-11 3.8-1 3.5 15-3.9 1z"/></svg><span class="lp-figures" data-landing-figures aria-live="polite"></span></a>
+                <div class="ruta-top">
+                    <button class="ruta-start" type="button" aria-expanded="false" aria-controls="guia-plata"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.8 19 12 7 19.2Z"/></svg><span>Iniciar recorrido</span></button>
+                    <div class="plata-mode" role="group" aria-label="Iluminación de la portada">
+                        <button type="button" data-mode="light"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Día</button>
+                        <button type="button" data-mode="dark"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>Noche</button>
+                    </div>
+                </div>
+            </div>
             <div class="lp-copy">
-                <h1 class="lp-title">Las reglas de la energía en México, <span>a la mano.</span></h1>
-                <p class="lp-lead">Escribe una palabra y ve en qué ley, reglamento o acuerdo aparece. Gratis y sin registrarte.</p>
+                <h1 class="lp-title">Normativa energética <span>de México</span></h1>
+                <p class="lp-lead">Busca por palabra, artículo o tema en las leyes, reglamentos y acuerdos del sector energético.</p>
                 <form id="landing-search" class="lp-search bu-cristal-fuerte" role="search">
                     <svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-                    <input type="search" name="q" aria-label="Buscar en los documentos" placeholder="Busca una ley, un artículo o un tema" autocomplete="off">
+                    <input type="search" name="q" aria-label="Buscar en los documentos" placeholder="Buscar en la normativa" autocomplete="off">
                     <button type="submit" class="bu-btn bu-btn-primario">Buscar</button>
                 </form>
-                <a class="lp-more" href="#acervo" data-landing-go="nav-leyes">Ver los documentos <span aria-hidden="true">→</span></a>
+                <div class="plata-topics"><span>Prueba con</span><button type="button" data-query="interconexión">interconexión</button><button type="button" data-query="almacenamiento">almacenamiento</button></div>
             </div>
+            <div class="plata-owl">
+                <div class="lp-owl-stage" data-owl-stage>
+                    <img class="lp-owl-photo lp-if-claro" src="/img/buho-plata-claro.webp" width="686" height="1074" alt="Búho de plata con ojos ámbar sobre tres libros de leyes">
+                    <img class="lp-owl-photo lp-if-oscuro" src="/img/buho-plata-oscuro.webp" width="686" height="1074" alt="Búho de plata con ojos ámbar sobre tres libros de leyes">
+                </div>
+                <a class="plata-expand" href="/intro/plata/visor.html" aria-label="Ver búho en grande" title="Ver en grande"><svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M4 14v6h6m4-10 6-6M4 20l6-6"/></svg></a>
+            </div>
+            <aside class="lp-card" data-landing-card data-state="loading" aria-label="Qué hay en el acervo">
+                <div class="plata-types">
+                    <h2>Explora el acervo</h2>
+                    <a class="lp-more" href="#acervo" data-landing-go="nav-leyes">Ver todo <span aria-hidden="true">→</span></a>
+                </div>
+                <ul data-landing-bars></ul>
+            </aside>
+        </div>
+        <section class="plata-books">
+            <h2>Documentos destacados</h2>
             <div class="lp-stage">
                 <div class="lp-books" data-landing-books>
                     <a class="lp-book lp-book-1" href="#ficha-bdfc48ed-5ff9-4746-9251-6e1fdc989c58" aria-label="Reglamento de la Ley del Sector de Hidrocarburos"><div class="sh-cover" data-category="reglamentos"><span class="sh-cover-band"></span><span class="sh-cover-ribbon"></span><span class="sh-cover-type">Reglamento</span><div class="sh-cover-heading"><strong class="sh-cover-siglas" data-size="l">RLSH</strong><span class="sh-cover-accent"></span><span class="sh-cover-name">Reglamento de la Ley del Sector de Hidrocarburos</span></div><div class="sh-cover-foot"><span class="sh-cover-date">3 oct 2025</span><span class="sh-cover-issuer" title="Ejecutivo Federal">Ejecutivo</span><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2.5 2.5 0 0 1 2.5-2.5H20v17H6.5A2.5 2.5 0 0 0 4 22a2.5 2.5 0 0 1 2.5-2.5"/><path d="M9 7.5h7M9 11.5h5"/></svg></div></div></a>
                     <a class="lp-book lp-book-2" href="#ficha-8e404121-3502-4f47-937d-a43762c52da8" aria-label="Ley del Sector Eléctrico"><div class="sh-cover" data-category="leyes"><span class="sh-cover-band"></span><span class="sh-cover-ribbon"></span><span class="sh-cover-type">Ley</span><div class="sh-cover-heading"><strong class="sh-cover-siglas" data-size="l">LSE</strong><span class="sh-cover-accent"></span><span class="sh-cover-name">Ley del Sector Eléctrico</span></div><div class="sh-cover-foot"><span class="sh-cover-date">18 mar 2025</span><span class="sh-cover-issuer" title="Congreso de la Unión">Congreso</span><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M8 20h8M5 7h14M12 4.5 5 7M12 4.5 19 7"/><path d="m5 7-2.8 6.2a3 3 0 0 0 5.6 0Z"/><path d="m19 7-2.8 6.2a3 3 0 0 0 5.6 0Z"/></svg></div></div></a>
                     <a class="lp-book lp-book-3" href="#ficha-c30cb5dd-e944-52fd-8818-518a56b57fae" aria-label="Plan de Desarrollo del Sector Eléctrico"><div class="sh-cover" data-category="acuerdos"><span class="sh-cover-band"></span><span class="sh-cover-ribbon"></span><span class="sh-cover-type">Acuerdo</span><div class="sh-cover-heading"><strong class="sh-cover-siglas" data-size="m">PLADESE</strong><span class="sh-cover-accent"></span><span class="sh-cover-name">Plan de Desarrollo del Sector Eléctrico</span></div><div class="sh-cover-foot"><span class="sh-cover-date">17 oct 2025</span><span class="sh-cover-issuer" title="Secretaría de Energía">SENER</span><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8Z"/><path d="M14 2.5V8h5.5"/><path d="M8 17.5c1.2-1.8 2.2-1.8 2.8 0s1.6 1.8 2.8 0 1.8-1 2.6.3"/></svg></div></div></a>
                 </div>
-                <aside class="lp-card bu-cristal" data-landing-card data-state="loading" aria-label="Qué hay en el acervo">
-                    <h2>Qué hay en el acervo</h2>
-                    <ul data-landing-bars></ul>
-                </aside>
             </div>
-            <div class="lp-strip">
-                <div class="lp-desk">
-                    <span class="lp-desk-ico" aria-hidden="true"><svg class="bu-i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="7.5" height="14" rx="1.5"/><rect x="13" y="5" width="7.5" height="14" rx="1.5"/></svg></span>
-                    <div>
-                        <h2>Tu mesa de consulta</h2>
-                        <p>Junta artículos de varias leyes y léelos lado a lado.</p>
-                        <button type="button" class="lp-link" data-landing-desk>Abrir mi mesa</button>
-                    </div>
+        </section>
+        <div class="lp-strip">
+            <div class="lp-desk">
+                <span class="lp-desk-ico" aria-hidden="true"><svg class="bu-i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="7.5" height="14" rx="1.5"/><rect x="13" y="5" width="7.5" height="14" rx="1.5"/></svg></span>
+                <div>
+                    <h2>Tu mesa de consulta</h2>
+                    <p>Junta artículos de varias leyes y léelos lado a lado.</p>
+                    <button type="button" class="lp-link" data-landing-desk>Abrir mi mesa</button>
                 </div>
-                <div class="bu-seg lp-themes" role="radiogroup" aria-label="Tema de color">
-                    <button type="button" role="radio" data-theme-choice="light" aria-checked="false">Claro</button>
-                    <button type="button" role="radio" data-theme-choice="dark" aria-checked="false">Oscuro</button>
-                    <button type="button" role="radio" data-theme-choice="sepia" aria-checked="false">Sepia</button>
-                    <button type="button" role="radio" data-theme-choice="contraste" aria-checked="false">Contraste</button>
-                </div>
-                <p class="lp-figures" data-landing-figures aria-live="polite"></p>
+            </div>
+            <div class="bu-seg lp-themes" role="radiogroup" aria-label="Tema de color">
+                <button type="button" role="radio" data-theme-choice="light" aria-checked="false">Claro</button>
+                <button type="button" role="radio" data-theme-choice="dark" aria-checked="false">Oscuro</button>
+                <button type="button" role="radio" data-theme-choice="sepia" aria-checked="false">Sepia</button>
+                <button type="button" role="radio" data-theme-choice="contraste" aria-checked="false">Contraste</button>
             </div>
         </div>
         <div data-landing-gallery></div>
@@ -695,7 +721,7 @@
     <footer id="institutional-footer" class="site-footer">
         <div class="site-footer__inner">
             <div class="site-footer__brand">
-                <span class="bux-lockup"><img src="/img/logo-mark.svg" alt="" class="bux-lockup__mark" width="30" height="40"><span class="bux-lockup__text"><span class="bux-lockup__name">Buscador Jurídico</span><span class="bux-lockup__sub">Sector energético</span></span></span>
+                <span class="bux-lockup"><svg class="bux-lockup__mark bu-marca__s" viewBox="33 24 379 448" aria-hidden="true" width="30" height="36"><use href="#buho-mark"/></svg><span class="bux-lockup__text"><span class="bux-lockup__name">Buscador Jurídico</span><span class="bux-lockup__sub">Sector energético</span></span></span>
                 <p class="site-footer__credit">© 2026 Buscador Jurídico<br>Elaborado por JSC</p>
             </div>
             <nav class="site-footer__links" aria-label="Información del sitio">

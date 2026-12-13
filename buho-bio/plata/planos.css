@@ -1,0 +1,60 @@
+.lente-guia {
+  position: absolute;
+  top: var(--centro);
+  left: 50%;
+  width: calc(var(--diametro) * 1.073);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: #efc581;
+  opacity: 0.48;
+  transition: opacity 0.3s;
+}
+.day .lente-guia {
+  color: #8f6930;
+  opacity: 0.43;
+}
+.lente-guia svg {
+  width: 100%;
+  height: 100%;
+}
+.con-lente .lente-guia {
+  opacity: 1;
+  background: radial-gradient(closest-side, #8aabcf2b, transparent);
+}
+.day.con-lente .lente-guia {
+  background: radial-gradient(closest-side, #ffffffc9, transparent);
+}
+.integrado canvas {
+  clip-path: circle(120% at 50% var(--centro));
+  transition: clip-path 0.3s ease-out;
+}
+.integrado.con-lente canvas {
+  clip-path: circle(calc(var(--diametro) / 2 - 3px) at 50% var(--centro));
+  transition-duration: 0.16s;
+}
+.integrado.en-guia nav #wings,
+.integrado.en-guia nav #pause {
+  display: none;
+}
+.integrado nav {
+  background: rgba(25, 34, 48, 0.52);
+  border: 1px solid #ffffff1f;
+}
+.integrado.day nav {
+  background: #ffffff90;
+  border: 1px solid #233b5622;
+}
+.integrado footer {
+  bottom: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .integrado canvas,
+  .lente-guia {
+    transition: none;
+  }
+}
+.sin-movimiento canvas,
+.sin-movimiento .lente-guia {
+  transition: none;
+}

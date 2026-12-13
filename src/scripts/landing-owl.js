@@ -1,15 +1,7 @@
-/**
- * The owl at the bottom of the landing: first its picture, and the live owl (public/intro/buho-bio.html?modo=portada) only
- * when the section comes near, so it weighs nothing on arrival. It stops drawing while it is out of view. Without an answer
- * in time, without WebGL or when the visitor saves data, the picture stays and «Abrir la guía» still works.
- *
- * It has no menu of its own here: the site's main menu is the menu. Touching a part marks its section in the menu, and
- * pointing at (or tabbing to) a section in the menu flies the owl to that part. A click there goes to the section as always.
- */
-import { BUHO_NAV, BUHO_SRC, BUHO_WAIT_MS, darkTheme, savesData } from './site-intro.js';
-import { vidrioDelBuho } from '../lib/buho-vidrio.js';
+/** The still and the live owl share one stage. Only reveal a frame that has actually rendered. */
+import { BUHO_NAV, savesData } from './site-intro.js';
 
-const tema = () => (darkTheme() ? 'oscuro' : 'claro');
+const tema = () => (document.documentElement.dataset.theme === 'dark' ? 'oscuro' : 'claro');
 const MARK = 'is-senal-buho';
 const POINT_MS = 120; // passing over the menu on the way somewhere else does not move the owl
 // On the phone, the sections that do not fit in the bottom bar live under «Más».
@@ -67,6 +59,7 @@ export function mountLandingOwl(stage) {
         themes?.disconnect();
         seen?.disconnect();
         frame?.remove();
+        stage.dispatchEvent(new Event('owl:removed'));
         frame = null;
         stage.classList.remove('is-on');
     };
@@ -75,7 +68,11 @@ export function mountLandingOwl(stage) {
         const { type, seccion } = event.data || {};
         if (type === 'buho-listo') {
             clearTimeout(waiting);
+            tell({ type: 'buho-tema', tema: tema() });
+            tell({ type: 'buho-visible', visible: inView });
             stage.classList.add('is-on');
+        } else if (type === 'buho-recuperando') {
+            stage.classList.remove('is-on');
         } else if (type === 'buho-error') {
             drop();
         } else if (type === 'buho-ir') {
@@ -91,13 +88,13 @@ export function mountLandingOwl(stage) {
         frame = document.createElement('iframe');
         frame.className = 'lp-owl-frame';
         frame.title = 'Búho biomecánico: tócalo para ver a qué sección lleva cada parte';
-        frame.src = `${BUHO_SRC}?tema=${tema()}&vidrio=${vidrioDelBuho()}&modo=portada`;
+        frame.src = `/intro/plata/visor.html?tema=${tema()}&modo=portada&inicio=1&ruta=1`;
         frame.setAttribute('allowtransparency', 'true');
         window.addEventListener('message', listen);
         document.addEventListener('pointerover', pointAt);
         document.addEventListener('pointerdown', touchMenu);
         document.addEventListener('focusin', pointAt);
-        waiting = setTimeout(drop, BUHO_WAIT_MS);
+        waiting = setTimeout(drop, 30000);
         stage.append(frame);
         // the site's theme can change while the owl is here; out of view it does not draw
         themes = new MutationObserver(() => tell({ type: 'buho-tema', tema: tema() }));

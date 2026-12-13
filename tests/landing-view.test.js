@@ -140,16 +140,17 @@ describe('links of the landing', () => {
 });
 
 describe('gallery', () => {
-  it('has six sections and the owl, with its picture lazy and the 3D only when the section comes near', () => {
+  it('keeps the same owl before and after navigating, without a second one after the six sections', () => {
     mount({});
     expect([...host.querySelectorAll('.lp-sec h3')].map(title => title.textContent)).toEqual(['Buscar', 'Acervo', 'Cronología', 'Permisos', 'Polos', 'Aprende']);
-    const owl = host.querySelector('.lp-owl');
-    expect(owl.textContent).toContain('¿Primera vez? El búho te enseña el sitio.');
-    expect(owl.querySelector('[data-abrir-buho]').textContent.trim()).toBe('Abrir la guía');
-    const pictures = [...owl.querySelectorAll('img')];
-    expect(pictures).toHaveLength(1);
-    expect(pictures[0].getAttribute('src')).toMatch(/^\/img\/buho-bio-(azul|verde)\.webp$/);
-    expect(pictures[0].getAttribute('loading')).toBe('lazy');
+    const stage = host.querySelector('.lp-first [data-owl-stage]');
+    expect(stage.querySelectorAll('img')).toHaveLength(2);
+    expect(host.querySelector('.ruta-start').textContent).toContain('Iniciar recorrido');
+    expect(host.querySelector('[data-landing-gallery] [data-owl-stage]')).toBeNull();
+    view.destroy();
+    mount({});
+    expect(host.querySelectorAll('[data-owl-stage]')).toHaveLength(1);
+    expect(host.querySelector('[data-owl-stage]')).toBe(stage);
     expect(host.querySelector('iframe')).toBeNull();
   });
   it('uses the approved words', () => {

@@ -1,8 +1,7 @@
 /**
  * Landing: connects the first screen that index.html already painted and draws the gallery below it. It asks nothing
  * of Supabase: the figures come from `search-ready`, the polos from a static file when their section comes near, and
- * the owl's 3D only downloads when its section comes near (landing-owl.js) or someone presses «Abrir la guía»
- * (data-abrir-buho, site-intro.js).
+ * the owl mounts in the permanent stage that already holds its first frame.
  */
 import { catalogFigures, figuresLine, mexicoPoint, recentDocuments, typeBars } from '../lib/landing-model.js';
 import { groupAcervo, selectAcervo } from '../lib/acervo-model.js';
@@ -13,7 +12,6 @@ import { typeTile } from '../lib/permit-type.js';
 import { TECH_MARKERS } from '../lib/tech-markers.js';
 import { savedFigures } from './site-intro.js';
 import { mountLandingOwl } from './landing-owl.js';
-import { vidrioDelBuho } from '../lib/buho-vidrio.js';
 import '../styles/landing.css';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -52,23 +50,10 @@ ${section({ id: 'permisos', nav: 'nav-permisos', title: 'Permisos', text: 'Quié
 ${section({ id: 'polos', nav: 'nav-polos', title: 'Polos', text: 'Los polos de desarrollo: dónde están y cómo van.', action: 'Ir a Polos',
         show: `${mapSvg()}<p class="lp-show-note" data-polos-count></p>` })}
 ${section({ id: 'como-funciona', nav: 'nav-como-funciona', title: 'Aprende', text: 'Cómo funciona una central, en figuras que giras y desarmas.', action: 'Ir a Aprende',
-        show: `<ul class="lp-thumbs">${THUMBS.map(([id, name]) => `<li>
+        show: `<ul class="lp-thumbs">${THUMBS.map(([id, name]) => `<li><a href="#como-funciona=${id}">
             <img class="lp-if-claro" src="/conceptos/miniaturas/${id}-light.webp" alt="" loading="lazy" decoding="async">
             <img class="lp-if-oscuro" src="/conceptos/miniaturas/${id}.webp" alt="" loading="lazy" decoding="async">
-            <span>${name}</span></li>`).join('')}</ul>` })}
-<section class="lp-owl">
-    <div class="lp-owl-text">
-        <div>
-            <h3>¿Primera vez? El búho te enseña el sitio.</h3>
-            <p>Gíralo y toca sus partes: cada una lleva a una sección.</p>
-            <p class="lp-plumaje">Ver plumaje en detalle · <a class="lp-link" href="/img/buho-plumaje-cabeza.webp" target="_blank" rel="noopener">Cabeza</a> · <a class="lp-link" href="/img/buho-plumaje-ala.webp" target="_blank" rel="noopener">Ala</a></p>
-        </div>
-        <button type="button" class="bu-btn bu-btn-primario" data-abrir-buho>Abrir la guía</button>
-    </div>
-    <div class="lp-owl-stage" data-owl-stage>
-        <img class="lp-owl-photo" src="/img/buho-bio-${vidrioDelBuho()}.webp" alt="Búho biomecánico de plata con ojos ámbar sobre tres libros" width="900" height="900" loading="lazy" decoding="async">
-    </div>
-</section>`;
+            <span>${name}</span></a></li>`).join('')}</ul>` })}`;
 
 /**
  * @param {HTMLElement} host #landing-view, with the first screen from index.html
@@ -89,7 +74,7 @@ export function renderLandingView(host, { summaries = null, onSearch = () => {},
     let observer = null;
 
     gallery.innerHTML = galleryHTML();
-    const owlStage = gallery.querySelector('[data-owl-stage]');
+    const owlStage = host.querySelector('[data-owl-stage]');
     const owl = owlStage ? mountLandingOwl(owlStage) : null;
 
     function showFigures(data) {
@@ -140,7 +125,7 @@ export function renderLandingView(host, { summaries = null, onSearch = () => {},
         }).catch(() => {});
     }
 
-    const sections = [...gallery.querySelectorAll('.lp-sec, .lp-owl')];
+    const sections = [...gallery.querySelectorAll('.lp-sec')];
     if (typeof IntersectionObserver === 'function') {
         const nearby = new IntersectionObserver(entries => entries.forEach(entry => {
             if (!entry.isIntersecting) return;

@@ -21,6 +21,10 @@ describe('landing boot', () => {
   it('marks only the bare home address', () => {
     expect(marks('/')).toBe(true);
     expect(marks('/index.html')).toBe(true);
+    for (const path of ['/inicio-2027.html', '/inicio-plata.html', '/buho-app.html']) {
+      expect(marks(path)).toBe(true);
+      expect(marks(path, '#acervo')).toBe(false);
+    }
     expect(marks('/', '#acervo')).toBe(false);
     expect(marks('/', '#art-1')).toBe(false);
     expect(marks('/ley/ley-del-sector-electrico')).toBe(false);
@@ -77,16 +81,24 @@ describe('landing first screen', () => {
   });
   it('has the approved words', () => {
     const title = view.querySelector('h1').textContent.replace(/\s+/g, ' ').trim();
-    expect(title).toBe('Las reglas de la energía en México, a la mano.');
-    expect(view.querySelector('h1 span').textContent).toBe('a la mano.');
-    expect(view.textContent).toContain('Escribe una palabra y ve en qué ley, reglamento o acuerdo aparece. Gratis y sin registrarte.');
-    expect(view.querySelector('#landing-search input').placeholder).toBe('Busca una ley, un artículo o un tema');
+    expect(title).toBe('Normativa energética de México');
+    expect(view.querySelector('h1 span').textContent).toBe('de México');
+    expect(view.textContent).toContain('Busca por palabra, artículo o tema en las leyes, reglamentos y acuerdos del sector energético.');
+    expect(view.querySelector('#landing-search input').placeholder).toBe('Buscar en la normativa');
     expect(view.querySelector('#landing-search button[type="submit"]').textContent.trim()).toBe('Buscar');
-    expect(view.querySelector('a[href="#acervo"]').textContent).toContain('Ver los documentos');
-    expect(view.textContent).toContain('Qué hay en el acervo');
+    expect(view.querySelector('.lp-more[href="#acervo"]').textContent).toContain('Ver todo');
+    expect(view.textContent).toContain('Explora el acervo');
     expect(view.textContent).toContain('Tu mesa de consulta');
     expect(view.textContent).toContain('Junta artículos de varias leyes y léelos lado a lado.');
     expect(view.querySelector('[data-landing-desk]').textContent.trim()).toBe('Abrir mi mesa');
+  });
+  it('renders the silver owl once, above the collection, before JavaScript starts', () => {
+    expect(view.querySelectorAll('[data-owl-stage]')).toHaveLength(1);
+    const stage = view.querySelector('.lp-first [data-owl-stage]');
+    expect(stage.compareDocumentPosition(view.querySelector('[data-landing-card]')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(stage.querySelector('.lp-if-claro').getAttribute('src')).toBe('/img/buho-plata-claro.webp');
+    expect(stage.querySelector('.lp-if-oscuro').getAttribute('src')).toBe('/img/buho-plata-oscuro.webp');
+    expect(view.innerHTML).not.toContain('buho-bio-');
   });
   it('links three real covers to their sheets', () => {
     const links = [...view.querySelectorAll('[data-landing-books] a')];

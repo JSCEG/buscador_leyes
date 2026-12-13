@@ -67,11 +67,15 @@ export function renderAcervoView(container, summaries, { state: initialState = {
     const links = element('nav', 'ac-links'); links.setAttribute('aria-label', 'Otras vistas');
     if (typeof onShowShelf === 'function') {
         const shelf = element('button', 'bu-btn bu-btn-fantasma bu-btn-sm', 'Estante 3D'); shelf.type = 'button'; shelf.dataset.showShelf = '';
+        shelf.title = shelf.textContent;
+        shelf.insertAdjacentHTML('afterbegin', '<svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v4"/></svg>');
         shelf.addEventListener('click', () => onShowShelf());
         links.append(shelf);
     }
     if (typeof onOpenStats === 'function') {
         const stats = element('button', 'bu-btn bu-btn-fantasma bu-btn-sm', 'Estadísticas'); stats.type = 'button';
+        stats.title = stats.textContent;
+        stats.insertAdjacentHTML('afterbegin', '<svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v17h18M8 15v-4m5 4V5m5 10V8" /></svg>');
         stats.addEventListener('click', () => onOpenStats());
         links.append(stats);
     }
