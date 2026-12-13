@@ -1,5 +1,6 @@
 /** Compila el visor y comprime el modelo de Blender para la portada. */
 import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -22,5 +23,8 @@ await build({
     format: 'iife',
     outfile: path.join(out, 'visor.js'),
 });
-await writeFile(path.join(out, 'visor.html'), html.replace('</style>', css + '</style>'));
+// El SW puede conservar un script anterior aunque ya haya llegado el HTML nuevo del visor.
+const version = createHash('sha256').update(await readFile(path.join(out, 'visor.js'))).digest('hex').slice(0, 12);
+const page = html.replace('</style>', css + '</style>').replace('src="visor.js"', `src="visor.js?v=${version}"`);
+await writeFile(path.join(out, 'visor.html'), page);
 await writeFile(path.join(out, 'vivo.bin'), gzipSync(model, { level: 9 }));

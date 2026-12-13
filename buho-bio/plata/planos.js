@@ -85,6 +85,7 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
             doc.classList.add('con-lente');
         }
         doc.classList.toggle('en-guia', lock);
+        doc.classList.toggle('con-destino', !!key);
         const pose = objetivos[key] || home;
         const diff = pose.yaw - ctrl.getAzimuthalAngle();
         const arc = Math.abs(Math.atan2(Math.sin(diff), Math.cos(diff)));
@@ -122,6 +123,11 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
         mouse.set(((e.clientX - box.left) * 2) / box.width - 1, 1 - ((e.clientY - box.top) * 2) / box.height);
         ray.setFromCamera(mouse, cam);
     }
+    // La pieza enfocada abre su sección. Tocar otra conserva la exploración del modelo.
+    function elegir(key) {
+        if (current === key) tell({ type: 'buho-ir', seccion: key });
+        else tell({ type: 'guia-elegir', key });
+    }
     canvas.addEventListener('pointerdown', (e) => {
         if (e.button || !e.isPrimary || e.defaultPrevented) {
             down = null;
@@ -144,7 +150,7 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
         if (!start || e.pointerId !== start[0] || Math.hypot(e.clientX - start[1], e.clientY - start[2]) > 6) return;
         apuntar(e);
         if (start[3] || eyeHit(ray.ray)) {
-            tell({ type: 'guia-elegir', key: 'buscar' });
+            elegir('buscar');
             return;
         }
         const hit = ray
@@ -186,7 +192,7 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
                   : hit.point.y < -1.12
                     ? 'permisos'
                     : 'aprende';
-        tell({ type: 'guia-elegir', key });
+        elegir(key);
     });
     window.addEventListener(
         'keydown',

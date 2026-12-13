@@ -51,7 +51,9 @@ async function display() {
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.94;
     const canvas = renderer.domElement;
-    canvas.setAttribute('aria-label', 'Modelo 3D interactivo del búho de plata');
+    canvas.tabIndex = 0;
+    canvas.setAttribute('aria-label', 'Búho de plata en 3D. Acaricia su frente o pulsa la barra espaciadora.');
+    canvas.setAttribute('aria-keyshortcuts', 'Space');
     $('#model').appendChild(canvas);
     const pm = new T.PMREMGenerator(renderer),
         env = new RoomEnvironment();
@@ -184,7 +186,6 @@ async function display() {
         body,
         cam,
         canvas,
-        $('#pet'),
         () => {
             intro = false;
             ruta?.pet();

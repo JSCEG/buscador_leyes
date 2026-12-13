@@ -1,5 +1,5 @@
 import * as T from 'three';
-export function caricia(model, camera, canvas, button, begin, tappableEyes) {
+export function caricia(model, camera, canvas, begin, tappableEyes) {
     const head = model.getObjectByName('Cuello'),
         ray = new T.Raycaster(),
         inv = new T.Matrix4(),
@@ -97,7 +97,11 @@ export function caricia(model, camera, canvas, button, begin, tappableEyes) {
         if (pointer === null) canvas.style.cursor = '';
     });
     window.addEventListener('blur', end);
-    button.onclick = () => stroke(0.33, 2.4);
+    canvas.addEventListener('keydown', (e) => {
+        if (e.key !== ' ' || e.altKey || e.ctrlKey || e.metaKey) return;
+        e.preventDefault();
+        if (!e.repeat) stroke(0.33, 2.4);
+    });
     return (dt, reduced) => {
         const down = pointer !== null || performance.now() < until;
         const pace = down ? 1 / 0.285 : -1 / 0.54;
@@ -106,7 +110,6 @@ export function caricia(model, camera, canvas, button, begin, tappableEyes) {
         elapsed += dt;
         tilt = T.MathUtils.damp(tilt, direction, 5, dt);
         const active = down || closed > 0;
-        if (active !== button.classList.contains('caricia')) button.classList.toggle('caricia', active);
         return { active, k, tilt: reduced ? 0 : tilt, breath: reduced ? 0 : Math.sin(elapsed * 4.1) };
     };
 }

@@ -189,7 +189,6 @@ html .sr-head .sr-eyebrow:before {
 .ruta-top,
 .ruta-start,
 .ruta-meta,
-.ruta-acciones,
 .ruta-mando,
 .ruta-mando button,
 .ruta-ir,
@@ -248,7 +247,7 @@ html .sr-head .sr-eyebrow:before {
   border-radius: 50%;
   background: currentColor;
 }
-.lp-first:not(.con-guia) .ruta-pieza,
+.ruta-ir[hidden],
 .ruta-pieza:empty,
 .con-guia .lp-copy,
 .con-guia .plata-expand,
@@ -264,6 +263,7 @@ html .sr-head .sr-eyebrow:before {
   padding: 12px 0 26px;
 }
 #guia-plata button:focus-visible,
+.ruta-ir:focus-visible,
 .ruta-movil:focus-visible {
   outline: 2px solid var(--pl-gold);
   outline-offset: 2px;
@@ -341,11 +341,6 @@ html .sr-head .sr-eyebrow:before {
   color: var(--pl-dim);
   text-wrap: pretty;
 }
-.ruta-acciones {
-  gap: 16px;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
 .ruta-ir,
 .ruta-mando button {
   justify-content: center;
@@ -354,9 +349,15 @@ html .sr-head .sr-eyebrow:before {
   border: none;
 }
 .ruta-ir {
-  border-radius: 13px;
-  min-height: 48px;
-  gap: 16px;
+  position: absolute;
+  inset: auto 0 2px;
+  z-index: 2;
+  margin: auto;
+  width: max-content;
+  max-width: 100%;
+  border-radius: 24px;
+  min-height: 44px;
+  gap: 10px;
   color: var(--pl-on);
   background: var(--pl-gold);
   padding: 0 19px;
@@ -368,13 +369,19 @@ html .sr-head .sr-eyebrow:before {
   stroke-width: 1.9;
 }
 .ruta-mando {
-  padding: 2px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  width: 100%;
+  max-width: 390px;
+  padding: 3px;
   border: 1px solid var(--pl-rule);
   background: var(--pl-surface);
   border-radius: 26px;
 }
 .ruta-mando button {
-  width: 44px;
+  min-width: 0;
+  gap: 6px;
+  font-size: 14px;
   height: 44px;
   border-radius: 22px;
   border: 1px solid transparent;
@@ -387,16 +394,19 @@ html .sr-head .sr-eyebrow:before {
   font-size: 13px;
   gap: 5px;
   padding: 0 11px;
-  background: var(--rojo-suave);
-  color: var(--pl-gold);
+  background: var(--pl-gold);
+  color: var(--pl-on);
 }
 .ruta-mando svg {
   width: 18px;
   height: 18px;
 }
-.ruta-mando button:hover:enabled {
+.ruta-mando button:not([data-play]):hover:enabled {
   border-color: var(--pl-gold);
   color: var(--pl-gold);
+}
+.ruta-mando [data-play]:hover {
+  background: var(--pl-hover, var(--pl-gold));
 }
 .ruta-mando button:disabled {
   opacity: 0.38;
@@ -439,9 +449,6 @@ html .sr-head .sr-eyebrow:before {
 @media (min-width: 768px) and (max-width: 1199px) {
   .bu-riel .bu-riel__it {
     gap: 0;
-  }
-  .ruta-acciones {
-    gap: 9px;
   }
   .ruta-ir {
     font-size: 14px;
@@ -514,14 +521,11 @@ html .sr-head .sr-eyebrow:before {
     height: 31px;
   }
   .ruta-ir {
-    min-height: 48px;
-    font-size: 13px;
-    padding: 0 12px;
-    gap: 6px;
+    font-size: 14px;
+    padding: 0 16px;
+    gap: 8px;
   }
-  .ruta-acciones {
-    gap: 6px;
-  }
+  .ruta-mando { max-width: none; }
   .ruta-ir svg {
     width: 16px;
     height: 16px;
@@ -621,24 +625,19 @@ html .sr-head .sr-eyebrow:before {
   }
 }
 @container (max-width: 367px) {
+  .ruta-mando button {
+    font-size: 13px;
+    gap: 3px;
+  }
   .ruta-mando [data-play] {
     min-width: 85px;
     padding-inline: 6px;
     font-size: 12px;
   }
-  .ruta-ir {
-    padding-inline: 11px;
-    min-height: 48px;
-    font-size: 13px;
-    gap: 6px;
-  }
 }
 @container (max-width: 312px) {
-  .ruta-mando [data-play] {
-    min-width: 44px;
-  }
-  .ruta-mando [data-play] span,
-  .ruta-ir svg {
+  .ruta-mando [data-prev] span,
+  .ruta-mando [data-next] span {
     display: none;
   }
 }

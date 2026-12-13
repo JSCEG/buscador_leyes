@@ -29,9 +29,13 @@
   clip-path: circle(calc(var(--diametro) / 2 - 3px) at 50% var(--centro));
   transition-duration: 0.16s;
 }
-.integrado.en-guia nav #wings,
-.integrado.en-guia nav #pause {
-  display: none;
+/* Reservar el alto del pie para el enlace de la portada sin mover la cámara. */
+.integrado.en-guia nav,
+.integrado.con-destino nav {
+  visibility: hidden;
+}
+.integrado.con-destino canvas:not(:active) {
+  cursor: pointer;
 }
 .integrado nav {
   background: rgba(25, 34, 48, 0.52);

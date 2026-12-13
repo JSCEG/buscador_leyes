@@ -87,13 +87,10 @@ html:has(body.inapp),body.inapp,.inapp main,.inapp.day main{color-scheme:normal!
 @media(max-width:415px){#spin{display:none}nav button,.inapp nav button{padding:0 7px;font-size:12px;min-width:32px}.hint svg{display:none}}
 @media(max-width:350px){#home{display:none}}
 @media(max-height:510px) and (orientation:landscape){.tools{top:10px;right:10px}.tools .themes button{height:28px}.tools a#app,.tools a#download{height:36px}}
-#pet.caricia{color:var(--accent);background:rgba(217,167,82,.14)}
-#pet.caricia svg{fill:currentColor}
-.integrado nav #pet{padding:0 9px}
-@media(max-width:915px){#pet span{display:none}#pet{padding:0 6px}.integrado nav #pet span{display:inline}}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 @media(max-width:475px){body:not(.integrado) nav #spin,body:not(.integrado) nav #home{display:none}}
 @media(max-width:375px){body:not(.integrado) nav #eyes{display:none}}
-@media(max-width:320px){.integrado nav{gap:2px}.integrado nav #pet span{display:none}}
+@media(max-width:320px){.integrado nav{gap:2px}}
 .lente-guia {
   position: absolute;
   top: var(--centro);
@@ -125,9 +122,13 @@ html:has(body.inapp),body.inapp,.inapp main,.inapp.day main{color-scheme:normal!
   clip-path: circle(calc(var(--diametro) / 2 - 3px) at 50% var(--centro));
   transition-duration: 0.16s;
 }
-.integrado.en-guia nav #wings,
-.integrado.en-guia nav #pause {
-  display: none;
+/* Reservar el alto del pie para el enlace de la portada sin mover la cámara. */
+.integrado.en-guia nav,
+.integrado.con-destino nav {
+  visibility: hidden;
+}
+.integrado.con-destino canvas:not(:active) {
+  cursor: pointer;
 }
 .integrado nav {
   background: rgba(25, 34, 48, 0.52);
@@ -169,7 +170,6 @@ html:has(body.inapp),body.inapp,.inapp main,.inapp.day main{color-scheme:normal!
    <button id="home" class="square" title="Vista inicial" aria-label="Vista inicial"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
    <span class="divider"></span>
    <button id="wings" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 18C6 19 4 15 2 5c3 4 8 3 9 10m2 3c5 1 7-3 9-13-3 4-8 3-9 10M4 11l4 3m12-3-4 3"/></svg><span>Abrir alas</span></button>
-   <button id="pet" title="Acariciar la frente" aria-label="Acariciar"><svg viewBox="0 0 24 24"><path d="M12 20.8 3.9 13A5.6 5.6 0 0 1 12 5.3 5.6 5.6 0 0 1 20.1 13Z"/></svg><span>Acariciar</span></button>
    <button id="eyes" aria-pressed="false">Rostro</button>
    <button id="detail" aria-pressed="false">Engranajes</button>
    <span class="divider"></span>
@@ -182,5 +182,5 @@ html:has(body.inapp),body.inapp,.inapp main,.inapp.day main{color-scheme:normal!
   <div class="hint"><span class="mouse">Acaricia su frente · Arrastra el cuerpo para girar · Rueda para acercar</span><span class="touch">Acaricia su frente o arrastra el cuerpo para girar</span></div>
  </footer>
 </main>
-<script src="visor.js"></script>
+<script src="visor.js?v=18147be2de8b"></script>
 </html>

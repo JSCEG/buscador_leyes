@@ -14,56 +14,56 @@ export function initLandingGuide(goHome) {
             'Buscar',
             'Ojos',
             'Busca “interconexión” y lee los artículos de cada ley que la menciona.',
-            'Ir a buscar',
+            'ir al buscador',
         ],
         [
             'acervo',
             'Acervo',
             'Libros',
             'Filtra las normas por tipo o dependencia y abre una ley para leerla como libro.',
-            'Ver acervo',
+            'abrir el acervo',
         ],
         [
             'cronologia',
             'Cronología',
             'Columna',
             'Explora por fecha las publicaciones de leyes, reglamentos y acuerdos.',
-            'Ver fechas',
+            'ver la cronología',
         ],
         [
             'permisos',
             'Permisos',
             'Garras',
             'Filtra los permisos por sector y vigencia. Toca uno en el mapa para ver su titular.',
-            'Ver permisos',
+            'ir a Permisos',
         ],
         [
             'polos',
             'Polos',
             'Alas',
             'Ubica cada polo de desarrollo en el mapa de México y consulta sus actividades.',
-            'Ver polos',
+            'ir a Polos',
         ],
         [
             'analisis',
             'Análisis',
             'Rostro',
             'Sigue un tema a través de varias leyes y compara los artículos que lo abordan.',
-            'Ver temas',
+            'ir a Análisis',
         ],
         [
             'aprende',
             'Aprende',
             'Núcleo',
             'Desarma una central solar o una refinería en 3D para ver cómo funciona.',
-            'Ver modelos',
+            'ir a Aprende',
         ],
         [
             'calculadora',
             'Calculadora',
             'Engranes',
             'Elige las unidades de origen y destino para convertir una cantidad de energía.',
-            'Convertir',
+            'abrir la calculadora',
         ],
     ];
     const index = (key) => items.findIndex((o) => o[0] === key);
@@ -83,6 +83,7 @@ export function initLandingGuide(goHome) {
     );
     const rootHome = () => root.classList.contains('landing-on');
     const reduced = window.matchMedia?.('(prefers-reduced-motion:reduce)') || { matches: true };
+    const touch = window.matchMedia?.('(pointer: coarse), (max-width: 800px)');
     const duration = 7000;
     let panel,
         hero,
@@ -107,6 +108,7 @@ export function initLandingGuide(goHome) {
         last = 0,
         hoverTimer = 0,
         onScreen = true,
+        overLink = false,
         waitingUntil = 0,
         loaded = false,
         hovering = null;
@@ -130,7 +132,7 @@ export function initLandingGuide(goHome) {
     }
     function tick(now) {
         frameId = 0;
-        if (!playing || document.hidden || !onScreen || idx < 0) {
+        if (!playing || document.hidden || !onScreen || idx < 0 || overLink) {
             last = 0;
             return;
         }
@@ -153,7 +155,7 @@ export function initLandingGuide(goHome) {
         schedule();
     }
     function schedule() {
-        if (playing && !frameId && !document.hidden && onScreen) frameId = requestAnimationFrame(tick);
+        if (playing && !frameId && !document.hidden && onScreen && !overLink) frameId = requestAnimationFrame(tick);
     }
     function setPlay(v) {
         playing = v;
@@ -169,6 +171,12 @@ export function initLandingGuide(goHome) {
         autoplay.title = label;
         autoplay.innerHTML = (finished ? again : v ? pause : play) + '<span>' + verb + '</span>';
         schedule();
+    }
+    function showDestination(i) {
+        link.hidden = i < 0;
+        part.textContent = i < 0 || finished ? '' : items[i][2];
+        if (i < 0) return;
+        link.querySelector('span').textContent = (touch?.matches ? 'Toca para ' : 'Haz clic para ') + items[i][4];
     }
     function paso(i, auto = playing) {
         if (i < 0 || i >= items.length) return;
@@ -186,8 +194,7 @@ export function initLandingGuide(goHome) {
         finished = false;
         title.textContent = s[1];
         description.textContent = s[3];
-        part.textContent = s[2];
-        link.querySelector('span').textContent = s[4];
+        showDestination(i);
         sel('.ruta-num', panel).textContent = pad(i + 1) + ' / ' + pad(items.length);
         for (const [j, t] of tabs.entries()) {
             t.classList.toggle('pasado', j < i);
@@ -199,7 +206,7 @@ export function initLandingGuide(goHome) {
         const end = i === items.length - 1;
         next.title = end ? 'Terminar recorrido' : 'Siguiente parada';
         next.setAttribute('aria-label', next.title);
-        next.innerHTML = end ? icon('M5 12l5 5L20 7') : icon('m9 5 7 7-7 7');
+        next.innerHTML = end ? '<span>Terminar</span>' + icon('M5 12l5 5L20 7') : '<span>Siguiente</span>' + icon('m9 5 7 7-7 7');
         mark(s[0]);
         camera(s[0], true);
         setPlay(auto);
@@ -211,8 +218,7 @@ export function initLandingGuide(goHome) {
         mark('');
         title.textContent = '¿Qué buscas?';
         description.textContent = 'Ya conoces las secciones. Vuelve a cualquier parada o busca tu primera palabra.';
-        link.querySelector('span').textContent = 'Ir a buscar';
-        part.textContent = '';
+        showDestination(0);
         sel('.ruta-num', panel).textContent = 'Fin del tour';
         live.textContent = 'Fin del recorrido. ' + description.textContent;
         for (const t of tabs) {
@@ -221,7 +227,7 @@ export function initLandingGuide(goHome) {
         }
         next.title = 'Cerrar recorrido';
         next.setAttribute('aria-label', next.title);
-        next.innerHTML = x;
+        next.innerHTML = '<span>Cerrar</span>' + x;
     }
     function abrir(i = 0, auto = !reduced.matches, focus = true) {
         clearTimeout(hoverTimer);
@@ -249,6 +255,8 @@ export function initLandingGuide(goHome) {
         setPlay(false);
         idx = -1;
         finished = false;
+        overLink = false;
+        showDestination(-1);
         hero.classList.remove('con-guia');
         panel.hidden = true;
         sel('.lp-copy', hero).inert = false;
@@ -263,12 +271,14 @@ export function initLandingGuide(goHome) {
         clearTimeout(hoverTimer);
         if (idx >= 0 || !hovering) return;
         hovering = null;
+        overLink = false;
+        showDestination(-1);
         mark('');
         send({ type: 'guia-reposo' });
     }
     function releasePreview() {
         clearTimeout(hoverTimer);
-        if (idx < 0) hoverTimer = setTimeout(clearPreview, 200);
+        if (idx < 0 && !overLink) hoverTimer = setTimeout(clearPreview, 650);
     }
     function tecla(key) {
         if (idx < 0) return;
@@ -319,21 +329,23 @@ export function initLandingGuide(goHome) {
                 .join('') +
             '</div>' +
             '<h1 class="ruta-titulo"></h1><p class="ruta-texto"></p>' +
-            '<div class="ruta-acciones"><button type="button" class="ruta-ir"><span></span>' +
-            icon('M4 12h16M13 5l7 7-7 7') +
-            '</button>' +
             '<div class="ruta-mando"><button type="button" aria-label="Parada anterior" title="Parada anterior" data-prev>' +
             icon('m15 5-7 7 7 7') +
-            '</button><button type="button" data-play></button><button type="button" data-next></button></div></div>' +
+            '<span>Anterior</span></button><button type="button" data-play></button><button type="button" data-next></button></div>' +
             '<div class="sr-only" aria-live="polite" aria-atomic="true" data-live></div>';
         copy.after(panel);
         part = document.createElement('span');
         part.className = 'ruta-pieza';
-        sel('.plata-owl', hero).append(part);
+        link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'ruta-ir';
+        link.hidden = true;
+        link.innerHTML = '<span></span>' + icon('M4 12h16M13 5l7 7-7 7');
+        sel('.plata-owl', hero).append(part, link);
+        touch?.addEventListener?.('change', () => showDestination(finished ? 0 : idx < 0 ? index(hovering) : idx));
         tabs = Array.from(panel.querySelectorAll('.ruta-tramos button'));
         title = sel('.ruta-titulo', panel);
         description = sel('.ruta-texto', panel);
-        link = sel('.ruta-ir', panel);
         prev = sel('[data-prev]', panel);
         next = sel('[data-next]', panel);
         autoplay = sel('[data-play]', panel);
@@ -346,13 +358,31 @@ export function initLandingGuide(goHome) {
         };
         prev.onclick = () => paso(finished ? idx : idx - 1);
         next.onclick = () => (finished ? cerrar() : idx === items.length - 1 ? terminar() : paso(idx + 1));
+        // No cambiar de destino mientras alguien se dispone a pulsar el enlace.
+        const holdLink = () => {
+            clearTimeout(hoverTimer);
+            overLink = true;
+            last = 0;
+        };
+        const releaseLink = () => {
+            overLink = false;
+            releasePreview();
+            schedule();
+        };
+        link.addEventListener('focus', holdLink);
+        link.addEventListener('blur', releaseLink);
+        link.addEventListener('pointerenter', holdLink);
+        link.addEventListener('pointerleave', () => {
+            if (document.activeElement !== link) releaseLink();
+        });
         link.onclick = () => {
             if (finished) {
                 cerrar(false);
                 sel('#landing-search input').focus({ preventScroll: true });
                 return;
             }
-            const to = BUHO_NAV[items[idx][0]];
+            const to = BUHO_NAV[idx < 0 ? hovering : items[idx][0]];
+            clearPreview();
             cerrar(false);
             document.getElementById(to)?.click();
         };
@@ -397,7 +427,7 @@ export function initLandingGuide(goHome) {
             clearTimeout(hoverTimer);
             hovering = key;
             mark(key);
-            part.textContent = items[index(key)][2];
+            showDestination(index(key));
             if (!nav.matches(':hover,:focus-within')) releasePreview();
         }
         if (type === 'guia-elegir' && index(key) >= 0) abrir(index(key), idx < 0 ? !reduced.matches : playing, false);

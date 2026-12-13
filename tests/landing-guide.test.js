@@ -8,6 +8,7 @@ const title = () => get('.ruta-titulo').textContent;
 const button = attr => get('[data-' + attr + ']');
 const playing = () => button('play').getAttribute('aria-label') === 'Pausar recorrido';
 const reduced = { matches: false };
+const touch = { matches: false };
 const home = vi.fn(() => document.documentElement.classList.add('landing-on'));
 let guide, frame, observe;
 
@@ -21,10 +22,10 @@ beforeAll(() => {
       <div class="plata-owl"><div data-owl-stage><iframe></iframe></div></div>
     </div></div>
     <nav id="bottom-nav"><button data-nav="nav-permisos"></button><button data-more></button></nav>
-    <button id="nav-calculadora"></button>`;
+    <button id="nav-permisos"></button><button id="nav-calculadora"></button>`;
   frame = get('iframe').contentWindow;
   vi.stubGlobal('scrollTo', vi.fn());
-  vi.stubGlobal('matchMedia', () => reduced);
+  vi.stubGlobal('matchMedia', query => query.includes('coarse') ? touch : reduced);
   vi.stubGlobal('requestAnimationFrame', callback => setTimeout(() => callback(performance.now()), 16));
   vi.stubGlobal('cancelAnimationFrame', id => clearTimeout(id));
   vi.stubGlobal('IntersectionObserver', class {
@@ -42,6 +43,7 @@ beforeEach(() => {
   document.activeElement.blur();
   localStorage.clear();
   reduced.matches = false;
+  touch.matches = false;
   observe(true);
 });
 afterEach(() => {
@@ -142,6 +144,37 @@ it('keeps playback across taps, arrows and step buttons, without overriding a pa
   send('guia-tecla', 'Escape');
   expect(panel().hidden).toBe(true);
   expect(get('.ruta-activa')).toBeNull();
+});
+
+it('names the destination beside the owl on touchscreens and holds it until activation', () => {
+  touch.matches = true;
+  send('buho-listo');
+  send('guia-elegir', 'permisos');
+  const link = get('.plata-owl .ruta-ir');
+  expect(link.hidden).toBe(false);
+  expect(link.textContent).toBe('Toca para ir a Permisos');
+  link.focus();
+  vi.advanceTimersByTime(9000);
+  expect(title()).toBe('Permisos');
+  const click = vi.spyOn(get('#nav-permisos'), 'click');
+  link.click();
+  expect(click).toHaveBeenCalledOnce();
+  expect(panel().hidden).toBe(true);
+  expect(link.hidden).toBe(true);
+});
+
+it('makes the rail preview clickable even before a tour starts', () => {
+  send('guia-vista', 'calculadora');
+  const link = get('.plata-owl .ruta-ir');
+  expect(panel().hidden).toBe(true);
+  expect(link.hidden).toBe(false);
+  expect(link.textContent).toBe('Haz clic para abrir la calculadora');
+  link.dispatchEvent(new Event('pointerenter'));
+  vi.advanceTimersByTime(1100);
+  const click = vi.spyOn(get('#nav-calculadora'), 'click');
+  link.click();
+  expect(click).toHaveBeenCalledOnce();
+  expect(link.hidden).toBe(true);
 });
 
 it('opens from the mobile header, the rail and Help, including the last stop and its action', () => {
