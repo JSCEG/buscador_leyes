@@ -41,10 +41,10 @@ export async function renderTermsView(host, { summaries = [], selected = '', onS
     const state = { selected: byId.has(selected) ? selected : '', hidden: new Set(), query: '', mode: readMode() };
 
     host.innerHTML = `<div class="tm-view">
-        <p class="tm-intro">Detectamos automáticamente <strong>${terms.length} términos</strong> que las leyes, reglamentos y acuerdos definen y que aparecen en varios instrumentos. Las líneas unen términos que suelen usarse juntos en los mismos artículos. <span class="tm-meta">Actualizado el ${esc(dateLabel(data.generatedAt))} · ${number(data.fragments)} disposiciones analizadas</span></p>
+        <p class="tm-intro"><strong>${terms.length} términos</strong> detectados automáticamente en varios instrumentos. Las líneas conectan términos que aparecen juntos en los artículos. <span class="tm-meta">${number(data.fragments)} disposiciones analizadas · ${esc(dateLabel(data.generatedAt))}</span></p>
         <div class="tm-tools">
             <div class="tm-search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-                <input type="search" data-tm-search placeholder="Buscar un término (ej. almacenamiento)" aria-label="Buscar un término" autocomplete="off" list="tm-term-list">
+                <input type="search" data-tm-search placeholder="Buscar un término" aria-label="Buscar un término" autocomplete="off" list="tm-term-list">
                 <datalist id="tm-term-list">${terms.map(t => `<option value="${esc(t.label)}">`).join('')}</datalist></div>
             <div class="bux-seg tm-mode" role="radiogroup" aria-label="Cómo ver los términos">
                 <button type="button" role="radio" class="bux-seg__opt" data-tm-mode="mapa" aria-checked="${state.mode === 'mapa'}">Mapa</button>
@@ -55,8 +55,15 @@ export async function renderTermsView(host, { summaries = [], selected = '', onS
         </div>
         <div class="tm-layout" data-mode="${state.mode}">
             <section class="tm-glossary" aria-label="Glosario de términos"></section>
-            <div class="tm-graph"><div class="tm-canvas" role="img" aria-label="Mapa de ${terms.length} términos agrupados por sector"></div>
-                <p class="tm-hint">Clic en un término: ver su ficha · Arrastra: mueve · Rueda o pellizco: acerca y aleja</p></div>
+            <div class="tm-graph">
+                <div class="tm-zoom" role="group" aria-label="Escala del mapa" hidden>
+                    <button type="button" data-zoom="out" aria-label="Alejar mapa">−</button>
+                    <button type="button" data-zoom="fit">Ver todo</button>
+                    <button type="button" data-zoom="in" aria-label="Acercar mapa">+</button>
+                </div>
+                <div class="tm-canvas" role="group" aria-label="Mapa de ${terms.length} términos agrupados por sector"></div>
+                <p class="tm-hint">Selecciona un término para ver su ficha. Arrastra para mover el mapa.</p>
+            </div>
             <aside class="tm-detail" aria-live="polite"></aside>
         </div>
     </div>`;
@@ -124,13 +131,39 @@ export async function renderTermsView(host, { summaries = [], selected = '', onS
     let lightTerm = () => {};
     let applyFilters = () => {};
     if (d3) {
-        const width = canvas.clientWidth || 800;
+        // The canvas is hidden when opening a saved glossary preference.
+        const width = canvas.clientWidth || Math.min(host.clientWidth, 800) || 800;
         const height = width < 600 ? Math.round(width * 1.05) : Math.max(460, Math.min(640, Math.round(width * 0.72)));
         const svg = d3.select(canvas).append('svg').attr('viewBox', [-width / 2, -height / 2, width, height]).attr('width', '100%').attr('height', height);
         const layer = svg.append('g');
-        const zoom = d3.zoom().scaleExtent([0.3, 3]).on('zoom', e => layer.attr('transform', e.transform));
+        const controls = host.querySelector('.tm-zoom');
+        controls.hidden = false;
+        // The SVG viewBox also scales when the device rotates or the side panel moves.
+        let viewScale = 1;
+        let zoomScale = 1;
+        const sizeLabels = () => {
+            const fontSize = Math.min(23, Math.max(10.5, 10 / (viewScale * zoomScale)));
+            canvas.style.setProperty('--tm-label-size', fontSize + 'px');
+        };
+        const zoom = d3.zoom().scaleExtent([0.3, 3]).on('zoom', e => {
+            layer.attr('transform', e.transform);
+            zoomScale = e.transform.k;
+            sizeLabels();
+        });
         svg.call(zoom);
         if (width < 600) svg.call(zoom.transform, d3.zoomIdentity.scale(0.62));
+        controls.addEventListener('click', event => {
+            const action = event.target.closest('[data-zoom]')?.dataset.zoom;
+            if (!action) return;
+            if (action !== 'fit') {
+                svg.call(zoom.scaleBy, action === 'in' ? 1.35 : 1 / 1.35);
+                return;
+            }
+            const box = layer.node().getBBox();
+            if (!box.width || !box.height) return;
+            const scale = Math.max(0.3, Math.min(3, (width - 20) / box.width, (height - 20) / box.height));
+            svg.call(zoom.transform, d3.zoomIdentity.scale(scale).translate(-box.x - box.width / 2, -box.y - box.height / 2));
+        });
         const sectors = Object.keys(SECTORS).filter(id => sectorCounts.get(id));
         const ring = Math.min(width, height) * 0.3;
         const center = new Map(sectors.map((id, i) => { const a = (i / sectors.length) * Math.PI * 2 - Math.PI / 2; return [id, { x: Math.cos(a) * ring, y: Math.sin(a) * ring }]; }));
@@ -144,7 +177,9 @@ export async function renderTermsView(host, { summaries = [], selected = '', onS
             if (seen.has(key)) continue;
             seen.add(key); links.push({ source: t.id, target: r.id, shared: r.shared });
         }
-        const labelled = new Set([...terms].sort((a, b) => b.instruments.length - a.instruments.length).slice(0, width < 600 ? 10 : 34).map(t => t.id));
+        const ranked = [...terms].sort((a, b) => b.instruments.length - a.instruments.length).map(t => t.id);
+        const labelsFor = (w, h) => new Set(ranked.slice(0, Math.min(w, h) < 400 ? 7 : w < 600 ? 10 : 34));
+        const labelled = labelsFor(width, height);
         const simulation = d3.forceSimulation(nodes)
             .force('link', d3.forceLink(links).id(d => d.id).distance(70).strength(0.05))
             .force('charge', d3.forceManyBody().strength(-60))
@@ -157,6 +192,14 @@ export async function renderTermsView(host, { summaries = [], selected = '', onS
             .attr('tabindex', 0).attr('role', 'button').attr('aria-label', d => `${d.label}, ${d.instruments.length} instrumentos`);
         node.append('circle').attr('r', d => d.r).style('fill', d => SECTORS[d.sector].color);
         node.append('text').attr('dy', d => d.r + 12).text(d => d.label.length > 28 ? `${d.label.slice(0, 27)}…` : d.label);
+        const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(([{ contentRect }]) => {
+            if (!contentRect.width || !contentRect.height) return;
+            viewScale = Math.min(contentRect.width / width, contentRect.height / height);
+            const visible = labelsFor(contentRect.width, contentRect.height);
+            node.classed('is-minor', d => !visible.has(d.id));
+            sizeLabels();
+        });
+        resize?.observe(svg.node());
         const neighbours = new Map(nodes.map(n => [n.id, new Set([n.id])]));
         links.forEach(l => { neighbours.get(l.source.id || l.source).add(l.target.id || l.target); neighbours.get(l.target.id || l.target).add(l.source.id || l.source); });
         lightTerm = id => {
@@ -182,7 +225,10 @@ export async function renderTermsView(host, { summaries = [], selected = '', onS
             node.attr('transform', d => `translate(${d.x},${d.y})`);
         });
         if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { simulation.stop(); for (let i = 0; i < 300; i++) simulation.tick(); simulation.on('tick')(); }
-        destroy = () => simulation.stop();
+        destroy = () => {
+            resize?.disconnect();
+            simulation.stop();
+        };
     } else {
         canvas.innerHTML = '<p class="tm-muted" style="padding:40px;text-align:center">El mapa no pudo cargarse; usa el buscador de términos.</p>';
     }
@@ -193,7 +239,10 @@ export async function renderTermsView(host, { summaries = [], selected = '', onS
         glossary.querySelectorAll('.tm-entry').forEach(entry => entry.classList.toggle('is-selected', Boolean(entry.querySelector(`[data-tm-term="${CSS.escape(state.selected)}"]`))));
         lightTerm(state.selected);
         onSelect(state.selected);
-        if (state.selected && window.innerWidth < 900) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (state.selected && window.innerWidth < 900) detail.scrollIntoView({
+            behavior: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+            block: 'start',
+        });
     }
 
     host.addEventListener('click', event => {

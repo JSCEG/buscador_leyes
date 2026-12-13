@@ -1,7 +1,6 @@
-/* Armazón: riel a 1200 px o más, solo iconos a 768–1199 px, cabecera y menú inferior debajo. */
+/* El riel de iconos necesita altura para sus dos grupos y los submenús. */
 :root { --riel-w: 220px; --riel-off: 234px; }
 @media (max-width: 1199px) { :root { --riel-w: 72px; --riel-off: 86px; } }
-@media (max-width: 767px) { :root { --riel-w: 0px; --riel-off: 0px; } }
 
 body.bu-escena { padding-left: var(--riel-off); }
 .bu-i { display: block; flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -70,14 +69,15 @@ body #desk-toggle::before, body #desk-toggle::after { display: none; }
   body #desk-toggle .desk-toggle-label { display: none; }
   body #desk-toggle .desk-badge { position: absolute; top: 0; right: 0; }
 }
-@media (min-width: 768px) {
+@media (min-width: 1200px), (min-width: 768px) and (min-height: 700px) {
   .bu-cab-m, #bottom-nav.bu-minf, #mobile-menu-drawer, #mobile-menu-overlay { display: none; }
 }
 
 /* Celular */
 .bu-cab-m { display: none; }
 #bottom-nav.bu-minf { display: none; }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1199px) and (max-height: 699px) {
+  :root { --riel-w: 0px; --riel-off: 0px; }
   .bu-riel { display: none; }
   .bu-cab-m { position: fixed; left: 0; right: 0; top: 0; z-index: var(--z-menu); display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 16px; border-width: 0 0 1px; box-shadow: none; }
   .bu-cab-m .bu-marca { margin-right: auto; }
@@ -109,6 +109,21 @@ body #desk-toggle::before, body #desk-toggle::after { display: none; }
   .bu-mas__pie { flex: none; margin-top: 12px; }
   .bu-mas__pie .bu-seg { display: flex; }
   .bu-mas__pie .bu-seg button { flex: 1; padding: 8px 4px; }
+}
+@media screen and (min-width: 600px) and (max-width: 1199px) and (max-height: 699px) {
+  .bu-cab-m { height: 46px; padding-inline: max(16px,env(safe-area-inset-left)); }
+  body.bu-escena { padding-top: 46px; }
+  body #desk-toggle { top: 3px; right: max(12px,env(safe-area-inset-right)); }
+  body.has-bottom-nav { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  #bottom-nav.bu-minf {
+    height: 48px; bottom: calc(6px + env(safe-area-inset-bottom)); margin-inline: auto;
+    max-width: 720px; border-radius: var(--radius-lg);
+  }
+  .bu-minf__it { flex-direction: row; gap: 6px; font-size: 12px; }
+  #mobile-menu-drawer { max-height: 96dvh; padding-top: 6px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .bu-mas__cuerpo { grid-template-columns: repeat(auto-fit,minmax(175px,1fr)); gap: 6px; }
+  .bu-mas__it { min-height: 44px; }
+  .bu-mas__pie { margin-top: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { #mobile-menu-drawer { transition: none; } }
 @media print { .bu-riel, .bu-cab-m, #bottom-nav, #mobile-menu-drawer, #mobile-menu-overlay { display: none; } body.bu-escena { padding-left: 0; } }

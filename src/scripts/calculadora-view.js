@@ -327,9 +327,15 @@ export function renderCalculadoraView(container, { ruta = null, onRoute = () => 
 
     function pintarTodo() {
         resultado = calcular(estado);
-        container.innerHTML = `<section class="ce-view">
-            <header class="ce-cab"><h1 class="ce-titulo">${esc(TITULO)}</h1><p class="ce-sub">${esc(SUBTITULO)}</p></header>
-            <div class="ce-atajos">${ATAJOS.map((a, i) => `<button type="button" class="bu-chip" data-atajo="${i}">${esc(a.titulo)}</button>`).join('')}</div>
+        container.innerHTML = `<section class="ce-view" aria-labelledby="ce-titulo">
+            <header class="ce-cab">
+                <div><p class="ce-kicker">Conversión de unidades</p>
+                    <h1 class="ce-titulo" id="ce-titulo">${esc(TITULO)}</h1><p class="ce-sub">${esc(SUBTITULO)}</p></div>
+                <details class="ce-ejemplos">
+                    <summary>Probar un ejemplo</summary>
+                    <div class="ce-atajos">${ATAJOS.map((a, i) => `<button type="button" class="bu-chip" data-atajo="${i}">${esc(a.titulo)}</button>`).join('')}</div>
+                </details>
+            </header>
             <div class="ce-tabs" role="tablist" aria-label="Energético">${tabsHtml()}</div>
             <div class="ce-panel" id="ce-panel" role="tabpanel" aria-labelledby="ce-tab-${estado.pestana}" data-ce="panel"></div>
             <p class="ce-pie">${esc(NOTA_PIE)}</p>
@@ -390,6 +396,8 @@ export function renderCalculadoraView(container, { ruta = null, onRoute = () => 
             onRoute(calcHash(estadoEnlace()));
             pintarPestanas();
             pintarPanel();
+            t.closest('details').open = false;
+            container.querySelector('[data-ce="tab"][aria-selected="true"]').focus();
         } else if (t.dataset.ce === 'tab') {
             if (t.dataset.pestana !== estado.pestana) irPestana(t.dataset.pestana);
         } else if (t.dataset.ce === 'copiar') {

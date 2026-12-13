@@ -371,14 +371,14 @@ function draw(state) {
   normalizeSelection(state);
   const themeCount = acervoThemes(acervo).length;
   container.innerHTML = `<div class="nx-explorer">
-    <div class="nx-header"><div><p class="nx-eyebrow">Análisis del acervo</p><h1>Términos y relaciones del marco normativo</h1><p class="nx-intro">Los términos clave que definen las leyes, reglamentos y acuerdos, dónde se usan y cómo se conectan entre sí.</p></div>
+    <div class="nx-header"><div><p class="nx-eyebrow">Análisis · Temas transversales</p><h1>Términos y relaciones del marco normativo</h1><p class="nx-intro">Explora cómo se relacionan los conceptos de las leyes, reglamentos y acuerdos.</p></div>
       <div class="nx-header-aside"><span>Versión ${esc(catalog.revision)}</span><span>Actualizado el ${esc(dateLabel(catalog.updatedAt))}</span><span data-editor-control>${state.canEdit ? editButton() : ''}</span></div></div>
     ${state.preview ? '<div class="nx-notice" role="status"><span><strong>Vista previa de un borrador local.</strong> Estos cambios todavía no están publicados.</span><button class="nx-button" data-return-published>Volver al contenido publicado</button></div>' : ''}
     ${state.warning ? `<details class="nx-notice nx-catalog-notice"><summary>Se muestra la copia incluida del catálogo</summary><p>${esc(state.warning)}</p></details>` : ''}
     <div class="nx-tabs" role="tablist" aria-label="Tipo de análisis">
-      <button role="tab" id="nx-tab-terms" aria-controls="nx-panel-terms" aria-selected="${state.tab === 'terms'}" data-tab="terms">Mapa de términos</button>
-      <button role="tab" id="nx-tab-routes" aria-controls="nx-panel-routes" aria-selected="${state.tab === 'routes'}" data-tab="routes">Recorridos por tema<span class="nx-count">${catalog.topics.length}</span></button>
-      <button role="tab" id="nx-tab-themes" aria-controls="nx-panel-themes" aria-selected="${state.tab === 'themes'}" data-tab="themes">Temas del acervo<span class="nx-count">${themeCount || '…'}</span></button>
+      <button role="tab" id="nx-tab-terms" aria-controls="nx-panel-terms" aria-selected="${state.tab === 'terms'}" data-tab="terms"><span>Mapa de términos</span></button>
+      <button role="tab" id="nx-tab-routes" aria-controls="nx-panel-routes" aria-selected="${state.tab === 'routes'}" data-tab="routes"><span>Recorridos por tema</span><span class="nx-count">${catalog.topics.length}</span></button>
+      <button role="tab" id="nx-tab-themes" aria-controls="nx-panel-themes" aria-selected="${state.tab === 'themes'}" data-tab="themes"><span>Temas del acervo</span><span class="nx-count">${themeCount || '…'}</span></button>
     </div>
     <div id="nx-panel-terms" role="tabpanel" aria-labelledby="nx-tab-terms" data-terms ${state.tab === 'terms' ? '' : 'hidden'}></div>
     <div id="nx-panel-routes" role="tabpanel" aria-labelledby="nx-tab-routes" ${state.tab === 'routes' ? '' : 'hidden'}>

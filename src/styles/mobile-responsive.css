@@ -18,7 +18,7 @@
 
     /* ── Header ──────────────────────────────────────────── */
 
-    header > div {
+    header:not(:where(.ce-cab,.pl-head,.hp-head)) > div {
         padding-left: 1rem;
         padding-right: 1rem;
         padding-top: 0.875rem;

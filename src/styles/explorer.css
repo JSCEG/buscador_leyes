@@ -35,10 +35,18 @@ html.dark-mode .nx-explorer{
 .nx-catalog-notice{display:block}.nx-catalog-notice summary{cursor:pointer;font-weight:600}
 
 /* Tabs */
-.nx-tabs{display:flex;gap:4px;border-bottom:1px solid var(--nx-border);margin-bottom:20px;overflow-x:auto}
-.nx-tabs [role=tab]{display:inline-flex;align-items:center;min-height:46px;padding:10px 16px;margin-bottom:-1px;border-bottom:3px solid transparent!important;color:var(--nx-muted);font-weight:600;font-size:15px;white-space:nowrap}
-.nx-tabs [role=tab][aria-selected=true]{color:var(--nx-ink);border-bottom-color:var(--nx-guinda)!important}
-.nx-tabs [role=tab]:hover{color:var(--nx-ink)}
+.nx-tabs{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}
+.nx-tabs [aria-selected=true] .nx-count{background:var(--on-accion);color:var(--accion);border-color:transparent}
+.nx-explorer .nx-source-grid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+@media(max-width:700px){
+    .nx-tabs .nx-count{display:none}
+    .nx-explorer .nx-header{gap:10px}
+    .nx-explorer .nx-header .nx-header-aside{gap:3px 10px;white-space:normal}
+    .nx-explorer .nx-header-aside>span:not([data-editor-control]){padding:0;font-size:12px}
+    .nx-header-aside [data-editor-control]:empty{display:none}
+    .nx-tabs{margin-bottom:14px}
+    .nx-tabs [role=tab] span{overflow-wrap:anywhere}
+}
 
 /* Finder */
 .nx-finder{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:10px;margin-bottom:18px}
@@ -154,6 +162,11 @@ html.dark-mode .nx-explorer{
 .nx-theme:hover{background:var(--nx-card)}
 .nx-theme.is-selected{background:var(--nx-guinda-bg);color:var(--nx-guinda);font-weight:600}
 .nx-theme-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){
+  .nx-explorer .nx-theme{grid-template-columns:minmax(0,1fr) 16% 26px;gap:8px;min-height:44px}
+  .nx-theme-label{white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+  .nx-explorer .nx-theme-list{max-height:50svh}
+}
 .nx-theme-bar{height:8px}
 .nx-theme-bar span{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--nx-green)}
 .nx-theme-count{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}

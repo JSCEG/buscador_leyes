@@ -2,7 +2,6 @@
 .cf-view{--cf-ink:var(--ink);--cf-muted:var(--ink-muted);--cf-card:var(--surface-1);--cf-border:var(--hairline);--cf-soft:var(--surface-2);--cf-accent:var(--brand);--cf-ok:var(--col-disposicion);width:100%;max-width:980px;margin:0 auto;padding:0 0 48px;color:var(--cf-ink);font-family:var(--font-sans)}
 .cf-head{margin-bottom:20px}
 .cf-kicker{margin:0 0 6px;color:var(--cf-accent);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-#results-container .cf-view h1{margin:0;font:700 clamp(28px,5vw,40px)/1.1 var(--font-display);color:var(--cf-ink)!important}
 .cf-intro{max-width:680px;margin:10px 0 0;color:var(--cf-muted);font-size:16px;line-height:1.55}
 .cf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .cf-card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--cf-border);border-radius:18px;background:var(--cf-card);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
@@ -16,7 +15,7 @@
 .cf-figure{margin:4px -4px 28px;border-radius:14px;overflow:hidden}
 .cf-figure iframe{display:block;width:100%;height:clamp(420px,72vw,820px);border:0;background:transparent}
 .cf-section{margin-top:30px}
-#results-container .cf-view h2{margin:0 0 12px;font:700 21px/1.25 var(--font-display);color:var(--cf-ink)!important}
+#results-container .cf-view :not(.cf-temas-cab)>h2{margin:0 0 12px;font:550 21px/1.25 var(--font-display);color:var(--cf-ink)!important}
 .cf-section p{margin:0 0 12px;font-size:15.5px;line-height:1.6}
 .cf-steps{margin:0;padding:0;list-style:none;counter-reset:cf}
 .cf-steps li{position:relative;margin:0 0 12px;padding:2px 0 0 40px;font-size:15.5px;line-height:1.6;counter-increment:cf}
@@ -316,7 +315,18 @@ html.cf-bloqueo #main-container{animation:none;opacity:1;transform:none;filter:n
 .cf-mercados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 30px}
 .cf-mercado{display:flex;align-items:center;gap:16px;min-width:0;padding:12px 18px 12px 12px;border:1.5px solid var(--cf-border);border-radius:22px;background:var(--cf-card);color:var(--cf-ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s cubic-bezier(.16,1,.3,1)}
 .cf-mercado:hover{border-color:color-mix(in srgb,var(--cf-accent) 50%,var(--cf-border));transform:translateY(-2px)}
-.cf-mercado.is-active{border-color:var(--cf-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--cf-accent) 14%,transparent)}
+.cf-mercado.is-active{border-color:var(--rojo);background:linear-gradient(115deg,var(--cf-card),var(--rojo-suave)),var(--papel-alto);box-shadow:inset 0 0 0 1px var(--rojo)}
+.cf-portada .cf-mercado,.cf-portada .cf-tema{border-radius:var(--radius-lg)}
+.cf-portada .cf-mercado strong,.cf-portada .cf-tema strong,.cf-portada .cf-temas-cab h2{font-weight:525;letter-spacing:-.02em}
+.cf-mercado .cf-mercado-txt .cf-mercado-meta{color:var(--laton);font-size:13px}
+.cf-portada .cf-progress-bar{margin:0 0 20px;gap:3px}
+.cf-portada .cf-progress-bar span.is-done{background:var(--laton-filo)}
+.cf-portada .cf-tema.is-done .cf-tema-num{background:var(--accion);color:var(--on-accion)}
+.cf-concept .cf-share{border-radius:12px;min-height:44px;box-shadow:none}
+.cf-concept .cf-kicker-icon{margin-right:0;flex:none}
+.cf-concept .cf-top-nav .cf-back{min-height:40px}
+.cf-concept .cf-route-bar{border-radius:var(--radius-lg)}
+.cf-concept .cf-route-arrow{min-height:44px}
 .cf-mercado:focus-visible{outline:2px solid var(--cf-accent);outline-offset:3px}
 .cf-mercado-img{flex:none;width:128px;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:var(--cf-soft)}
 .cf-mercado-img img{display:block;width:100%;height:100%;object-fit:cover}
@@ -327,8 +337,8 @@ html.cf-bloqueo #main-container{animation:none;opacity:1;transform:none;filter:n
 .cf-mercado-txt .cf-mercado-meta{margin-top:4px;color:var(--cf-ink);font-size:12.5px;font-weight:700}
 .cf-temas-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:10px}
 .cf-temas-cab h2{margin:0;font:600 24px/1.2 var(--font-display)}
-.cf-seguir{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--cf-ink);color:var(--surface-1,#fff);font-size:14px;font-weight:700;text-decoration:none}
-.cf-seguir:hover{background:var(--cf-accent)}
+.cf-seguir{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:12px;background:var(--accion);color:var(--on-accion);font:650 14px/1.4 var(--font-sans);text-decoration:none;overflow-wrap:anywhere}
+.cf-portada .cf-seguir:is(:hover,:focus-visible){color:var(--on-accion);text-decoration:underline;text-underline-offset:3px}
 .cf-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:18px 0 8px;padding:0;list-style:none}
 .cf-temas>li{display:flex}
 .cf-tema{position:relative;display:flex;flex-direction:column;gap:6px;width:100%;padding:8px 8px 14px;border:1px solid var(--cf-border);border-radius:18px;background:var(--cf-card);color:var(--cf-ink);text-decoration:none;transition:border-color .15s,transform .15s cubic-bezier(.16,1,.3,1)}
@@ -344,7 +354,19 @@ a.cf-tema:focus-visible{outline:2px solid var(--cf-accent);outline-offset:3px}
 .cf-portada .cf-mas{margin-top:40px}
 @media (max-width:700px){
   .cf-mercados{grid-template-columns:minmax(0,1fr);gap:10px}
-  .cf-mercado-img{width:96px}
+  .cf-portada .cf-mercados{margin-bottom:22px}
+  .cf-portada .cf-mercado{gap:10px;padding:10px}
+  .cf-mercado-img{width:clamp(74px,24vw,105px)}
+  .cf-portada .cf-mercado-txt{gap:2px}
+  .cf-portada .cf-mercado-meta{margin-top:2px}
+  .cf-portada .cf-mercado-icon{display:none}
+  .cf-portada .cf-mercado-txt>span:not(.cf-mercado-icon){font-size:13px}
+  .cf-portada .cf-temas-cab h2{font-size:22px}
+  .cf-portada .cf-seguir{width:100%;justify-content:center;text-align:center}
+  .cf-portada .cf-tema{min-width:0;width:100%;overflow-wrap:anywhere}
+  .cf-portada .cf-tema-num{top:9px;left:9px;width:23px;height:23px;font-size:12px}
+  .cf-portada .cf-tema strong{padding-inline:2px}
+  .cf-concept .cf-route-bar{padding:10px}
   .cf-mercado strong{font-size:19px}
   .cf-temas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .cf-tema strong{font-size:15px}

@@ -26,6 +26,20 @@ describe('calculator view', () => {
     expect($$('tab').map(t => t.textContent.trim())).toEqual(['Electricidad', 'Gasolinas y diésel', 'Gas natural', 'Gas LP', 'Otras']);
     expect($$('tab')[0].getAttribute('aria-selected')).toBe('true');
   });
+  it('abre el ejemplo del barril, cierra el menú y deja el foco en la pestaña correspondiente', () => {
+    const { host, $, onRoute } = montar();
+    const examples = host.querySelector('.ce-ejemplos');
+    examples.querySelector('summary').click();
+    expect(examples.open).toBe(true);
+    examples.querySelector('[data-atajo="1"]').click();
+    expect(examples.open).toBe(false);
+    const active = host.querySelector('[role=tab][aria-selected=true]');
+    expect(document.activeElement).toBe(active);
+    expect(active.dataset.pestana).toBe('petroliferos');
+    expect($('panel').getAttribute('aria-labelledby')).toBe(active.id);
+    expect(calcRoute(onRoute.mock.lastCall[0]).pestana).toBe('petroliferos');
+    expect($('valor').value).toBe('1');
+  });
   it('moves between tabs with the arrows and adds history', () => {
     const { $$, onRoute } = montar();
     $$('tab')[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));

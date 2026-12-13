@@ -202,7 +202,7 @@ export function renderComoFuncionaView(container, catalog, { id = null, onOpenLa
                 <header class="cf-head">
                     <p class="cf-kicker">Aprende</p>
                     <h1 id="cf-title">¿Cómo funciona?</h1>
-                    <p class="cf-intro">Elige un mercado y toca un tema: cada uno es una máquina que puedes mover, abrir y desarmar.</p>
+                    <p class="cf-intro">Elige un mercado y explora sus temas con modelos 3D que puedes mover, abrir y desarmar.</p>
                 </header>
 
                 <div class="cf-mercados" role="group" aria-label="Elegir mercado">

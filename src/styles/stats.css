@@ -21,14 +21,14 @@ html.dark-mode .st-dashboard{
 .st-header h1{font-size:clamp(30px,4vw,42px)}
 .st-intro{color:var(--st-muted);margin-top:10px!important;max-width:60ch}
 .st-updated{font-size:13px;color:var(--st-muted);text-align:right;white-space:nowrap}
-.st-updated strong{color:var(--st-ink);font-weight:600;font-size:15px}
+.st-updated strong{display:block;color:var(--st-ink);font-weight:600;font-size:15px}
 
 .st-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-4)}
 .st-kpi{background:var(--st-card);border:1px solid var(--st-border);border-radius:var(--radius-sm);padding:18px 20px;box-shadow:var(--st-shadow);position:relative;overflow:hidden}
 .st-kpi::before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--st-accent)}
 .st-kpi-label{font:600 14px/20px var(--font-sans);color:var(--ink)}
 .st-kpi-value{font-family:var(--font-mono);font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:6px 0 4px!important;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.st-kpi-value.is-word{font-family:var(--font-display);font-weight:500;letter-spacing:-.01em}
+.st-kpi-value.is-word{font:500 clamp(18px,1.85vw,28px)/1.18 var(--font-display);letter-spacing:-.024em;white-space:normal;overflow-wrap:anywhere}
 .st-kpi-note{font-size:12.5px;color:var(--st-faint)}
 
 /* StatsDashboard: rejilla auto-fit de 420 px mínimo (dos columnas en escritorio, una en teléfono). */
@@ -164,6 +164,28 @@ html.dark-mode .st-dashboard .st-table thead tr{background:var(--st-paper)!impor
 .st-dashboard .st-kpi,.st-dashboard .st-card{border-radius:var(--radius-lg)!important;border-color:var(--hairline)!important;background:var(--surface-1)!important;box-shadow:var(--shadow-sm)!important}
 .st-dashboard .st-kpi::before{inset:0 auto auto var(--space-5);width:40px;height:3px;border-radius:0 0 2px 2px}
 .st-dashboard .st-kpi{padding:var(--space-5)}
+.st-dashboard .st-kpi{container-type:inline-size}
+.st-dashboard .st-kpi-value.is-word{font-size:clamp(16px,13.8cqi,30px)}
+.st-dashboard .st-header{gap:12px}
+.st-dashboard .st-card-head h2,.st-usage-head h2{font-weight:525;letter-spacing:-.025em}
+.st-dashboard .st-kpi-label{color:var(--tinta-suave);font-weight:600}
+.st-dashboard .st-kpi-value{color:var(--tinta)}
+.st-dashboard .st-usage{background:color-mix(in srgb,var(--laton-claro) 42%,var(--papel-alto))}
+@media(max-width:760px){
+  .st-dashboard .st-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .st-dashboard .st-kpi{padding:14px 11px}
+  .st-dashboard .st-kpi::before{left:12px;width:28px}
+  .st-dashboard .st-kpi-label{font-size:13px;line-height:1.35}
+  .st-dashboard .st-kpi-note{font-size:12px;line-height:1.4}
+  .st-dashboard .st-kpi-value{font-size:clamp(20px,21cqi,27px);overflow-wrap:anywhere;white-space:normal}
+  .st-dashboard .st-updated{display:flex;gap:2px 6px;align-items:baseline;flex-wrap:wrap;font-size:12px}
+  .st-dashboard .st-updated strong{font-size:13px;color:var(--laton)}
+  .st-dashboard .st-usage{padding:11px}
+  .st-dashboard .st-usage-kpis .st-kpi:last-child:nth-child(odd){grid-column:1/-1}
+  .st-dashboard .st-usage-kpis .st-kpi{padding:13px 9px}
+  .st-dashboard .st-card{padding:16px 12px}
+  .st-dashboard .st-usage-kpis .st-kpi-label{overflow-wrap:anywhere}
+}
 .st-dashboard .st-card h2{font:500 22px/28px var(--font-display)!important}
 
 /* ── Gráficas con la anatomía del sistema (BarChart, StackedColumns, Sparkline) ──

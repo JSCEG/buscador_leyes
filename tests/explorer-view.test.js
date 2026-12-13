@@ -107,6 +107,19 @@ describe('análisis conectado al acervo', () => {
   ];
   const ready = () => window.dispatchEvent(new CustomEvent('search-ready', { detail: { summaries: laws } }));
 
+  it('activa el panel correspondiente al pulsar el texto o el contador de las pestañas', async () => {
+    ready();
+    await renderAnalisisView(container, { topicId: 'planeacion-vinculante' });
+    for (const selector of ['[data-tab="themes"] span', '[data-tab="routes"] .nx-count']) {
+      const label = container.querySelector(selector);
+      label.click();
+      const tab = label.closest('[role=tab]');
+      expect(container.querySelectorAll('[role=tab][aria-selected=true]')).toHaveLength(1);
+      expect(tab.getAttribute('aria-selected')).toBe('true');
+      expect(document.getElementById(tab.getAttribute('aria-controls')).hidden).toBe(false);
+    }
+  });
+
   it('hides boilerplate thematic links and opens matching acervo instruments', async () => {
     ready();
     const openLaw = vi.fn();

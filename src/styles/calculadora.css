@@ -1,20 +1,13 @@
-/* Calculadora de energía (#calculadora). Tokens of variables.css only: no hex, no !important.
-   One glass density (the calculation block); selected tab in guinda, main action in ink. */
+/* Calculadora de energía (#calculadora). */
 .ce-view { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 0 48px; color: var(--tinta); }
 .ce-view p { margin: 0; }
-
-.ce-cab { padding: 8px 0 0; }
-.ce-titulo { margin: 0; font: 600 clamp(30px, 4.4vw, 44px)/1.08 var(--font-display); letter-spacing: -.01em; color: var(--tinta); text-wrap: balance; }
-.ce-sub { margin-top: 10px; font: 400 17px/26px var(--font-sans); color: var(--tinta-suave); }
-.ce-atajos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-
-/* Tabs: slide sideways on phones. */
-.ce-tabs { display: flex; gap: 4px; margin-top: 22px; border-bottom: 1px solid var(--linea); overflow-x: auto; scrollbar-width: none; }
-.ce-tabs::-webkit-scrollbar { display: none; }
-.ce-tab { flex: none; min-height: 44px; padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--tinta-suave); font: 600 14.5px/1.2 var(--font-sans); white-space: nowrap; cursor: pointer; transition: color var(--t-rapido), border-color var(--t-rapido); }
-.ce-tab:hover { color: var(--tinta); }
-.ce-tab[aria-selected="true"] { color: var(--rojo); border-bottom-color: var(--rojo); }
-.ce-tab:focus-visible { outline: 2px solid var(--rojo); outline-offset: -2px; }
+.ce-cab { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: end; justify-content: space-between; }
+.ce-ejemplos summary { width: fit-content; min-height: 42px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--laton-claro); color: var(--laton); font: 700 14px/22px var(--font-sans); cursor: pointer; }
+.ce-ejemplos[open] { flex-basis: 100%; }
+.ce-atajos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ce-atajos .bu-chip { min-height: 42px; }
+.ce-tabs { grid-template-columns: 1fr 1.4fr 1fr .8fr .8fr; margin-top: 18px; }
+.ce-tab { cursor: pointer; transition: color var(--t-rapido), background-color var(--t-rapido); }
 
 .ce-panel { margin-top: 18px; }
 .ce-calculo { padding: 18px; border-radius: var(--radius-lg); }
@@ -36,7 +29,19 @@
 .ce-aviso-campo:empty { min-height: 0; margin: 0; }
 
 /* Result. */
-.ce-resultado { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linea); }
+.ce-resultado {
+  margin-top: 18px; padding: 16px; border-radius: var(--radius-md);
+  background: linear-gradient(110deg,color-mix(in srgb,var(--laton-claro) 58%,var(--papel-alto)),var(--papel-alto));
+  border: 1px solid var(--linea); border-inline-start: 3px solid var(--laton-filo); overflow-wrap: anywhere;
+}
+.ce-resultado .ce-principal { font-weight: 500; letter-spacing: -.026em; }
+.ce-resultado .ce-ejemplo { background: var(--laton-claro); color: var(--laton); }
+.ce-view .ce-acciones button { min-height: 42px; }
+.ce-view :is(.ce-desplegable,.ce-tarjeta) > summary { gap: 8px; justify-content: space-between; }
+.ce-view :is(.ce-desplegable,.ce-tarjeta) > summary::after {
+  content: ""; width: 8px; height: 8px; flex: none; border: solid var(--rojo); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.ce-view details[open]:is(.ce-desplegable,.ce-tarjeta) > summary::after { transform: rotate(225deg); }
 .ce-ejemplo { margin-bottom: 8px; }
 .ce-principal { font: 600 clamp(26px, 4vw, 36px)/1.15 var(--font-display); color: var(--tinta); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .ce-frente { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0 0; padding: 0; list-style: none; font: 500 16px/24px var(--font-sans); color: var(--tinta); font-variant-numeric: tabular-nums; }
@@ -106,6 +111,18 @@
 }
 
 @media (max-width: 767px) {
+  .ce-cab { padding: 0; gap: 8px; }
+  .ce-tabs { margin-top: 12px; grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .ce-tab { grid-column: span 2; }
+  .ce-tab:nth-child(-n+2) { grid-column: span 3; }
+  .ce-panel { margin-top: 12px; }
+  .ce-resultado { padding: 13px; margin-top: 12px; }
+  .ce-frente { font-size: 14px; gap: 3px 16px; }
+  .ce-view .ce-cifras .ce-num { white-space: normal; overflow-wrap: anywhere; }
+  .ce-conversor > :is(.ce-campo--valor,.ce-campo--horas,.ce-campo--producto),
+  .ce-conversor .ce-campo--unidad label { grid-template-columns: 68px minmax(0,1fr); align-items: center; }
+  .ce-conversor .ce-ayuda { grid-column: 1/-1; font-size: 12px; }
+  .ce-panel :is(.bu-campo,input,select) { min-width: 0; width: 100%; }
   .ce-tarjetas { grid-template-columns: minmax(0, 1fr); }
   .ce-cuenta-campos { flex-direction: column; }
   .ce-cuenta-campos > .ce-campo { flex: none; }

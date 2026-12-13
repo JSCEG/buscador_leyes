@@ -20,7 +20,7 @@
   }
   .bu-escena :is(.bu-riel__it, .bu-riel__sub, .lp-link, .tl-chip, .tl-order, .lp-chip):focus-visible,
   .tl-years :focus-visible, .lp-thumbs a:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }
-  .bu-escena :is(.tl-head, .cf-head, .pm-head, .pl-head, .rt-head, .hp-head, .st-header, .sr-head, .nx-header, .ac-head) h1 {
+  .bu-escena :is(.tl-head, .cf-head, .pm-head, .pl-head, .rt-head, .hp-head, .st-header, .sr-head, .nx-header, .ac-head, .ce-cab) h1 {
     --tinta-suave: var(--tinta);
     color: var(--tinta);
     font: 470 clamp(32px, 3.55vw, 53px)/1.075 var(--font-display);

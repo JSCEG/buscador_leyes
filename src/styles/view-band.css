@@ -2,7 +2,7 @@
 :is(.sr-view .sr-head, .st-dashboard .st-header, .nx-explorer .nx-header, .hp-view .hp-head, .pl-view .pl-head) { margin: 0 0 18px !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--tinta); }
 :is(.sr-head, .st-header, .nx-header, .hp-head, .pl-head) h1 { color: var(--tinta) !important; font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; }
 :is(.sr-head, .st-header, .nx-header, .hp-head) :is(.sr-summary, .st-intro, .nx-intro, .hp-intro) { color: var(--tinta-suave) !important; }
-:is(.sr-head .sr-eyebrow, .st-header .st-eyebrow, .nx-header .nx-eyebrow, .hp-head .hp-eyebrow) { color: var(--tinta-suave) !important; font-weight: 700; }
+.sr-head .sr-eyebrow { color: var(--tinta-suave) !important; font-weight: 700; }
 .st-dashboard .st-updated { color: var(--tinta-suave) !important; }
 .hp-head-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .hp-view .hp-head-btn { padding: 8px 16px; border: 0; border-radius: 999px; background: var(--accion); color: var(--on-accion); font: 600 13.5px/1.2 var(--font-sans); cursor: pointer; }
@@ -39,6 +39,6 @@ html.dark-mode .modal-newtab:hover{color:var(--col-ley)}
 #main-container:has(#results-container:not(.hidden) .sr-view){padding-top:20px!important}
 
 /* Every section header opens at the same height, right under the menu */
-#main-container:has(#results-container:not(.hidden) :is(.tl-view, .pm-view, .cf-view, .rt-view, .st-dashboard, .hp-view, .sr-view, .ac-library, .pl-view)) { padding-top: 20px !important; }
-#results-container:not(.hidden):has(:is(.tl-view, .pm-view, .cf-view, .rt-view, .st-dashboard, .hp-view, .sr-view, .ac-library, .pl-view)) { margin-top: 0 !important; }
+#main-container:has(#results-container:not(.hidden) :is(.tl-view, .pm-view, .cf-view, .rt-view, .st-dashboard, .hp-view, .sr-view, .ac-library, .pl-view, .ce-view)) { padding-top: 20px !important; }
+#results-container:not(.hidden):has(:is(.tl-view, .pm-view, .cf-view, .rt-view, .st-dashboard, .hp-view, .sr-view, .ac-library, .pl-view, .ce-view)) { margin-top: 0 !important; }
 

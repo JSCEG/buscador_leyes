@@ -87,7 +87,7 @@ export function renderPolosView(container, { id = null, onRoute }) {
         const s = stats(data.polos);
         const max = Math.max(...Object.values(s.porFigura), 1);
         const estados = s.porEstado;
-        // The definition reads first; its legal basis ("La figura nació…") follows in smaller type.
+        // Keep the complete wording and its legal basis together in the disclosure.
         const cut = (data.definicion || '').indexOf(' La figura ');
         const lead = cut > 0 ? data.definicion.slice(0, cut) : data.definicion || '';
         const basis = cut > 0 ? data.definicion.slice(cut + 1) : '';
@@ -96,9 +96,18 @@ export function renderPolosView(container, { id = null, onRoute }) {
             <header class="pl-head">
                 <p class="pl-kicker">Plan México · Información oficial</p>
                 <h1 class="pl-title">Polos de Desarrollo para el Bienestar</h1>
-                <p class="pl-lead">${esc(lead)}</p>
-                ${basis ? `<p class="pl-basis">${esc(basis)}</p>` : ''}
-                <p class="pl-cut">Corte: ${esc(date(data.corte))} · Fuente: Diario Oficial de la Federación y sitios oficiales del Gobierno de México</p>
+                <p class="pl-lead">Explora la ubicación, la superficie y las declaratorias de los polos en México.</p>
+                <div class="pl-actions">
+                    <button type="button" class="bu-btn bu-btn-primario" data-jump="pl-mapa" aria-controls="pl-mapa"><svg class="bu-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>Ver mapa</button>
+                    <button type="button" class="bu-btn bu-btn-contorno" data-jump="pl-estados" aria-controls="pl-estados">Por estado</button>
+                    <p class="pl-cut">Corte al ${esc(date(data.corte))}</p>
+                </div>
+                <details class="pl-about">
+                    <summary>Definición y fundamento legal</summary>
+                    <p class="pl-basis">${esc(lead)}</p>
+                    ${basis ? `<p class="pl-basis">${esc(basis)}</p>` : ''}
+                    <p class="pl-cut">Fuente oficial · Diario Oficial de la Federación y sitios del Gobierno de México</p>
+                </details>
             </header>
 
             <div class="pl-kpis">
@@ -122,13 +131,13 @@ export function renderPolosView(container, { id = null, onRoute }) {
                 </article>`).join('')}
             </div>
 
-            <h2 class="pl-h2">Mapa de los polos</h2>
+            <h2 class="pl-h2" id="pl-mapa" tabindex="-1">Mapa de los polos</h2>
             <div class="pl-mapbox">
                 <aside class="pl-side">
                     <div class="pl-filters">
                         <div class="pl-chips" role="group" aria-label="Figura">
-                            <button type="button" data-figura="todas" class="is-on">Todas</button>
-                            ${FIGURAS.map(f => `<button type="button" data-figura="${f.clave}" style="--c:${f.color}"><i></i>${f.clave}</button>`).join('')}
+                            <button type="button" data-figura="todas" aria-pressed="true" class="is-on">Todas</button>
+                            ${FIGURAS.map(f => `<button type="button" data-figura="${f.clave}" aria-pressed="false" style="--c:var(${f.token})"><i></i>${f.clave}</button>`).join('')}
                         </div>
                         <label class="pl-sr" for="pl-estado">Estado</label>
                         <select id="pl-estado" class="pl-select"><option value="">Todos los estados</option>${estados.map(([e, n]) => `<option value="${esc(e)}">${esc(e)} (${n})</option>`).join('')}</select>
@@ -146,7 +155,7 @@ export function renderPolosView(container, { id = null, onRoute }) {
                 <article class="pl-detail" data-detail hidden></article>
             </div>
 
-            ${SEP}<h2 class="pl-h2">Polos por estado</h2>
+            ${SEP}<h2 class="pl-h2" id="pl-estados" tabindex="-1">Polos por estado</h2>
             <ol class="pl-estados">
                 ${estados.map(([e, n]) => `<li><button type="button" data-estado="${esc(e)}"><span>${esc(e)}</span><span class="pl-bar-t"><i style="--w:${(n / estados[0][1]) * 100}%"></i></span><b>${n}</b></button></li>`).join('')}
             </ol>
@@ -175,7 +184,8 @@ export function renderPolosView(container, { id = null, onRoute }) {
     }
 
     function mountMap() {
-        map = L.map($('[data-map]'), { zoomControl: true, attributionControl: true, minZoom: 4 }).fitBounds(MEXICO);
+        // A 320 px viewport is narrower than Mexico at zoom 4.
+        map = L.map($('[data-map]'), { zoomControl: true, attributionControl: true, minZoom: 3, zoomSnap: 0.25 }).fitBounds(MEXICO);
         baseLayers(L, map)('mapa');
         nets = networkLayers(L, map);
         map.createPane('polos').style.zIndex = 420;
@@ -272,12 +282,22 @@ export function renderPolosView(container, { id = null, onRoute }) {
         }
     }
 
+    function goToSection(target) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    }
+
     function bind() {
         container.addEventListener('click', event => {
+            const jump = event.target.closest('[data-jump]');
+            if (jump) { goToSection($('#' + jump.dataset.jump)); return; }
             const fig = event.target.closest('[data-figura]');
             if (fig) {
                 state.figura = fig.dataset.figura;
-                container.querySelectorAll('[data-figura]').forEach(b => b.classList.toggle('is-on', b === fig));
+                container.querySelectorAll('[data-figura]').forEach(b => {
+                    b.classList.toggle('is-on', b === fig);
+                    b.setAttribute('aria-pressed', String(b === fig));
+                });
                 applyFilter();
                 return;
             }
@@ -286,14 +306,14 @@ export function renderPolosView(container, { id = null, onRoute }) {
                 state.estado = est.dataset.estado;
                 $('#pl-estado').value = state.estado;
                 applyFilter();
-                $('.pl-mapbox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                goToSection($('#pl-mapa'));
                 return;
             }
             const polo = event.target.closest('[data-polo]');
             if (polo) { select(polo.dataset.polo); return; }
             if (event.target.closest('[data-close]')) { clearSelection(); return; }
             if (event.target.closest('[data-near]')) loadNear();
-        });
+        }, { signal: ctrl.signal });
         $('#pl-estado').addEventListener('change', event => { state.estado = event.target.value; applyFilter(); });
         container.querySelectorAll('[data-network]').forEach(box => box.addEventListener('change', () => {
             box.disabled = true;

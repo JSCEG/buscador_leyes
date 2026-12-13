@@ -219,11 +219,11 @@ export function renderStatsView(container, summaries, { onOpenLaw = () => {}, on
     root.innerHTML = `
         <div class="st-header">
             <div>
-                <p class="st-eyebrow">Panorama del acervo</p>
+                <p class="st-eyebrow">Análisis · Panorama del acervo</p>
                 <h1 id="st-title">Estadísticas</h1>
                 <p class="st-intro">Qué contiene el acervo regulatorio, cómo se distribuye y cuándo se publicó.</p>
             </div>
-            <p class="st-updated">Publicación más reciente<br><strong>${formatDay(stats.latestDay, 'long')}</strong></p>
+            <p class="st-updated">Publicación más reciente <strong>${formatDay(stats.latestDay, 'long')}</strong></p>
         </div>
         <div class="st-kpis">
             ${kpi('Instrumentos', number(stats.total), `${stats.groups.length} colecciones`, 'var(--st-c-leyes)')}
