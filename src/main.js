@@ -25,6 +25,10 @@ import { isInstallPath, initInstallPage } from './lib/install-page.js';
 import { initAccountPanel } from './scripts/account-panel.js';
 import { trackVisit } from './lib/usage.js';
 import { takeSeoRoute } from './lib/seo-route.js';
+import '../buho-bio/plata/inicio.css';
+import '../buho-bio/plata/recorrido.css';
+import '../buho-bio/plata/acabado.css';
+import './styles/design/buho/lectura.css';
 
 /** Addresses the app itself answers; the rest of the server's fallback is a broken link. */
 const isAppPath = (pathname = location.pathname) => ['/', '/index.html'].includes(pathname.replace(/\/{2,}/g, '/'));

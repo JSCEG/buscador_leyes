@@ -20,7 +20,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it('arrives at the landing: no shelf, no owl, no tour, and its search and data work', async () => {
+it('keeps the same landing and owl when coming back from the guide and the search', async () => {
   vi.useFakeTimers();
   vi.stubGlobal('requestAnimationFrame', cb => setTimeout(() => cb(Date.now()), 0));
   vi.stubGlobal('cancelAnimationFrame', clearTimeout);
@@ -58,11 +58,21 @@ it('arrives at the landing: no shelf, no owl, no tour, and its search and data w
   // the landing is the welcome: the tour never covers it, and a late catalog does not pull the visitor away
   expect(document.getElementById('welcome-tour')).toBeNull();
 
-  // the logo stays on the landing and does not open the owl
+  const stage = document.querySelector('.lp-first [data-owl-stage]');
+  document.querySelector('.ruta-start').click();
+  expect(document.querySelector('#guia-plata').hidden).toBe(false);
+  expect(document.querySelectorAll('.ruta-tramos button')).toHaveLength(7);
+  document.querySelector('[data-next]').click();
+  expect(document.querySelector('.ruta-titulo').textContent).toBe('Acervo');
   document.getElementById('brand-home').click();
   await vi.advanceTimersByTimeAsync(150);
   expect(landing()).toBe(true);
+  expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+  expect(document.querySelector('#guia-plata').hidden).toBe(true);
+  expect(document.querySelector('.lp-copy').inert).toBe(false);
   expect(document.getElementById('site-intro')).toBeNull();
+  document.querySelector('.plata-mode [data-mode="dark"]').click();
+  expect(localStorage.getItem('app-theme')).toBe('dark');
 
   const form = document.getElementById('landing-search');
   form.querySelector('input').value = 'interconexión';
@@ -71,4 +81,15 @@ it('arrives at the landing: no shelf, no owl, no tour, and its search and data w
   expect(landing()).toBe(false);
   expect(document.getElementById('search-input').value).toBe('interconexión');
   expect(document.querySelectorAll('#landing-view .lp-sec')).toHaveLength(0);
+
+  document.querySelector('[data-brand-home]').click();
+  await vi.advanceTimersByTimeAsync(150);
+  expect(landing()).toBe(true);
+  expect(document.querySelectorAll('[data-owl-stage]')).toHaveLength(1);
+  expect(document.querySelector('.lp-first [data-owl-stage]')).toBe(stage);
+  expect(document.documentElement.dataset.theme).toBe('dark');
+  expect(document.querySelector('.plata-expand').getAttribute('href')).toContain('tema=oscuro');
+  document.querySelector('[data-abrir-buho]').click();
+  expect(document.getElementById('site-intro')).toBeNull();
+  expect(document.querySelector('#guia-plata').hidden).toBe(false);
 });

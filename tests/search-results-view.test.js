@@ -65,6 +65,15 @@ describe('search results, Búho', () => {
 
     it('opens in the list by default', () => { render(); expect(active()).toBe('lista'); });
     it('respects a saved map preference', () => { localStorage.setItem('buscador-vista', 'mapa'); render(); expect(active()).toBe('mapa'); });
+    it('limits the map to the selected collection and keeps active filters above it', () => {
+        render({ filters: { type: 'leyes', law: 'all', artNum: '' }, results: [results[0]], total: 1 });
+        container.querySelector('[data-view-mode="mapa"]').click();
+        expect(container.querySelector('.sr-graph').hidden).toBe(false);
+        expect(container.querySelector('.sg-summary').textContent).toBe('1 documento en 1 colección');
+        expect(container.querySelector('.sr-chips + .sr-graph')).toBeTruthy();
+        container.querySelector('[data-view-mode="lista"]').click();
+        expect(container.querySelector('.sr-graph').hidden).toBe(true);
+    });
     it('names documents with a short title and secondary acronym', () => {
         render();
         const facet = container.querySelector('[data-facet-law="lse"]');
@@ -83,6 +92,29 @@ describe('search results, Búho', () => {
         render({ filters: { type: 'leyes', law: 'all', artNum: '' } });
         expect(container.querySelector('.sr-cf')).toBe(node);
         expect(node.hasAttribute('data-open')).toBe(true);
+    });
+    it('updates folders and the mobile selector together when article counts change', () => {
+        render({ lawCounts: [{ ley_id: 'lse', count: 19 }, { ley_id: 'rlse', count: 2 }] });
+        container.querySelector('[data-sheet-open]').click();
+        container.querySelector('#sr-art-filter').focus();
+        render({ total: 1, ranked: true, results: [results[0]], filters: { type: 'leyes', law: 'all', artNum: '124' },
+            lawCounts: [{ ley_id: 'lse', count: 1 }] });
+        expect(container.querySelectorAll('.sr-cf')).toHaveLength(1);
+        expect(container.querySelector('.sr-cf[data-open] small').textContent).toBe('1 coincidencia');
+        expect(container.querySelector('.sr-summary').textContent).toBe('1 coincidencia en 1 documento');
+        expect(container.querySelector('#sr-type-filter option:checked').textContent).toBe('Leyes (1)');
+        expect(document.activeElement.id).toBe('sr-art-filter');
+        document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        expect(document.activeElement).toBe(container.querySelector('[data-sheet-open]'));
+        expect(container.querySelector('#sr-facets').hasAttribute('aria-modal')).toBe(false);
+    });
+    it('does not inherit an open filter sheet from a different query', () => {
+        render();
+        container.querySelector('[data-sheet-open]').click();
+        expect(container.querySelector('#sr-facets').getAttribute('role')).toBe('dialog');
+        render({ query: 'otra búsqueda' });
+        expect(container.querySelector('[data-sheet-open]').getAttribute('aria-expanded')).toBe('false');
+        expect(container.querySelector('#sr-facets').hasAttribute('role')).toBe(false);
     });
     it('a second press on the open folder clears the type', () => {
         const onFilter = vi.fn();

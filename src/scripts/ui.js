@@ -12,6 +12,7 @@ import { initRailGroups, openMoreSheet, syncRailGroups } from './shell-more.js';
 import { articlePickerHtml, initArticlePicker, openPickerSheet } from '../lib/article-picker.js';
 import { renderBookView } from './book-view.js';
 import { hasSeenWelcome, startWelcomeTour } from './onboarding.js';
+import { initLandingGuide } from './landing-guide.js';
 import { openOwlGuide } from './site-intro.js';
 import { renderLandingView } from './landing-view.js';
 import { openDialog, openFeedback, openLegalPage } from './site-dialogs.js';
@@ -132,15 +133,30 @@ export function initUI() {
     // data-theme en <html> elige los tokens (light|dark|sepia|contraste); la clase
     // dark-mode se conserva para las reglas oscuras de cada hoja de estilo.
     const THEMES = ['light', 'dark', 'sepia', 'contraste'];
-    const storedTheme = localStorage.getItem('app-theme');
+    const requested = new URLSearchParams(location.search).get('tema');
+    const previewTheme = requested === 'claro' ? 'light' : requested === 'oscuro' ? 'dark' : null;
+    const storedTheme = previewTheme || localStorage.getItem('app-theme');
     let isDark = THEMES.includes(storedTheme)
         ? storedTheme === 'dark'
         : localStorage.getItem('app-dark-mode') === 'true';
 
-    function applyGlobalDark(dark, theme = dark ? 'dark' : 'light') {
+    function applyGlobalDark(dark, theme = dark ? 'dark' : 'light', persist = true) {
         isDark = dark;
-        localStorage.setItem('app-dark-mode', dark);
-        localStorage.setItem('app-theme', theme);
+        if (persist) {
+            localStorage.setItem('app-dark-mode', dark);
+            localStorage.setItem('app-theme', theme);
+            if (previewTheme && new URLSearchParams(location.search).has('tema')) {
+                const url = new URL(location.href);
+                url.searchParams.delete('tema');
+                history.replaceState(history.state, '', url);
+            }
+        }
+        const night = dark;
+        document.querySelectorAll('.plata-mode [data-mode]').forEach(button => {
+            button.setAttribute('aria-pressed', String(button.dataset.mode === (night ? 'dark' : 'light')));
+        });
+        const expand = document.querySelector('.plata-expand');
+        if (expand) expand.href = '/intro/plata/visor.html?tema=' + (night ? 'oscuro' : 'claro');
         document.documentElement.dataset.theme = theme;
         document.documentElement.classList.toggle('dark-mode', dark);
 
@@ -199,7 +215,10 @@ export function initUI() {
 
 
     // Initialize dark mode from saved preference
-    applyGlobalDark(isDark, THEMES.includes(storedTheme) ? storedTheme : undefined);
+    applyGlobalDark(isDark, THEMES.includes(storedTheme) ? storedTheme : undefined, !previewTheme);
+    document.querySelectorAll('.plata-mode [data-mode]').forEach(button => {
+        button.addEventListener('click', () => applyGlobalDark(button.dataset.mode === 'dark'));
+    });
 
     document.getElementById('darkmode-toggle')?.addEventListener('click', () => applyGlobalDark(!isDark));
     // Theme selectors (drawer and reading preferences): light, dark, sepia or high contrast.
@@ -479,11 +498,13 @@ export function initUI() {
     let viewBehindReader = '';
     const noteViewBehindReader = () => { if (!location.hash.startsWith('#art-')) viewBehindReader = location.hash; };
 
-    function setHash(hash) {
+    function setHash(hash, state = null) {
         // pushState en lugar de replaceState para que el botón Atrás del navegador
         // pueda retroceder entre artículos, leyes y la vista de inicio.
         if (location.hash === (hash || '')) return;
-        history.pushState(null, '', hash ? `${location.pathname}${hash}` : location.pathname);
+        const theme = new URLSearchParams(location.search).get('tema');
+        const query = theme === 'oscuro' || theme === 'claro' ? '?tema=' + theme : '';
+        history.pushState(state, '', location.pathname + query + (hash || ''));
     }
 
     function explorerHash({ topicId, entityId } = {}) {
@@ -660,7 +681,8 @@ export function initUI() {
             detailModal.classList.remove('flex');
             releaseReader();
             explorerModalReturn = null;
-            resetToHero({ updateHistory: false });
+            if (history.state?.searchResults) await restoreResults(history.state.searchResults);
+            else resetToHero({ updateHistory: false });
         } else if (acervo) {
             clearTimeout(closeModalTimer);
             detailModal.classList.add('hidden');
@@ -697,7 +719,7 @@ export function initUI() {
             explorerModalReturn = null;
             const { lawId: leyId, book } = bookRoute(hash);
             const law = cachedSummaries.find(l => l.id === leyId);
-            if (law) await openLawDetail(law, { updateHistory: false, book });
+            if (law) await openLawDetail(law, { updateHistory: false, book, fromSearch: history.state?.searchOrigin });
             else showErrorView({ title: 'No encontramos este instrumento', body: 'El enlace puede ser antiguo o el instrumento ya no forma parte del acervo. Búscalo por su nombre o revisa la lista completa.', actions: [['Ir al acervo', '#acervo'], ['Buscar', '#buscar']] });
         } else if (hash === '#no-encontrado') {
             clearTimeout(closeModalTimer);
@@ -908,10 +930,14 @@ export function initUI() {
     }));
     // The brand in the header goes home: the landing.
     document.querySelectorAll('#brand-home, [data-brand-home]').forEach(link => link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         showLandingView();
+        resetGuide?.();
+        window.scrollTo({ top: 0, behavior: 'instant' });
     }));
     initRailGroups();
+    const resetGuide = initLandingGuide(showLandingView);
 
     // ── Limpieza global del TOC ────────────────────────────────────────────────
     function destroyTOC() {
@@ -986,10 +1012,10 @@ export function initUI() {
     // Phones: a fixed bar with the main destinations; "Más" opens the sheet with the rest.
     (() => {
         const items = [
-            ['nav-inicio', 'Buscar', '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>'],
-            ['nav-leyes', 'Acervo', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
-            ['nav-cronologia', 'Cronología', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'],
-            ['nav-permisos', 'Permisos', '<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><circle cx="12" cy="14" r="2.6"/>'],
+            ['nav-inicio', 'Buscar', '<circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5 5"/>'],
+            ['nav-leyes', 'Acervo', '<rect x="3" y="4" width="4" height="16" rx="1"/><rect x="7" y="4" width="4" height="16" rx="1"/><path d="M3 16h8m3-11 3.8-1 3.5 15-3.9 1z"/>'],
+            ['nav-cronologia', 'Cronología', '<path d="M3.3 10A9 9 0 1 1 4.1 16M3 5v5h5m4-3v5l3.5 2"/>'],
+            ['nav-permisos', 'Permisos', '<path d="M13 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v3m-6-8v6h6M8 9h2m-2 4h3m-3 4h2"/><circle cx="17.5" cy="16.5" r="4.6"/><path d="m15.6 16.5 1.3 1.3 2.4-2.6"/>'],
             ['more', 'Más', '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'],
         ];
         const bar = document.createElement('nav');
@@ -1107,6 +1133,48 @@ export function initUI() {
         });
     }
 
+    function showSearchResultsView() {
+        destroyTOC();
+        if (lawDetailContainer) lawDetailContainer.classList.add('hidden', 'opacity-0');
+        travelSearchBox(() => {
+            heroSection.classList.add('hidden');
+            heroSection.classList.remove('block');
+            quickFilters.classList.add('hidden');
+            statsMinimal.classList.add('hidden');
+        });
+
+        mainContainer.classList.remove('justify-center', 'pt-24');
+        mainContainer.classList.add('pt-8');
+
+        resultsContainer.classList.remove('hidden');
+        setTimeout(() => resultsContainer.classList.remove('opacity-0'), 50);
+
+        if (loadingIndicator) loadingIndicator.classList.remove('hidden');
+        showSkeletons();
+    }
+
+    // Keep this visit's filters out of shared links. Back restores the page and its scroll position.
+    function rememberResults() {
+        if (!currentSearchQuery || (location.hash && location.hash !== '#buscar') ||
+            resultsContainer.classList.contains('hidden') || !resultsContainer.querySelector('.sr-view')) return null;
+        const viewMode = resultsContainer.querySelector('[data-view-mode][aria-pressed="true"]')?.dataset.viewMode;
+        const searchResults = { query: currentSearchQuery, page: currentPage, filters: { ...currentFilters }, viewMode, scrollY: window.scrollY };
+        history.replaceState({ ...history.state, searchResults }, '', location.pathname + location.search + '#buscar');
+        return searchResults;
+    }
+
+    async function restoreResults(snapshot) {
+        resetToHero({ updateHistory: false });
+        searchInput.value = currentSearchQuery = snapshot.query;
+        currentPage = snapshot.page;
+        currentFilters = { ...snapshot.filters };
+        showSearchResultsView();
+        await renderResults({ restoring: true, viewMode: snapshot.viewMode });
+        if (location.hash === '#buscar' && currentSearchQuery === snapshot.query) {
+            window.scrollTo({ top: snapshot.scrollY, behavior: 'instant' });
+        }
+    }
+
     function resetToHero({ updateHistory = true } = {}) {
         if (updateHistory) setHash('#buscar');
         destroyTOC();
@@ -1186,6 +1254,7 @@ export function initUI() {
     
     function releaseLanding() {
         if (!landingView) return; // on arrival the landing is already on screen: it stays, without a flicker
+        resetGuide?.();
         landingView.destroy();
         landingView = null;
         document.documentElement.classList.remove('landing-on');
@@ -1338,7 +1407,7 @@ export function initUI() {
     }
 
     function openLawDetail(...args) { return withProgress(() => openLawDetailNow(...args)); }
-    async function openLawDetailNow(law, { updateHistory = true, book = null } = {}) {
+    async function openLawDetailNow(law, { updateHistory = true, book = null, fromSearch = null } = {}) {
         if (!lawDetailContainer) return;
         const request = ++lawOpenRequest;
         const originHash = location.hash;
@@ -1347,6 +1416,7 @@ export function initUI() {
         destroyTOC(); // Remove any previous TOC before building a new one
         hideGlobalSearch(); // Single search bar: use the scoped one inside the law view
 
+        cancelPendingSearch();
         // Limpiar el query, filtros y barra de filtros flotante al entrar a una ley
         currentSearchQuery = '';
         currentFilters = { type: 'all', law: 'all', artNum: '' };
@@ -1398,12 +1468,13 @@ export function initUI() {
         // Show Law Detail
         lawDetailContainer.classList.remove('hidden');
         setTimeout(() => lawDetailContainer.classList.remove('opacity-0'), 50);
-        if (updateHistory) setHash(`#ley-${encodeURIComponent(law.id)}`);
+        if (updateHistory) setHash(`#ley-${encodeURIComponent(law.id)}`, fromSearch ? { searchOrigin: fromSearch } : null);
 
         lawDetailContainer.innerHTML = `
             <div id="law-header-area" class="lr-header animate-fade-in-up" data-category="${lawGroup}">
                 <nav aria-label="Ruta de navegación" class="lr-crumbs">
                     <button id="crumb-inicio" aria-label="Ir al inicio">Inicio</button><span aria-hidden="true">›</span>
+                    ${fromSearch ? '<button type="button" id="crumb-resultados">Resultados</button><span aria-hidden="true">›</span>' : ''}
                     <button id="crumb-categoria" aria-label="Volver al acervo">Acervo</button><span aria-hidden="true">›</span>
                     <span class="lr-crumb-current" title="${escapeHtml(law.titulo)}">${escapeHtml(law.siglas || law.titulo)}</span>
                 </nav>
@@ -1429,7 +1500,7 @@ export function initUI() {
                         <!-- Share button for the law -->
                         <div class="relative" id="law-share-wrapper">
                             <button id="law-share-btn" class="lr-btn">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                <svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>
                                 Compartir
                             </button>
                             <div id="law-share-menu" class="hidden absolute top-full mt-2 right-0 bg-white border border-gray-100 shadow-2xl rounded-2xl overflow-hidden w-56 z-20">
@@ -2184,6 +2255,12 @@ export function initUI() {
 
         // Breadcrumb listeners
         document.getElementById('crumb-inicio')?.addEventListener('click', () => showLandingView());
+        document.getElementById('crumb-resultados')?.addEventListener('click', () => {
+            if (history.state?.searchOrigin) return history.back();
+            // Closing a nested article may have pushed another law entry.
+            setHash('#buscar', { searchResults: fromSearch });
+            restoreResults(fromSearch);
+        });
         // Back to where the document was opened: the filtered list, or the shelf.
         document.getElementById('crumb-categoria')?.addEventListener('click', () => (acervoReturnFocusId ? showLawsView() : showAcervo()));
         lawDetailContainer.querySelectorAll('[data-open-article]').forEach(button => button.addEventListener('click', () => {
@@ -2732,29 +2809,17 @@ export function initUI() {
         });
 
         searchInput.addEventListener('input', (e) => {
+            if (location.hash === '#buscar' && history.state?.searchResults) {
+                const state = { ...history.state };
+                delete state.searchResults;
+                history.replaceState(state, '');
+            }
             const query = e.target.value.trim();
             cancelPendingSearch();
             releaseAcervo();
 
             if (query.length > 2) {
-                // UI Transition to "Search Mode"
-                destroyTOC();
-                if (lawDetailContainer) lawDetailContainer.classList.add('hidden', 'opacity-0');
-                travelSearchBox(() => {
-                    heroSection.classList.add('hidden');
-                    heroSection.classList.remove('block');
-                    quickFilters.classList.add('hidden');
-                    statsMinimal.classList.add('hidden');
-                });
-
-                mainContainer.classList.remove('justify-center', 'pt-24');
-                mainContainer.classList.add('pt-8');
-
-                resultsContainer.classList.remove('hidden');
-                setTimeout(() => resultsContainer.classList.remove('opacity-0'), 50);
-
-                if (loadingIndicator) loadingIndicator.classList.remove('hidden');
-                showSkeletons();
+                showSearchResultsView();
 
                 // Autocomplete suggestions
                 renderAutocomplete(query);
@@ -3615,11 +3680,11 @@ export function initUI() {
     // ...
 
     function renderResults(...args) { return withProgress(() => renderResultsNow(...args)); }
-    async function renderResultsNow() {
+    async function renderResultsNow({ restoring = false, viewMode } = {}) {
         if (!resultsContainer) return;
         const request = ++searchRenderRequest;
         const query = currentSearchQuery;
-        trackSearch(query);
+        if (!restoring) trackSearch(query);
         
         if (loadingIndicator) loadingIndicator.classList.remove('hidden');
 
@@ -3633,7 +3698,7 @@ export function initUI() {
         ]);
         if (request !== searchRenderRequest) return;
         // «Lo más buscado»: only terms that found something, and only unfiltered first pages.
-        if (currentPage === 1 && !lawIds && !filters.artNum) trackSearchTerm(query, totalResults);
+        if (!restoring && currentPage === 1 && !lawIds && !filters.artNum) trackSearchTerm(query, totalResults);
         currentSearchResults = results;
         currentModalList = results; // modal prev/next follows the visible page
         if (loadingIndicator) loadingIndicator.classList.add('hidden');
@@ -3641,11 +3706,15 @@ export function initUI() {
 
         undockSearch();
         renderSearchResults(resultsContainer, {
-            query, results, total: totalResults, ranked, lawCounts, summaries: cachedSummaries, filters,
+            query, results, total: totalResults, ranked, lawCounts, summaries: cachedSummaries, filters, viewMode,
             favoriteState: id => { const { fav, title } = getFavoriteUiState(id); return { fav, title }; },
             relationBadge: buildRelacionBadge,
-            onOpenArticle: id => openDetail(id),
-            onOpenLaw: id => { const law = cachedSummaries.find(item => String(item.id) === String(id)); if (law) openLawDetail(law); },
+            onOpenArticle: id => { rememberResults(); openDetail(id); },
+            onOpenLaw: id => {
+                const law = cachedSummaries.find(item => String(item.id) === String(id));
+                if (!law) return;
+                openLawDetail(law, { fromSearch: rememberResults() });
+            },
             onToggleFavorite: id => { if (toggleFavorite(id)) renderResults(); },
             onFilter: next => {
                 currentFilters = { type: next.type, law: next.law, artNum: next.artNum };
@@ -3700,7 +3769,10 @@ export function initUI() {
         // Make law label clickable — goes to that law's detail
         modalLey.onclick = () => {
             const law = cachedSummaries.find(l => l.titulo === item.ley_origen);
-            if (law) { closeModalFunc(); setTimeout(() => openLawDetail(law), 310); }
+            if (law) {
+                closeModalFunc();
+                setTimeout(() => openLawDetail(law, { fromSearch: rememberResults() }), 310);
+            }
         };
 
         const finalHtml = readerArticleHtml(item.texto);

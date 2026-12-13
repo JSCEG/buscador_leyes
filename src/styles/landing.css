@@ -94,7 +94,7 @@
 [data-landing-gallery]:not(:empty) { padding: clamp(32px, 6svh, 64px) 0 clamp(24px, 4svh, 48px); }
 .lp-gal-title { font: 500 clamp(28px, 3.2vw, 44px)/1.1 var(--font-display); letter-spacing: -.012em; }
 .lp-sec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(20px, 4vw, 64px); padding: clamp(28px, 5svh, 56px) 0; border-bottom: 1px solid var(--linea); opacity: 0; transform: translateY(14px); transition: opacity 320ms var(--lp-ease), transform 320ms var(--lp-ease); }
-.lp-sec.is-in, .lp-owl.is-in { opacity: 1; transform: none; }
+.lp-sec.is-in { opacity: 1; transform: none; }
 .lp-sec:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .lp-sec:nth-of-type(even) .lp-sec-text { order: 2; }
 .lp-sec-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -141,10 +141,13 @@
 html[data-theme="dark"] .lp .lp-if-claro { display: none; }
 html[data-theme="dark"] .lp .lp-if-oscuro { display: block; }
 
-.lp-owl { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: clamp(16px, 4vw, 48px); padding: clamp(32px, 6svh, 64px) 0 0; opacity: 0; transform: translateY(14px); transition: opacity 320ms var(--lp-ease), transform 320ms var(--lp-ease); }
-.lp-owl img { flex: none; width: clamp(180px, 24vw, 300px); height: auto; }
-.lp-owl > div { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 22em; }
-.lp-owl h3 { font: 500 clamp(24px, 2.6vw, 34px)/1.15 var(--font-display); }
+.lp-owl-stage { position: relative; }
+.lp-owl-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.lp-owl-stage.is-on .lp-owl-photo { opacity: 0; }
+/* color-scheme normal: si no, el iframe se pinta opaco en el tema oscuro */
+.lp-owl-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: normal; visibility: hidden; }
+.lp-owl-stage.is-on .lp-owl-frame { visibility: visible; }
+
 
 @media (max-width: 767px) {
   .lp-sec, .lp-sec:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
@@ -152,9 +155,11 @@ html[data-theme="dark"] .lp .lp-if-oscuro { display: block; }
   .lp-sec-show, .lp-sec[data-sec="permisos"] .lp-sec-show { min-height: 0; }
   .lp-sec[data-sec="permisos"] .lp-map { position: static; height: auto; }
   .lp-techs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lp-owl { flex-direction: column; text-align: center; }
-  .lp-owl > div { align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lp-sec, .lp-owl { opacity: 1; transform: none; }
+  .lp-sec { opacity: 1; transform: none; }
 }
+
+/* El búho señala su sección en el menú principal: mismo aspecto que la sección actual (shell.css), sin ser aria-current. */
+.bu-riel .is-senal-buho > .bu-riel__it, .bu-riel .bu-riel__grupo.is-senal-buho > summary { background: var(--rojo-suave); border-color: var(--rojo); color: var(--rojo); }
+#bottom-nav .is-senal-buho { color: var(--rojo); font-weight: 700; }

@@ -220,8 +220,7 @@ html.dark-mode .sr-view{background:transparent!important}
     .sr-cf{flex:0 0 118px;scroll-snap-align:start}
     .sr-facets{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--papel-alto)}
     .sr-group-head{flex-wrap:wrap}
-    .sr-group .bu-mini{width:46px;height:64px;font-size:0}
-    .sr-group .bu-mini>span[data-size]{font-size:0}
+    .sr-group .bu-mini{width:46px;height:64px}
     /* El titulo ocupa el renglon junto al libro; «Ver todas» baja, en vez de apretarlo hasta cortarlo. */
     .sr-group-text{flex:1 1 calc(100% - 62px);min-width:0}
     .sr-group-more{margin-left:auto}

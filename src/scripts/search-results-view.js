@@ -23,8 +23,6 @@ const external = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24
  * favourites and navigation stay in the app and arrive as options/callbacks.
  */
 const MODE_KEY = 'buscador-vista';
-// FilterSheet (phones): the filters open in a bottom sheet; it stays open while the user picks.
-let sheetOpen = false;
 // The list is the default view. With the map chosen, a click inside it shows the list once without changing that choice.
 let listOnce = false;
 const readMode = () => {
@@ -33,8 +31,9 @@ const readMode = () => {
 };
 const FOLDER_SHAPE = 'M0 14A8 8 0 0 1 8 6H44C52 6 53 0 60 0H116A8 8 0 0 1 124 8V104A8 8 0 0 1 116 112H8A8 8 0 0 1 0 104Z';
 function miniCover(sigla, group) {
-    const { text, size } = miniBookLabel(sigla);
-    return text ? `<span data-size="${size}">${esc(text)}</span>` : `<span class="bu-mini-icon">${collectionIcon(group, 24)}</span>`;
+    // This cover is narrower than the one on the search landing page.
+    const { text } = miniBookLabel(sigla);
+    return text && text.length <= 4 ? `<span data-size="${text.length === 4 ? 's' : 'l'}">${esc(text)}</span>` : `<span class="bu-mini-icon">${collectionIcon(group, 21)}</span>`;
 }
 
 const lawLabel = law => shortTitle(law.titulo) || law.titulo || law.siglas || 'Documento';
@@ -42,12 +41,20 @@ const GRAPH_ICON = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 
 const LIST_ICON = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>';
 
 export function renderSearchResults(container, {
-    query, results = [], total = 0, ranked = false, lawCounts = [], summaries = [],
+    query, results = [], total = 0, ranked = false, lawCounts = [], summaries = [], viewMode,
     filters = { type: 'all', law: 'all', artNum: '' },
     favoriteState = () => ({ fav: false, title: 'Guardar' }), relationBadge = () => '',
     onOpenArticle = () => {}, onOpenLaw = () => {}, onToggleFavorite = () => {}, onFilter = () => {},
 } = {}) {
-    const mode = readMode();
+    // A result opened from the map temporarily uses the list without changing the saved preference.
+    const mode = viewMode === 'lista' || viewMode === 'mapa' ? viewMode : readMode();
+    // Keep the sheet only when refreshing this query, never across routes or searches.
+    const previousView = container.__srQuery === query ? container.querySelector('.sr-view') : null;
+    let sheetOpen = Boolean(previousView?.classList.contains('is-sheet-open'));
+    const expanded = Boolean(previousView?.querySelector('.sr-law-facets.is-open'));
+    const previousScroll = previousView?.querySelector('.sr-facets')?.scrollTop || 0;
+    const focused = previousView?.contains(document.activeElement) ? document.activeElement : null;
+    const focusedLaw = focused?.dataset.facetLaw;
     container.__srGraphDestroy?.();
     const lawById = new Map(summaries.map(law => [String(law.id), law]));
     const facetLaws = lawCounts.map(row => ({ law: lawById.get(String(row.ley_id)), count: row.count })).filter(row => row.law);
@@ -64,12 +71,19 @@ export function renderSearchResults(container, {
     const activeCount = [filters.type !== 'all', filters.law !== 'all', Boolean(filters.artNum)].filter(Boolean).length;
     const facets = `<aside class="sr-facets" id="sr-facets" aria-label="Filtrar resultados">
         <div class="sr-sheet-head"><span class="sr-sheet-grab" aria-hidden="true"></span><h2 class="sr-sheet-title">Filtros</h2><button type="button" class="sr-sheet-x" data-sheet-close aria-label="Cerrar filtros">×</button></div>
-        <section><h2>Documento</h2><ul class="sr-law-facets">
-            ${shownLaws.map((row, index) => facetButton(`data-facet-law="${esc(row.law.id)}"`, String(filters.law) === String(row.law.id), '', `${esc(lawLabel(row.law))}${row.law.siglas ? `<small class="sr-facet-sigla">${esc(row.law.siglas)}</small>` : ''}`, row.count, row.law.titulo).replace('<li>', index >= 8 ? '<li class="sr-extra">' : '<li>')).join('')}
-        </ul>${shownLaws.length > 8 ? `<button type="button" class="sr-more" data-more-laws aria-expanded="false">Ver ${shownLaws.length - 8} más</button>` : ''}</section>
+        <section class="sr-sheet-type"><h2><label for="sr-type-filter">Tipo de documento</label></h2>
+            <select id="sr-type-filter" class="sr-art">
+                <option value="all">Todos los tipos</option>
+                ${ACERVO_GROUPS.filter(group => groupCounts.has(group.id) || group.id === filters.type).map(group =>
+                    `<option value="${group.id}" ${group.id === filters.type ? 'selected' : ''}>${esc(group.label)} (${number(groupCounts.get(group.id) || 0)})</option>`).join('')}
+            </select>
+        </section>
         <section><h2><label for="sr-art-filter">Artículo o apartado</label></h2>
             <input id="sr-art-filter" class="sr-art" type="text" enterkeyhint="search" autocomplete="off" placeholder="Ej. 12, Transitorio" value="${esc(filters.artNum)}" maxlength="40">
         </section>
+        <section><h2>Documento</h2><ul class="sr-law-facets">
+            ${shownLaws.map((row, index) => facetButton(`data-facet-law="${esc(row.law.id)}"`, String(filters.law) === String(row.law.id), '', `<span>${esc(lawLabel(row.law))}</span>${row.law.siglas ? `<small class="sr-facet-sigla">${esc(row.law.siglas)}</small>` : ''}`, row.count, row.law.titulo).replace('<li>', index >= 8 ? '<li class="sr-extra">' : '<li>')).join('')}
+        </ul>${shownLaws.length > 8 ? `<button type="button" class="sr-more" data-more-laws aria-expanded="false">Ver ${shownLaws.length - 8} más</button>` : ''}</section>
         ${hasFilters ? '<button type="button" class="sr-clear" data-clear-filters>Quitar filtros</button>' : ''}
         <div class="sr-sheet-foot">${hasFilters ? '<button type="button" class="sr-sheet-clear" data-clear-filters>Limpiar</button>' : ''}<button type="button" class="sr-sheet-done" data-sheet-close>Ver ${plural(total, 'resultado', 'resultados')}</button></div>
     </aside>`;
@@ -136,7 +150,7 @@ export function renderSearchResults(container, {
                     <h2 class="sr-group-title">${law ? `<button type="button" class="sr-group-open" data-open-law="${esc(law.id)}">${esc(lawLabel(law))}<span aria-hidden="true"> ↗</span></button>` : esc(lawName(item, law) || 'Documento')}</h2>
                     <p class="sr-group-count">${esc([sigla, year, plural(matches, 'coincidencia', 'coincidencias')].filter(Boolean).join(' · '))}</p>
                 </div>
-                ${!activeLaw && law && matches > rows.length ? `<button type="button" class="sr-group-more" data-facet-law="${esc(law.id)}">Ver todas</button>` : ''}
+                ${!activeLaw && law && matches > rows.length ? `<button type="button" class="sr-group-more" aria-label="Ver todas las coincidencias de ${esc(law.titulo)}" data-facet-law="${esc(law.id)}">Ver todas</button>` : ''}
             </header>
             <ol class="sr-list">${rows.join('')}</ol>
         </section>`;
@@ -146,8 +160,11 @@ export function renderSearchResults(container, {
         <p>${hasFilters ? 'Quita algún filtro o busca en todas las colecciones.' : 'Prueba con otra palabra, un sinónimo o solo la raíz del término.'}</p>
         ${hasFilters ? '<button type="button" class="sr-clear" data-clear-filters>Quitar filtros</button>' : ''}</div>`;
 
-    // A filter change on the same search keeps the folders' nodes, so opening them animates; only the list fades.
-    const previous = container.__srQuery === query ? container.querySelector('.sr-folders') : null;
+    // Animate the existing folders only while the same categories and counts apply.
+    // Filtering by article can change both even though the query hasn't changed.
+    const folderCounts = ACERVO_GROUPS.map(group => groupCounts.get(group.id) || 0).join(',');
+    const previous = container.__srFolderCounts === folderCounts ? previousView?.querySelector('.sr-folders') : null;
+    container.__srFolderCounts = folderCounts;
     container.__srQuery = query;
     // Re-rendering after the article filter fires must not steal the user's cursor.
     const artFocus = document.activeElement?.id === 'sr-art-filter' ? document.activeElement.selectionStart : null;
@@ -155,11 +172,11 @@ export function renderSearchResults(container, {
         <header class="sr-head">
             <p class="sr-eyebrow">Resultados de búsqueda</p>
             <h1 id="sr-heading">«${esc(query)}»</h1>
-            <p class="sr-summary" role="status">${total ? `${plural(total, 'coincidencia', 'coincidencias')}${summaryLaws ? ` en ${plural(summaryLaws, 'documento', 'documentos')}` : ''}${ranked ? ' · ordenadas por relevancia' : ''}` : 'Sin coincidencias'}</p>
+            <p class="sr-summary" role="status">${total ? `${plural(total, 'coincidencia', 'coincidencias')}${summaryLaws ? ` en ${plural(summaryLaws, 'documento', 'documentos')}` : ''}${ranked && total > 1 ? ' · ordenadas por relevancia' : ''}` : 'Sin coincidencias'}</p>
             ${total ? `<div class="sr-view-switch" role="group" aria-label="Cómo ver los resultados"><button type="button" data-view-mode="lista" aria-pressed="${mode === 'lista'}">${LIST_ICON}Lista</button><button type="button" data-view-mode="mapa" aria-pressed="${mode === 'mapa'}">${GRAPH_ICON}Mapa de relaciones</button></div>` : ''}
         </header>
         ${folders ? `<div class="sr-folders" role="group" aria-label="Filtrar por tipo">${folders}</div>` : ''}
-        <div class="sr-layout">${facets}<div class="sr-main"><button type="button" class="sr-filter-btn" data-sheet-open aria-controls="sr-facets" aria-expanded="${sheetOpen}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Filtros${activeCount ? ` <span class="bux-count">${activeCount}</span>` : ''}</button><section class="sr-graph" aria-label="Mapa de relaciones" ${mode === 'mapa' && total ? '' : 'hidden'}></section>${chips ? `<div class="sr-chips" aria-label="Filtros activos">${chips}</div>` : ''}${results.length ? `<div class="sr-groups">${items}</div>` : empty}</div></div>
+        <div class="sr-layout">${facets}<div class="sr-main"><button type="button" class="sr-filter-btn" data-sheet-open aria-controls="sr-facets" aria-expanded="${sheetOpen}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Filtros${activeCount ? ` <span class="bux-count">${activeCount}</span>` : ''}</button>${chips ? `<div class="sr-chips" aria-label="Filtros activos">${chips}</div>` : ''}<section class="sr-graph" aria-label="Mapa de relaciones" ${mode === 'mapa' && total ? '' : 'hidden'}></section>${results.length ? `<div class="sr-groups">${items}</div>` : empty}</div></div>
         <div class="sr-sheet-scrim" data-sheet-close aria-hidden="true"></div>
     </section>`;
 
@@ -174,14 +191,67 @@ export function renderSearchResults(container, {
         });
         if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) root.querySelector('.sr-main')?.animate?.([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
     }
-    root.classList.toggle('is-sheet-open', sheetOpen);
-    if (artFocus !== null) { const input = root.querySelector('#sr-art-filter'); input.focus(); input.setSelectionRange(artFocus, artFocus); }
+    const facetsPanel = root.querySelector('.sr-facets');
+    const toggle = root.querySelector('.sr-filter-btn');
+    const artInput = root.querySelector('#sr-art-filter');
+    const typeInput = root.querySelector('#sr-type-filter');
+    const more = root.querySelector('[data-more-laws]');
+    function expandLaws(open) {
+        if (!more) return;
+        root.querySelector('.sr-law-facets').classList.toggle('is-open', open);
+        more.setAttribute('aria-expanded', String(open));
+        more.textContent = open ? 'Ver menos' : `Ver ${shownLaws.length - 8} más`;
+    }
+    function setSheet(open, moveFocus = false) {
+        sheetOpen = open;
+        root.classList.toggle('is-sheet-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) {
+            facetsPanel.setAttribute('role', 'dialog');
+            facetsPanel.setAttribute('aria-modal', 'true');
+        } else {
+            facetsPanel.removeAttribute('role');
+            facetsPanel.removeAttribute('aria-modal');
+        }
+        if (moveFocus) (open ? root.querySelector('.sr-sheet-x') : toggle).focus({ preventScroll: true });
+    }
+    let timer;
+    function applyFilters(next) {
+        clearTimeout(timer);
+        if (container.contains(root)) onFilter(next);
+    }
+    setSheet(sheetOpen);
+    expandLaws(expanded || Boolean(facetsPanel.querySelector('.sr-extra .is-active')));
+    if (artFocus !== null) {
+        artInput.focus({ preventScroll: true });
+        artInput.setSelectionRange(artFocus, artFocus);
+    } else if (focused?.id === typeInput.id) {
+        typeInput.focus({ preventScroll: true });
+    } else if (focusedLaw || sheetOpen) {
+        const option = [...facetsPanel.querySelectorAll('[data-facet-law]')].find(el => el.dataset.facetLaw === focusedLaw);
+        (option || root.querySelector('.sr-sheet-x')).focus({ preventScroll: true });
+    }
+    facetsPanel.scrollTop = previousScroll;
+    typeInput.addEventListener('change', () => applyFilters({ type: typeInput.value, law: 'all', artNum: artInput.value.trim() }));
+    facetsPanel.addEventListener('keydown', event => {
+        if (!sheetOpen || window.matchMedia?.('(min-width: 900px)').matches) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            setSheet(false, true);
+        } else if (event.key === 'Tab') {
+            const first = root.querySelector('.sr-sheet-x');
+            const last = root.querySelector('.sr-sheet-done');
+            if (event.target === (event.shiftKey ? first : last)) {
+                event.preventDefault();
+                (event.shiftKey ? last : first).focus();
+            }
+        }
+    });
     root.addEventListener('click', event => {
         const sheetToggle = event.target.closest('[data-sheet-open], [data-sheet-close]');
         if (sheetToggle && root.contains(sheetToggle)) {
-            sheetOpen = sheetToggle.hasAttribute('data-sheet-open');
-            root.classList.toggle('is-sheet-open', sheetOpen);
-            root.querySelector('.sr-filter-btn')?.setAttribute('aria-expanded', String(sheetOpen));
+            setSheet(sheetToggle.hasAttribute('data-sheet-open'), true);
             return;
         }
         const target = event.target.closest('button, a, .sr-item');
@@ -195,15 +265,13 @@ export function renderSearchResults(container, {
         }
         if (target.dataset.openLaw) return onOpenLaw(target.dataset.openLaw);
         if (target.dataset.favorite) { event.stopPropagation(); onToggleFavorite(target.dataset.favorite); return; }
-        if (target.dataset.facetGroup) return onFilter({ ...filters, type: filters.type === target.dataset.facetGroup ? 'all' : target.dataset.facetGroup, law: 'all' });
-        if (target.dataset.facetLaw) return onFilter({ ...filters, law: String(filters.law) === target.dataset.facetLaw ? 'all' : target.dataset.facetLaw });
-        if (target.hasAttribute('data-clear-art')) return onFilter({ ...filters, artNum: '' });
-        if (target.hasAttribute('data-clear-filters')) return onFilter({ type: 'all', law: 'all', artNum: '' });
+        if (target.dataset.facetGroup) return applyFilters({ ...filters, artNum: artInput.value.trim(), type: filters.type === target.dataset.facetGroup ? 'all' : target.dataset.facetGroup, law: 'all' });
+        if (target.dataset.facetLaw) return applyFilters({ ...filters, artNum: artInput.value.trim(), law: String(filters.law) === target.dataset.facetLaw ? 'all' : target.dataset.facetLaw });
+        if (target.hasAttribute('data-clear-art')) return applyFilters({ ...filters, artNum: '' });
+        if (target.hasAttribute('data-clear-filters')) return applyFilters({ type: 'all', law: 'all', artNum: '' });
         if (target.hasAttribute('data-more-laws')) {
             const open = target.getAttribute('aria-expanded') !== 'true';
-            root.querySelector('.sr-law-facets').classList.toggle('is-open', open);
-            target.setAttribute('aria-expanded', String(open));
-            target.textContent = open ? 'Ver menos' : `Ver ${shownLaws.length - 8} más`;
+            expandLaws(open);
             return;
         }
         if (target.closest('.rel-open-law')) return; // handled by the app's delegated listener
@@ -217,16 +285,15 @@ export function renderSearchResults(container, {
         container.__srGraphDestroy?.();
         container.__srGraphDestroy = null;
         if (show) container.__srGraphDestroy = renderSearchGraph(host, {
-            query, lawCounts, summaries, activeLaw: filters.law,
+            query, lawCounts: shownLaws.map(({ law, count }) => ({ ley_id: law.id, count })), summaries, activeLaw: filters.law,
             onSelectLaw: lawId => { listOnce = true; onFilter({ ...filters, law: String(lawId) }); },
             onSelectGroup: group => { listOnce = true; onFilter({ ...filters, type: group, law: 'all' }); },
         });
     }
     if (mode === 'mapa' && total) showGraph(true);
 
-    let timer;
-    root.querySelector('#sr-art-filter')?.addEventListener('input', event => {
+    artInput.addEventListener('input', event => {
         clearTimeout(timer);
-        timer = setTimeout(() => onFilter({ ...filters, artNum: event.target.value.trim() }), 400);
+        timer = setTimeout(() => applyFilters({ ...filters, artNum: event.target.value.trim() }), 400);
     });
 }
