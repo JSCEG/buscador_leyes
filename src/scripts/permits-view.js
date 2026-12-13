@@ -12,6 +12,7 @@ import { permitPinId, permitsHash, permitKind, REGISTRY_URL } from '../lib/cne-a
 import { SOURCES, SOURCE, getPermisos, stateLabel, marketLabel, statusLabel, localDate, detailFields } from '../lib/permisos-api.js';
 import { resolucionesDePermiso, fechaLabel } from '../lib/resoluciones-api.js';
 import { actaHtml } from './resolutions-view.js';
+import { mountPermitSummary } from './permit-summary.js';
 import { buscarPermisos, ligasDePermiso, numeroNorm, https as safeHttps } from '../lib/permisos-mapa.js';
 import { esc, number, plural, skeleton, failure as failureFor, showRetry, lawBySiglas, PDF_ICON, guideLinkHtml } from './cne-shared.js';
 
@@ -22,8 +23,8 @@ const resKey = n => numeroNorm(String(n || '').replace(/^CNE\//i, ''));
  * Resolutions of a permit from Azure: dbo.Resoluciones_Permisos_CNE (date, type, session, PDF) plus what only
  * Ligas_Permisos_CNE has yet (newer resolutions, by number and, once published, PDF). Throws only when both fail.
  */
-export async function resolucionesDelPermiso(numero, ligaResolucionFila = null) {
-    const [tabla, ligasRes] = await Promise.allSettled([resolucionesDePermiso(numero), ligasDePermiso(numero)]);
+export async function resolucionesDelPermiso(numero, ligaResolucionFila = null, signal) {
+    const [tabla, ligasRes] = await Promise.allSettled([resolucionesDePermiso(numero, { signal }), ligasDePermiso(numero, { signal })]);
     if (tabla.status === 'rejected' && ligasRes.status === 'rejected') throw tabla.reason;
     const list = tabla.status === 'fulfilled' ? tabla.value.map(r => ({ ...r, enTabla: true })) : [];
     const ligas = ligasRes.status === 'fulfilled' ? ligasRes.value : null;
@@ -44,34 +45,70 @@ const failure = what => failureFor(what, REGISTRY_URL);
 const ESTADO_TONE = { Vigente: 'ok', Operando: 'ok', 'Por iniciar operaciones': 'info', 'En Construcción': 'info', 'Por iniciar obras': 'info' };
 
 export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {}, permit = null, onRoute = () => {} } = {}) {
-    const state = { numero: '', titular: '', tabla: '', estatus: '', start: 0 };
+    const initial = { numero: '', titular: '', tabla: '', estatus: '', mercado: '', registro: false, start: 0 };
+    const state = { ...initial };
     let rows = [];
     let total = 0;
     let recientes = null;
     let request = 0;
     let alive = true;
+    let cardRequests;
 
     const root = document.createElement('div');
     root.className = 'pm-panel';
     root.innerHTML = `
+        <section class="pm-summary" aria-label="Permisos de la CNE por vigencia y mercado" hidden></section>
         <form class="pm-form" role="search" novalidate>
             <label><span>Número de permiso</span><input name="numero" placeholder="Ej. E/1439/GEN/2015" autocomplete="off"></label>
             <label><span>Razón social</span><input name="titular" placeholder="Ej. Eólica Cerritos" autocomplete="off"></label>
             <label><span>Actividad</span><select name="tabla"><option value="">Todas las actividades CNE</option>${CNE_SOURCES.map(s => `<option value="${esc(s.key)}">${esc(s.label)}</option>`).join('')}</select></label>
             <label><span>Estatus</span><select name="estatus"><option value="">Todos</option><option value="Vigente">Vigente</option><option value="No vigente">No vigente</option></select></label>
             <div class="pm-form-actions">
+                <button type="button" class="pm-btn pm-market-clear" hidden></button>
                 <button type="submit" class="pm-btn pm-btn-primary">Buscar</button>
                 <button type="reset" class="pm-btn">Limpiar</button>
             </div>
         </form>
-        <p class="pm-status" role="status" aria-live="polite"></p>
-        <div class="pm-body"></div>
+        <p class="pm-status" role="status" aria-live="polite" tabindex="-1"></p>
+        <div class="pm-body" tabindex="-1"></div>
         <p class="pm-source">Fuente: <a href="${REGISTRY_URL}" target="_blank" rel="noopener">Registro Público de la CNE</a>, en la copia que se actualiza cada semana. Para efectos legales, consulta el documento oficial en PDF.</p>`;
     container.replaceChildren(root);
 
     const form = root.querySelector('.pm-form');
     const status = root.querySelector('.pm-status');
     const body = root.querySelector('.pm-body');
+    const panel = root.querySelector('.pm-summary');
+    const clearMarket = form.querySelector('.pm-market-clear');
+    const summary = mountPermitSummary(panel, (field, value) => {
+        if (field === 'estatus') form.elements.estatus.value = value;
+        else state.mercado = value;
+        search();
+    }, () => {
+        if (!state.registro) {
+            state.registro = true;
+            state.start = 0;
+            load();
+        }
+        jumpToResults();
+    });
+
+    function jumpToResults() {
+        const target = status.textContent ? status : body;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start' });
+    }
+    clearMarket.addEventListener('click', () => {
+        state.mercado = '';
+        search();
+        form.querySelector('[type="submit"]').focus();
+    });
+
+    function showSummary() {
+        clearMarket.hidden = !state.mercado;
+        clearMarket.textContent = state.mercado ? `${state.mercado} ×` : '';
+        clearMarket.setAttribute('aria-label', `Quitar filtro de mercado ${state.mercado}`);
+        summary.update(state);
+    }
 
     // Cards wait a moment for the technologies; without them the tile reads the code of the number.
     let techIndex = null;
@@ -107,6 +144,7 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
     }
 
     function drawList() {
+        showSummary();
         if (!rows.length && recientes) {
             status.textContent = '';
             body.innerHTML = emptyState({ title: 'Sin permisos recientes con estos filtros', body: 'Busca por número de permiso o por razón social (mínimo 2 caracteres).' });
@@ -114,12 +152,13 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
         }
         if (!rows.length) {
             status.textContent = '';
-            body.innerHTML = emptyState({ title: 'Ningún permiso coincide', body: 'Revisa el número o prueba con una parte de la razón social (mínimo 2 caracteres).' });
+            body.innerHTML = emptyState({ title: 'Ningún permiso coincide', body: 'Cambia el mercado o los filtros, o pulsa Limpiar para volver a los últimos permisos.' });
             return;
         }
         const from = state.start + 1;
         const to = state.start + rows.length;
-        status.textContent = `${recientes ? 'Últimos permisos otorgados · ' : ''}${number(from)}–${number(to)} de ${plural(total, 'permiso', 'permisos')}`;
+        const context = recientes ? 'Últimos permisos otorgados' : [state.mercado, state.estatus].filter(Boolean).join(' · ');
+        status.textContent = `${context ? context + ' · ' : ''}${number(from)}–${number(to)} de ${plural(total, 'permiso', 'permisos')}`;
         body.innerHTML = `
             <ul class="pm-list">${rows.map(card).join('')}</ul>
             <nav class="pm-pager" aria-label="Páginas de resultados">
@@ -134,12 +173,16 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
     // whichever card shows that row when they arrive.
     const resCount = n => (Number.isInteger(n) ? `<span class="pm-res-count">${plural(n, 'resolución', 'resoluciones')}</span>` : '');
     const cardOf = row => [...body.querySelectorAll('[data-permit]')].find(b => b.dataset.permit === rowKey(row))?.closest('li');
-    function llenarLigas() {
+    async function llenarLigas() {
+        // Each row needs two requests. Leave room for filters, the summary and opening a card.
+        cardRequests?.abort();
+        cardRequests = new AbortController();
+        const { signal } = cardRequests;
         for (const row of rows.filter(r => r.numero && r.resCount === undefined)) {
-            row.resCount = null;
-            resolucionesDelPermiso(row.numero).then(({ list, ligas }) => {
+            try {
+                const { list, ligas } = await resolucionesDelPermiso(row.numero, null, signal);
+                if (signal.aborted) return;
                 row.resCount = list.length;
-                if (!alive) return;
                 const li = cardOf(row);
                 const meta = li?.querySelector('.pm-meta');
                 if (meta && !meta.querySelector('.pm-res-count')) meta.insertAdjacentHTML('beforeend', resCount(row.resCount));
@@ -148,12 +191,18 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
                     const tools = li?.querySelector('.pm-card-tools');
                     if (tools && !tools.querySelector('.pm-card-pdf')) tools.insertAdjacentHTML('beforeend', pdfTool(ligas.ligaPermiso, row.numero));
                 }
-            }).catch(() => { row.resCount = undefined; });
+            } catch {
+                if (signal.aborted) return;
+                // Leave the row available for a retry when the list is shown again.
+            }
         }
     }
 
     async function load() {
+        if (!alive) return;
         const id = ++request;
+        cardRequests?.abort();
+        showSummary();
         body.innerHTML = skeleton(6);
         status.textContent = 'Consultando los permisos de la CNE…';
         try {
@@ -179,6 +228,8 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
     }
 
     async function showPermit(row, { updateRoute = true } = {}) {
+        cardRequests?.abort();
+        panel.hidden = true;
         if (updateRoute) onRoute(row.numero);
         const { sector, activity } = permitKind(row.numero);
         const laws = lawsFor(sector);
@@ -292,6 +343,8 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
     /** Opens a permit by its exact number (deep link). */
     async function openByNumber(numero) {
         const id = ++request;
+        cardRequests?.abort();
+        panel.hidden = true;
         body.innerHTML = skeleton(2);
         status.textContent = 'Buscando el permiso…';
         try {
@@ -300,8 +353,9 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
             const match = result.rows.find(row => numeroNorm(row.numero) === numeroNorm(numero) || numeroNorm(row.numeroNorm) === numeroNorm(numero))
                 || (result.rows.length === 1 ? result.rows[0] : null);
             if (match) { rows = []; showPermit(match, { updateRoute: false }); return; }
-            form.numero.value = numero;
+            form.elements.numero.value = numero;
             state.numero = numero;
+            state.registro = true;
             rows = result.rows;
             total = result.total;
             recientes = result.recientes || null;
@@ -313,20 +367,24 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
         }
     }
 
-    form.addEventListener('submit', event => {
-        event.preventDefault();
+    function search() {
         Object.assign(state, {
-            numero: form.numero.value.trim(),
-            titular: form.titular.value.trim(),
-            tabla: form.tabla.value,
-            estatus: form.estatus.value,
+            numero: form.elements.numero.value.trim(),
+            titular: form.elements.titular.value.trim(),
+            tabla: form.elements.tabla.value,
+            estatus: form.elements.estatus.value,
+            registro: true,
             start: 0,
         });
         onRoute(null);
         load();
+    }
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        search();
     });
     form.addEventListener('reset', () => {
-        Object.assign(state, { numero: '', titular: '', tabla: '', estatus: '', start: 0 });
+        Object.assign(state, initial);
         onRoute(null);
         setTimeout(load);
     });
@@ -334,7 +392,7 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
         const pageButton = event.target.closest('[data-page]');
         if (pageButton) {
             state.start = Math.max(0, state.start + Number(pageButton.dataset.page) * PAGE);
-            load().then(() => root.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+            load().then(jumpToResults);
             return;
         }
         const cardButton = event.target.closest('[data-permit]');
@@ -346,6 +404,6 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
     return {
         openPermit: numero => openByNumber(numero),
         showList: () => { if (rows.length) drawList(); else load(); },
-        destroy: () => { alive = false; root.remove(); },
+        destroy: () => { alive = false; cardRequests?.abort(); summary.destroy(); root.remove(); },
     };
 }

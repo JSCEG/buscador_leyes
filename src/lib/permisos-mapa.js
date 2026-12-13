@@ -90,20 +90,14 @@ export async function buscarPermisosMapa({ numero = '', titular = '', tabla = ''
     return { total: todas.length, rows: todas.slice(start, start + pageSize) };
 }
 
-/**
- * Búsqueda de la pestaña Permisos: /api/permisos/permisos (autoridad CNE) y, si falla (salvo 401), el respaldo
- * /api/mapa. Sin texto, los últimos RECIENTES (sólo el respaldo sabe ordenarlos por consecutivo).
- */
-export async function buscarPermisos({ numero = '', titular = '', tabla = '', estatus = '', start = 0, pageSize = 20 } = {}, { signal } = {}) {
+/** Los conteos y las páginas del registro deben aplicar exactamente la misma consulta. */
+export function filtrosCne({ numero, titular, tabla, estatus, mercado }) {
     const num = String(numero || '').trim();
     const txt = String(titular || '').trim();
-    if (!num && !txt && !TABLAS_LISTA.includes(tabla)) {
-        // Sin texto, el año en curso del consecutivo mayor al menor. /api/permisos no ordena así.
-        return buscarPermisosMapa({ numero, titular, tabla, estatus, start, pageSize }, { signal });
-    }
-    const params = { autoridad: 'CNE', page: Math.floor(start / pageSize) + 1, pageSize };
+    const params = { autoridad: 'CNE' };
     if (tabla) params.tabla = tabla;
     if (estatus) params.estatus = estatus;
+    if (mercado) params.mercado = mercado;
     // q: búsqueda parcial (mínimo 2 caracteres); numero: exacta o parcial.
     if (num && !txt) {
         if (num.length >= 2) params.q = num; else params.numero = num;
@@ -111,12 +105,25 @@ export async function buscarPermisos({ numero = '', titular = '', tabla = '', es
         if (num) params.numero = num;
         if (txt.length >= 2) params.q = txt;
     }
+    return params;
+}
+
+/** Sin filtros, la portada conserva los últimos otorgamientos ordenados por consecutivo. */
+export async function buscarPermisos(filters = {}, { signal } = {}) {
+    const { tabla, mercado, registro, start = 0, pageSize = 20 } = filters;
+    const params = filtrosCne(filters);
+    if (!registro && !mercado && !params.numero && !params.q && !TABLAS_LISTA.includes(tabla)) {
+        return buscarPermisosMapa(filters, { signal });
+    }
+    params.page = Math.floor(start / pageSize) + 1;
+    params.pageSize = pageSize;
     try {
         const data = await getPermisos('permisos', params, signal);
         return { total: Number(data?.total) || 0, rows: Array.isArray(data?.data) ? data.data : [] };
     } catch (e) {
-        if (e?.status === 401 || signal?.aborted) throw e;
-        return buscarPermisosMapa({ numero, titular, tabla, estatus, start, pageSize }, { signal });
+        // El respaldo no filtra por mercados autorizados ni ofrece el padrón completo sin texto.
+        if (e?.status === 401 || signal?.aborted || mercado || (registro && !params.q && !params.numero && !TABLAS_LISTA.includes(tabla))) throw e;
+        return buscarPermisosMapa(filters, { signal });
     }
 }
 

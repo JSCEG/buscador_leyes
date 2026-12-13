@@ -31,6 +31,21 @@ describe('numeroNorm', () => {
 });
 
 describe('buscarPermisos', () => {
+    it('opens the entire CNE register when selecting a count, with market and status on every page', async () => {
+        const calls = stubRoutes([[/\/api\/permisos\/permisos/, { total: 4500, data: [] }]]);
+        const result = await buscarPermisos({ registro: true, mercado: 'Gas LP', estatus: 'No vigente', start: 20 });
+        expect(result.total).toBe(4500);
+        const params = new URL(calls[0], 'https://x').searchParams;
+        expect(Object.fromEntries(params)).toEqual({ autoridad: 'CNE', mercado: 'Gas LP', estatus: 'No vigente', page: '2', pageSize: '20' });
+        await buscarPermisos({ registro: true });
+        expect(calls[1]).toContain('/api/permisos/permisos?');
+    });
+    it('never substitutes the latest 100 or drops a market if the register fails', async () => {
+        const calls = stubRoutes([]);
+        await expect(buscarPermisos({ mercado: 'Gas natural', titular: 'so' })).rejects.toMatchObject({ status: 404 });
+        await expect(buscarPermisos({ registro: true, estatus: 'Vigente' })).rejects.toMatchObject({ status: 404 });
+        expect(calls.every(url => url.startsWith('/api/permisos/'))).toBe(true);
+    });
     it('asks /api/permisos/permisos first, only CNE', async () => {
         const calls = stubRoutes([[/\/api\/permisos\/permisos/, { total: 1, data: [{ tabla: 'electricidad', numero: 'E/1/GEN/2020', razonSocial: 'X' }] }]]);
         const r = await buscarPermisos({ titular: 'pemex', tabla: 'electricidad', estatus: 'Vigente', start: 20, pageSize: 20 });

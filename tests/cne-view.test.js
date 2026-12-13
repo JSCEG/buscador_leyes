@@ -26,6 +26,42 @@ describe('permits section', () => {
     expect(tabsOf('cne')).toEqual(['Permisos', 'Resoluciones', 'Panorama', 'Trámites', 'Mapa']);
     expect(tabsOf('sener')).toEqual(['Títulos y permisos']);
   });
+  it('opens the complete register from the summary instead of limiting the list to recent permits', async () => {
+    view = renderCneView(host, () => [], {});
+    await tick();
+    const status = host.querySelector('.pm-status');
+    status.scrollIntoView = vi.fn();
+    host.querySelector('.pm-to-results').click();
+    await tick();
+    expect(buscarPermisos.mock.lastCall[0]).toMatchObject({ registro: true, start: 0 });
+    expect(status.scrollIntoView).toHaveBeenCalled();
+    expect(host.querySelector('.pm-total').getAttribute('aria-pressed')).toBe('true');
+  });
+  it('filters by market, status, text and activity together and resets to recent permits', async () => {
+    vi.stubGlobal('fetch', vi.fn(async url => {
+      if (!url.startsWith('/api/permisos/permisos?')) throw new Error('unavailable');
+      const params = new URL(url, 'https://x').searchParams;
+      const total = params.get('estatus') === 'Vigente' ? 13 : params.get('estatus') ? 4 : 17;
+      return { ok: true, json: async () => ({ total }) };
+    }));
+    view = renderCneView(host, () => [], {});
+    await tick();
+    expect(host.querySelector('.pm-total strong').textContent).toBe('17');
+    expect(host.querySelector('[data-estatus="Vigente"] small').textContent).toContain('76.5%');
+    host.querySelector('[name=titular]').value = 'Solar';
+    host.querySelector('[name=tabla]').value = 'electricidad';
+    host.querySelector('[data-mercado="Electricidad"]').click();
+    host.querySelector('[data-estatus="No vigente"]').click();
+    await tick();
+    expect(buscarPermisos.mock.lastCall[0]).toMatchObject({ titular: 'Solar', tabla: 'electricidad', mercado: 'Electricidad', estatus: 'No vigente', registro: true, start: 0 });
+    expect(host.querySelector('[name=estatus]').value).toBe('No vigente');
+    expect(host.querySelector('[data-mercado="Electricidad"]').getAttribute('aria-pressed')).toBe('true');
+    expect(host.querySelector('.pm-status').textContent).toContain('Electricidad · No vigente');
+    host.querySelector('.pm-form').reset();
+    await tick();
+    expect(buscarPermisos.mock.lastCall[0]).toMatchObject({ titular: '', tabla: '', mercado: '', estatus: '', registro: false });
+    expect(host.querySelector('.pm-market-clear').hidden).toBe(true);
+  });
   it('retries a failed permit search with the same filters and displays the recovered page', async () => {
     buscarPermisos.mockRejectedValueOnce(new Error('sin conexión'));
     view = renderCneView(host, () => [], {});
