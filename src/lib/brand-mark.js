@@ -11,11 +11,8 @@ export function brandMarkSvg({ color = 'currentColor', lens = 'var(--rojo)', tit
     const sweep = shine ? `
   <defs>
     <clipPath id="bm-clip"><path d="${MARK_BROW}"/><path d="${MARK_BODY}"/></clipPath>
-    <linearGradient id="bm-shine-grad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
   </defs>
-  <g clip-path="url(#bm-clip)"><rect class="bm-shine" x="33" y="24" width="125" height="448" fill="url(#bm-shine-grad)" transform="skewX(-18)"/></g>` : '';
+  <g clip-path="url(#bm-clip)"><rect class="bm-shine" x="33" y="24" width="66" height="448" fill="#fff" fill-opacity=".26" transform="skewX(-18)"/></g>` : '';
     return `<svg class="${className}" viewBox="33 24 379 448" role="img" aria-label="${title}" xmlns="http://www.w3.org/2000/svg">
   <path class="bm-body bm-bar" d="${MARK_BODY}" fill="${color}"/>
   <path class="bm-brow bm-page" d="${MARK_BROW}" fill="${color}"/>

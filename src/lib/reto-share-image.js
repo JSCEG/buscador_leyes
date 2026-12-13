@@ -35,16 +35,7 @@ export async function drawResultImage({ number, score, total, marks, streak, tit
     canvas.height = SIZE;
     const ctx = canvas.getContext('2d');
 
-    // Background: deep guinda with a warm glow, like the reto header.
-    const bg = ctx.createLinearGradient(0, 0, SIZE, SIZE);
-    bg.addColorStop(0, '#5e1029');
-    bg.addColorStop(1, '#9b2247');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, SIZE, SIZE);
-    const glow = ctx.createRadialGradient(SIZE * 0.9, SIZE * 0.05, 40, SIZE * 0.9, SIZE * 0.05, SIZE * 0.75);
-    glow.addColorStop(0, 'rgba(208,169,78,0.45)');
-    glow.addColorStop(1, 'rgba(208,169,78,0)');
-    ctx.fillStyle = glow;
+    ctx.fillStyle = '#801c3b';
     ctx.fillRect(0, 0, SIZE, SIZE);
 
     // Card.

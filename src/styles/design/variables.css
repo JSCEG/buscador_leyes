@@ -329,7 +329,7 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
   --gris-50: #f7f7f5; --gris-100: #eeeeec; --gris-200: #dcdcd9; --gris-300: #c4c4c0; --gris-400: #a5a5a1; --gris-500: #85857f; --gris-600: #64645f; --gris-700: #454541; --gris-800: #2b2b28; --gris-900: #161614;
   --cristal: #ffffffd9; --cristal-fuerte: #fcfcfaf5; --cristal-borde: #23334820; --cristal-borde-hover: #0a070766; --cristal-brillo: #ffffffb3;
   --sombra-cristal: 0 1px 2px #0a07070d, 0 12px 32px -14px #0a070726; --sombra-flotante: 0 2px 4px #0a07070f, 0 24px 56px -20px #0a070740;
-  --blur-cristal: 18px; --blur-flotante: 28px; --escena: 1;
+  --blur-cristal: 18px; --blur-flotante: 28px;
   --lb-bg: #ffffff; --lb-bg2: #f4f4f2; --lb-ink: #0a0707; --lb-suave: #5b5e63; --lb-edge: #0a07072e; --lb-logo-plate: transparent;
   --col-leyes: #9b2247; --col-reglamentos: #2e6fb0; --col-acuerdos: #0e8a6e; --col-dacg: #0e7f99; --col-convocatorias: #a8720c; --col-normas: #b84f29; --col-otros: #5e6671;
   --aut-sener: #0f6e82; --on-aut-sener: #ffffff;
@@ -343,7 +343,7 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
   --gris-50: #161614; --gris-100: #2b2b28; --gris-200: #454541; --gris-300: #64645f; --gris-400: #85857f; --gris-500: #a5a5a1; --gris-600: #c4c4c0; --gris-700: #dcdcd9; --gris-800: #eeeeec; --gris-900: #f7f7f5;
   --cristal: #13151f8c; --cristal-fuerte: #0b0d1df0; --cristal-borde: #ffffff1a; --cristal-borde-hover: #ffffff66; --cristal-brillo: #ffffff0f;
   --sombra-cristal: 0 1px 2px #00000040, 0 12px 32px -14px #00000080; --sombra-flotante: 0 2px 4px #00000050, 0 24px 56px -20px #000000a0;
-  --blur-cristal: 18px; --blur-flotante: 28px; --escena: 1;
+  --blur-cristal: 18px; --blur-flotante: 28px;
   --lb-bg: #171a26; --lb-bg2: #10121c; --lb-ink: #f1efea; --lb-suave: #b4b6bd; --lb-edge: #ffffff2e; --lb-logo-plate: #ffffff;
   --col-leyes: #e57a9a; --col-reglamentos: #6ea8e0; --col-acuerdos: #3ba98c; --col-dacg: #39b5d1; --col-convocatorias: #e0a12e; --col-normas: #e0784f; --col-otros: #9aa3ae;
   --aut-sener: #5cc3db; --on-aut-sener: #04222a;
@@ -357,7 +357,7 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
   --gris-50: #f1e7cf; --gris-100: #e6d9bb; --gris-200: #dccdab; --gris-300: #c4b48f; --gris-400: #a3926f; --gris-500: #8f7f63; --gris-600: #6d5e47; --gris-700: #574832; --gris-800: #3a2e1f; --gris-900: #2b2116;
   --cristal: #fbf5e68c; --cristal-fuerte: #fbf5e6f0; --cristal-borde: #2b21161f; --cristal-borde-hover: #2b211666; --cristal-brillo: #fffaf0a6;
   --sombra-cristal: 0 1px 2px #2b21160f, 0 12px 32px -14px #2b21162e; --sombra-flotante: 0 2px 4px #2b211612, 0 24px 56px -20px #2b211647;
-  --blur-cristal: 18px; --blur-flotante: 28px; --escena: 1;
+  --blur-cristal: 18px; --blur-flotante: 28px;
   --lb-bg: #fbf5e6; --lb-bg2: #f1e7cf; --lb-ink: #2b2116; --lb-suave: #574832; --lb-edge: #2b211640; --lb-logo-plate: transparent;
   --col-leyes: #8a1d3f; --col-reglamentos: #2a6099; --col-acuerdos: #0b7058; --col-dacg: #0b6b82; --col-convocatorias: #8c6009; --col-normas: #a34523; --col-otros: #565e68;
   --aut-sener: #195b69; --on-aut-sener: #fbf5e6;
@@ -371,7 +371,7 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
   --gris-50: #f5f5f5; --gris-100: #e8e8e8; --gris-200: #bdbdbd; --gris-300: #8c8c8c; --gris-400: #666666; --gris-500: #595959; --gris-600: #404040; --gris-700: #333333; --gris-800: #1a1a1a; --gris-900: #000000;
   --cristal: #fffffff7; --cristal-fuerte: #fffffffc; --cristal-borde: #000000; --cristal-borde-hover: #000000; --cristal-brillo: #ffffff00;
   --sombra-cristal: none; --sombra-flotante: none;
-  --blur-cristal: 0px; --blur-flotante: 0px; --escena: 0;
+  --blur-cristal: 0px; --blur-flotante: 0px;
   --lb-bg: #ffffff; --lb-bg2: #ffffff; --lb-ink: #000000; --lb-suave: #333333; --lb-edge: #000000; --lb-logo-plate: transparent;
   --col-leyes: #6b0d2a; --col-reglamentos: #1d4f85; --col-acuerdos: #00664f; --col-dacg: #005f75; --col-convocatorias: #6e4800; --col-normas: #8a3517; --col-otros: #40474f;
   --aut-sener: #00404d; --on-aut-sener: #ffffff;

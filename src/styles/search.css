@@ -193,7 +193,7 @@ html.dark-mode .sr-view{background:transparent!important}
 .sr-view .sr-view-switch{display:inline-flex;gap:2px;margin-top:12px;padding:3px;border:1px solid var(--linea);border-radius:13px;background:var(--papel-alto)}
 .sr-view .sr-view-switch button{display:inline-flex;align-items:center;gap:6px;min-height:0;padding:6px 12px;border:0;border-radius:10px;background:none;color:var(--tinta-suave);font:500 13px/1.2 var(--font-sans)}
 .sr-view .sr-view-switch button[aria-pressed="true"]{background:var(--accion);color:var(--on-accion)}
-.sr-view .sr-cf .bu-cf-frente{background:linear-gradient(180deg,color-mix(in srgb,var(--cristal-fuerte) 40%,transparent),var(--cristal-fuerte) 62%)}
+.sr-view .sr-cf .bu-cf-frente{background:var(--cristal-fuerte)}
 .sr-view .bu-cf-frente small{color:var(--tinta-suave)}
 .sr-view #search-go{background:var(--accion);color:var(--on-accion);text-align:center}
 .sr-actions .pin-btn{padding:4px 10px;font-size:12.5px;border-color:var(--linea);color:var(--tinta-suave)}

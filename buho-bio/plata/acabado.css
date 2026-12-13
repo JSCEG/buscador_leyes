@@ -7,10 +7,6 @@ html[data-theme="light"] {
   --pl-surface: #fff;
   --pl-gold: #902445;
 }
-html[data-theme="light"] .plata-owl::before {
-  inset: 3% -4% 6%;
-  background: radial-gradient(ellipse closest-side, #e6e5df 0%, #eaeae580 78%, transparent 100%);
-}
 html[data-theme="light"] .inicio-plata .lp-search {
   box-shadow:
     0 4px 5px -5px #3a2c1522,

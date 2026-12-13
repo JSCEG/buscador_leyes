@@ -1,7 +1,7 @@
 /* Top progress bar for waits the user started */
 #nav-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;pointer-events:none;opacity:0;transition:opacity .25s}
 #nav-progress .np-fill{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);
-    background:linear-gradient(90deg,var(--brand) 0 80%,var(--gold) 80% 100%);border-radius:0 2px 2px 0}
+    background:var(--brand);border-radius:0 2px 2px 0}
 #nav-progress.np-active{opacity:1}
 /* Creeps toward 90% while the answer is pending, then fills and fades when it arrives */
 #nav-progress.np-active .np-fill{animation:np-trickle 8s cubic-bezier(.08,.8,.2,1) forwards}

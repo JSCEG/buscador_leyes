@@ -220,6 +220,8 @@ function openIris(layer, point = null) {
     const x = point ? point.x : lens ? lens.left + lens.width / 2 : innerWidth / 2;
     const y = point ? point.y : lens ? lens.top + lens.height / 2 : innerHeight / 2;
     const max = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40;
+    // Even-odd clipping cuts a circular window out of the opaque frame.
+    const frame = `M0 0H${innerWidth}V${innerHeight}H0Z`;
     const ring = layer.querySelector('.si-ring');
     layer.style.setProperty('--ix', `${x}px`);
     layer.style.setProperty('--iy', `${y}px`);
@@ -230,7 +232,8 @@ function openIris(layer, point = null) {
             const t = Math.min(1, (now - start) / OPEN_MS);
             const eased = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
             const r = eased * max;
-            layer.style.setProperty('--r', `${r}px`);
+            const circle = `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+            layer.style.clipPath = `path(evenodd, "${frame} ${circle}")`;
             if (ring) {
                 ring.style.width = ring.style.height = `${r * 2}px`;
                 ring.style.opacity = String(1 - t);

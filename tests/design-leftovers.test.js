@@ -18,6 +18,12 @@ describe('previous design', () => {
   it('has no retired sheets', () => {
     expect(read('src/styles/index.css')).not.toMatch(/chrome\.css|legacy-dark|dark-balance|sener-institutional/);
   });
+  it('uses flat colours for interface surfaces, including the owl viewer and share cards', () => {
+    const viewer = walk('buho-bio/plata').filter(file => /\.(css|html)$/.test(file));
+    const files = [...SOURCES, ...viewer, 'public/intro/plata/visor.html'];
+    const gradient = /(?:linear|radial|conic)-gradient\s*\(|bg-gradient-to-|<(?:linear|radial)Gradient\b|\.create(?:Linear|Radial|Conic)Gradient\s*\(/i;
+    expect(files.filter(file => gradient.test(read(file)))).toEqual([]);
+  });
   // These two only go down: every view that gets rewritten lowers them.
   it('keeps the budget of !important', () => { expect(sum(CSS, /!important/g)).toBeLessThanOrEqual(1170); });
   it('keeps the budget of raw colours outside tokens', () => { expect(sum(CSS.filter(file => !HEX_HOME.test(file)), /#[0-9a-fA-F]{3,8}\b/g)).toBeLessThanOrEqual(398); });

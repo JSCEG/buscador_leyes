@@ -95,6 +95,23 @@ describe('book view', () => {
     host.querySelector('[data-book-next]').click();
     expect(count()).toBe('Página 1 de 8');
   });
+  it('fits the mobile page between the wrapped toolbar and page controls', async () => {
+    window.innerWidth = 375;
+    vi.spyOn(Element.prototype, 'clientWidth', 'get').mockImplementation(function () {
+      return this.matches('.bk.is-full .bk-escena') ? 350 : 0;
+    });
+    vi.spyOn(Element.prototype, 'clientHeight', 'get').mockImplementation(function () {
+      return this.matches('.bk.is-full .bk-escena') ? 444 : 0;
+    });
+    await open();
+    const book = host.querySelector('.bk');
+    expect(book.style.getPropertyValue('--pg-w')).toBe('350px');
+    expect(book.style.getPropertyValue('--pg-h')).toBe('444px');
+    host.querySelector('[data-book-next]').click();
+    expect(count()).toBe('Página 1 de 8');
+    host.querySelector('[data-book-prev]').click();
+    expect(count()).toContain('Portada');
+  });
   it('offers the article menu', async () => {
     const onArticleAction = vi.fn();
     await open({ onArticleAction });

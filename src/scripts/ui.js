@@ -3244,11 +3244,7 @@ export function initUI() {
         canvas.height = 500;
         const ctx = canvas.getContext('2d');
 
-        // Background gradient
-        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        grad.addColorStop(0, '#9B2247');
-        grad.addColorStop(1, '#6b1532');
-        ctx.fillStyle = grad;
+        ctx.fillStyle = '#8a1d40';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         // Decorative circle
@@ -4046,7 +4042,7 @@ export function initUI() {
         const existingNote = getNote(id);
         // insertAdjacentHTML keeps the article nodes (and their defined-term marks) in place.
         modalContent.insertAdjacentHTML('beforeend', `
-            <div class="mt-8 pt-6 border-t border-gray-100 ${isLoggedIn() ? '' : 'bg-gradient-to-br from-white to-guinda/5 rounded-2xl px-4 pb-4'}" id="notes-section">
+            <div class="mt-8 pt-6 border-t border-gray-100 ${isLoggedIn() ? '' : 'bg-[var(--papel-alto)] rounded-2xl px-4 pb-4'}" id="notes-section">
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-xs font-bold text-gray-500 flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>

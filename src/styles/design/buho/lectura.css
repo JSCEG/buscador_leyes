@@ -25,7 +25,7 @@
   .sr-view .sr-cf[data-open] {--bis:-9deg;--sube:-13px;--pila:6px}
   .sr-view .sr-cf .bu-cf-frente {
     height:57px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;
-    padding:6px 10px;background:linear-gradient(175deg,color-mix(in srgb,var(--ac) 11%,var(--papel-alto)),var(--papel-alto) 65%);
+    padding:6px 10px;background:var(--papel-alto);
     border-color:color-mix(in srgb,var(--ac) 28%,var(--papel-alto));box-shadow:0 3px 5px color-mix(in srgb,var(--tinta) 4%,transparent)
   }
   .sr-view .sr-cf .bu-cf-frente b {
@@ -282,7 +282,7 @@
 }
 @media screen {
   html[data-theme="contraste"] body.bu-escena {background-image:none}
-  html[data-theme="contraste"] .bu-escena::before,html[data-theme="contraste"] .plata-owl::before {display:none}
+  html[data-theme="contraste"] .bu-escena::before {display:none}
   html[data-theme="contraste"] :is(.sr-group,.bu-cristal,.sr-facets,.lr-outline,.bu-riel,.bu-seg,.lr-search,.sr-art,.ap-n,.sr-view-switch) {
     box-shadow:none;border-color:var(--tinta);background-color:var(--papel-alto)
   }
@@ -290,5 +290,5 @@
   html[data-theme="contraste"] .sr-view .sr-cf[data-open] .bu-cf-frente {outline:2px solid var(--tinta);outline-offset:-3px}
   html[data-theme="contraste"] .sr-view .sr-facet.is-active {box-shadow:inset 4px 0 var(--tinta)}
   html[data-theme="contraste"] .bu-escena :focus-visible {outline:3px solid var(--tinta);outline-offset:2px}
-  html[data-theme="sepia"] .bu-escena::before {height:auto;background:var(--papel);opacity:.86;mask-image:none}
+  html[data-theme="sepia"] .bu-escena::before {opacity:.86}
 }

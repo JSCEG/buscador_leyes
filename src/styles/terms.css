@@ -19,7 +19,7 @@
 .tm-view .tm-sector:focus-visible,.tm-view .tm-chip:focus-visible,.tm-view .tm-view button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .tm-view .tm-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
 .tm-view .tm-graph{border:1px solid var(--tm-border);border-radius:16px;background:var(--tm-card);padding:10px 10px 8px;box-shadow:0 1px 2px #302b270a,0 8px 24px #302b270d}
-.tm-view .tm-canvas{border-radius:12px;overflow:hidden;cursor:grab;touch-action:none;background:radial-gradient(circle,color-mix(in srgb,var(--brand) 3%,transparent),transparent 70%)}
+.tm-view .tm-canvas{border-radius:12px;overflow:hidden;cursor:grab;touch-action:none;background:transparent}
 .tm-view .tm-canvas svg{display:block;height:auto;max-height:min(640px,62svh)}
 .tm-view .tm-zoom:not([hidden]){display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:8px}
 .tm-view .tm-zoom button{display:grid;place-items:center;min-width:44px;min-height:44px;background:var(--papel-alto);color:var(--rojo);border:1px solid var(--linea);border-radius:12px;font:600 20px/1 var(--font-sans)}
@@ -104,9 +104,9 @@
 .tm-view .tm-cite:hover{background:var(--brand);color:var(--on-brand)}
 @media (max-width:700px){.tm-entry{grid-template-columns:1fr}}
 
-/* Chart styling of the design system: sunken canvas with a dot grid, mono labels, token borders. */
+/* Chart styling of the design system: sunken canvas, mono labels, token borders. */
 .tm-view .tm-graph{border-color:var(--hairline);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);
-    background:radial-gradient(circle,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.4px) 0 0/18px 18px,var(--surface-sunken,var(--surface-1))}
+    background:var(--surface-sunken,var(--surface-1))}
 .tm-view .tm-node text{font:600 var(--tm-label-size,10.5px) var(--font-sans);letter-spacing:-.01em;stroke:var(--surface-sunken,var(--tm-card))}
 .tm-view .tm-node circle{stroke:var(--surface-1)}
 .tm-view .tm-node.is-selected circle,.tm-view .tm-node:focus-visible circle{stroke:var(--accent)}

@@ -229,17 +229,6 @@ html[data-theme="dark"] .plata-mode [data-mode="dark"] {
   margin: 0;
   pointer-events: none;
 }
-.plata-owl::before {
-  content: "";
-  position: absolute;
-  inset: 3% -7% 4%;
-  z-index: -1;
-  background: radial-gradient(ellipse at 50% 53%, #90a4be23, transparent 68%);
-  pointer-events: none;
-}
-[data-theme="dark"] .plata-owl::before {
-  background: radial-gradient(ellipse at 50% 53%, #56749442, transparent 71%);
-}
 .plata-expand {
   position: absolute;
   right: 4px;

@@ -1,14 +1,7 @@
 /* Las vistas de consulta comparten la misma tinta, acentos y superficies que el lector. */
 @media screen {
-  html:is([data-theme="light"], [data-theme="dark"]) .bu-escena::before {
-    height: auto;
-    background: var(--papel);
-    mask-image: none;
-    opacity: .82;
-  }
   html.landing-on:is([data-theme="light"], [data-theme="dark"]) .bu-escena::before {
-    background: linear-gradient(105deg, var(--papel) 22%, color-mix(in srgb, var(--papel) 56%, transparent) 100%);
-    opacity: .76;
+    opacity: .66;
   }
   .bu-escena .bu-riel { border-radius: 23px; box-shadow: 0 10px 34px -16px color-mix(in srgb, var(--tinta) 12%, transparent); }
   .bu-escena .bu-riel__it { border-radius: 11px; }

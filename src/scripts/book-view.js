@@ -18,7 +18,6 @@ const MAX_PAGE_W = 490;
 const MAX_SINGLE_W = 560;
 const PAGE_RATIO = 1.42;
 const PAGE_CHROME = 150;
-const PHONE_CHROME = 150;
 const MAX_COLS_DOUBLE = 5;
 const MAX_COLS_SINGLE = 3;
 const TURN_MS = 780;
@@ -132,10 +131,15 @@ export function renderBookView(host, { law, articles, pickerArticles = articles,
 
     function measureLayout() {
         const width = window.innerWidth || TWO_PAGES_FROM;
+        const phone = width < PHONE_BELOW;
+        root.classList.toggle('is-full', phone);
+        // The fixed mobile reader has its own width and a toolbar that can wrap.
+        if (phone && scene.clientWidth && scene.clientHeight) {
+            return { w: Math.min(MAX_SINGLE_W, scene.clientWidth), h: scene.clientHeight, double: false };
+        }
         const available = host.clientWidth || width;
         const double = width >= TWO_PAGES_FROM;
-        const phone = width < PHONE_BELOW;
-        const high = (window.innerHeight || 900) - (phone ? PHONE_CHROME : PAGE_CHROME);
+        const high = (window.innerHeight || 900) - PAGE_CHROME;
         const w = double ? Math.min(MAX_PAGE_W, Math.floor(available / 2)) : Math.min(MAX_SINGLE_W, Math.floor(available));
         return { w, h: phone ? high : Math.min(Math.round(w * PAGE_RATIO), high), double };
     }
@@ -265,7 +269,7 @@ export function renderBookView(host, { law, articles, pickerArticles = articles,
         const box = button.getBoundingClientRect();
         const home = root.getBoundingClientRect();
         menu.style.left = `${Math.max(0, Math.min(box.left - home.left, home.width - 260))}px`;
-        menu.style.top = `${box.bottom - home.top + 6}px`;
+        menu.style.top = `${root.scrollTop + box.bottom - home.top + 6}px`;
         menu.addEventListener('keydown', event => { if (event.key === 'Escape') { menu.remove(); button.focus?.(); } });
     }
 
@@ -358,7 +362,6 @@ export function renderBookView(host, { law, articles, pickerArticles = articles,
     async function paginateAll() {
         const mine = ++build;
         layout = measureLayout();
-        root.classList.toggle('is-full', (window.innerWidth || TWO_PAGES_FROM) < PHONE_BELOW);
         root.style.setProperty('--pg-w', `${layout.w}px`);
         root.style.setProperty('--pg-h', `${layout.h}px`);
         const key = [law.id, layout.w, layout.h, layout.double, settingsKey()].join('::');

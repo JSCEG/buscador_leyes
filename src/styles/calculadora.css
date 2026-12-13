@@ -31,7 +31,7 @@
 /* Result. */
 .ce-resultado {
   margin-top: 18px; padding: 16px; border-radius: var(--radius-md);
-  background: linear-gradient(110deg,color-mix(in srgb,var(--laton-claro) 58%,var(--papel-alto)),var(--papel-alto));
+  background: var(--papel-alto);
   border: 1px solid var(--linea); border-inline-start: 3px solid var(--laton-filo); overflow-wrap: anywhere;
 }
 .ce-resultado .ce-principal { font-weight: 500; letter-spacing: -.026em; }

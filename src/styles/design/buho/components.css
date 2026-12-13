@@ -111,7 +111,7 @@ a.bux-lockup:hover .bux-lockup__mark { transform: rotate(-4deg) scale(1.05); }
 
 /* ── Pie del sitio ─────────────────────────────────────── */
 .site-footer { position: relative; margin-top: auto; padding: 40px var(--space-6) 28px; background: var(--surface-sunken); color: var(--ink-2); border-top: 1px solid var(--hairline); }
-.site-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--brand) 0 72%, var(--gold) 72% 100%); }
+.site-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--brand); }
 .site-footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); max-width: 80rem; margin: 0 auto; }
 .site-footer__brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
 .site-footer__credit { margin: 0; padding-left: var(--space-6); border-left: 1px solid var(--hairline); font: 500 12px/1.6 var(--font-sans); color: var(--ink-muted); }

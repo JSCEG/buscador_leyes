@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 :root{font:14px Manrope,system-ui,sans-serif;color:#f4f3ee;--accent:#f1c687;--space:clamp(20px,3.8vw,68px);color-scheme:dark}
 body{margin:0;overflow:hidden;background:#101822}
-main{position:fixed;inset:0;isolation:isolate;background:radial-gradient(ellipse at 50% 110%,#506a856b,transparent 60%),radial-gradient(ellipse at 50% 57%,#26384c 0,#182532 47%,#0d141e 90%);user-select:none}
+main{position:fixed;inset:0;isolation:isolate;background:#111b27;user-select:none}
 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0}
 canvas:active{cursor:grabbing}
 header{position:absolute;top:var(--space);left:var(--space);pointer-events:none}
@@ -26,7 +26,7 @@ svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-linecap:round;st
 #download{position:absolute;right:var(--space);top:var(--space)}
 #download:hover{background:#283746}
 #model{position:absolute;inset:0}
-#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#fff 14% 86%,transparent)}
+#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 #status{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);padding:14px 20px;width:max-content;max-width:92%;text-align:center}
 footer{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:0;width:100%;display:grid;justify-items:center;gap:11px;pointer-events:none}
 nav{display:flex;align-items:center;gap:3px;padding:5px;pointer-events:auto}
@@ -56,7 +56,7 @@ header,.hint{transition:opacity .2s}
 #wings{font-weight:750;gap:8px}
 #wings[aria-pressed=false]{color:var(--accent)}
 .day{color-scheme:light;color:#282528;--accent:#9b2247;background:#f9f8f4}
-.day main{background:radial-gradient(ellipse at 50% 57%,#fff 5%,#f7f6f2 65%,#eeeae2 100%)}
+.day main{background:#f7f6f3}
 .day .glass{background:#fffffff0;border-color:#28252830;box-shadow:0 6px 20px #38281010}
 .day button:hover,.day a:hover{background:#9b224711;color:#771933}
 .day button[aria-pressed=true]{background:#9b2247;color:white}
@@ -115,10 +115,6 @@ html:has(body.inapp),body.inapp,.inapp main,.inapp.day main{color-scheme:normal!
 }
 .con-lente .lente-guia {
   opacity: 1;
-  background: radial-gradient(closest-side, #8aabcf2b, transparent);
-}
-.day.con-lente .lente-guia {
-  background: radial-gradient(closest-side, #ffffffc9, transparent);
 }
 .integrado canvas {
   clip-path: circle(120% at 50% var(--centro));

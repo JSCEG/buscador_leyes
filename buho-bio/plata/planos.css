@@ -20,10 +20,6 @@
 }
 .con-lente .lente-guia {
   opacity: 1;
-  background: radial-gradient(closest-side, #8aabcf2b, transparent);
-}
-.day.con-lente .lente-guia {
-  background: radial-gradient(closest-side, #ffffffc9, transparent);
 }
 .integrado canvas {
   clip-path: circle(120% at 50% var(--centro));

@@ -7,11 +7,11 @@
     width: calc(var(--sh-u) * .72); height: var(--sh-u);
     padding: calc(var(--sh-u) * .074) calc(var(--sh-u) * .057) calc(var(--sh-u) * .051) calc(var(--sh-u) * .097);
     border-radius: calc(var(--sh-u) * .022); color: var(--lb-ink); font-family: var(--font-sans);
-    background: radial-gradient(120% 90% at 100% 0%, #ffffff0d, #fff0 50%), var(--lb-bg);
+    background: var(--lb-bg);
     box-shadow: inset 0 0 0 1px var(--lb-edge);
 }
 .sh-cover > * { opacity: var(--cover-text, 1); }
-.sh-cover > .sh-cover-band { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--sh-u) * .037); background: linear-gradient(90deg, #0000002e, #fff0 70%), var(--ac); opacity: 1; }
+.sh-cover > .sh-cover-band { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--sh-u) * .037); background: var(--ac); opacity: 1; }
 .sh-cover-ribbon { position: absolute; top: -1px; right: calc(var(--sh-u) * .057); width: calc(var(--sh-u) * .057); height: calc(var(--sh-u) * .126); background: var(--ac); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
 .sh-cover-type { position: relative; font-size: calc(var(--sh-u) * .0314); font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--lb-suave); }
 .sh-cover-heading { position: relative; display: flex; flex-direction: column; align-items: flex-start; margin-top: calc(var(--sh-u) * .086); min-height: 0; }
@@ -104,7 +104,7 @@ body.home-active #main-container, body.home-active #institutional-footer { displ
 .sh-face--back::after { opacity: .12; }
 
 /* Lomo: papel, tapa y regla del color del tipo. */
-.sh-spine { position: relative; display: flex; flex-direction: column; align-items: center; overflow: hidden; box-sizing: border-box; width: 100%; height: 100%; border-radius: inherit; color: var(--lb-ink); background: linear-gradient(90deg, #0000001c 0, #fff0 22%, #fff0 74%, #00000017 100%), var(--lb-bg); box-shadow: inset 0 0 0 1px var(--lb-edge); }
+.sh-spine { position: relative; display: flex; flex-direction: column; align-items: center; overflow: hidden; box-sizing: border-box; width: 100%; height: 100%; border-radius: inherit; color: var(--lb-ink); background: var(--lb-bg); box-shadow: inset 0 0 0 1px var(--lb-edge); }
 .sh-spine-cap { flex: none; width: 100%; height: 10%; background: var(--ac); }
 .sh-spine-rule { flex: none; width: 100%; height: calc(var(--sh-h) * .0086); margin-top: calc(var(--sh-h) * .0086); background: var(--ac); opacity: .55; }
 .sh-spine-label { flex: 1; min-height: 0; display: flex; align-items: center; padding: calc(var(--sh-h) * .023) 0; writing-mode: vertical-rl; font: 500 calc(var(--sh-h) * .043)/1 var(--font-display); white-space: nowrap; overflow: hidden; }
@@ -147,7 +147,7 @@ body.home-active #main-container, body.home-active #institutional-footer { displ
 .bu-cf[data-open] .bu-cf-hoja { pointer-events: auto; }
 .bu-cf[data-open] .bu-cf-hoja:hover { transform: translate(calc(var(--o) * var(--abre)), calc(var(--sube) + var(--d) * var(--pila) * -1 - 7px)) rotate(calc(var(--o) * var(--gira) * .6)); }
 .bu-cf-hoja:focus-visible, .bu-cf-frente:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }
-.bu-cf-frente { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; height: 72px; padding: 10px 11px; border: 1px solid var(--cristal-borde); border-radius: 12px; color: var(--tinta); text-align: left; cursor: pointer; transform-origin: 50% 100%; transform: perspective(420px) rotateX(var(--bis)); transition: transform .6s var(--ease-entrada); background: linear-gradient(180deg, color-mix(in srgb, var(--cristal-fuerte) 40%, transparent), var(--cristal-fuerte) 62%); -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%); box-shadow: inset 0 1px 0 var(--cristal-brillo); }
+.bu-cf-frente { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; height: 72px; padding: 10px 11px; border: 1px solid var(--cristal-borde); border-radius: 12px; color: var(--tinta); text-align: left; cursor: pointer; transform-origin: 50% 100%; transform: perspective(420px) rotateX(var(--bis)); transition: transform .6s var(--ease-entrada); background: var(--cristal-fuerte); -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%); box-shadow: inset 0 1px 0 var(--cristal-brillo); }
 .bu-cf-frente b { font: 500 13.5px/1.15 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bu-cf-frente small { font-size: 11px; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
 .bu-cf[data-open] .bu-cf-frente { border-color: var(--tinta); }

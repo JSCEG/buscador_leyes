@@ -188,7 +188,7 @@ button.cf-chip-law:hover{border-color:var(--cf-accent);background:color-mix(in s
 .cf-glosario-fund{margin-top:auto;padding-top:4px;color:var(--cf-ink);font-size:12px;font-weight:600}
 
 /* Hilo Conductor: Mapa de Cadena de Valor en la portada */
-.cf-thread-map{margin:0 0 28px;padding:22px 24px;border:1.5px solid color-mix(in srgb,var(--cf-accent) 30%,var(--cf-border));border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--cf-accent) 5%,var(--cf-card)),var(--cf-card))}
+.cf-thread-map{margin:0 0 28px;padding:22px 24px;border:1.5px solid color-mix(in srgb,var(--cf-accent) 30%,var(--cf-border));border-radius:18px;background:var(--cf-card)}
 .cf-thread-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
 #results-container .cf-view .cf-thread-title{margin:2px 0 6px;font:700 20px/1.28 var(--font-display);color:var(--cf-ink)!important;max-width:58ch}
 .cf-thread-desc{margin:0;color:var(--cf-muted);font-size:14.2px;line-height:1.55;max-width:66ch;text-align:left!important}
@@ -285,7 +285,7 @@ span.cf-route-arrow{border-color:transparent}
 .cf-route-segments :is(.cf-dot-num,.cf-dot-label){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Concept: the figure comes first, framed right under the title */
-.cf-concept .cf-figure{margin:6px 0 22px;padding:6px;border:1px solid var(--cf-border);border-radius:22px;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--cf-accent) 6%,var(--cf-card)),var(--cf-card));box-shadow:0 24px 50px -36px #2a071466}
+.cf-concept .cf-figure{margin:6px 0 22px;padding:6px;border:1px solid var(--cf-border);border-radius:22px;background:var(--cf-card);box-shadow:0 24px 50px -36px #2a071466}
 .cf-concept .cf-figure iframe{border-radius:16px}
 @media (max-width:640px){.cf-concept .cf-figure{margin:4px -8px 20px;padding:0;border-radius:14px}}
 
@@ -315,7 +315,7 @@ html.cf-bloqueo #main-container{animation:none;opacity:1;transform:none;filter:n
 .cf-mercados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 30px}
 .cf-mercado{display:flex;align-items:center;gap:16px;min-width:0;padding:12px 18px 12px 12px;border:1.5px solid var(--cf-border);border-radius:22px;background:var(--cf-card);color:var(--cf-ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s cubic-bezier(.16,1,.3,1)}
 .cf-mercado:hover{border-color:color-mix(in srgb,var(--cf-accent) 50%,var(--cf-border));transform:translateY(-2px)}
-.cf-mercado.is-active{border-color:var(--rojo);background:linear-gradient(115deg,var(--cf-card),var(--rojo-suave)),var(--papel-alto);box-shadow:inset 0 0 0 1px var(--rojo)}
+.cf-mercado.is-active{border-color:var(--rojo);background:color-mix(in srgb,var(--rojo) 6%,var(--cf-card));box-shadow:inset 0 0 0 1px var(--rojo)}
 .cf-portada .cf-mercado,.cf-portada .cf-tema{border-radius:var(--radius-lg)}
 .cf-portada .cf-mercado strong,.cf-portada .cf-tema strong,.cf-portada .cf-temas-cab h2{font-weight:525;letter-spacing:-.02em}
 .cf-mercado .cf-mercado-txt .cf-mercado-meta{color:var(--laton);font-size:13px}

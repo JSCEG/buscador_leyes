@@ -1,7 +1,7 @@
 /* Papel Búho claro: letras Fraunces y Manrope. Medidas relativas a la ventana para que horizontal (1600×900)
    y vertical (540×960) den el mismo tamaño de letra en el video: 34 px a 1080 y 28 px a 720. */
 html, body { background: #fafafa; }
-#app { background: radial-gradient(110% 85% at 50% 42%, #fbfaf8 0%, #f3f1ed 50%, #e2dfda 100%); }
+#app { background: #f3f1ed; }
 .capa { position: absolute; inset: 0; pointer-events: none; color: #0a0707; font-family: 'Manrope', system-ui, sans-serif; }
 .etq {
     position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 650; letter-spacing: .01em;

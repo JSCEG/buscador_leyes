@@ -70,7 +70,6 @@ html.dark-mode .desk-side{background:#eeb0c2;border-color:#eeb0c2;color:#1e1c1a}
 .desk-icon-btn:hover:not(:disabled){background:color-mix(in srgb,var(--dk-guinda) 10%,transparent);color:var(--dk-guinda)}
 .desk-icon-btn:disabled{opacity:.3;cursor:default}
 .desk-text{position:relative;margin-top:8px;max-height:7.6em;overflow:hidden;font-size:14px;line-height:1.6;color:var(--dk-ink)}
-.desk-text::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2.4em;background:linear-gradient(transparent,var(--dk-card))}
 .desk-card.is-open .desk-text{max-height:none}
 .desk-card.is-open .desk-text::after{display:none}
 .desk-text p,.desk-column-text p{margin:0 0 .7em}
