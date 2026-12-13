@@ -2,53 +2,46 @@
 // fluido tiene su color y corre visible por tubos de vidrio. Las cubiertas se vuelven vidrio (adentro = 1) y cada equipo se
 // separa en sus piezas (desarme = 1).
 //
-//   materiales(P, { movil })                  estudio(renderer, scene, M, { movil })
-//   construir(M, P) → { raiz, posar(e), partes, anclas }
+//   materiales(P)                             estudio(renderer, scene, M, { movil, oscuro })
+//   construir(M) → { raiz, posar(e), partes, anclas, giran, repintar() }
+//
+// Las formas, los materiales de siempre y el ayudante que abre, separa y hace brillar salen de conceptos-3d/planta-comun/piezas.js.
+// Lo propio: el estudio, donde el sol cruza el cielo con la hora y la losa tiene juntas y borde verde; las cubiertas de cada parte;
+// los tubos y las burbujas; y los equipos.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { azar, clamp01, fract, lerp, sale } from '../planta-comun/ayudas.js';
+import { aro, caja, cil, cilX, crearAyudante, materialesBase, recipienteGeo, sombra } from '../planta-comun/piezas.js';
 import { FLUIDOS, LINEAS, LOSA, PARTES } from './modelo.js';
 
 const PI = Math.PI;
-const clamp01 = x => Math.min(1, Math.max(0, x));
-const lerp = (a, b, k) => a + (b - a) * k;
-const sale = x => 1 - (1 - clamp01(x)) ** 3;
-const fract = x => x - Math.floor(x);
-const azar = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
 
 export const P_PLANTA = {
     papel: '#fafafa', noche: '#0a0e12', tinta: '#171317', marfil: '#f3f1ec', grafito: '#303137', acero: '#a7abb3', guinda: '#9b2247',
-    concretoDia: '#d4d5d3', concretoNoche: '#1b2026', panel: '#1b2a44', rosa: '#e57a9a',
+    losaDia: '#d4d5d3', losaNoche: '#1b2026', panel: '#1b2a44', rosa: '#e57a9a',
+    suelo: '#b9a688', // lo pide materialesBase; esta planta no tiene suelo de tierra
 };
 // las luces de las baterías: guardan electricidad, no hidrógeno, y por eso no son verdes
 const COLOR_BATERIA = '#ff4f86';
 
-function texturaBrillo() {
-    const c = document.createElement('canvas');
-    c.width = c.height = 128;
-    const x = c.getContext('2d');
-    const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
-    g.addColorStop(0, 'rgba(255,255,255,0.95)');
-    g.addColorStop(0.28, 'rgba(255,255,255,0.32)');
-    g.addColorStop(0.6, 'rgba(255,255,255,0.07)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = g;
-    x.fillRect(0, 0, 128, 128);
-    return new THREE.CanvasTexture(c);
-}
-/** Letrero guinda de los contenedores de baterías. */
+/** Letrero guinda de los contenedores de baterías. Se vuelve a pintar cuando llegan las letras del sitio. */
 function texturaLetrero(texto, fondo) {
     const c = document.createElement('canvas');
     c.width = 192; c.height = 80;
-    const x = c.getContext('2d');
-    x.fillStyle = fondo;
-    x.fillRect(0, 0, 192, 80);
-    x.fillStyle = '#ffffff';
-    x.font = '700 52px Manrope, system-ui, sans-serif';
-    x.textAlign = 'center';
-    x.textBaseline = 'middle';
-    x.fillText(texto, 96, 44);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
+    t.userData.pintar = () => {
+        const x = c.getContext('2d');
+        x.fillStyle = fondo;
+        x.fillRect(0, 0, 192, 80);
+        x.fillStyle = '#ffffff';
+        x.font = '700 52px Manrope, system-ui, sans-serif';
+        x.textAlign = 'center';
+        x.textBaseline = 'middle';
+        x.fillText(texto, 96, 44);
+        t.needsUpdate = true;
+    };
+    t.userData.pintar();
     return t;
 }
 function texturaPanel() {
@@ -67,31 +60,18 @@ function texturaPanel() {
 }
 
 export function materiales(P) {
-    const env = { envMapIntensity: 0.8 };
-    const M = {
-        P, brillo: texturaBrillo(),
-        marfil: new THREE.MeshPhysicalMaterial({ color: P.marfil, roughness: 0.5, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.4, ...env }),
-        cubierta: new THREE.MeshPhysicalMaterial({ color: P.marfil, roughness: 0.48, metalness: 0.05, clearcoat: 0.4, clearcoatRoughness: 0.35, transparent: true, side: THREE.DoubleSide, ...env }),
-        grafito: new THREE.MeshStandardMaterial({ color: P.grafito, roughness: 0.5, metalness: 0.65, ...env }),
-        acero: new THREE.MeshStandardMaterial({ color: P.acero, roughness: 0.34, metalness: 0.9, envMapIntensity: 1 }),
-        cobre: new THREE.MeshStandardMaterial({ color: '#c8743c', roughness: 0.34, metalness: 0.9, envMapIntensity: 1 }),
-        guinda: new THREE.MeshPhysicalMaterial({ color: P.guinda, roughness: 0.45, metalness: 0.1, clearcoat: 0.5, ...env }),
+    const M = materialesBase(P, FLUIDOS);
+    return Object.assign(M, {
         panel: new THREE.MeshPhysicalMaterial({ map: texturaPanel(), roughness: 0.22, metalness: 0.5, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.1 }),
-        placa: new THREE.MeshStandardMaterial({ color: '#3a3b42', roughness: 0.42, metalness: 0.7, ...env }),
-        vidrio: new THREE.MeshPhysicalMaterial({ color: '#dff2ff', roughness: 0.08, transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.05, depthWrite: false, side: THREE.DoubleSide }),
+        placa: new THREE.MeshStandardMaterial({ color: '#3a3b42', roughness: 0.42, metalness: 0.7, envMapIntensity: 0.8 }),
         agua: new THREE.MeshPhysicalMaterial({ color: FLUIDOS.agua.color, roughness: 0.15, transparent: true, opacity: 0.55, clearcoat: 1, depthWrite: false }),
         carbon: new THREE.MeshStandardMaterial({ color: '#17171a', roughness: 0.95, metalness: 0 }),
         metal: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
-        ventana: new THREE.MeshBasicMaterial({ color: '#ffc77a', toneMapped: false }),
-        lampara: new THREE.MeshBasicMaterial({ color: '#ffe2ad', toneMapped: false }),
-        fluido: {},
-    };
-    for (const [k, f] of Object.entries(FLUIDOS)) M.fluido[k] = new THREE.MeshBasicMaterial({ color: f.color, toneMapped: false });
-    M.neonVerde = new THREE.MeshBasicMaterial({ color: FLUIDOS.h2.color, toneMapped: false });
-    M.neonNaranja = new THREE.MeshBasicMaterial({ color: FLUIDOS.elec.color, toneMapped: false });
-    M.neonBateria = new THREE.MeshBasicMaterial({ color: COLOR_BATERIA, toneMapped: false });
-    M.letrero = new THREE.MeshStandardMaterial({ map: texturaLetrero('SAEE', P.guinda), roughness: 0.6, envMapIntensity: 0.4 });
-    return M;
+        neonVerde: new THREE.MeshBasicMaterial({ color: FLUIDOS.h2.color, toneMapped: false }),
+        neonNaranja: M.neonElec,
+        neonBateria: new THREE.MeshBasicMaterial({ color: COLOR_BATERIA, toneMapped: false }),
+        letrero: new THREE.MeshStandardMaterial({ map: texturaLetrero('SAEE', P.guinda), roughness: 0.6, envMapIntensity: 0.4 }),
+    });
 }
 
 // ------------------------------------------------------------------ estudio
@@ -137,7 +117,7 @@ export function estudio(renderer, scene, M, { movil = false, oscuro = false } = 
         t.anisotropy = 4;
         return t;
     })();
-    const losa = new THREE.Mesh(new THREE.BoxGeometry(ax, 0.12, az), new THREE.MeshStandardMaterial({ color: P.concretoDia, map: juntas, roughness: 0.88, envMapIntensity: 0.3 }));
+    const losa = new THREE.Mesh(new THREE.BoxGeometry(ax, 0.12, az), new THREE.MeshStandardMaterial({ color: P.losaDia, map: juntas, roughness: 0.88, envMapIntensity: 0.3 }));
     losa.position.set((LOSA.x[0] + LOSA.x[1]) / 2, -0.06, (LOSA.z[0] + LOSA.z[1]) / 2);
     losa.receiveShadow = true;
     const borde = new THREE.Group();
@@ -166,8 +146,8 @@ export function estudio(renderer, scene, M, { movil = false, oscuro = false } = 
         return m;
     })();
 
-    const dia = { sol: new THREE.Color('#ffffff'), losa: new THREE.Color(oscuro ? '#9a9b9a' : P.concretoDia) };
-    const noche = { sol: new THREE.Color('#9db6ff'), losa: new THREE.Color(P.concretoNoche) };
+    const dia = { sol: new THREE.Color('#ffffff'), losa: new THREE.Color(oscuro ? '#9a9b9a' : P.losaDia) };
+    const noche = { sol: new THREE.Color('#9db6ff'), losa: new THREE.Color(P.losaNoche) };
     const v = new THREE.Vector3();
     function actualizar(e) {
         const n = e.noche;
@@ -191,20 +171,6 @@ export function estudio(renderer, scene, M, { movil = false, oscuro = false } = 
 }
 
 // ------------------------------------------------------------------ piezas sueltas
-const sombra = m => { m.castShadow = true; m.receiveShadow = true; return m; };
-const caja = (w, h, d, m) => sombra(new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), m));
-const cil = (r, h, m, rTop = r, seg = 24) => sombra(new THREE.Mesh(new THREE.CylinderGeometry(rTop, r, h, seg).translate(0, h / 2, 0), m));
-const cilX = (r, l, m, seg = 16) => sombra(new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, seg).rotateZ(PI / 2), m));
-const cilZ = (r, l, m, seg = 16) => sombra(new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, seg).rotateX(PI / 2), m));
-const aro = (r, t, m) => new THREE.Mesh(new THREE.TorusGeometry(r, t, 8, 36).rotateX(PI / 2), m);
-/** Recipiente vertical con tapas abombadas, base en y = 0. */
-function recipienteGeo(r, h) {
-    const puntos = [];
-    const tapa = r * 0.55;
-    for (let i = 0; i <= 8; i++) { const a = (i / 8) * (PI / 2); puntos.push(new THREE.Vector2(Math.sin(a) * r, tapa - Math.cos(a) * tapa)); }
-    for (let i = 0; i <= 8; i++) { const a = (i / 8) * (PI / 2); puntos.push(new THREE.Vector2(Math.cos(a) * r, h - tapa + Math.sin(a) * tapa)); }
-    return new THREE.LatheGeometry(puntos, 32);
-}
 function engrane(radio, dientes, grosor) {
     const f = new THREE.Shape();
     const pasos = dientes * 4;
@@ -220,33 +186,14 @@ function engrane(radio, dientes, grosor) {
 }
 
 // ------------------------------------------------------------------ la planta
-export function construir(M, P) {
+export function construir(M) {
     const raiz = new THREE.Group();
-    const partes = Object.fromEntries(PARTES.map(p => [p.id, []]));
-    const movibles = [];
-    const giran = [];
-    const brillos = [];
-    const luces = [];
+    // el ayudante de planta-comun lleva lo que se separa, lo que gira, los brillos y las luces
+    const kit = crearAyudante(M, raiz, PARTES.map(p => p.id));
+    const { partes, giran, brillos, unidad, mover, brillo, luz } = kit;
     const lampNoche = new THREE.Color('#ffe2ad');
     const cubiertas = {};
     const enTecho = { pila: [], baterias: [] };
-    const unidad = (id, x, z) => { const g = new THREE.Group(); g.position.set(x, 0, z); raiz.add(g); partes[id].push(g); return g; };
-    const mover = (obj, d, k = 0) => { movibles.push({ obj, p0: obj.position.clone(), d: new THREE.Vector3(...d), k }); return obj; };
-    const brillo = (padre, x, y, z, esc, color, proceso = null, fuerza = 1, noche = true) => {
-        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: M.brillo, color, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
-        s.position.set(x, y, z);
-        s.scale.setScalar(esc);
-        s.renderOrder = 6;
-        padre.add(s);
-        brillos.push({ s, proceso, fuerza, noche });
-        return s;
-    };
-    const luz = (padre, x, y, z, color, fuerza, proceso, alcance = 5) => {
-        const l = new THREE.PointLight(color, 0, alcance, 2);
-        l.position.set(x, y, z);
-        padre.add(l);
-        luces.push({ l, fuerza, proceso });
-    };
     // burbujas: en coordenadas de la planta; se apagan con su proceso
     const burbujas = { h2: [], o2: [], ch4: [], agua: [] };
     const burbuja = (fluido, proceso, x, z, y0, y1, vel = 0.4, r = 0.022, abre = 0.03) => burbujas[fluido].push({ proceso, x, z, y0, y1, vel, r, abre, h: Math.random === undefined ? 0 : azar(burbujas[fluido].length, x + z) });
@@ -341,7 +288,7 @@ export function construir(M, P) {
     }
 
     // --------- pilas de celdas (electrolizador y pila de combustible): placas a lo largo de x
-    function pilaDeCeldas(padre, x, z, { n = 13, h = 0.46, d = 0.46, membrana = M.neonNaranja, proceso = 'verde', burb = true, sale = 0 }) {
+    function pilaDeCeldas(padre, x, z, { n = 13, h = 0.46, d = 0.46, membrana = M.neonNaranja, proceso = 'verde', burb = true }) {
         const g = new THREE.Group();
         g.position.set(x, 0.22, z);
         padre.add(g);
@@ -946,11 +893,9 @@ export function construir(M, P) {
         lineas.forEach((l, i) => { fasesLinea[i] += e.dt * (0.25 + 0.75 * (e.flujos[l.L.id] ?? 0)) * 0.35; l.fase = fasesLinea[i]; });
         for (const p of ['verde', 'turquesa', 'pila']) fasesBurbuja[p] = (fasesBurbuja[p] ?? 0) + e.dt * (0.4 + act(p));
         const d = e.desarme;
-        // desarmar: cada pieza con un poco de retraso
-        movibles.forEach(({ obj, p0, d: dir, k }) => {
-            const x = sale(clamp01((d * (1 + k) - k) * 1.05));
-            obj.position.copy(p0).addScaledVector(dir, x);
-        });
+        const a = sale(d * 3);
+        // desarmar (cada pieza con un poco de retraso), lo que gira, los brillos y las luces; al desarmar se apagan los brillos
+        kit.posar(e, act, {}, { apagar: a });
         // cubiertas
         for (const [parte, mat] of Object.entries(cubiertas)) {
             const op = 1 - 0.93 * Math.max(e.adentro, e.abierta?.[parte] ?? 0);
@@ -959,7 +904,6 @@ export function construir(M, P) {
             // lo que va montado en el techo no se queda flotando cuando el techo se vuelve vidrio
             (enTecho[parte] ?? []).forEach(o => o.scale.setScalar(Math.max(0.0001, clamp01((op - 0.12) / 0.45))));
         }
-        const a = sale(d * 3);
         // tubos y partículas
         lineas.forEach(l => {
             const f = e.flujos[l.L.id] ?? 0;
@@ -967,7 +911,7 @@ export function construir(M, P) {
             l.mat.opacity = base * (1 - a);
             l.tubo.visible = a < 0.98;
         });
-        for (const [k, { malla, lista }] of Object.entries(particulas)) {
+        for (const { malla, lista } of Object.values(particulas)) {
             let i = 0;
             for (const l of lista) {
                 const f = e.flujos[l.L.id] ?? 0;
@@ -995,9 +939,6 @@ export function construir(M, P) {
             });
             malla.instanceMatrix.needsUpdate = true;
         }
-        // lo que gira
-        const fases = e.fases || {};
-        giran.forEach((g, i) => { g.obj.rotation[g.eje] = fases[i] ?? 0; });
         // pistón del compresor
         const fComp = e.flujos.alta ?? 0;
         piston.position.x = 0.3 + (fComp > 0.01 ? Math.sin(e.t * 9) * 0.1 : 0);
@@ -1028,15 +969,6 @@ export function construir(M, P) {
         // las lámparas: gris de día, encendidas de noche
         M.lampara.color.set('#9a9c9f').lerp(lampNoche, n);
         M.ventana.color.set('#ffc77a').multiplyScalar(lerp(0.32, 1, n) * clamp01(0.25 + e.f.red * 1.6) * L);
-        // brillos y luces
-        const adit = n > 0.5 ? THREE.AdditiveBlending : THREE.NormalBlending;
-        brillos.forEach(b => {
-            const val = act(b.proceso) * b.fuerza * (b.noche ? 0.15 + 0.85 * n : 1) * L * (1 - a);
-            b.s.material.opacity = Math.min(1, val);
-            b.s.visible = val > 0.005;
-            if (!b.charco && b.s.material.blending !== adit) b.s.material.blending = adit;
-        });
-        luces.forEach(({ l, fuerza, proceso }) => { l.intensity = fuerza * act(proceso) * (0.15 + 0.85 * n) * L * (1 + 0.5 * e.adentro); });
     }
     // cada parte con su propia cubierta: al elegir una se abre solo ella, no toda la planta
     for (const [parte, grupos] of Object.entries(partes)) {
@@ -1044,5 +976,7 @@ export function construir(M, P) {
         cubiertas[parte] = mat;
         grupos.forEach(g => g.traverse(o => { if (o.isMesh && o.material === M.cubierta) o.material = mat; }));
     }
-    return { raiz, posar, partes, anclas, giran };
+    // el letrero de las baterías, otra vez, cuando llegan las letras del sitio
+    const repintar = () => M.letrero.map.userData.pintar();
+    return { raiz, posar, partes, anclas, giran, repintar };
 }

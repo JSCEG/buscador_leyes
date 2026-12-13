@@ -3,20 +3,16 @@
 // contención, vasija y núcleo con sus 444 ensambles y 109 barras contados uno a uno. Cada fluido tiene su color y corre visible por
 // tubos de vidrio. Las cubiertas se vuelven vidrio (adentro = 1) y cada equipo se separa en sus piezas (desarme = 1).
 //
-//   materiales(P, { movil })                  estudio(renderer, scene, M, { movil, oscuro })
+//   materiales(P)     escenario(renderer, scene, M, { movil, oscuro })
 //   construir(M, P, { movil }) → { raiz, posar(e), partes, anclas, giran, repintar }
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { azar, clamp01, fract, lerp, sale } from '../planta-comun/ayudas.js';
 import { crearLineasAereas } from '../planta-comun/conductores.js';
+import { aro, aroX, caja, cil, cilX, cilZ, crearAyudante, crearTubos, en, entre, estudio, geoEntre, geoTorre, materialesBase, mediaCarcasa, recipienteGeo, sombra, texturaGrano } from '../planta-comun/piezas.js';
 import { BLOQUE, BORNES, COSTA_Z, DUCTO, EDIFICIO, EJE, EQUIPOS, FLUIDOS, LINEAS, MAR_Y, MUESTRA, NAVE, PARTES, POSTES_RGD, REDUCTORA, RX, SECO, TORRES, TRAFO, VASIJA, rejillaNucleo } from './modelo.js';
 
 const PI = Math.PI;
-const clamp01 = x => Math.min(1, Math.max(0, x));
-const lerp = (a, b, k) => a + (b - a) * k;
-const sale = x => 1 - (1 - clamp01(x)) ** 3;
-const fract = x => x - Math.floor(x);
-const azar = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
 
 export const P_PLANTA = {
     papel: '#fafafa', noche: '#0a0e12', tinta: '#171317', marfil: '#f3f1ec', grafito: '#303137', acero: '#a7abb3', guinda: '#9b2247', rosa: '#e57a9a',
@@ -24,47 +20,6 @@ export const P_PLANTA = {
     marDia: '#6fb7d0', marNoche: '#16303d',
 };
 
-function texturaBrillo() {
-    const c = document.createElement('canvas');
-    c.width = c.height = 128;
-    const x = c.getContext('2d');
-    const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
-    g.addColorStop(0, 'rgba(255,255,255,0.95)');
-    g.addColorStop(0.28, 'rgba(255,255,255,0.32)');
-    g.addColorStop(0.6, 'rgba(255,255,255,0.07)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = g;
-    x.fillRect(0, 0, 128, 128);
-    return new THREE.CanvasTexture(c);
-}
-function texturaVaho() {
-    const c = document.createElement('canvas');
-    c.width = c.height = 128;
-    const x = c.getContext('2d');
-    const g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
-    g.addColorStop(0, 'rgba(255,255,255,0.75)');
-    g.addColorStop(0.55, 'rgba(255,255,255,0.32)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = g;
-    x.fillRect(0, 0, 128, 128);
-    return new THREE.CanvasTexture(c);
-}
-function texturaGrano(base, oscuro, repite) {
-    const c = document.createElement('canvas');
-    c.width = c.height = 256;
-    const x = c.getContext('2d');
-    x.fillStyle = base;
-    x.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 2400; i++) {
-        x.fillStyle = azar(i, 31) > 0.5 ? 'rgba(255,255,255,0.09)' : oscuro;
-        x.fillRect(azar(i, 32) * 256, azar(i, 33) * 256, 1 + azar(i, 34) * 2, 1 + azar(i, 35) * 2);
-    }
-    const t = new THREE.CanvasTexture(c);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(...repite);
-    t.colorSpace = THREE.SRGBColorSpace;
-    return t;
-}
 // olas: rayas suaves y claras que se deslizan sobre el color del mar
 function texturaOlas() {
     const c = document.createElement('canvas');
@@ -89,51 +44,14 @@ function texturaOlas() {
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
 }
-/** Letrero: una tira transparente con su nombre. */
-function letrero(texto, color, movil, ancho = 2.4) {
-    const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 96;
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    const pintar = () => {
-        const x = c.getContext('2d');
-        x.clearRect(0, 0, 512, 96);
-        x.font = `600 ${movil ? 66 : 58}px Fraunces, Georgia, serif`;
-        x.textAlign = 'center';
-        x.textBaseline = 'middle';
-        x.fillStyle = color;
-        x.fillText(texto, 256, 50);
-        t.needsUpdate = true;
-    };
-    pintar();
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(ancho, ancho * 0.1875), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }));
-    m.renderOrder = 2;
-    return { m, pintar };
-}
 
-export function materiales(P, { movil = false } = {}) {
+export function materiales(P) {
+    const M = materialesBase(P, FLUIDOS);
     const env = { envMapIntensity: 0.8 };
-    const M = {
-        P, brillo: texturaBrillo(), vaho: texturaVaho(),
-        marfil: new THREE.MeshPhysicalMaterial({ color: P.marfil, roughness: 0.5, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.4, ...env }),
-        cubierta: new THREE.MeshPhysicalMaterial({ color: P.marfil, roughness: 0.48, metalness: 0.05, clearcoat: 0.4, clearcoatRoughness: 0.35, transparent: true, side: THREE.DoubleSide, ...env }),
-        grafito: new THREE.MeshStandardMaterial({ color: P.grafito, roughness: 0.5, metalness: 0.65, ...env }),
-        acero: new THREE.MeshStandardMaterial({ color: P.acero, roughness: 0.34, metalness: 0.9, envMapIntensity: 1 }),
-        torre: new THREE.MeshStandardMaterial({ color: P.grafito, roughness: 0.5, metalness: 0.65, ...env }),
-        cobre: new THREE.MeshStandardMaterial({ color: '#c8743c', roughness: 0.34, metalness: 0.9, envMapIntensity: 1 }),
-        guinda: new THREE.MeshPhysicalMaterial({ color: P.guinda, roughness: 0.45, metalness: 0.1, clearcoat: 0.5, ...env }),
+    Object.assign(M, {
         azul: new THREE.MeshPhysicalMaterial({ color: FLUIDOS.agua.color, roughness: 0.45, metalness: 0.1, clearcoat: 0.5, ...env }),
-        losa: new THREE.MeshStandardMaterial({ color: P.losaDia, roughness: 0.9, envMapIntensity: 0.3 }),
-        concreto: new THREE.MeshStandardMaterial({ color: '#cfccc5', roughness: 0.92, envMapIntensity: 0.3 }),
-        tierra: new THREE.MeshStandardMaterial({ color: '#ffffff', map: texturaGrano('#ffffff', 'rgba(0,0,0,0.05)', [6, 3.2]), roughness: 0.95, envMapIntensity: 0.25 }),
-        suelo: new THREE.MeshStandardMaterial({ color: P.suelo, map: texturaGrano('#ffffff', 'rgba(0,0,0,0.1)', [6, 1]), roughness: 0.95, envMapIntensity: 0.25 }),
         fondo: new THREE.MeshStandardMaterial({ color: P.fondo, map: texturaGrano('#ffffff', 'rgba(0,0,0,0.1)', [6, 1]), roughness: 0.95, envMapIntensity: 0.25 }),
         roca: new THREE.MeshStandardMaterial({ color: P.roca, roughness: 0.9, flatShading: true, envMapIntensity: 0.3 }),
-        madera: new THREE.MeshStandardMaterial({ color: '#7a6248', roughness: 0.85, envMapIntensity: 0.3 }),
-        hoja: new THREE.MeshStandardMaterial({ color: '#3f5d44', roughness: 0.9, envMapIntensity: 0.3 }),
-        vidrio: new THREE.MeshPhysicalMaterial({ color: '#dff2ff', roughness: 0.08, transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.05, depthWrite: false, side: THREE.DoubleSide }),
         tuberia: new THREE.MeshPhysicalMaterial({ color: P.acero, roughness: 0.3, metalness: 0.6, transparent: true, opacity: 0.34, clearcoat: 0.6, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 0.8 }),
         aguaRx: new THREE.MeshPhysicalMaterial({ color: '#8fb4ff', roughness: 0.15, transparent: true, opacity: 0.2, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide }),
         aguaAlberca: new THREE.MeshPhysicalMaterial({ color: '#38a6c9', roughness: 0.12, transparent: true, opacity: 0.55, clearcoat: 1, depthWrite: false }),
@@ -144,141 +62,31 @@ export function materiales(P, { movil = false } = {}) {
         pastilla: new THREE.MeshStandardMaterial({ color: '#5b5e66', roughness: 0.4, metalness: 0.5, envMapIntensity: 1 }),
         zirconio: new THREE.MeshStandardMaterial({ color: '#c8ccd4', roughness: 0.3, metalness: 0.85, envMapIntensity: 1 }),
         cherenkov: new THREE.MeshBasicMaterial({ color: '#2f8fff', transparent: true, opacity: 0, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }),
-        ventana: new THREE.MeshBasicMaterial({ color: '#ffc77a', toneMapped: false }),
-        lampara: new THREE.MeshBasicMaterial({ color: '#ffe2ad', toneMapped: false }),
-        neonElec: new THREE.MeshBasicMaterial({ color: FLUIDOS.elec.color, toneMapped: false }),
-        neonGuinda: new THREE.MeshBasicMaterial({ color: P.rosa, toneMapped: false }),
         neutron: new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
-        particula: new THREE.MeshBasicMaterial({ toneMapped: false }),
-        fluido: {},
-    };
-    for (const [k, f] of Object.entries(FLUIDOS)) M.fluido[k] = new THREE.MeshBasicMaterial({ color: f.color, toneMapped: false });
+    });
     return M;
 }
 
-// ------------------------------------------------------------------ estudio
+// ------------------------------------------------------------------ estudio: el de planta-comun, con la tierra, la losa y el mar de noche
 const Y0 = BLOQUE.y[0];
-export function estudio(renderer, scene, M, { movil = false, oscuro = false } = {}) {
+export function escenario(renderer, scene, M, { movil = false, oscuro = false } = {}) {
     const P = M.P;
-    renderer.setClearColor(0x000000, 0);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.NeutralToneMapping;
-    renderer.toneMappingExposure = 1;
-    renderer.shadowMap.enabled = !movil;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-
-    const cielo = new THREE.HemisphereLight('#ffffff', '#b8b2a8', 0.7);
-    const sol = new THREE.DirectionalLight('#ffffff', 2.2);
-    sol.castShadow = !movil;
-    Object.assign(sol.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 50 });
-    sol.shadow.mapSize.set(2048, 2048);
-    sol.shadow.bias = -0.0006;
-    sol.shadow.normalBias = 0.025;
-    const reflector = new THREE.DirectionalLight('#ffffff', 0.1);
-    reflector.position.set(3, 8, 9);
-    scene.add(cielo, sol, reflector);
-
-    // como en las demás figuras de Aprende: solo recibe sombra y deja ver el papel del sitio
-    const suelo = new THREE.Mesh(new THREE.CircleGeometry(34, 64).rotateX(-PI / 2), new THREE.ShadowMaterial({ color: '#000000', opacity: oscuro ? 0.35 : 0.14 }));
-    suelo.position.y = Y0 - 0.02;
-    suelo.receiveShadow = true;
-    scene.add(suelo);
-
-    const estrellas = (() => {
-        const n = 110;
-        const pos = new Float32Array(n * 3);
-        for (let i = 0; i < n; i++) {
-            const a = azar(i, 1) * PI * 2;
-            const r = 28 + azar(i, 2) * 10;
-            pos.set([Math.cos(a) * r, 4 + azar(i, 3) * 18, Math.sin(a) * r], i * 3);
-        }
-        const g = new THREE.BufferGeometry();
-        g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        const m = new THREE.Points(g, new THREE.PointsMaterial({ color: '#dfe9ff', size: 0.09, transparent: true, depthWrite: false, toneMapped: false }));
-        m.frustumCulled = false;
-        scene.add(m);
-        return m;
-    })();
-
-    const dia = { sol: new THREE.Color('#ffffff'), tierra: new THREE.Color(oscuro ? '#8f8c86' : P.tierraDia), losa: new THREE.Color(oscuro ? '#9a9b9a' : P.losaDia), mar: new THREE.Color(oscuro ? '#3f8aa5' : P.marDia), concreto: new THREE.Color(oscuro ? '#a5a39c' : '#cfccc5') };
+    const dia = { tierra: new THREE.Color(oscuro ? '#8f8c86' : P.tierraDia), losa: new THREE.Color(oscuro ? '#9a9b9a' : P.losaDia), mar: new THREE.Color(oscuro ? '#3f8aa5' : P.marDia), concreto: new THREE.Color(oscuro ? '#a5a39c' : '#cfccc5') };
     if (oscuro) M.torre.color.set('#8f929a');
-    const noche = { sol: new THREE.Color('#9db6ff'), tierra: new THREE.Color(P.tierraNoche), losa: new THREE.Color(P.losaNoche), mar: new THREE.Color(P.marNoche), concreto: new THREE.Color('#383c42') };
-    const v = new THREE.Vector3();
-    function actualizar(e) {
-        const n = e.noche;
-        const a = lerp(0.95, -0.2, n);
-        v.set(3.5 + 3 * n, 8 + 8 * Math.max(0, Math.sin(a * 1.1 + 0.6)), 12 - 15 * n);
-        sol.position.copy(v);
-        sol.intensity = lerp(2, 0.32, n);
-        sol.color.copy(dia.sol).lerp(noche.sol, n);
-        cielo.intensity = lerp(0.72, 0.18, n);
-        reflector.intensity = lerp(0.1, 0.55, n);
-        scene.environmentIntensity = lerp(0.5, 0.22, n);
-        M.tierra.color.copy(dia.tierra).lerp(noche.tierra, n);
-        M.losa.color.copy(dia.losa).lerp(noche.losa, n);
-        M.concreto.color.copy(dia.concreto).lerp(noche.concreto, n);
-        M.marArriba.color.copy(dia.mar).lerp(noche.mar, n);
-        M.marVol.color.set('#3f97b8').lerp(noche.mar, n * 0.7);
-        estrellas.material.opacity = clamp01((n - 0.3) * 1.5);
-        estrellas.visible = estrellas.material.opacity > 0.01;
-    }
-    return { actualizar };
+    const noche = { tierra: new THREE.Color(P.tierraNoche), losa: new THREE.Color(P.losaNoche), mar: new THREE.Color(P.marNoche), concreto: new THREE.Color('#383c42') };
+    return estudio(renderer, scene, {
+        movil, oscuro, y0: Y0,
+        alActualizar(n) {
+            M.tierra.color.copy(dia.tierra).lerp(noche.tierra, n);
+            M.losa.color.copy(dia.losa).lerp(noche.losa, n);
+            M.concreto.color.copy(dia.concreto).lerp(noche.concreto, n);
+            M.marArriba.color.copy(dia.mar).lerp(noche.mar, n);
+            M.marVol.color.set('#3f97b8').lerp(noche.mar, n * 0.7);
+        },
+    });
 }
 
 // ------------------------------------------------------------------ piezas sueltas
-const sombra = m => { m.castShadow = true; m.receiveShadow = true; return m; };
-const caja = (w, h, d, m) => sombra(new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), m));
-const cil = (r, h, m, rTop = r, seg = 24) => sombra(new THREE.Mesh(new THREE.CylinderGeometry(rTop, r, h, seg).translate(0, h / 2, 0), m));
-const cilX = (r, l, m, seg = 20) => sombra(new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, seg).rotateZ(PI / 2), m));
-const cilZ = (r, l, m, seg = 16) => sombra(new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, seg).rotateX(PI / 2), m));
-const aro = (r, t, m) => new THREE.Mesh(new THREE.TorusGeometry(r, t, 8, 36).rotateX(PI / 2), m);
-const aroX = (r, t, m) => new THREE.Mesh(new THREE.TorusGeometry(r, t, 8, 36).rotateY(PI / 2), m);
-const en = (o, x, y, z) => { o.position.set(x, y, z); return o; };
-/** Cilindro entre dos puntos, como geometría suelta para juntarla después. */
-function geoEntre(a, b, r, seg = 5) {
-    const A = new THREE.Vector3(...a);
-    const B = new THREE.Vector3(...b);
-    const d = B.clone().sub(A);
-    const g = new THREE.CylinderGeometry(r, r, d.length(), seg);
-    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()));
-    g.translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2);
-    return g;
-}
-const entre = (a, b, r, m) => sombra(new THREE.Mesh(geoEntre(a, b, r), m));
-/** Recipiente vertical con tapas abombadas, base en y = 0. */
-function recipienteGeo(r, h, bombeo = 0.55) {
-    const puntos = [];
-    const tapa = r * bombeo;
-    for (let i = 0; i <= 8; i++) { const a = (i / 8) * (PI / 2); puntos.push(new THREE.Vector2(Math.sin(a) * r, tapa - Math.cos(a) * tapa)); }
-    for (let i = 0; i <= 8; i++) { const a = (i / 8) * (PI / 2); puntos.push(new THREE.Vector2(Math.cos(a) * r, h - tapa + Math.sin(a) * tapa)); }
-    return new THREE.LatheGeometry(puntos, 36);
-}
-/** Media carcasa a lo largo de x: mitad de arriba o de abajo, según un perfil [[x, r], …]. */
-function mediaCarcasa(perfil, arriba) {
-    const puntos = perfil.map(([x, r]) => new THREE.Vector2(r, x));
-    return new THREE.LatheGeometry(puntos, 28, arriba ? PI : 0, PI).rotateZ(-PI / 2);
-}
-/** Torre de transmisión: cuatro patas y arriostrado en X. Con su punta en y = h. */
-function geoTorre(h, base = 0.36) {
-    const g = [];
-    const ancho = y => lerp(base, 0.07, Math.min(1, y / (h * 0.82)));
-    const nudos = [0, 0.3, 0.55, 0.76, 0.86, 0.94].map(k => k * h);
-    for (let i = 0; i < nudos.length - 1; i++) {
-        const [y0, y1] = [nudos[i], nudos[i + 1]];
-        const [a0, a1] = [ancho(y0), ancho(y1)];
-        for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.push(geoEntre([sx * a0, y0, sz * a0], [sx * a1, y1, sz * a1], 0.012));
-        for (const [a, b, c, d] of [[[-1, -1], [1, -1], [1, -1], [-1, -1]], [[1, -1], [1, 1], [1, 1], [1, -1]], [[1, 1], [-1, 1], [-1, 1], [1, 1]], [[-1, 1], [-1, -1], [-1, -1], [-1, 1]]]) {
-            g.push(geoEntre([a[0] * a0, y0, a[1] * a0], [b[0] * a1, y1, b[1] * a1], 0.006));
-            g.push(geoEntre([c[0] * a0, y0, c[1] * a0], [d[0] * a1, y1, d[1] * a1], 0.006));
-        }
-    }
-    const brazoY = h * 0.92;
-    g.push(geoEntre([-0.3, brazoY, 0], [0.3, brazoY, 0], 0.012));
-    g.push(geoEntre([0, brazoY, -0.3], [0, brazoY, 0.3], 0.012));
-    g.push(geoEntre([0, h * 0.86, 0], [0, h * 1.0, 0], 0.012));
-    return mergeGeometries(g);
-}
 /** Figura plana (z, y) estirada a lo largo de todo x. */
 function perfilEnX(puntos, x0, x1) {
     const f = new THREE.Shape();
@@ -290,59 +98,18 @@ function perfilEnX(puntos, x0, x1) {
 // ------------------------------------------------------------------ la central
 export function construir(M, P, { movil = false } = {}) {
     const raiz = new THREE.Group();
-    const partes = Object.fromEntries(PARTES.map(p => [p.id, []]));
-    const movibles = [];
-    const giran = [];
-    const brillos = [];
-    const luces = [];
+    const kit = crearAyudante(M, raiz, PARTES.map(p => p.id), { movil });
+    const { partes, giran, brillos, cubiertas, unidad, mover, brillo, luz, cub, gota, rotular } = kit;
     const vahos = [];
     const lampNoche = new THREE.Color('#ffe2ad');
     const ventanaNoche = new THREE.Color('#ffc77a');
-    const cubiertas = {};
+    // lo que se apaga cuando su pared se vuelve vidrio (franjas, ventanas, puertas), y las tapas y la grúa de la recarga
     const enCubierta = {};
-    const rotulos = [];
     // lo que depende del tipo de reactor: el de ebullición y, para comparar, el de agua a presión
     const gBWR = new THREE.Group();
     const gPWR = new THREE.Group();
     raiz.add(gBWR, gPWR);
     gPWR.visible = false;
-    const unidad = (id, x = 0, z = 0, padre = raiz) => { const g = new THREE.Group(); g.position.set(x, 0, z); padre.add(g); partes[id].push(g); return g; };
-    const mover = (obj, d, k = 0) => { movibles.push({ obj, p0: obj.position.clone(), d: new THREE.Vector3(...d), k }); return obj; };
-    const brillo = (padre, x, y, z, esc, color, proceso = null, fuerza = 1, noche = true) => {
-        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: M.brillo, color, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
-        s.position.set(x, y, z);
-        s.scale.setScalar(esc);
-        s.renderOrder = 6;
-        padre.add(s);
-        brillos.push({ s, proceso, fuerza, noche });
-        return s;
-    };
-    const luz = (padre, x, y, z, color, fuerza, proceso, alcance = 5) => {
-        const l = new THREE.PointLight(color, 0, alcance, 2);
-        l.position.set(x, y, z);
-        padre.add(l);
-        luces.push({ l, fuerza, proceso });
-    };
-    // Una cubierta se vuelve vidrio cuando se elige alguna de estas partes, o con «Ver por dentro».
-    const cub = (nombre, abre, opciones = {}) => {
-        if (!cubiertas[nombre]) {
-            const mat = M.cubierta.clone();
-            if (opciones.color) mat.color.set(opciones.color);
-            if (opciones.metal !== undefined) mat.metalness = opciones.metal;
-            cubiertas[nombre] = { mat, abre };
-        }
-        return cubiertas[nombre].mat;
-    };
-    const gotas = { vapor: [], agua: [], mar: [] };
-    const gota = (fluido, proceso, x, z, y0, y1, vel = 0.4, r = 0.02, abre = 0.02, soloBWR = false) => gotas[fluido].push({ proceso, x, z, y0, y1, vel, r, abre, soloBWR, h: azar(gotas[fluido].length, x + z) });
-    const rotular = (padre, texto, x, y, z, color, ancho = 2.4, giro = 0) => {
-        const l = letrero(texto, color, movil, ancho);
-        l.m.position.set(x, y, z);
-        l.m.rotation.y = giro;
-        padre.add(l.m);
-        rotulos.push(l);
-        return l.m;
-    };
 
     // --------- el terreno: tierra, costa, mar
     const [X0, X1] = BLOQUE.x;
@@ -557,7 +324,6 @@ export function construir(M, P, { movil = false } = {}) {
         g.add(env);
         const chorro = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.014, 0.014, 0.9, 6).translate(0, 0.45, 0), M.acero, 20);
         const m4 = new THREE.Matrix4();
-        const q = new THREE.Quaternion();
         for (let i = 0; i < 20; i++) { const a = (i / 20) * PI * 2 + 0.16; chorro.setMatrixAt(i, m4.setPosition(Math.cos(a) * 0.49, 1.72, Math.sin(a) * 0.49)); }
         g.add(chorro);
         g.add(en(new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.43, 0.03, 32), M.acero), 0, NY0 - 0.02, 0));
@@ -632,15 +398,15 @@ export function construir(M, P, { movil = false } = {}) {
         for (let i = 0; i < nB; i++) {
             const a = azar(i, 21) * PI * 2;
             const rr = Math.sqrt(azar(i, 22)) * 0.38;
-            gota('vapor', 'hervor', RX.x + Math.cos(a) * rr, RX.z + Math.sin(a) * rr, lerp(NY0 + 0.3, NY1, azar(i, 23) * 0.7), 3.02, 0.55, 0.0125, 0.012, true);
+            gota('vapor', 'hervor', RX.x + Math.cos(a) * rr, RX.z + Math.sin(a) * rr, lerp(NY0 + 0.3, NY1, azar(i, 23) * 0.7), 3.02, 0.55, 0.0125, 0.012);
         }
         for (let i = 0; i < 26; i++) {
             const a = azar(i, 24) * PI * 2;
-            gota('vapor', 'hervor', RX.x + Math.cos(a) * azar(i, 25) * 0.42, RX.z + Math.sin(a) * azar(i, 25) * 0.42, 3.06, 3.42, 0.9, 0.018, 0.02, true);
+            gota('vapor', 'hervor', RX.x + Math.cos(a) * azar(i, 25) * 0.42, RX.z + Math.sin(a) * azar(i, 25) * 0.42, 3.06, 3.42, 0.9, 0.018, 0.02);
         }
         for (let i = 0; i < 24; i++) {
             const a = azar(i, 26) * PI * 2;
-            gota('agua', 'recirc', RX.x + Math.cos(a) * 0.475, RX.z + Math.sin(a) * 0.475, 2.95, 1.75, 0.5, 0.013, 0.004, true);
+            gota('agua', 'recirc', RX.x + Math.cos(a) * 0.475, RX.z + Math.sin(a) * 0.475, 2.95, 1.75, 0.5, 0.013, 0.004);
         }
         // neutrones: los que siguen la reacción en cadena
         const nN = movil ? 36 : 70;
@@ -1204,50 +970,15 @@ export function construir(M, P, { movil = false } = {}) {
     soportes.add(en(caja(0.1, 0.02, 0.8, M.grafito), -1.55, 2.4, -0.3));
 
     // ---------- tubos
-    const curvaDe = puntos => new THREE.CatmullRomCurve3(puntos.map(p => new THREE.Vector3(...p)), false, 'catmullrom', 0.06);
     const SOLO_PWR = /^(caliente|frio|surge|vaporP|aguaP)/;
     const SOLO_BWR = /^(vaporDentro|agua3|recirc|rcic|rhr|dieselElec)/;
-    // las líneas ocultas (el ducto de barras, las líneas aéreas) no llevan tubo: solo lo que corre por ellas
-    const lineas = LINEAS.map(L => {
-        const curva = curvaDe(L.puntos);
-        const largo = curva.getLength();
-        let mat = null;
-        let tubo = null;
-        if (!L.oculto) {
-            mat = L.cable
-                ? M.torre
-                : new THREE.MeshPhysicalMaterial({ color: FLUIDOS[L.fluido].color, roughness: 0.25, transparent: true, opacity: 0.4, clearcoat: 0.8, envMapIntensity: 0.6, depthWrite: false });
-            tubo = new THREE.Mesh(new THREE.TubeGeometry(curva, Math.max(14, Math.round(largo * (L.cable ? 12 : 18))), L.r * (L.cable ? 0.7 : 1.3), 8), mat);
-            tubo.renderOrder = 2;
-            raiz.add(tubo);
-        }
-        curva.arcLengthDivisions = 200;
-        return { L, curva, largo, mat, tubo, n: L.cable ? Math.max(6, Math.round(largo * 2.4)) : Math.max(3, Math.round(largo * (movil ? 4 : 6))), tipo: SOLO_PWR.test(L.id) ? 'pwr' : SOLO_BWR.test(L.id) ? 'bwr' : null, base: new THREE.Color(FLUIDOS[L.fluido].color), fase: 0 };
-    });
-    for (const l of lineas) {
-        const parte = /^(vaporDentro|cruce|vaporFuera|extraccion|escape)/.test(l.L.id) ? 'turbina' : /^(marEntra|marSale|toma)/.test(l.L.id) ? 'enfriamiento' : /^(rnt|rgd)/.test(l.L.id) ? 'red' : /^(gen|trafo)/.test(l.L.id) ? 'subestacion' : /^(rcic|rhr|diesel)/.test(l.L.id) ? 'emergencia' : null;
-        if (parte && l.tubo) partes[parte].push(l.tubo);
-    }
+    const tipo = new Map(LINEAS.map(L => [L.id, SOLO_PWR.test(L.id) ? 'pwr' : SOLO_BWR.test(L.id) ? 'bwr' : null]));
+    const parteDe = L => (/^(vaporDentro|cruce|vaporFuera|extraccion|escape)/.test(L.id) ? 'turbina' : /^(marEntra|marSale|toma)/.test(L.id) ? 'enfriamiento' : /^(rnt|rgd)/.test(L.id) ? 'red' : /^(gen|trafo)/.test(L.id) ? 'subestacion' : /^(rcic|rhr|diesel)/.test(L.id) ? 'emergencia' : null);
+    // las líneas ocultas (el ducto de barras, las líneas aéreas) no llevan tubo: solo lo que corre por ellas; cada reactor, sus tubos
+    const tubos = crearTubos({ raiz, lineas: LINEAS, fluidos: FLUIDOS, M, partes, parteDe, movil, activa: (L, e) => { const t = tipo.get(L.id); return !t || (t === 'pwr') === (e.pwr >= 0.5); } });
     // las líneas aéreas: tres fases de aluminio que cuelgan entre apoyos, con sus cadenas de aisladores (planta-comun/conductores.js)
     crearLineasAereas({ raiz, lineas: LINEAS, partes, parteDe: L => ({ trafoPortico: 'subestacion', rnt: 'red', rgd: 'red' })[L.id] ?? null, movil });
-    const geoP = new THREE.SphereGeometry(1, 8, 6);
-    let total = 0;
-    lineas.forEach(l => { l.desde = total; total += l.n; });
-    const particulas = new THREE.InstancedMesh(geoP, M.particula, total);
-    particulas.frustumCulled = false;
-    particulas.renderOrder = 3;
-    raiz.add(particulas);
-    const colorVacio = new THREE.Color('#aeb2b8');
-    lineas.forEach(l => { for (let i = 0; i < l.n; i++) particulas.setColorAt(l.desde + i, l.base); });
-    particulas.instanceColor.needsUpdate = true;
-    const mallasGota = {};
-    for (const [k, lista] of Object.entries(gotas)) {
-        if (!lista.length) continue;
-        const malla = new THREE.InstancedMesh(geoP, M.fluido[k], lista.length);
-        malla.frustumCulled = false;
-        raiz.add(malla);
-        mallasGota[k] = { malla, lista };
-    }
+    kit.cerrarGotas(new THREE.SphereGeometry(1, 8, 6));
 
     const anclas = {};
     for (const p of PARTES) {
@@ -1262,9 +993,6 @@ export function construir(M, P, { movil = false } = {}) {
     const q0 = new THREE.Quaternion();
     const v = new THREE.Vector3();
     const s3 = new THREE.Vector3();
-    // lo que corre por los tubos avanza con su flujo: si el flujo cambia, no da brincos
-    const fasesLinea = lineas.map(() => 0);
-    const fasesGota = {};
     let recargaV = 0;
     let anclaPWR = false;
     let olas = 0;
@@ -1273,9 +1001,10 @@ export function construir(M, P, { movil = false } = {}) {
     function posar(e) {
         const n = e.noche;
         const L = e.encendido;
-        const act = p => (p === 'noche' ? n : p ? (e.activo[p] ?? 0) : 1);
-        recargaV += ((e.activo.recarga ?? 0) - recargaV) * (1 - Math.exp(-2.4 * e.dt));
         const esPWR = e.pwr >= 0.5;
+        // lo que hierve y baja dentro de la vasija (hervor, recirc) solo existe en el reactor de agua en ebullición
+        const act = p => (p === 'noche' ? n : !p ? 1 : esPWR && (p === 'hervor' || p === 'recirc') ? 0 : (e.activo[p] ?? 0));
+        recargaV += ((e.activo.recarga ?? 0) - recargaV) * (1 - Math.exp(-2.4 * e.dt));
         if (esPWR !== anclaPWR) {
             anclaPWR = esPWR;
             anclas.residuos.position.set(...(esPWR ? [-6.15, 0.95, -1.2] : PARTES.find(p => p.id === 'residuos').ancla));
@@ -1285,60 +1014,18 @@ export function construir(M, P, { movil = false } = {}) {
         gBWR.visible = !esPWR;
         gPWR.visible = esPWR;
         (esPWR ? gPWR : gBWR).scale.y = altura;
-        lineas.forEach((l, i) => { fasesLinea[i] += e.dt * (0.25 + 0.75 * (e.flujos[l.L.id] ?? 0)) * 0.35; l.fase = fasesLinea[i]; });
-        for (const p of ['turbina', 'hervor', 'recirc']) fasesGota[p] = (fasesGota[p] ?? 0) + e.dt * (0.15 + act(p));
         const d = e.desarme;
-        movibles.forEach(({ obj, p0, d: dir, k }) => {
-            const x = sale(clamp01((d * (1 + k) - k) * 1.05));
-            obj.position.copy(p0).addScaledVector(dir, x);
-        });
         const ab = { ...(e.abierta || {}), recargaV, pwrV: esPWR ? 1 : 0, desarmeV: sale(d * 2.2) };
-        for (const [nombre, { mat, abre }] of Object.entries(cubiertas)) {
-            const op = 1 - 0.93 * Math.max(e.adentro, ...abre.map(p => ab[p] ?? 0));
-            mat.opacity = op;
-            mat.depthWrite = op > 0.6;
-            mat.transparent = true;
-            const o = enCubierta[nombre];
-            if (Array.isArray(o)) o.forEach(x => x.scale.setScalar(Math.max(0.0001, clamp01((op - 0.12) / 0.45))));
-        }
         const a = sale(d * 3);
-        // tubos y partículas
+        kit.posar(e, act, ab, { apagar: a });
+        tubos.posar(e, a);
+        for (const [nombre, o] of Object.entries(enCubierta)) {
+            if (!Array.isArray(o)) continue;
+            const op = cubiertas[nombre].mat.opacity;
+            o.forEach(x => x.scale.setScalar(Math.max(0.0001, clamp01((op - 0.12) / 0.45))));
+        }
         M.tuberia.opacity = 0.34 * (1 - a);
         soportes.visible = a < 0.6 && !esPWR;
-        lineas.forEach(l => {
-            const f = e.flujos[l.L.id] ?? 0;
-            const deEsteReactor = !l.tipo || (l.tipo === 'pwr') === esPWR;
-            if (l.tubo) {
-                if (!l.L.cable) {
-                    const vivo = clamp01(f * 5);
-                    l.mat.color.copy(colorVacio).lerp(l.base, vivo);
-                    l.mat.opacity = lerp(0.34, lerp(0.42, 0.74, clamp01(f * 2)), vivo) * (1 - a);
-                }
-                l.tubo.visible = a < 0.98 && deEsteReactor;
-            }
-            const visible = f > 0.01 && a < 0.5 && deEsteReactor;
-            for (let p = 0; p < l.n; p++) {
-                const r = visible ? Math.max(l.L.r * 0.9, 0.018) : 0;
-                if (r > 0) l.curva.getPointAt(fract(p / l.n + (l.fase * 1.4) / Math.max(0.6, l.largo)), v);
-                else v.set(0, -7, 0);
-                s3.setScalar(Math.max(r, 0.0001));
-                particulas.setMatrixAt(l.desde + p, m4.compose(v, q0, s3));
-            }
-        });
-        particulas.instanceMatrix.needsUpdate = true;
-        // gotas y burbujas
-        for (const { malla, lista } of Object.values(mallasGota)) {
-            lista.forEach((b, i) => {
-                const f = act(b.proceso);
-                const u = fract((fasesGota[b.proceso] ?? 0) * b.vel + b.h);
-                const fuera = (b.soloBWR && esPWR) || a >= 0.5 || f <= 0.02;
-                const r = fuera ? 0 : b.r * Math.min(1, u * 8) * (1 - u * u * u * 0.5) * (0.5 + 0.5 * f);
-                v.set(b.x + Math.sin(e.t * 3 + b.h * 40) * b.abre, lerp(b.y0, b.y1, u), b.z + Math.cos(e.t * 2.6 + b.h * 30) * b.abre);
-                s3.setScalar(Math.max(r, 0.0001));
-                malla.setMatrixAt(i, m4.compose(v, q0, s3));
-            });
-            malla.instanceMatrix.needsUpdate = true;
-        }
         // barras de control: entran desde abajo
         gBarrasMov.position.y = NY0 - 0.5 + clamp01(e.barras) * (NY1 - NY0);
         // al abrir el núcleo se baja la mitad de delante, para ver las barras
@@ -1372,16 +1059,11 @@ export function construir(M, P, { movil = false } = {}) {
         const ida = fract(e.t * 0.14);
         const tri = ida < 0.5 ? ida * 2 : 2 - ida * 2;
         if (d < 0.01) grua.position.x = lerp(RX.x, lerp(RX.x, -4.64, Math.min(1, tri * 1.25)), recargaV);
-        const baja = 1 - recargaV * 0.9;
         mastil.visible = recargaV > 0.02;
         colgado.visible = recargaV > 0.02;
         mastil.scale.y = lerp(0.4, 1.3, recargaV * (1 - Math.abs(tri - 0.5) * 1.2));
         mastil.position.y = -mastil.scale.y;
         colgado.position.y = -mastil.scale.y - 0.42;
-        void baja;
-        // lo que gira
-        const fases = e.fases || {};
-        giran.forEach((g, i) => { g.obj.rotation[g.eje] = fases[i] ?? 0; });
         // el mar y la mancha tibia
         olas += e.dt;
         M.marArriba.map.offset.set(olas * 0.012, olas * 0.018);
@@ -1405,15 +1087,6 @@ export function construir(M, P, { movil = false } = {}) {
         M.neonGuinda.color.set(P_PLANTA.rosa).multiplyScalar((0.25 + 0.75 * e.activo.turbina) * L);
         M.lampara.color.set('#9a9c9f').lerp(lampNoche, n);
         M.ventana.color.set('#3f4a57').lerp(ventanaNoche, n).multiplyScalar(lerp(1, clamp01(0.25 + e.activo.red * 1.6), n) * L);
-        // brillos y luces
-        const adit = n > 0.5 ? THREE.AdditiveBlending : THREE.NormalBlending;
-        brillos.forEach(b => {
-            const val = act(b.proceso) * b.fuerza * (b.noche ? 0.15 + 0.85 * n : 1) * L * (1 - a);
-            b.s.material.opacity = Math.min(1, val);
-            b.s.visible = val > 0.005;
-            if (!b.charco && b.s.material.blending !== adit) b.s.material.blending = adit;
-        });
-        luces.forEach(({ l, fuerza, proceso }) => { l.intensity = fuerza * act(proceso) * (0.15 + 0.85 * n) * L * (1 + 0.5 * e.adentro); });
     }
-    return { raiz, posar, partes, anclas, giran, repintar: () => rotulos.forEach(r => r.pintar()), equipos: EQUIPOS };
+    return { raiz, posar, partes, anclas, giran, repintar: kit.repintar, equipos: EQUIPOS };
 }
