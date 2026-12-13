@@ -79,8 +79,10 @@ async function display() {
     });
     scene.add(body);
     const acabado = satinada(scene, body);
-    let soft = query.get('suave') !== '0',
-        blend = soft && !dark ? 1 : 0;
+    let soft = query.get('suave') !== '0';
+    // Keep a little more steel at night, with diffuse light in the wing and breast joints.
+    const finish = () => soft ? (dark ? 0.7 : 1) : 0;
+    let blend = finish();
     const books = construirLibros({}, { movil: innerWidth < 480 });
     const sheets = [];
     books.raiz.traverse((o) => {
@@ -319,14 +321,14 @@ async function display() {
         }
         ctrl.update(dt);
         level = T.MathUtils.damp(level, dark ? 1 : 0, 7, dt);
-        scene.environmentIntensity = 0.51 - 0.125 * level;
-        const goal = soft && !dark ? 1 : 0;
+        scene.environmentIntensity = 0.51 - 0.045 * level;
+        const goal = finish();
         blend = paused ? goal : T.MathUtils.damp(blend, goal, 10, dt);
         if (Math.abs(goal - blend) < 0.001) blend = goal;
         acabado(blend);
-        renderer.toneMappingExposure = 1.03 - 0.12 * level - 0.087 * blend;
-        plane.material.opacity = 0.37 + 0.51 * level;
-        sombraLibro.material.opacity = 0.36 - 0.205 * open;
+        renderer.toneMappingExposure = 1.03 - 0.095 * level - 0.087 * blend;
+        plane.material.opacity = 0.37 - 0.09 * level;
+        sombraLibro.material.opacity = (0.36 - 0.205 * open) * (1 - 0.36 * level);
         const pet = petFrame(dt, reduced);
         life.update(
             paused ? 0 : dt,

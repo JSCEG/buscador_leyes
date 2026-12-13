@@ -229,6 +229,7 @@ html[data-theme="dark"] .plata-mode [data-mode="dark"] {
   margin: 0;
   pointer-events: none;
 }
+.plata-owl .lp-owl-photo.lp-if-oscuro { filter: contrast(.81) brightness(1.04); }
 .plata-expand {
   position: absolute;
   right: 4px;
