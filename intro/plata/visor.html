@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es-MX">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101822">
+<title>Búho de plata · Acervo</title>
+<style>
+@font-face{font-family:Fraunces;src:url(/fonts/Fraunces-Variable.woff2)}
+@font-face{font-family:Manrope;src:url(/fonts/Manrope-Variable.woff2)}
+*{box-sizing:border-box}
+:root{font:14px Manrope,system-ui,sans-serif;color:#f4f3ee;--accent:#f1c687;--space:clamp(20px,3.8vw,68px);color-scheme:dark}
+body{margin:0;overflow:hidden;background:#101822}
+main{position:fixed;inset:0;isolation:isolate;background:radial-gradient(ellipse at 50% 110%,#506a856b,transparent 60%),radial-gradient(ellipse at 50% 57%,#26384c 0,#182532 47%,#0d141e 90%);user-select:none}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0}
+canvas:active{cursor:grabbing}
+header{position:absolute;top:var(--space);left:var(--space);pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;text-transform:uppercase;color:var(--accent);font-weight:700;letter-spacing:.24em;font-size:11px}
+.brand:before{content:"";display:block;width:28px;height:1px;background:currentColor}
+h1{font:400 clamp(28px,3.6vw,64px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.04em;margin:16px 0 0}
+button,a{cursor:pointer;display:inline-flex;color:inherit;align-items:center;justify-content:center;gap:9px;height:46px;min-width:46px;font:600 14px Manrope,system-ui,sans-serif;background:none;border:0;border-radius:28px;padding:0 17px;text-decoration:none;transition:color .2s,background .2s;white-space:nowrap}
+button:hover,a:hover{background:#ffffff1c;color:#fff}
+button[aria-pressed=true]{background:#f1c687;color:#18202d}
+button:focus-visible,a:focus-visible{outline:2px solid #f1c687;outline-offset:2px}
+svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;flex:none}
+.glass{background:#0d151fd6;border:1px solid #e5efff30;box-shadow:0 6px 22px #0002;border-radius:32px;backdrop-filter:blur(12px)}
+#download{position:absolute;right:var(--space);top:var(--space)}
+#download:hover{background:#283746}
+#model{position:absolute;inset:0}
+#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#fff 14% 86%,transparent)}
+#status{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);padding:14px 20px;width:max-content;max-width:92%;text-align:center}
+footer{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:0;width:100%;display:grid;justify-items:center;gap:11px;pointer-events:none}
+nav{display:flex;align-items:center;gap:3px;padding:5px;pointer-events:auto}
+.divider{width:1px;height:22px;background:#cedce631;margin:0 5px}
+.square{padding:0}
+.hint{color:#d0dce8;font-size:13px;letter-spacing:.012em;display:flex;gap:8px;align-items:center}
+.hint svg{height:17px;width:17px}
+header,.hint{transition:opacity .2s}
+.zoomed header,.zoomed .hint{opacity:0}
+.zoomed #download{background:#0d151fe0;border:1px solid #e5efff30}
+.touch{display:none}
+[hidden]{display:none!important}
+@media(pointer:coarse){.touch{display:inline}.mouse{display:none}}
+@media(max-width:820px){:root{--space:21px}h1{margin-top:8px}.brand{font-size:9px}.brand:before{width:18px}#download{min-width:43px;height:43px;padding:0 12px;font-size:12px}nav{gap:1px}.hint{font-size:12px}button{font-size:13px;min-width:41px;height:41px;padding:0 12px}}
+@media(max-width:560px){#download span,.auto-label{display:none}.divider{margin:0 2px}#spin{padding:0}button{padding:0 9px;min-width:37px;height:39px;font-size:12px}footer{bottom:max(15px,env(safe-area-inset-bottom))}}
+@media(max-width:350px){nav{padding:3px}button{min-width:32px;padding:0 6px}.hint{font-size:11px}}
+@media(max-height:550px) and (orientation:landscape){:root{--space:16px}h1{font-size:22px;margin-top:6px}.hint{display:none}footer{bottom:8px}button{min-width:34px;height:32px;font-size:12px}#download{height:38px}}
+.tools,.themes{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;top:var(--space);right:var(--space);gap:9px}
+.themes{padding:4px}
+.themes button{gap:6px;font-size:13px;height:36px;padding:0 12px;min-width:38px}
+.themes svg{width:16px;height:16px}
+#app,#download{font-size:13px;height:46px}
+#download{position:static;min-width:46px;width:46px;padding:0}
+#download span{display:none}
+#pause[aria-pressed=false] .play,#pause[aria-pressed=true] .pause{display:none}
+#wings{font-weight:750;gap:8px}
+#wings[aria-pressed=false]{color:var(--accent)}
+.day{color-scheme:light;color:#282528;--accent:#9b2247;background:#f9f8f4}
+.day main{background:radial-gradient(ellipse at 50% 57%,#fff 5%,#f7f6f2 65%,#eeeae2 100%)}
+.day .glass{background:#fffffff0;border-color:#28252830;box-shadow:0 6px 20px #38281010}
+.day button:hover,.day a:hover{background:#9b224711;color:#771933}
+.day button[aria-pressed=true]{background:#9b2247;color:white}
+.day .hint{color:#575054}
+.day .divider{background:#2819252b}
+.day #download,.day #download:hover{background:#fff}
+.spread header{opacity:0}
+@media(min-width:870px){.spread .tools{top:18px;right:24px}.tools{transition:top .35s,right .35s}}
+html:has(body.inapp),body.inapp,.inapp main,.inapp.day main{color-scheme:normal!important;background:transparent!important}
+.inapp header,.inapp .tools,.inapp #poster,.inapp #status,.inapp .hint,.inapp #minus,.inapp #plus,.inapp .divider,.inapp #spin{display:none}
+.inapp footer{bottom:13px}
+.inapp nav{gap:1px;padding:3px}
+.inapp nav button{height:36px;font-size:13px}
+.inapp canvas{touch-action:pan-y}
+.integrado #detail,.integrado #eyes,.integrado #home{display:none}
+.integrado footer{bottom:8px}
+.integrado nav{border:none;box-shadow:none;background:transparent;backdrop-filter:none;gap:8px}
+.integrado nav button{height:34px;font-size:13px;font-weight:600}
+.integrado nav #wings{background:transparent;color:inherit;padding:0 10px}
+.integrado nav #wings:hover,.integrado nav #pause:hover{background:#8c8f9b28}
+.integrado nav #pause{min-width:34px;width:34px}
+.integrado nav #pause svg{height:16px}
+.integrado nav #wings svg{display:inline}
+@media(max-width:960px){.auto-label{display:none}#spin{padding:0}}
+@media(max-width:740px){#minus,#plus,.divider{display:none}.themes button{padding:0 10px}.tools{gap:6px}.tools a{padding:0 11px}#download{min-width:40px;width:40px}#wings{padding:0 10px}.hint{font-size:12px}}
+@media(max-width:600px){:root{--space:16px}.brand{display:none}h1{font-size:23px;margin-top:7px}#download{display:none}.tools{flex-wrap:wrap;justify-content:flex-end;max-width:50%}.themes{padding:2px}.themes button{font-size:12px;height:30px;padding:0 8px;min-width:30px}.themes svg{width:14px}#app{height:30px;font-size:12px}#wings svg{display:none}.hint{font-size:11px}}
+@media(max-width:415px){#spin{display:none}nav button,.inapp nav button{padding:0 7px;font-size:12px;min-width:32px}.hint svg{display:none}}
+@media(max-width:350px){#home{display:none}}
+@media(max-height:510px) and (orientation:landscape){.tools{top:10px;right:10px}.tools .themes button{height:28px}.tools a#app,.tools a#download{height:36px}}
+#pet.caricia{color:var(--accent);background:rgba(217,167,82,.14)}
+#pet.caricia svg{fill:currentColor}
+.integrado nav #pet{padding:0 9px}
+@media(max-width:915px){#pet span{display:none}#pet{padding:0 6px}.integrado nav #pet span{display:inline}}
+@media(max-width:475px){body:not(.integrado) nav #spin,body:not(.integrado) nav #home{display:none}}
+@media(max-width:375px){body:not(.integrado) nav #eyes{display:none}}
+@media(max-width:320px){.integrado nav{gap:2px}.integrado nav #pet span{display:none}}
+.lente-guia {
+  position: absolute;
+  top: var(--centro);
+  left: 50%;
+  width: calc(var(--diametro) * 1.073);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: #efc581;
+  opacity: 0.48;
+  transition: opacity 0.3s;
+}
+.day .lente-guia {
+  color: #8f6930;
+  opacity: 0.43;
+}
+.lente-guia svg {
+  width: 100%;
+  height: 100%;
+}
+.con-lente .lente-guia {
+  opacity: 1;
+  background: radial-gradient(closest-side, #8aabcf2b, transparent);
+}
+.day.con-lente .lente-guia {
+  background: radial-gradient(closest-side, #ffffffc9, transparent);
+}
+.integrado canvas {
+  clip-path: circle(120% at 50% var(--centro));
+  transition: clip-path 0.3s ease-out;
+}
+.integrado.con-lente canvas {
+  clip-path: circle(calc(var(--diametro) / 2 - 3px) at 50% var(--centro));
+  transition-duration: 0.16s;
+}
+.integrado.en-guia nav #wings,
+.integrado.en-guia nav #pause {
+  display: none;
+}
+.integrado nav {
+  background: rgba(25, 34, 48, 0.52);
+  border: 1px solid #ffffff1f;
+}
+.integrado.day nav {
+  background: #ffffff90;
+  border: 1px solid #233b5622;
+}
+.integrado footer {
+  bottom: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .integrado canvas,
+  .lente-guia {
+    transition: none;
+  }
+}
+.sin-movimiento canvas,
+.sin-movimiento .lente-guia {
+  transition: none;
+}
+</style>
+<main>
+ <div id="model"></div>
+ <img id="poster" alt="Búho biomecánico de plata y ojos ámbar sobre tres libros de leyes" >
+ <header><div class="brand">Acervo</div><h1>Búho de plata</h1></header>
+ <div class="tools">
+   <div class="themes glass" role="group" aria-label="Iluminación">
+    <button id="day" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Día</button>
+    <button id="night" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>Noche</button>
+   </div>
+   <a id="app" class="glass" href="/">Ver en la app</a>
+   <a id="download" class="glass"  download="Buho-Vivo.glb" title="Descargar modelo animado (.glb)" aria-label="Descargar modelo animado en GLB"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+ </div>
+ <div role="status" id="status" class="glass">Cargando el modelo 3D…</div>
+ <footer hidden>
+  <nav class="glass" aria-label="Controles del visor">
+   <button id="home" class="square" title="Vista inicial" aria-label="Vista inicial"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+   <span class="divider"></span>
+   <button id="wings" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 18C6 19 4 15 2 5c3 4 8 3 9 10m2 3c5 1 7-3 9-13-3 4-8 3-9 10M4 11l4 3m12-3-4 3"/></svg><span>Abrir alas</span></button>
+   <button id="pet" title="Acariciar la frente" aria-label="Acariciar"><svg viewBox="0 0 24 24"><path d="M12 20.8 3.9 13A5.6 5.6 0 0 1 12 5.3 5.6 5.6 0 0 1 20.1 13Z"/></svg><span>Acariciar</span></button>
+   <button id="eyes" aria-pressed="false">Rostro</button>
+   <button id="detail" aria-pressed="false">Engranajes</button>
+   <span class="divider"></span>
+   <button id="minus" class="square" title="Alejar" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+   <button id="plus" class="square" title="Acercar" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+   <span class="divider"></span>
+   <button id="spin" title="Giro automático" aria-label="Giro automático" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 7C4 8 2 9.5 2 12s4 5 10 5 10-2 10-5c0-2.3-2.6-4.2-7.5-4.9M17 4l-3 3 3 3"/></svg><span class="auto-label">Giro automático</span></button>
+   <button id="pause" class="square" title="Pausar movimiento" aria-label="Pausar movimiento" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="pause" d="M9 5v14m6-14v14" stroke-width="3"/><path class="play" d="M7 4v16l12-8Z" fill="currentColor"/></svg></button>
+  </nav>
+  <div class="hint"><span class="mouse">Acaricia su frente · Arrastra el cuerpo para girar · Rueda para acercar</span><span class="touch">Acaricia su frente o arrastra el cuerpo para girar</span></div>
+ </footer>
+</main>
+<script src="visor.js"></script>
+</html>

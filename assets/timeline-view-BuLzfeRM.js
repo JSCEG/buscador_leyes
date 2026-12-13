@@ -1,0 +1,43 @@
+import{c as N,k as I,n as B,I as O,A as C,P as x,p as L,q as j}from"./index-B16RKP6c.js";function A(p){const c=Array.from(p.querySelectorAll(".tl-body > .tl-year"));let i=p.querySelector(".tl-years");if(c.length<2){i==null||i.remove();return}i||(i=document.createElement("nav"),i.className="tl-years",i.setAttribute("aria-label","Saltar a un año"),i.innerHTML='<label>Ir al año <select aria-label="Ir al año"></select></label><div class="tl-years-track"></div>',p.querySelector(".tl-body").before(i));const n=i.querySelector("select"),y=i.querySelector(".tl-years-track"),f=c.map(u=>({label:u.getAttribute("aria-label"),count:u.querySelectorAll(".tl-item").length,heading:u.querySelector(".tl-year-head"),group:u}));function b(u){const t=f[u];t&&(t.heading.tabIndex=-1,t.heading.focus({preventScroll:!0}),t.group.scrollIntoView({block:"start",behavior:"instant"}),n.value="")}n.replaceChildren(new Option("Elegir año","")),y.replaceChildren();const $=Math.max(...f.map(u=>u.count));f.forEach(({label:u,count:t},s)=>{n.add(new Option(u+" ("+t+")",String(s)));const g=document.createElement("button");g.type="button",g.title=u+" · "+t+(t===1?" instrumento":" instrumentos"),g.setAttribute("aria-label",g.title),g.style.setProperty("--cantidad",Math.round(4+Math.sqrt(t/$)*18)+"px"),g.textContent=u,g.addEventListener("click",()=>b(s)),y.append(g)}),n.onchange=()=>{n.value!==""&&b(Number(n.value))}}const d=p=>String(p??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]),k=p=>String(p??"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(),H=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],P=p=>{const c=/^(\d{4})-(\d{2})-(\d{2})/.exec(p||"");return c?`${Number(c[3])} ${H[Number(c[2])-1]} ${c[1]}`:"Sin fecha"},z=p=>{var c;return((c=C.find(i=>i.id===p))==null?void 0:c.label)||"Otros"};function R(p,c=[],{onOpenLaw:i=()=>{}}={}){const n=c.map(e=>{const a=N(e.titulo)||e.titulo||"Instrumento sin título";return{law:e,name:a,full:e.titulo||"",day:String(e.fecha_publicacion||"").slice(0,10),issuer:B(e),group:I(e)}}).map(e=>({...e,haystack:k(`${e.name} ${e.full} ${e.law.siglas||""} ${e.issuer.label} ${e.issuer.short}`)})),y=n.map(e=>e.day.slice(0,4)).filter(Boolean).sort(),f=y.length?y[0]===y.at(-1)?y[0]:`${y[0]}–${y.at(-1)}`:"",b=new Map;for(const e of n)b.set(e.issuer.id,(b.get(e.issuer.id)||0)+1);const $=O.filter(e=>b.has(e.id)),u=C.filter(e=>n.some(a=>a.group===e.id)),t={issuers:new Set,group:"all",query:"",newest:!0},s=document.createElement("section");s.className="tl-view",s.setAttribute("aria-labelledby","tl-title"),s.innerHTML=`
+        <div class="tl-head">
+            <p class="tl-eyebrow">Acervo · cronología</p>
+            <h1 id="tl-title">Línea del tiempo <span>${d(f)}</span></h1>
+            <p class="tl-intro">Explora las publicaciones por año, colección o dependencia.</p>
+        </div>
+        <div class="tl-controls">
+            <label class="tl-search"><span class="sr-only">Buscar en la línea del tiempo</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" placeholder="Nombre, siglas o dependencia" autocomplete="off"></label>
+            <select class="tl-group" aria-label="Colección"><option value="all">Todas las colecciones</option>${u.map(e=>`<option value="${e.id}">${d(e.label)}</option>`).join("")}${n.some(e=>L(e.law))?`<option value="${x.id}">${x.label} (planes y programas)</option>`:""}</select>
+            <button type="button" class="tl-order" aria-pressed="true">
+                <svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16m-4-4 4 4 4-4M12 5h10M12 10h7M12 15h4"/></svg>
+                <span>Más recientes primero</span>
+            </button>
+        </div>
+        <button class="tl-issuer-toggle" type="button" aria-expanded="false" aria-controls="tl-issuer-list">
+            <svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+            Dependencias <span>Todas</span>
+            <svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="tl-issuer-list" class="tl-issuers" role="group" aria-label="Filtrar por dependencia">
+            <button type="button" class="tl-chip is-on" data-issuer="all" aria-pressed="true">Todas <span>${n.length}</span></button>
+            ${$.map(e=>`<button type="button" class="tl-chip" data-issuer="${e.id}" style="--dep:${e.color}" aria-pressed="false" title="${d(e.label)}"><i></i>${d(e.short)} <span>${b.get(e.id)}</span></button>`).join("")}
+        </div>
+        <div class="tl-results-bar">
+            <p class="tl-status" role="status" aria-live="polite"></p>
+            <button class="tl-clear" type="button" hidden>Quitar filtros</button>
+        </div>
+        <div class="tl-body"></div>`,p.replaceChildren(s);const g=s.querySelector(".tl-body"),T=s.querySelector(".tl-status"),M=s.querySelector(".tl-clear"),w=new Map;function v(){const e=k(t.query).split(/\s+/).filter(Boolean),a=n.filter(l=>!t.issuers.size||t.issuers.has(l.issuer.id)).filter(l=>t.group==="all"||(t.group===x.id?L(l.law):l.group===t.group)).filter(l=>e.every(h=>l.haystack.includes(h))).sort((l,h)=>(t.newest?-1:1)*l.day.localeCompare(h.day)||l.name.localeCompare(h.name,"es"));w.clear(),a.forEach(l=>w.set(String(l.law.id),l.law)),M.hidden=!e.length&&!t.issuers.size&&t.group==="all";const o=a.length===n.length?a.length:`${a.length} de ${n.length}`;if(T.textContent=`${o} ${n.length===1?"instrumento":"instrumentos"}`,!a.length){g.innerHTML=j({title:"Ningún instrumento coincide",body:"Quita algún filtro o busca con otras palabras."}),A(s);return}const m=new Map;for(const l of a){const h=l.day.slice(0,4)||"Sin fecha";m.has(h)||m.set(h,[]),m.get(h).push(l)}g.innerHTML=[...m].map(([l,h])=>`
+            <section class="tl-year" aria-label="${d(l)}">
+                <h2 class="tl-year-head">${d(l)} <span>${h.length} ${h.length===1?"instrumento":"instrumentos"}</span></h2>
+                <ol class="tl-list">${h.map(r=>`
+                    <li class="tl-item" style="--dep:${r.issuer.color}">
+                        <time class="tl-date" datetime="${d(r.day)}">${d(P(r.day))}</time>
+                        <button type="button" class="tl-main" data-law="${d(r.law.id)}">
+                            <span class="tl-name">${d(r.name)}</span>
+                            <span class="tl-meta"><span class="tl-dep"><i></i>${d(r.issuer.short)}</span><span>${d(z(r.group))}</span>${r.law.siglas?`<span class="tl-sig">${d(r.law.siglas)}</span>`:""}</span>
+                        </button>
+                        ${r.full!==r.name||r.issuer.short!==r.issuer.label?`<p class="tl-desc">${d(r.full!==r.name?r.full:r.issuer.label)}</p>`:""}
+                    </li>`).join("")}
+                </ol>
+            </section>`).join(""),A(s)}s.querySelector(".tl-search input").addEventListener("input",e=>{t.query=e.target.value,v()}),s.querySelector(".tl-group").addEventListener("change",e=>{t.group=e.target.value,v()});const q=s.querySelector(".tl-order");q.addEventListener("click",()=>{t.newest=!t.newest,q.querySelector("span").textContent=t.newest?"Más recientes primero":"Más antiguos primero",q.setAttribute("aria-pressed",String(t.newest)),v()});const S=s.querySelector(".tl-issuer-toggle");S.addEventListener("click",()=>{S.setAttribute("aria-expanded",String(S.getAttribute("aria-expanded")!=="true"))}),s.querySelector(".tl-issuers").addEventListener("click",e=>{const a=e.target.closest("[data-issuer]");if(!a)return;const o=a.dataset.issuer;o==="all"?t.issuers.clear():t.issuers.has(o)?t.issuers.delete(o):t.issuers.add(o),E(),v()});function E(){var a;const e=$.filter(o=>t.issuers.has(o.id));S.querySelector("span").textContent=e.length>1?String(e.length)+" seleccionadas":((a=e[0])==null?void 0:a.short)||"Todas",s.querySelectorAll(".tl-chip").forEach(o=>{const m=o.dataset.issuer==="all"?!t.issuers.size:t.issuers.has(o.dataset.issuer);o.classList.toggle("is-on",m),o.setAttribute("aria-pressed",String(m))})}return M.addEventListener("click",()=>{const e=s.querySelector(".tl-search input");e.value=t.query="",s.querySelector(".tl-group").value=t.group="all",t.issuers.clear(),E(),v(),e.focus({preventScroll:!0})}),g.addEventListener("click",e=>{const a=e.target.closest("[data-law]"),o=a&&w.get(a.dataset.law);o&&i(o)}),v(),{destroy:()=>s.remove()}}export{R as renderTimelineView};
