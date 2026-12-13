@@ -145,7 +145,7 @@ describe('gallery', () => {
     expect([...host.querySelectorAll('.lp-sec h3')].map(title => title.textContent)).toEqual(['Buscar', 'Acervo', 'Cronología', 'Permisos', 'Polos', 'Aprende']);
     const stage = host.querySelector('.lp-first [data-owl-stage]');
     expect(stage.querySelectorAll('img')).toHaveLength(2);
-    expect(host.querySelector('.ruta-start').textContent).toContain('Iniciar recorrido');
+    expect(host.querySelector('.ruta-start').textContent).toContain('Tour del búho');
     expect(host.querySelector('[data-landing-gallery] [data-owl-stage]')).toBeNull();
     view.destroy();
     mount({});

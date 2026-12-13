@@ -61,7 +61,8 @@ it('keeps the same landing and owl when coming back from the guide and the searc
   const stage = document.querySelector('.lp-first [data-owl-stage]');
   document.querySelector('.ruta-start').click();
   expect(document.querySelector('#guia-plata').hidden).toBe(false);
-  expect(document.querySelectorAll('.ruta-tramos button')).toHaveLength(7);
+  expect(document.querySelectorAll('.ruta-tramos button')).toHaveLength(8);
+  expect(document.querySelector('.ruta-tramos button:last-child').title).toBe('Calculadora');
   document.querySelector('[data-next]').click();
   expect(document.querySelector('.ruta-titulo').textContent).toBe('Acervo');
   document.getElementById('brand-home').click();

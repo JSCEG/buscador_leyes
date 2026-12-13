@@ -397,7 +397,6 @@ async function display() {
         rotate(!ctrl.autoRotate);
     };
     ctrl.addEventListener('start', () => {
-        ruta?.interrupt();
         tracking = 0;
         intro = false;
         motion = null;

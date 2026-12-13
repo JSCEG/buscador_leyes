@@ -16,7 +16,7 @@ export function detectorOjos(body) {
         });
 }
 
-// Las siete anclas del búho original. El diámetro es el campo visible del objetivo en unidades del GLB.
+// El diámetro es el campo visible del objetivo en unidades del GLB.
 const planos = {
     buscar: ['ojos', [0, 1.4, 0.46], 3, 4, 2.47],
     acervo: ['libro', [0, -1.93, 0.42], -11, 17, 3.54],
@@ -25,6 +25,7 @@ const planos = {
     polos: ['alas', [0, 0.2, 0], 0, 5, 0],
     analisis: ['cara', [0, 1.32, 0.34], -46, 9, 2.85],
     aprende: ['nucleo', [0, 0.01, 0.62], 12, 5, 1.76],
+    calculadora: ['alas', [0.94, 0.08, 0.14], 58, 6, 1.53],
 };
 export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, flight, look }) {
     const doc = document.body,
@@ -75,7 +76,7 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
     };
     const show = (key, lock = false, immediate = false) => {
         if (key && !Object.hasOwn(objetivos, key)) return;
-        if (current === key && held === lock && !immediate) return;
+        if (current === key && !held && !lock && !immediate) return;
         current = key;
         held = lock;
         // Mantener el borde circular hasta que el plano general quepa de nuevo.
@@ -131,7 +132,11 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
     });
     canvas.addEventListener('pointercancel', () => (down = null));
     canvas.addEventListener('pointermove', (e) => {
-        if (down && Math.hypot(e.clientX - down[1], e.clientY - down[2]) > 6) down = null;
+        // OrbitControls también dispara "start" al tocar una pieza sin arrastrarla.
+        if (down && Math.hypot(e.clientX - down[1], e.clientY - down[2]) > 6) {
+            down = null;
+            interrupt();
+        }
     });
     canvas.addEventListener('pointerup', (e) => {
         const start = down;
@@ -160,7 +165,11 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
                 key = 'permisos';
                 break;
             }
-            if (/^(Ala|Hombro|Casquillo|Rueda|Pluma|Brazo)/.test(o.name)) {
+            if (/^(Rueda|Tren|Casquillo)/.test(o.name)) {
+                key = 'calculadora';
+                break;
+            }
+            if (/^(Ala|Hombro|Pluma|Brazo)/.test(o.name)) {
                 key = 'polos';
                 break;
             }

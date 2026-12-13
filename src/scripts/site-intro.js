@@ -1,10 +1,6 @@
 /**
- * The owl's guide: the biomechanical owl in real time (public/intro/buho-bio.html, built from buho-bio/vivo/ with
- * scripts/build-buho-bio.mjs). It tours its parts and shows the site's sections; picking one, or «Cerrar guía», opens
- * the site from its eye like an iris and goes there. The visitor can also turn it, open and close the wings, see inside
- * and take it apart. It no longer plays on arrival (the landing does, landing-view.js): only when someone asks for it, through
- * [data-abrir-buho] («Abrir la guía», «Guía rápida») or Ayuda's tour button. Without WebGL, the classic tour plays.
- * The emblem, film and CSS entrances below are not reached any more; they stay behind playIntro({ kind }).
+ * The homepage owns the silver owl and its tour (landing-guide.js). Standalone pages without
+ * that stage can still open the legacy owl, with a text walkthrough if WebGL is unavailable.
  */
 import { brandMarkSvg } from '../lib/brand-mark.js';
 import { wingsSvg } from '../lib/brand-wings.js';
@@ -37,7 +33,7 @@ export const BUHO_WAIT_MS = 7000; // phones on mobile data: the map keeps drawin
 // Where each section of the owl's menu goes: the rail link that opens it.
 export const BUHO_NAV = {
     buscar: 'nav-inicio', acervo: 'nav-leyes', cronologia: 'nav-cronologia', permisos: 'nav-permisos',
-    polos: 'nav-polos', analisis: 'nav-analisis', aprende: 'nav-como-funciona',
+    polos: 'nav-polos', analisis: 'nav-analisis', aprende: 'nav-como-funciona', calculadora: 'nav-calculadora',
 };
 const INTRO_KIND = 'buho3d';
 
@@ -127,11 +123,7 @@ function startFilm(layer) {
     });
 }
 
-/**
- * Opens the live owl on purpose, as a quick tutorial: «Abrir la guía» (landing), «Guía rápida» (Aprende menu and the
- * phone's «Más») and Ayuda's tour button play its tour of the sections. Without WebGL, the classic welcome tour plays
- * instead.
- */
+/** One entry point for the owl in Aprende, Más and Ayuda. */
 export function openOwlGuide({ tour = true } = {}) {
     const request = new CustomEvent('landing:guide', { cancelable: true, detail: { tour } });
     if (!document.dispatchEvent(request)) return null;

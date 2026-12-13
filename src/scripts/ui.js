@@ -11,7 +11,6 @@ import { renderShelfView } from './shelf-view.js';
 import { initRailGroups, openMoreSheet, syncRailGroups } from './shell-more.js';
 import { articlePickerHtml, initArticlePicker, openPickerSheet } from '../lib/article-picker.js';
 import { renderBookView } from './book-view.js';
-import { hasSeenWelcome, startWelcomeTour } from './onboarding.js';
 import { initLandingGuide } from './landing-guide.js';
 import { openOwlGuide } from './site-intro.js';
 import { renderLandingView } from './landing-view.js';
@@ -414,11 +413,6 @@ export function initUI() {
         if (activeNavId === 'nav-leyes' && !location.hash && !homeView) showLawsView(acervoState, { updateHistory: false });
         if (activeNavId === 'nav-stats' && !location.hash) showStatsView();
         if (activeNavId === 'nav-inicio') renderLanding();
-        // First visit: a short welcome tour once the page has settled. Never over the install screen
-        // (/instalar): the tour would cover its button; it plays on the next visit instead.
-        // Nor for whoever arrived at the landing: it is the welcome, and it offers the owl's guide.
-        if (!arrivedAtLanding && !hasSeenWelcome() && !landingView && !location.hash.startsWith('#lectura-') && !location.hash.startsWith('#art-')) setTimeout(() => { if (!landingView && !hasSeenWelcome() && !document.getElementById('welcome-tour') && !document.body.classList.contains('ip-open')) startWelcomeTour(); }, 600); // the owl's own tour marks it seen
-
         // No longer auto-rendering on home, user wants it only in stats
 
         // Handle URL hash (deep link) once data is ready. A search made while the catalog was loading stays:
@@ -941,11 +935,11 @@ export function initUI() {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         showLandingView();
-        resetGuide?.();
+        guide?.reset();
         window.scrollTo({ top: 0, behavior: 'instant' });
     }));
     initRailGroups();
-    const resetGuide = initLandingGuide(showLandingView);
+    const guide = initLandingGuide(showLandingView);
 
     // ── Limpieza global del TOC ────────────────────────────────────────────────
     function destroyTOC() {
@@ -1263,7 +1257,7 @@ export function initUI() {
     
     function releaseLanding() {
         if (!landingView) return; // on arrival the landing is already on screen: it stays, without a flicker
-        resetGuide?.();
+        guide?.reset();
         landingView.destroy();
         landingView = null;
         document.documentElement.classList.remove('landing-on');
@@ -4980,6 +4974,9 @@ export function initUI() {
             });
         }
     };
-    if (isBareAddress()) showLandingView({ updateHistory: false });
-    else if (location.hash !== '#buscar') document.documentElement.classList.add('route-wait');
+    if (isBareAddress()) {
+        showLandingView({ updateHistory: false });
+        // A pending search may already have taken the visitor away from the landing.
+        if (landingView && arrivedAtLanding) guide?.onArrival();
+    } else if (location.hash !== '#buscar') document.documentElement.classList.add('route-wait');
 }

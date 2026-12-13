@@ -72,7 +72,8 @@ export function caricia(model, camera, canvas, button, begin, tappableEyes) {
                 else end(e);
                 return;
             }
-            if (e.pointerType !== 'mouse' || e.buttons) return;
+            // Durante el tour, pasar el cursor hacia los controles no debe detener la cámara.
+            if (e.pointerType !== 'mouse' || e.buttons || document.body.classList.contains('en-guia')) return;
             const over = locate(e);
             canvas.style.cursor = over ? 'pointer' : '';
             const now = performance.now(),

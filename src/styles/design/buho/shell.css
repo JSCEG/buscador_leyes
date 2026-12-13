@@ -91,8 +91,18 @@ body #desk-toggle::before, body #desk-toggle::after { display: none; }
   #bottom-nav.bu-minf { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: var(--z-dock); display: grid; grid-template-columns: repeat(5, 1fr); height: 64px; border-radius: var(--radius-xl); }
   .bu-minf__it { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; padding: 0; border: 0; background: none; color: var(--tinta-suave); font: 500 10.5px/1.1 var(--font-sans); cursor: pointer; }
   .bu-minf__it svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .bu-minf__it[aria-current="page"] { color: var(--tinta); font-weight: 700; }
-  .bu-minf__it[aria-current="page"]::before { content: ""; position: absolute; top: 0; width: 22px; height: 3px; border-radius: 3px; background: var(--rojo); }
+  #bottom-nav.bu-minf { padding: 4px; }
+  .bu-minf__it { border-radius: 12px; }
+  .bu-minf__it:is([aria-current="page"], .ruta-activa),
+  body:has(.bu-mas__it[aria-current="page"]:not(.is-en-barra)) #bottom-nav:not(:has([aria-current="page"], .ruta-activa)) [data-more] {
+    color: var(--rojo);
+    background: var(--rojo-suave);
+    font-weight: 740;
+  }
+  .bu-minf__it:is([aria-current="page"], .ruta-activa) svg { stroke-width: 1.9; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bu-minf__it { transition: color .16s, background-color .16s; }
+  }
   body.bu-escena { padding-top: 56px; }
   body.has-bottom-nav { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 
@@ -116,7 +126,7 @@ body #desk-toggle::before, body #desk-toggle::after { display: none; }
   body #desk-toggle { top: 3px; right: max(12px,env(safe-area-inset-right)); }
   body.has-bottom-nav { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
   #bottom-nav.bu-minf {
-    height: 48px; bottom: calc(6px + env(safe-area-inset-bottom)); margin-inline: auto;
+    height: 48px; padding-block: 1px; bottom: calc(6px + env(safe-area-inset-bottom)); margin-inline: auto;
     max-width: 720px; border-radius: var(--radius-lg);
   }
   .bu-minf__it { flex-direction: row; gap: 6px; font-size: 12px; }

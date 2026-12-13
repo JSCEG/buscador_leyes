@@ -39,7 +39,7 @@ export function renderHelpView(container, { onGo = () => {}, onShortcuts = () =>
             <p class="hp-eyebrow">Aprende · Ayuda</p>
             <h1 id="hp-title">Cómo usar el buscador</h1>
             <p class="hp-intro">Todo lo necesario para encontrar, leer y guardar la normativa del sector energético, en pocos pasos.</p>
-            <div class="hp-head-actions"><button type="button" class="hp-head-btn" data-tour>Ver el recorrido de bienvenida</button><button type="button" class="hp-head-btn hp-head-btn-ghost" data-feedback-help>Enviar comentario</button></div>
+            <div class="hp-head-actions"><button type="button" class="hp-head-btn" data-tour>Tour del búho</button><button type="button" class="hp-head-btn hp-head-btn-ghost" data-feedback-help>Enviar comentario</button></div>
         </header>
 
         <h2 class="hp-h2">Para empezar</h2>

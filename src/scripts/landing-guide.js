@@ -1,4 +1,7 @@
 import { markWelcomeSeen } from './onboarding.js';
+import { BUHO_NAV, savesData } from './site-intro.js';
+
+const SEEN = 'recorrido-buho-v1';
 
 /** One guide per application. Navigation only replaces the 3D frame, never the stage. */
 export function initLandingGuide(goHome) {
@@ -10,57 +13,57 @@ export function initLandingGuide(goHome) {
             'buscar',
             'Buscar',
             'Ojos',
-            'Encuentra una palabra en todos los artículos. Prueba con “interconexión” para ver qué leyes la mencionan.',
-            'nav-inicio',
-            'Ir al buscador',
+            'Busca “interconexión” y lee los artículos de cada ley que la menciona.',
+            'Ir a buscar',
         ],
         [
             'acervo',
             'Acervo',
             'Libros',
-            'Consulta leyes, reglamentos y acuerdos por tipo o dependencia. Abre un documento para leerlo por artículos o como libro.',
-            'nav-leyes',
-            'Explorar el acervo',
+            'Filtra las normas por tipo o dependencia y abre una ley para leerla como libro.',
+            'Ver acervo',
         ],
         [
             'cronologia',
             'Cronología',
             'Columna',
-            'Sigue las publicaciones por fecha y ubica cuándo apareció cada ley, reglamento o acuerdo.',
-            'nav-cronologia',
-            'Ver la cronología',
+            'Explora por fecha las publicaciones de leyes, reglamentos y acuerdos.',
+            'Ver fechas',
         ],
         [
             'permisos',
             'Permisos',
             'Garras',
-            'Localiza en el mapa los permisos del sector energético. Consulta quién los tiene, su actividad y su ubicación.',
-            'nav-permisos',
-            'Consultar permisos',
+            'Filtra los permisos por sector y vigencia. Toca uno en el mapa para ver su titular.',
+            'Ver permisos',
         ],
         [
             'polos',
             'Polos',
             'Alas',
-            'Recorre el mapa de México y descubre dónde están los polos de desarrollo y qué actividades se proyectan en cada uno.',
-            'nav-polos',
-            'Explorar los polos',
+            'Ubica cada polo de desarrollo en el mapa de México y consulta sus actividades.',
+            'Ver polos',
         ],
         [
             'analisis',
             'Análisis',
             'Rostro',
-            'Sigue un tema a través de varias leyes. Compara los artículos donde aparece y explora los vínculos entre conceptos.',
-            'nav-analisis',
-            'Ver temas transversales',
+            'Sigue un tema a través de varias leyes y compara los artículos que lo abordan.',
+            'Ver temas',
         ],
         [
             'aprende',
             'Aprende',
             'Núcleo',
-            'Gira y desarma modelos 3D para descubrir cómo funcionan una central solar, una refinería o un transformador.',
-            'nav-como-funciona',
-            'Abrir modelos 3D',
+            'Desarma una central solar o una refinería en 3D para ver cómo funciona.',
+            'Ver modelos',
+        ],
+        [
+            'calculadora',
+            'Calculadora',
+            'Engranes',
+            'Elige las unidades de origen y destino para convertir una cantidad de energía.',
+            'Convertir',
         ],
     ];
     const index = (key) => items.findIndex((o) => o[0] === key);
@@ -104,6 +107,7 @@ export function initLandingGuide(goHome) {
         last = 0,
         hoverTimer = 0,
         onScreen = true,
+        waitingUntil = 0,
         loaded = false,
         hovering = null;
     const frame = () => sel('iframe', stage || document);
@@ -111,17 +115,29 @@ export function initLandingGuide(goHome) {
         if (stage) frame()?.contentWindow?.postMessage(data, location.origin);
     };
     const camera = (key, tour = false) => send({ type: 'guia-plano', key, tour, still: reduced.matches });
-    const mark = (key) =>
+    const mark = (key) => {
         document
             .querySelectorAll('.bu-riel [data-nav]')
             .forEach((n) => n.classList.toggle('ruta-activa', n.dataset.nav === key));
+        sel('#bottom-nav .ruta-activa')?.classList.remove('ruta-activa');
+        if (key) {
+            const mobile = sel(`#bottom-nav [data-nav="${BUHO_NAV[key]}"]`) || sel('#bottom-nav [data-more]');
+            mobile?.classList.add('ruta-activa');
+        }
+    };
     function paintProgress() {
         if (idx >= 0) tabs[idx].style.setProperty('--llenado', Math.min(100, (100 * elapsed) / duration) + '%');
     }
     function tick(now) {
         frameId = 0;
-        if (!playing || document.hidden || !onScreen || idx < 0 || (!loaded && frame())) {
+        if (!playing || document.hidden || !onScreen || idx < 0) {
             last = 0;
+            return;
+        }
+        // A slow WebGL startup should never freeze the guide on its first stop.
+        if (!loaded && frame() && now < waitingUntil) {
+            last = 0;
+            schedule();
             return;
         }
         if (last) elapsed += Math.min(200, now - last);
@@ -147,23 +163,31 @@ export function initLandingGuide(goHome) {
             frameId = 0;
         }
         if (!panel) return;
-        const label = finished ? 'Repetir recorrido' : v ? 'Pausar recorrido' : 'Reproducir recorrido';
+        const verb = finished ? 'Repetir' : v ? 'Pausar' : 'Seguir';
+        const label = verb + ' recorrido';
         autoplay.setAttribute('aria-label', label);
         autoplay.title = label;
-        autoplay.innerHTML = finished ? again : v ? pause : play;
-        panel.classList.toggle('avanza', v);
+        autoplay.innerHTML = (finished ? again : v ? pause : play) + '<span>' + verb + '</span>';
         schedule();
     }
-    function paso(i, auto = false) {
+    function paso(i, auto = playing) {
         if (i < 0 || i >= items.length) return;
         const s = items[i];
+        if (idx >= 0 && (i !== idx || finished) && !reduced.matches) {
+            for (const el of [title, description]) {
+                el.animate?.(
+                    [{ opacity: 0.55, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }],
+                    { duration: 200, easing: 'ease-out' },
+                );
+            }
+        }
         idx = i;
         elapsed = 0;
         finished = false;
         title.textContent = s[1];
         description.textContent = s[3];
         part.textContent = s[2];
-        link.querySelector('span').textContent = s[5];
+        link.querySelector('span').textContent = s[4];
         sel('.ruta-num', panel).textContent = pad(i + 1) + ' / ' + pad(items.length);
         for (const [j, t] of tabs.entries()) {
             t.classList.toggle('pasado', j < i);
@@ -186,11 +210,10 @@ export function initLandingGuide(goHome) {
         camera(null, true);
         mark('');
         title.textContent = '¿Qué buscas?';
-        description.textContent =
-            'Toca una pieza del búho para volver a su sección o inicia una consulta en el buscador.';
-        link.querySelector('span').textContent = 'Hacer una búsqueda';
+        description.textContent = 'Ya conoces las secciones. Vuelve a cualquier parada o busca tu primera palabra.';
+        link.querySelector('span').textContent = 'Ir a buscar';
         part.textContent = '';
-        sel('.ruta-num', panel).textContent = '7 de 7';
+        sel('.ruta-num', panel).textContent = 'Fin del tour';
         live.textContent = 'Fin del recorrido. ' + description.textContent;
         for (const t of tabs) {
             t.classList.add('pasado');
@@ -198,6 +221,7 @@ export function initLandingGuide(goHome) {
         }
         next.title = 'Cerrar recorrido';
         next.setAttribute('aria-label', next.title);
+        next.innerHTML = x;
     }
     function abrir(i = 0, auto = !reduced.matches, focus = true) {
         clearTimeout(hoverTimer);
@@ -208,13 +232,17 @@ export function initLandingGuide(goHome) {
         panel.hidden = false;
         sel('.lp-copy', hero).inert = true;
         trigger.setAttribute('aria-expanded', 'true');
+        trigger.title = 'Cerrar guía';
         trigger.innerHTML = x + '<span>Cerrar guía</span>';
+        if (starting) waitingUntil = performance.now() + 2200;
         paso(i, auto);
         if (starting) {
             markWelcomeSeen();
-            if (focus) autoplay.focus({ preventScroll: true });
-            window.scrollTo({ top: 0, behavior: 'instant' });
+            try { localStorage.setItem(SEEN, '1'); } catch { /* Navegación privada. */ }
         }
+        // Más and Ayuda can restart a tour that has scrolled out of sight.
+        if (focus) autoplay.focus({ preventScroll: true });
+        if (starting || focus) window.scrollTo({ top: 0, behavior: 'instant' });
     }
     function cerrar(restore = true) {
         if (idx < 0) return;
@@ -225,7 +253,8 @@ export function initLandingGuide(goHome) {
         panel.hidden = true;
         sel('.lp-copy', hero).inert = false;
         trigger.setAttribute('aria-expanded', 'false');
-        trigger.innerHTML = play + '<span>Iniciar recorrido</span>';
+        trigger.title = 'Iniciar recorrido';
+        trigger.innerHTML = play + '<span>Tour del búho</span>';
         mark('');
         camera(null);
         if (restore) trigger.focus({ preventScroll: true });
@@ -255,11 +284,18 @@ export function initLandingGuide(goHome) {
         rail = document.createElement('button');
         rail.type = 'button';
         rail.className = 'bu-riel__it ruta-rail';
-        rail.title = 'Guía del búho';
+        rail.title = 'Tour del búho';
         rail.setAttribute('aria-label', rail.title);
-        rail.innerHTML = owlMark + '<span>Guía del búho</span>';
+        rail.innerHTML = owlMark + '<span>Tour del búho</span>';
         nav.append(rail);
         rail.onclick = () => abrir();
+        const mobile = document.createElement('button');
+        mobile.type = 'button';
+        mobile.className = 'ruta-movil';
+        mobile.setAttribute('aria-label', rail.title);
+        mobile.innerHTML = owlMark + '<span>Tour</span>';
+        mobile.onclick = rail.onclick;
+        sel('#cab-m-actions')?.prepend(mobile);
         panel = document.createElement('section');
         panel.id = 'guia-plata';
         panel.hidden = true;
@@ -267,7 +303,7 @@ export function initLandingGuide(goHome) {
         panel.innerHTML =
             '<div class="ruta-meta">' +
             owlMark +
-            'Guía del búho <span class="ruta-num"></span></div>' +
+            'Tour del búho <span class="ruta-num"></span></div>' +
             '<div class="ruta-tramos" role="group" aria-label="Elegir parada">' +
             items
                 .map(
@@ -305,7 +341,7 @@ export function initLandingGuide(goHome) {
         trigger.onclick = () => (idx >= 0 ? cerrar() : abrir());
         for (const [j, t] of tabs.entries()) t.onclick = () => paso(j);
         autoplay.onclick = () => {
-            if (finished) paso(0, true);
+            if (finished) abrir(0, true);
             else setPlay(!playing);
         };
         prev.onclick = () => paso(finished ? idx : idx - 1);
@@ -316,7 +352,7 @@ export function initLandingGuide(goHome) {
                 sel('#landing-search input').focus({ preventScroll: true });
                 return;
             }
-            const to = items[idx][4];
+            const to = BUHO_NAV[items[idx][0]];
             cerrar(false);
             document.getElementById(to)?.click();
         };
@@ -352,7 +388,7 @@ export function initLandingGuide(goHome) {
     window.addEventListener('message', (e) => {
         if (!stage || e.origin !== location.origin || e.source !== frame()?.contentWindow) return;
         const { type, key } = e.data || {};
-        if (type === 'buho-listo' || type === 'buho-error') {
+        if (type === 'buho-listo') {
             loaded = true;
             if (idx >= 0 && !finished) camera(items[idx][0], true);
             schedule();
@@ -364,7 +400,7 @@ export function initLandingGuide(goHome) {
             part.textContent = items[index(key)][2];
             if (!nav.matches(':hover,:focus-within')) releasePreview();
         }
-        if (type === 'guia-elegir' && index(key) >= 0) abrir(index(key), false, false);
+        if (type === 'guia-elegir' && index(key) >= 0) abrir(index(key), idx < 0 ? !reduced.matches : playing, false);
         if (type === 'guia-pausar' && idx >= 0) setPlay(false);
         if (type === 'guia-tecla') tecla(key);
     });
@@ -409,14 +445,26 @@ export function initLandingGuide(goHome) {
         },
         { passive: true },
     );
-    const initialLink = new URLSearchParams(location.search).get('guia');
-    if (initialLink && rootHome()) {
-        const n = index(initialLink);
-        abrir(Math.max(0, n), n < 0 && !reduced.matches, false);
+    function onArrival() {
+        if (!rootHome() || location.hash || location.pathname.startsWith('/instalar') || idx >= 0) return;
+        const query = new URLSearchParams(location.search);
+        const requested = query.get('guia');
+        if (requested === '1' || index(requested) >= 0) {
+            abrir(Math.max(0, index(requested)), requested === '1' && !reduced.matches, false);
+            return;
+        }
+        // Only the first visit to the homepage. Respect deep links, sign-in, and early interaction.
+        if (query.size || reduced.matches || savesData() || document.hidden || window.scrollY) return;
+        if (document.activeElement !== document.body || sel('#landing-search input')?.value) return;
+        try {
+            if (localStorage.getItem(SEEN)) return;
+        } catch { return; }
+        abrir(0, true, false);
     }
-    return function resetGuide() {
+    function reset() {
         cerrar(false);
         clearPreview();
         send({ type: 'guia-plano', key: null, tour: false, still: true });
-    };
+    }
+    return { reset, onArrival };
 }
