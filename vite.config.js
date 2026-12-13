@@ -3,6 +3,12 @@ import { exec } from 'child_process';
 import { promisify } from 'util';
 import { readerDevPlugin } from './server/reader-dev.js';
 
+// Only this Pages preview still pairs the current public key with the retired acervo URL.
+if (process.env.CF_PAGES_BRANCH === 'codex/vistas-herramientas'
+    && process.env.VITE_SUPABASE_URL === 'https://kxmcczbcvfpqybdkeptc.supabase.co') {
+  process.env.VITE_SUPABASE_URL = 'https://carmfqhcfsqbzcwptqfz.supabase.co';
+}
+
 const execAsync = promisify(exec);
 const WEBSTORAGE_OFF = process.allowedNodeEnvironmentFlags.has('--no-experimental-webstorage') ? ['--no-experimental-webstorage'] : [];
 
