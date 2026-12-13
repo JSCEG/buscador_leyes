@@ -193,7 +193,7 @@ describe('Las centrales térmicas', () => {
         expect(enFigura.map(f => f[1])).toEqual(PARTES.map(p => p.id));
         expect(enFigura.map(f => f[2])).toEqual(c.partes.map(p => p.nombre));
         expect([...fichas.matchAll(/accion: '/g)]).toHaveLength(PARTES.length);
-        expect(c.revisado).toBeNull();
+        expect(c.revisado).toBe('30 de noviembre de 2026');
         expect(c.tramites).toEqual(['generacion']);
         expect(siguienteConcepto('cogeneracion').id).toBe('termicas');
         expect(siguienteConcepto('termicas').id).toBe('eolica');

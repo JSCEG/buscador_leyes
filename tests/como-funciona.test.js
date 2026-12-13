@@ -25,6 +25,17 @@ describe('¿Cómo funciona?', () => {
             for (const q of c.preguntas) expect(q.opciones[q.correcta]).toBeTruthy();
         }
     });
+    it('cites at least one public document with a link in every entry, not only the laws', () => {
+        for (const c of CONCEPTOS) expect(c.fuentes.some(f => f.url), c.id).toBe(true);
+    });
+    it('links the planning instruments and the CFE mixed-development guidelines to their acervo copies', () => {
+        const acervo = id => CONCEPTO[id].fuentes.filter(f => f.url && f.acervo).map(f => f.acervo);
+        expect(acervo('planeacion-desarrollo-mixto')).toEqual(['PLADESE', 'DESARROLLO-MIXTO-CFE']);
+        expect(acervo('asignaciones-hidrocarburos')).toEqual(['PLADESHI']);
+    });
+    it('marks every entry as reviewed with the date the owner approved it', () => {
+        for (const c of CONCEPTOS) expect(c.revisado, c.id).toMatch(/^\d{1,2} de [a-z]+ de 20\d\d$/);
+    });
     it('forms a learning route from the basics up to the power plants', () => {
         expect(CONCEPTOS.map(c => c.id).slice(0, 12)).toEqual(['electricidad', 'voltaje', 'cd-ca', 'motor', 'generador', 'transformador', 'inversor', 'red-transmision', 'subestacion', 'distribucion', 'equilibrio-red', 'fotovoltaica']);
         const levels = NIVELES.map(n => n.id);

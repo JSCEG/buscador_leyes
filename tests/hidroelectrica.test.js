@@ -258,7 +258,7 @@ describe('Central hidroeléctrica', () => {
         expect(enFigura.map(f => f[1])).toEqual(PARTES.map(p => p.id));
         expect(enFigura.map(f => f[2])).toEqual(c.partes.map(p => p.nombre));
         expect(c.partes.map(p => p.nombre)).toContain('RNT y RGD');
-        expect(c.revisado).toBeNull();
+        expect(c.revisado).toBe('30 de noviembre de 2026');
     });
 
     it('la ficha cita artículos que sí dicen eso, y sus cifras son las del modelo', () => {

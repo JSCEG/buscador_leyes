@@ -135,7 +135,7 @@ describe('Cómo se conecta una central a la red', () => {
         expect(enFigura.map(f => f[1])).toEqual(PARTES.map(p => p.id));
         expect(enFigura.map(f => f[2])).toEqual(c.partes.map(p => p.nombre));
         expect([...fichas.matchAll(/accion: '/g)]).toHaveLength(PARTES.length);
-        expect(c.revisado).toBeNull();
+        expect(c.revisado).toBe('30 de noviembre de 2026');
         expect(siguienteConcepto('almacenamiento-energia').id).toBe('interconexion');
         expect(siguienteConcepto('interconexion').id).toBe('mercado-cenace');
         const etapa = HILO_SECTOR.electricidad.etapas.find(e => e.ids.includes('interconexion'));

@@ -182,6 +182,11 @@ const RLSH = { autor: 'Reglamento de la Ley del Sector Hidrocarburos', titulo: '
 const LPTE = { autor: 'Ley de Planeación y Transición Energética', titulo: 'Diario Oficial de la Federación', fecha: '18 de marzo de 2025', acervo: 'LPTE' };
 const LEPE_CFE = { autor: 'Ley de la Empresa Pública del Estado, Comisión Federal de Electricidad', titulo: 'Diario Oficial de la Federación', fecha: '18 de marzo de 2025', acervo: 'LEPE-CFE' };
 const LEPE_PEMEX = { autor: 'Ley de la Empresa Pública del Estado, Petróleos Mexicanos', titulo: 'Diario Oficial de la Federación', fecha: '18 de marzo de 2025', acervo: 'LEPE-PEMEX' };
+// The planning instruments and the CFE mixed-development guidelines: DOF publication, with the copy in the acervo.
+const consultaPlanes = '30 de noviembre de 2026';
+const PLADESE = { autor: 'Secretaría de Energía', fecha: '17 de octubre de 2025', titulo: 'Plan de Desarrollo del Sector Eléctrico 2025-2039 (incluye el Programa Vinculante de Instalación y Retiro de Centrales Eléctricas)', url: 'https://sidof.segob.gob.mx/notas/docFuente/5770297', editorial: 'Diario Oficial de la Federación', consulta: consultaPlanes, acervo: 'PLADESE' };
+const DESARROLLO_MIXTO_CFE = { autor: 'Comisión Federal de Electricidad', fecha: '28 de enero de 2026', titulo: 'Lineamientos de los Esquemas para el Desarrollo Mixto de la Empresa Pública del Estado, Comisión Federal de Electricidad', url: 'https://sidof.segob.gob.mx/notas/docFuente/5778994', editorial: 'Diario Oficial de la Federación', consulta: consultaPlanes, acervo: 'DESARROLLO-MIXTO-CFE' };
+const PLADESHI = { autor: 'Secretaría de Energía', fecha: '7 de septiembre de 2026', titulo: 'Plan de Desarrollo del Sector Hidrocarburos 2025-2039', url: 'https://sidof.segob.gob.mx/notas/docFuente/5798065', editorial: 'Diario Oficial de la Federación', consulta: consultaPlanes, acervo: 'PLADESHI' };
 const CEPAL = { autor: 'Comisión Económica para América Latina y el Caribe (CEPAL)', fecha: '2021', titulo: 'Síntesis de definiciones clave para la transición energética en México', url: 'https://repositorio.cepal.org/bitstream/handle/11362/47656/6/S2100521_Mexico_es.pdf', consulta };
 const CENACE = { autor: 'Centro Nacional de Control de Energía (CENACE)', fecha: '2024', titulo: 'Manual del Mercado del Día en Adelanto y Mercado en Tiempo Real', url: 'https://www.cenace.gob.mx', consulta };
 const IEA_OIL = { autor: 'International Energy Agency (IEA)', fecha: '2024', titulo: 'Oil & Gas Supply and Refining', url: 'https://www.iea.org/energy-system/fossil-fuels', consulta };
@@ -239,7 +244,7 @@ export const CONCEPTOS = [
             openstax('18.2', 'Conductors and Insulators', '18-2-conductors-and-insulators'),
             openstax('20.1', 'Current', '20-1-current'),
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'voltaje',
@@ -296,7 +301,7 @@ export const CONCEPTOS = [
             openstax('20.4', 'Electric Power and Energy', '20-4-electric-power-and-energy'),
             RLSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'cd-ca',
@@ -344,7 +349,7 @@ export const CONCEPTOS = [
             { autor: 'Lantero, A.', fecha: '18 de noviembre de 2014', titulo: 'The War of the Currents: AC vs. DC Power', editorial: 'U.S. Department of Energy', url: 'https://www.energy.gov/articles/war-currents-ac-vs-dc-power', consulta },
             CEPAL,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'motor',
@@ -424,7 +429,7 @@ export const CONCEPTOS = [
             ...FUENTES_MOT,
             LPTE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'generador',
@@ -511,7 +516,7 @@ export const CONCEPTOS = [
             LSE,
             LCNE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'transformador',
@@ -596,7 +601,7 @@ export const CONCEPTOS = [
             LSE,
             RLSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'inversor',
@@ -679,7 +684,7 @@ export const CONCEPTOS = [
             ...FUENTES_INV,
             LSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'red-transmision',
@@ -762,7 +767,7 @@ export const CONCEPTOS = [
             LSE,
             RLSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'subestacion',
@@ -847,7 +852,7 @@ export const CONCEPTOS = [
             LSE,
             RLSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'distribucion',
@@ -930,7 +935,7 @@ export const CONCEPTOS = [
             LSE,
             RLSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'equilibrio-red',
@@ -1010,7 +1015,7 @@ export const CONCEPTOS = [
             LSE,
             RLSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'fotovoltaica',
@@ -1094,7 +1099,7 @@ export const CONCEPTOS = [
             RLSE,
             LCNE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'ciclo-combinado',
@@ -1177,7 +1182,7 @@ export const CONCEPTOS = [
             LCNE,
             LSH,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'cogeneracion',
@@ -1264,7 +1269,7 @@ export const CONCEPTOS = [
             LSE,
             RLSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'termicas',
@@ -1351,7 +1356,7 @@ export const CONCEPTOS = [
             LSE,
             RLSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'eolica',
@@ -1437,7 +1442,7 @@ export const CONCEPTOS = [
             RLSE,
             LCNE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'hidroelectrica',
@@ -1526,7 +1531,7 @@ export const CONCEPTOS = [
             LCNE,
             LPTE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'geotermica',
@@ -1597,7 +1602,7 @@ export const CONCEPTOS = [
             { autor: 'Ley de Geotermia', titulo: 'Diario Oficial de la Federación', fecha: '18 de marzo de 2025', acervo: 'LGeo' },
             LSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'nuclear',
@@ -1674,7 +1679,7 @@ export const CONCEPTOS = [
             LSE,
             { autor: 'Reglamento Interior de la Secretaría de Energía', titulo: 'Diario Oficial de la Federación', fecha: '17 de abril de 2025', acervo: 'RISENER' },
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'hidrogeno',
@@ -1739,7 +1744,7 @@ export const CONCEPTOS = [
             { pregunta: '¿Por qué la pirólisis no da hidrógeno verde?', opciones: ['Porque no produce hidrógeno', 'Porque usa agua de mar', 'Porque parte de gas natural'], correcta: 2 },
         ],
         fuentes: [...FUENTES_HIDROGENO, LSE],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'almacenamiento-energia',
@@ -1823,7 +1828,7 @@ export const CONCEPTOS = [
             LSE,
             RLSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'interconexion',
@@ -1909,7 +1914,7 @@ export const CONCEPTOS = [
             LSE,
             RLSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'mercado-cenace',
@@ -1967,7 +1972,7 @@ export const CONCEPTOS = [
             RLSE,
             LCNE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'tarifas-recibo',
@@ -2050,7 +2055,7 @@ export const CONCEPTOS = [
             LSE,
             RLSE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'planeacion-desarrollo-mixto',
@@ -2107,13 +2112,15 @@ export const CONCEPTOS = [
             { pregunta: '¿Qué caracteriza al esquema de Producción de Largo Plazo (PLP)?', opciones: ['El Estado no aporta capital y toda la energía de la central es para la CFE', 'La central vende libremente a cualquier usuario en el extranjero', 'No requiere permiso de la CNE'], correcta: 0 },
         ],
         fuentes: [
+            PLADESE,
+            DESARROLLO_MIXTO_CFE,
             LSE,
             RLSE,
             LPTE,
             LCNE,
             LEPE_CFE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'hidrocarburos-moleculas',
@@ -2177,7 +2184,7 @@ export const CONCEPTOS = [
             CEPAL,
             IEA_OIL,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'gasoductos',
@@ -2265,7 +2272,7 @@ export const CONCEPTOS = [
             RLSH,
             LCNE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'almacenamiento-tar',
@@ -2355,7 +2362,7 @@ export const CONCEPTOS = [
             RLSH,
             LCNE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'refinacion',
@@ -2442,7 +2449,7 @@ export const CONCEPTOS = [
             RLSH,
             LCNE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'asignaciones-hidrocarburos',
@@ -2493,13 +2500,14 @@ export const CONCEPTOS = [
             { pregunta: '¿Qué instrumento de planeación vinculante emite la SENER para el sector hidrocarburos?', opciones: ['El Plan de Desarrollo del Sector Hidrocarburos (PLADESHi)', 'El Código de Red Eléctrico', 'El reglamento municipal'], correcta: 0 },
         ],
         fuentes: [
+            PLADESHI,
             LSH,
             RLSH,
             LPTE,
             LEPE_PEMEX,
             LCNE,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
     {
         id: 'mercado-hidrocarburos',
@@ -2556,7 +2564,7 @@ export const CONCEPTOS = [
             LCNE,
             IEA_OIL,
         ],
-        revisado: null,
+        revisado: '30 de noviembre de 2026',
     },
 ];
 

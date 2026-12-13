@@ -151,7 +151,7 @@ describe('La cogeneración', () => {
         expect(enFigura.map(f => f[2])).toEqual(c.partes.map(p => p.nombre));
         // cada ficha trae su botón de acción
         expect([...fichas.matchAll(/accion: '/g)]).toHaveLength(PARTES.length);
-        expect(c.revisado).toBeNull();
+        expect(c.revisado).toBe('30 de noviembre de 2026');
         expect(c.tramites).toEqual(['cogeneracion', 'migracion']);
         expect(siguienteConcepto('ciclo-combinado').id).toBe('cogeneracion');
         expect(siguienteConcepto('cogeneracion').id).toBe('termicas');
