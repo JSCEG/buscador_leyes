@@ -30,6 +30,7 @@ import '../buho-bio/plata/inicio.css';
 import '../buho-bio/plata/recorrido.css';
 import '../buho-bio/plata/acabado.css';
 import './styles/design/buho/lectura.css';
+import './styles/design/buho/catalogo.css';
 
 /** Addresses the app itself answers; the rest of the server's fallback is a broken link. */
 const isAppPath = (pathname = location.pathname) => ['/', '/index.html'].includes(pathname.replace(/\/{2,}/g, '/'));

@@ -15,9 +15,19 @@ export const skeleton = n => `<div class="pm-list">${'<div class="pm-card pm-ske
 
 export const failure = (what, url) => `
     <div class="pm-error">
-        <p><strong>No pudimos consultar ${what}.</strong> El portal público de la CNE ahora exige verificación (reCAPTCHA) o no respondió; puedes consultarlo directamente en su sitio oficial.</p>
+        <p role="alert"><strong>No pudimos consultar ${what}.</strong> Intenta de nuevo en unos momentos o consulta el portal oficial.</p>
         <a class="pm-btn" href="${url}" target="_blank" rel="noopener">Abrir el sitio de la CNE</a>
     </div>`;
+
+export function showRetry(host, message, retry) {
+    host.innerHTML = message;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pm-btn pm-btn-primary pm-retry';
+    button.textContent = 'Reintentar';
+    button.addEventListener('click', retry, { once: true });
+    host.querySelector('.pm-error a').before(button);
+}
 
 const TITLES = {
     LSE: 'ley del sector electrico',

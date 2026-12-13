@@ -63,7 +63,7 @@ export function renderAcervoView(container, summaries, { state: initialState = {
     const head = element('header', 'ac-head');
     const heading = element('div', 'ac-head-text');
     const title = element('h1', '', 'Acervo'); title.id = `${id}-title`;
-    heading.append(title, element('p', 'ac-total', countLabel(laws.length)));
+    heading.append(element('p', 'ac-eyebrow', 'Biblioteca jurídica'), title, element('p', 'ac-total', countLabel(laws.length)));
     const links = element('nav', 'ac-links'); links.setAttribute('aria-label', 'Otras vistas');
     if (typeof onShowShelf === 'function') {
         const shelf = element('button', 'bu-btn bu-btn-fantasma bu-btn-sm', 'Estante 3D'); shelf.type = 'button'; shelf.dataset.showShelf = '';
@@ -85,7 +85,7 @@ export function renderAcervoView(container, summaries, { state: initialState = {
     searchBox.innerHTML = '<svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>';
     const searchInput = element('input');
     searchInput.type = 'search'; searchInput.id = `${id}-search`; searchInput.maxLength = 500; searchInput.autocomplete = 'off';
-    searchInput.placeholder = 'Busca por nombre, siglas o tema'; searchInput.value = state.query;
+    searchInput.placeholder = 'Nombre, siglas o tema'; searchInput.value = state.query;
     searchInput.setAttribute('aria-label', 'Buscar en el acervo');
     const clear = element('button', 'ac-clear', '×'); clear.type = 'button'; clear.setAttribute('aria-label', 'Limpiar búsqueda');
     searchBox.append(searchInput, clear); searchForm.append(searchBox);
@@ -242,7 +242,9 @@ export function renderAcervoView(container, summaries, { state: initialState = {
         cover.innerHTML = coverHTML(law); // coverHTML escapes every value
         cover.addEventListener('click', () => open(law));
         const text = element('div', 'ac-cartel-texto');
-        text.append(element('p', 'ac-cartel-tag', 'Lo más reciente'), element('h2', '', data.name));
+        const headline = element('h2', '', data.name);
+        headline.title = data.title || data.name;
+        text.append(element('p', 'ac-cartel-tag', 'Publicación reciente'), headline);
         if (data.title && data.title !== data.name) text.append(element('p', 'ac-cartel-titulo', data.title));
         const noun = isJudgment(law) ? fragmentNoun(law) : { one: 'disposición', many: 'disposiciones' };
         const facts = [data.typeLabel, data.date === 'Sin fecha' ? '' : data.date, issuerMark(law)?.label, law.articulos > 0 ? `${number(law.articulos)} ${law.articulos === 1 ? noun.one : noun.many}` : ''].filter(Boolean);
@@ -266,8 +268,8 @@ export function renderAcervoView(container, summaries, { state: initialState = {
             next.addEventListener('click', () => step(1));
             actions.append(previous, next, element('span', 'ac-cartel-pos', `${Math.min(featuredIndex, featured.length - 1) + 1} de ${featured.length}`));
         }
-        text.append(list, actions);
-        billboard.append(cover, text);
+        text.append(list);
+        billboard.append(cover, text, actions);
     }
 
     function renderFilters() {

@@ -21,12 +21,12 @@ function markSeen(tab) {
 }
 
 const TABS = [
-    { id: 'permisos', group: 'CNE', label: 'Permisos', intro: 'Consulta un permiso, su estado, las resoluciones que lo otorgan o modifican y sus anexos, junto con la normativa del acervo que lo regula.' },
-    { id: 'resoluciones', group: 'CNE', label: 'Resoluciones', intro: 'Busca entre las resoluciones de la CNE por número, texto, año, tipo o modalidad, y abre el fundamento legal de cada una en el acervo.' },
-    { id: 'panorama', group: 'CNE', label: 'Panorama', intro: 'Lo que la CNE ha resuelto: cifras por año, por tipo y por modalidad, y lo más reciente.' },
-    { id: 'tramites', group: 'CNE', label: 'Trámites', intro: 'Guías por tipo de permiso: la normativa que lo regula, sus formatos y convocatorias, los artículos clave y las resoluciones recientes de la CNE.' },
+    { id: 'permisos', group: 'CNE', label: 'Permisos', intro: 'Consulta la vigencia de un permiso, sus resoluciones y la normativa aplicable.' },
+    { id: 'resoluciones', group: 'CNE', label: 'Resoluciones', intro: 'Busca una resolución y abre su fundamento legal en el acervo.' },
+    { id: 'panorama', group: 'CNE', label: 'Panorama', intro: 'Explora las resoluciones por año, tipo y modalidad.' },
+    { id: 'tramites', group: 'CNE', label: 'Trámites', intro: 'Encuentra las guías, los formatos y las normas para cada tipo de permiso.' },
     { id: 'mapa', group: 'CNE', label: 'Mapa', intro: 'Dónde están los permisos de electricidad, petrolíferos, gas LP y gas natural, con su estatus, las ligas a su permiso y resoluciones, y los ciclones activos.' },
-    { id: 'sener', group: 'SENER', label: 'Títulos y permisos', intro: 'Títulos y permisos de la Secretaría de Energía: asignaciones, pozos, contratos de exploración y extracción, comercio exterior y biocombustibles, con su fuente oficial.' },
+    { id: 'sener', group: 'SENER', label: 'Títulos y permisos', intro: 'Consulta títulos, asignaciones, pozos, contratos y permisos de la Secretaría de Energía.' },
 ];
 
 const MAP_ICON = '<svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6Z"/><path d="M9 4v14M15 6v14"/></svg>';
@@ -74,7 +74,7 @@ export function renderCneView(container, catalog, { route = { tab: 'permisos' },
         </div>
         <a class="pm-mapa-promo" href="${permitsHash({ tab: 'mapa' })}">
             ${MAP_ART}
-            <span class="pm-mapa-texto"><strong>Ve los permisos en el mapa</strong><span>Centrales, gasolineras, ductos y almacenes, con su estatus y sus resoluciones. Filtra por estado o por tipo.</span></span>
+            <span class="pm-mapa-texto"><strong>Permisos por ubicación</strong><span>Localiza instalaciones por estado y tipo de actividad.</span></span>
             <span class="bu-btn bu-btn-primario pm-mapa-cta">${MAP_ICON}Abrir el mapa</span>
         </a>
         <div id="pm-tabpanel" class="pm-tabpanel" role="tabpanel"></div>`;

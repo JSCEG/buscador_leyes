@@ -41,12 +41,12 @@ export function renderTimelineView(container, summaries = [], { onOpenLaw = () =
         <div class="tl-head">
             <p class="tl-eyebrow">Acervo · cronología</p>
             <h1 id="tl-title">Línea del tiempo <span>${esc(range)}</span></h1>
-            <p class="tl-intro">Todo lo publicado en el acervo, en orden cronológico. El color indica la dependencia que lo emite.</p>
+            <p class="tl-intro">Explora las publicaciones por año, colección o dependencia.</p>
         </div>
         <div class="tl-controls">
             <label class="tl-search"><span class="sr-only">Buscar en la línea del tiempo</span>
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                <input type="search" placeholder="Buscar por nombre, siglas o dependencia" autocomplete="off"></label>
+                <input type="search" placeholder="Nombre, siglas o dependencia" autocomplete="off"></label>
             <select class="tl-group" aria-label="Colección"><option value="all">Todas las colecciones</option>${presentGroups.map(group => `<option value="${group.id}">${esc(group.label)}</option>`).join('')}${items.some(item => isPlanning(item.law)) ? `<option value="${PLANNING_FILTER.id}">${PLANNING_FILTER.label} (planes y programas)</option>` : ''}</select>
             <button type="button" class="tl-order" aria-pressed="true">
                 <svg class="bu-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16m-4-4 4 4 4-4M12 5h10M12 10h7M12 15h4"/></svg>
@@ -62,12 +62,16 @@ export function renderTimelineView(container, summaries = [], { onOpenLaw = () =
             <button type="button" class="tl-chip is-on" data-issuer="all" aria-pressed="true">Todas <span>${items.length}</span></button>
             ${presentIssuers.map(issuer => `<button type="button" class="tl-chip" data-issuer="${issuer.id}" style="--dep:${issuer.color}" aria-pressed="false" title="${esc(issuer.label)}"><i></i>${esc(issuer.short)} <span>${issuerCounts.get(issuer.id)}</span></button>`).join('')}
         </div>
-        <p class="tl-status" role="status" aria-live="polite"></p>
+        <div class="tl-results-bar">
+            <p class="tl-status" role="status" aria-live="polite"></p>
+            <button class="tl-clear" type="button" hidden>Quitar filtros</button>
+        </div>
         <div class="tl-body"></div>`;
     container.replaceChildren(root);
 
     const body = root.querySelector('.tl-body');
     const status = root.querySelector('.tl-status');
+    const reset = root.querySelector('.tl-clear');
     const visible = new Map();
 
     function draw() {
@@ -79,7 +83,9 @@ export function renderTimelineView(container, summaries = [], { onOpenLaw = () =
             .sort((a, b) => (state.newest ? -1 : 1) * a.day.localeCompare(b.day) || a.name.localeCompare(b.name, 'es'));
         visible.clear();
         rows.forEach(item => visible.set(String(item.law.id), item.law));
-        status.textContent = rows.length === items.length ? `${rows.length} instrumentos` : `${rows.length} de ${items.length} instrumentos`;
+        reset.hidden = !terms.length && !state.issuers.size && state.group === 'all';
+        const count = rows.length === items.length ? rows.length : `${rows.length} de ${items.length}`;
+        status.textContent = `${count} ${items.length === 1 ? 'instrumento' : 'instrumentos'}`;
         if (!rows.length) {
             body.innerHTML = emptyState({ title: 'Ningún instrumento coincide', body: 'Quita algún filtro o busca con otras palabras.' });
             updateTimelineYears(root);
@@ -101,7 +107,8 @@ export function renderTimelineView(container, summaries = [], { onOpenLaw = () =
                             <span class="tl-name">${esc(item.name)}</span>
                             <span class="tl-meta"><span class="tl-dep"><i></i>${esc(item.issuer.short)}</span><span>${esc(groupLabel(item.group))}</span>${item.law.siglas ? `<span class="tl-sig">${esc(item.law.siglas)}</span>` : ''}</span>
                         </button>
-                        <p class="tl-desc">${esc(item.full !== item.name ? item.full : item.issuer.label)}</p>
+                        ${item.full !== item.name || item.issuer.short !== item.issuer.label
+                            ? `<p class="tl-desc">${esc(item.full !== item.name ? item.full : item.issuer.label)}</p>` : ''}
                     </li>`).join('')}
                 </ol>
             </section>`).join('');
@@ -128,6 +135,10 @@ export function renderTimelineView(container, summaries = [], { onOpenLaw = () =
         if (id === 'all') state.issuers.clear();
         else if (state.issuers.has(id)) state.issuers.delete(id);
         else state.issuers.add(id);
+        syncIssuers();
+        draw();
+    });
+    function syncIssuers() {
         const selected = presentIssuers.filter(issuer => state.issuers.has(issuer.id));
         toggle.querySelector('span').textContent = selected.length > 1
             ? String(selected.length) + ' seleccionadas' : selected[0]?.short || 'Todas';
@@ -136,7 +147,15 @@ export function renderTimelineView(container, summaries = [], { onOpenLaw = () =
             button.classList.toggle('is-on', on);
             button.setAttribute('aria-pressed', String(on));
         });
+    }
+    reset.addEventListener('click', () => {
+        const input = root.querySelector('.tl-search input');
+        input.value = state.query = '';
+        root.querySelector('.tl-group').value = state.group = 'all';
+        state.issuers.clear();
+        syncIssuers();
         draw();
+        input.focus({ preventScroll: true });
     });
     body.addEventListener('click', event => {
         const button = event.target.closest('[data-law]');

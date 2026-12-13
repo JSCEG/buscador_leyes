@@ -7,7 +7,7 @@
 import { emptyState } from '../lib/empty-art.js';
 import { permitsHash, RESOLUTIONS_URL } from '../lib/cne-api.js';
 import { buscarResoluciones, resolucionPorNumero, fechaLabel } from '../lib/resoluciones-api.js';
-import { esc, number, plural, skeleton, failure as failureFor, PDF_ICON, guideLinkHtml } from './cne-shared.js';
+import { esc, number, plural, skeleton, failure as failureFor, showRetry, PDF_ICON, guideLinkHtml } from './cne-shared.js';
 import { tramiteForResolution } from '../data/tramites.js';
 
 const PAGE = 20;
@@ -103,7 +103,7 @@ export function renderResolutionsView(container, catalog = [], { resolution = nu
         } catch {
             if (!alive || id !== request) return;
             status.textContent = '';
-            body.innerHTML = failure('las resoluciones');
+            showRetry(body, failure('las resoluciones'), load);
         }
     }
 
@@ -171,7 +171,7 @@ export function renderResolutionsView(container, catalog = [], { resolution = nu
         } catch {
             if (!alive || id !== request) return;
             status.textContent = '';
-            body.innerHTML = failure('la resolución');
+            showRetry(body, failure('la resolución'), () => openByNumber(numero));
         }
     }
 

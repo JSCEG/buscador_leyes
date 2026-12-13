@@ -13,7 +13,7 @@ import { SOURCES, SOURCE, getPermisos, stateLabel, marketLabel, statusLabel, loc
 import { resolucionesDePermiso, fechaLabel } from '../lib/resoluciones-api.js';
 import { actaHtml } from './resolutions-view.js';
 import { buscarPermisos, ligasDePermiso, numeroNorm, https as safeHttps } from '../lib/permisos-mapa.js';
-import { esc, number, plural, skeleton, failure as failureFor, lawBySiglas, PDF_ICON, guideLinkHtml } from './cne-shared.js';
+import { esc, number, plural, skeleton, failure as failureFor, showRetry, lawBySiglas, PDF_ICON, guideLinkHtml } from './cne-shared.js';
 
 // Normalized resolution number, to match the two tables (CNE/RES/062/2026 = RES/62/2026).
 const resKey = n => numeroNorm(String(n || '').replace(/^CNE\//i, ''));
@@ -166,7 +166,7 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
         } catch {
             if (!alive || id !== request) return;
             status.textContent = '';
-            body.innerHTML = failure('los permisos');
+            showRetry(body, failure('los permisos'), load);
         }
     }
 
@@ -309,7 +309,7 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
         } catch {
             if (!alive || id !== request) return;
             status.textContent = '';
-            body.innerHTML = failure('el permiso');
+            showRetry(body, failure('el permiso'), () => openByNumber(numero));
         }
     }
 

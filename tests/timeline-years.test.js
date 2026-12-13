@@ -8,6 +8,28 @@ const years = () => Array.from(document.querySelectorAll('.tl-years-track button
 afterEach(() => document.body.replaceChildren());
 
 describe('Navegación por año', () => {
+    it('quita filtros incluso sin resultados y conserva el orden elegido', () => {
+        renderTimelineView(document.body, docs);
+        const input = find('.tl-search input');
+        const clear = find('.tl-clear');
+        expect(clear.hidden).toBe(true);
+        find('.tl-order').click();
+        find('.tl-chip:not([data-issuer="all"])').click();
+        const collection = find('.tl-group');
+        collection.value = 'leyes';
+        collection.dispatchEvent(new Event('change'));
+        input.value = 'consulta inexistente';
+        input.dispatchEvent(new Event('input'));
+        expect(years()).toEqual([]);
+        expect(clear.hidden).toBe(false);
+        clear.click();
+        expect(input.value).toBe('');
+        expect(document.activeElement).toBe(input);
+        expect(collection.value).toBe('all');
+        expect(find('[data-issuer="all"]').getAttribute('aria-pressed')).toBe('true');
+        expect(years()).toEqual(['2024', '2026']);
+        expect(clear.hidden).toBe(true);
+    });
     it('conserva la dependencia al plegar los filtros del teléfono', () => {
         renderTimelineView(document.body, docs);
         const toggle = find('.tl-issuer-toggle');

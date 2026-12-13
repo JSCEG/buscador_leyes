@@ -26,6 +26,18 @@ describe('permits section', () => {
     expect(tabsOf('cne')).toEqual(['Permisos', 'Resoluciones', 'Panorama', 'Trámites', 'Mapa']);
     expect(tabsOf('sener')).toEqual(['Títulos y permisos']);
   });
+  it('retries a failed permit search with the same filters and displays the recovered page', async () => {
+    buscarPermisos.mockRejectedValueOnce(new Error('sin conexión'));
+    view = renderCneView(host, () => [], {});
+    await tick();
+    const firstRequest = buscarPermisos.mock.lastCall[0];
+    expect(host.querySelector('.pm-error [role=alert]').textContent).toContain('los permisos');
+    host.querySelector('.pm-retry').click();
+    await tick();
+    expect(buscarPermisos).toHaveBeenLastCalledWith(firstRequest);
+    expect(host.querySelector('.pm-error')).toBeNull();
+    expect(host.querySelector('.pm-card').textContent).toContain(row.numero);
+  });
   it('labels each view with its authority', () => {
     expect(authorityTag('cne')).toContain('Comisión Nacional de Energía');
     expect(authorityTag('sener')).toContain('Secretaría de Energía');
