@@ -66,7 +66,6 @@ html:is([data-theme="light"], [data-theme="dark"]) .bu-riel {
   min-height: min(100svh, 1100px);
 }
 .plata-top,
-.plata-types,
 .plata-mode,
 .plata-mode button,
 .plata-census,
@@ -74,8 +73,7 @@ html:is([data-theme="light"], [data-theme="dark"]) .bu-riel {
   display: flex;
   align-items: center;
 }
-.plata-top,
-.plata-types {
+.plata-top {
   grid-column: 1/-1;
   justify-content: space-between;
   gap: 16px;
@@ -202,8 +200,7 @@ html[data-theme="dark"] .plata-mode [data-mode="dark"] {
   font: inherit;
 }
 .plata-topics button:hover,
-.plata-census:hover,
-.plata-types .lp-more {
+.plata-census:hover {
   color: var(--pl-gold);
 }
 .plata-owl {
@@ -230,61 +227,9 @@ html[data-theme="dark"] .plata-mode [data-mode="dark"] {
   pointer-events: none;
 }
 .plata-owl .lp-owl-photo.lp-if-oscuro { filter: contrast(.81) brightness(1.04); }
-.inicio-plata .lp-card {
-  grid-column: 1/-1;
-  position: static;
-  width: auto;
-  translate: none;
-  min-width: 0;
-  padding: 24px 0 0;
-  border: 0;
-  border-radius: 0;
-  border-top: 1px solid var(--pl-rule);
-  background: none;
-  box-shadow: none;
-}
-.inicio-plata .plata-types h2,
 .plata-books > h2 {
   font: 500 clamp(23px, 2.1vw, 32px)/1.2 var(--font-display);
   letter-spacing: -0.02em;
-}
-.inicio-plata .plata-types .lp-more {
-  margin: 0;
-  font: 650 14px var(--font-sans);
-}
-.inicio-plata .lp-card ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 0;
-  margin-top: 22px;
-}
-.inicio-plata .lp-card li {
-  flex: 1 1 auto;
-  padding-right: 12px;
-}
-.inicio-plata .lp-card li:last-child {
-  padding-right: 0;
-}
-.inicio-plata .lp-bar {
-  display: flex;
-  flex-direction: column-reverse;
-  font: 550 clamp(12px, 0.94vw, 15px)/1.2 var(--font-sans);
-  color: var(--pl-dim);
-  padding: 1px 0 1px 12px;
-  gap: 5px;
-  border-left: 3px solid var(--ac);
-  align-items: flex-start;
-}
-.inicio-plata .lp-bar b {
-  font: 550 clamp(22px, 2vw, 31px)/1 var(--font-display);
-  letter-spacing: -0.02em;
-  color: var(--pl-text);
-}
-.inicio-plata .lp-bar i {
-  display: none;
-}
-.inicio-plata .lp-bar:hover b {
-  color: var(--ac);
 }
 .inicio-plata .lp-strip {
   border-block: 1px solid var(--pl-rule);
@@ -322,11 +267,6 @@ html[data-theme="dark"] .plata-mode [data-mode="dark"] {
 @media (min-width: 801px) and (max-width: 999px) {
   .inicio-plata .lp-title {
     font-size: clamp(42px, 5.35vw, 57px);
-  }
-  .inicio-plata .lp-card ul {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    row-gap: 20px;
   }
   .inicio-plata .lp-search {
     padding-left: 12px;
@@ -376,11 +316,6 @@ html[data-theme="dark"] .plata-mode [data-mode="dark"] {
     gap: 4px 10px;
     margin-top: 10px;
   }
-  .inicio-plata .lp-card ul {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px 12px;
-  }
   .plata-books {
     flex-direction: column;
     overflow: hidden;
@@ -425,12 +360,6 @@ html[data-theme="dark"] .plata-mode [data-mode="dark"] {
   .inicio-plata .lp-search {
     min-height: 54px;
     gap: 6px;
-  }
-  .inicio-plata .lp-card ul {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .inicio-plata .lp-bar {
-    font-size: 13px;
   }
   .plata-census svg {
     display: none;

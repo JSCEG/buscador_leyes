@@ -18,30 +18,6 @@ html[data-theme="light"] .lp-title span {
 html[data-theme="dark"] .lp-title span {
   color: #ebc793;
 }
-.inicio-plata .lp-bar {
-  padding-block: 6px 8px;
-  gap: 7px;
-}
-.inicio-plata .lp-bar::before {
-  top: 6px;
-  bottom: 6px;
-}
-.inicio-plata .lp-bar i {
-  display: block;
-  position: absolute;
-  bottom: 0;
-  left: 15px;
-  height: 2px;
-  width: calc(100% - 28px);
-  background-size: 0 100%;
-  opacity: 0.8;
-}
-.inicio-plata .lp-bar:is(:hover, :focus-visible) i {
-  background-size: 100% 100%;
-}
-.inicio-plata .lp-bar:is(:hover, :focus-visible) b {
-  color: var(--pl-text);
-}
 .inicio-plata .plata-books {
   justify-content: space-between;
 }
@@ -127,31 +103,6 @@ html .bu-riel__nav .bu-riel__it:hover {
     justify-content: center;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .inicio-plata .lp-bar i {
-    transition: none;
-  }
-}
-
-/* El mismo espacio para el primer fotograma y el visor, incluso antes de recibir el catálogo. */
-
-.inicio-plata .lp-card ul {
-  min-height: clamp(59px, 4vw, 72px);
-}
-.inicio-plata .lp-card[data-state="loading"] ul::before {
-  grid-column: 1/-1;
-  align-self: center;
-}
-.inicio-plata .lp-card li {
-  min-width: 0;
-}
-.inicio-plata .lp-bar {
-  border: 0;
-}
-.inicio-plata .lp-bar span {
-  text-wrap: balance;
-}
-.inicio-plata .lp-bar:focus-visible,
 .plata-mode button:focus-visible,
 .ruta-start:focus-visible {
   outline: 2px solid var(--pl-gold);
@@ -178,35 +129,7 @@ html .bu-riel__nav .bu-riel__it:hover {
     transform: scale(1.08);
   }
 }
-@media (min-width: 1000px) {
-  .inicio-plata .lp-card ul:has(li:nth-child(7):last-child) {
-    display: grid;
-    grid-template-columns: 0.83fr 1.14fr 1fr 0.83fr 1.2fr 0.94fr 1.25fr;
-  }
-  .inicio-plata .lp-card li {
-    padding-right: 6px;
-  }
-  .inicio-plata .lp-bar {
-    padding-left: clamp(10px, 1vw, 16px);
-  }
-}
-@media (min-width: 511px) and (max-width: 999px) {
-  .inicio-plata .lp-card ul:has(li:nth-child(7):last-child) {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px 5px;
-  }
-  .inicio-plata .lp-card li:last-child:nth-child(7) {
-    grid-column: span 2;
-  }
-}
 @media (max-width: 510px) {
-  .inicio-plata .lp-card li:last-child:nth-child(odd) {
-    grid-column: 1/-1;
-  }
-  .inicio-plata .lp-card li {
-    padding-right: 0;
-  }
   .plata-mode .bu-i {
     width: 15px;
     height: 15px;

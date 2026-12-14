@@ -41,6 +41,25 @@ describe('catalog on the first screen', () => {
     expect(host.querySelector('[data-landing-card]').dataset.state).toBe('ready');
     expect(host.querySelector('[data-landing-figures]').textContent.replace(/\s+/g, ' ').trim()).toBe(figuresLine({ documentos: 4, articulos: 40 }));
   });
+  it('updates the collection shelf, its accessible counts and its relative bars together', () => {
+    mount({ summaries });
+    const links = () => [...host.querySelectorAll('[data-landing-bars] a')];
+    const labels = () => links().map(link => link.getAttribute('aria-label'));
+    const widths = () => links().map(link => parseFloat(link.querySelector('.lp-meter').style.getPropertyValue('--w')));
+    expect(labels()).toEqual(['Leyes, 2 documentos', 'Reglamentos, 1 documento', 'Acuerdos, 1 documento']);
+    expect(widths()).toEqual([100, 50, 50]);
+    for (const link of links()) {
+      expect(link.querySelector('.lp-volume svg[aria-hidden="true"]')).not.toBeNull();
+      expect(link.getAttribute('href')).toBe('#acervo?grupo=' + link.dataset.category);
+      expect(link.target).toBe('');
+    }
+    view.setCatalog([doc('otra', 'ley')]);
+    expect(labels()).toEqual(['Leyes, 1 documento']);
+    expect(widths()).toEqual([100]);
+    view.setCatalog([]);
+    expect(links()).toHaveLength(0);
+    expect(host.querySelector('.lp-more').getAttribute('href')).toBe('#acervo');
+  });
   it('shows the last visit figures while it loads, and no number without them', () => {
     mount({});
     expect(host.querySelector('[data-landing-figures]').textContent.trim()).toBe('');

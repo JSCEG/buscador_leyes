@@ -1,4 +1,5 @@
 import { catalogFigures, figuresLine, typeBars } from '../lib/landing-model.js';
+import { collectionIcon } from '../lib/collection-icons.js';
 import { savedFigures } from './site-intro.js';
 import { mountLandingOwl } from './landing-owl.js';
 import '../styles/landing.css';
@@ -25,7 +26,16 @@ export function renderLandingView(host, { summaries = null, onSearch = () => {},
 
     function setCatalog(list) {
         if (destroyed) return;
-        bars.innerHTML = typeBars(list).map(bar => `<li><a class="lp-bar" data-category="${esc(bar.id)}" href="#acervo?grupo=${esc(bar.id)}" style="--w:${(bar.share * 100).toFixed(1)}%"><span>${esc(bar.label)}</span><b>${bar.count}</b><i></i></a></li>`).join('');
+        bars.innerHTML = typeBars(list).map(({ id, label, count, share }) => `
+            <li>
+                <a class="lp-bar" data-category="${esc(id)}" href="#acervo?grupo=${encodeURIComponent(id)}"
+                    aria-label="${esc(label)}, ${count} ${count === 1 ? 'documento' : 'documentos'}">
+                    <span class="lp-volume" aria-hidden="true">${collectionIcon(id, 22)}</span>
+                    <b>${count}</b>
+                    <span class="lp-label">${esc(label)}</span>
+                    <span class="lp-meter" aria-hidden="true" style="--w:${(share * 100).toFixed(2)}%"></span>
+                </a>
+            </li>`).join('');
         card.dataset.state = 'ready';
         showFigures(catalogFigures(list));
     }

@@ -155,30 +155,6 @@ html .sr-head .sr-eyebrow:before {
   box-shadow: 0 12px 32px -14px #030b1624;
   background: var(--pl-surface);
 }
-.inicio-plata .lp-bar {
-  border-color: transparent;
-  position: relative;
-  padding-left: 15px;
-}
-.inicio-plata .lp-bar:before {
-  content: "";
-  position: absolute;
-  width: 3px;
-  background: var(--ac);
-  top: 4px;
-  bottom: 1px;
-  left: 0;
-  border-radius: 4px;
-}
-.inicio-plata .lp-bar b {
-  font-variant-numeric: lining-nums;
-}
-.inicio-plata .lp-card ul {
-  margin: 23px 0 4px;
-}
-.inicio-plata .lp-card {
-  padding-top: 25px;
-}
 .inicio-plata .plata-owl .lp-owl-frame {
   mask: none;
 }
@@ -498,12 +474,6 @@ html[data-theme="dark"] .ruta-globo {
   }
   .inicio-plata .lp-title {
     font-size: clamp(42px, 4.8vw, 65px);
-  }
-  .inicio-plata .lp-card {
-    padding-top: 18px;
-  }
-  .inicio-plata .lp-card ul {
-    margin-top: 17px;
   }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
