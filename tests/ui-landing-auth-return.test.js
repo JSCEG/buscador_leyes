@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { catalogArrives, closePage, gallerySections, onLanding, openPage, waitingRoute } from './helpers/ui-page.js';
+import { catalogArrives, closePage, landingShortcuts, onLanding, openPage, waitingRoute } from './helpers/ui-page.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -18,7 +18,7 @@ it('coming back from an auth email keeps the landing behind its dialog', async (
   await vi.advanceTimersByTimeAsync(150);
   expect(onLanding()).toBe(true);
   expect(waitingRoute()).toBe(false);
-  expect(gallerySections()).toBe(6);
+  expect(landingShortcuts()).toBe(10);
 
   history.replaceState(null, '', '/');
   catalogArrives();

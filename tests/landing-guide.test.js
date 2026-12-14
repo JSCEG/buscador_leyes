@@ -237,3 +237,14 @@ it('opens from the mobile header, the rail and Help, including the last stop and
   expect(click).toHaveBeenCalledOnce();
   expect(panel().hidden).toBe(true);
 });
+
+it('opens and closes the tour from the same mobile header button', () => {
+  const button = get('#cab-m-actions .ruta-movil');
+  button.click();
+  expect(button.getAttribute('aria-expanded')).toBe('true');
+  expect(get('#guia-plata').hidden).toBe(false);
+  button.click();
+  expect(get('#guia-plata').hidden).toBe(true);
+  expect(button.getAttribute('aria-expanded')).toBe('false');
+  expect(button.getAttribute('aria-label')).toBe('Tour del búho');
+});

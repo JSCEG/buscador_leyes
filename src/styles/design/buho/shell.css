@@ -14,7 +14,7 @@ body.bu-escena { padding-left: var(--riel-off); }
 .bu-riel__it { display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; margin-bottom: 3px; padding: 0 13px; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--tinta-suave); font: 500 14px/1 var(--font-sans); text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--t-rapido), border-color var(--t-rapido), color var(--t-rapido); }
 .bu-riel__it > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .bu-riel__it:hover { background: var(--ceniza); color: var(--tinta); }
-.bu-riel__it[aria-current="page"], .bu-riel__grupo.is-current > summary { background: var(--rojo-suave); border-color: var(--rojo); color: var(--rojo); font-weight: 600; }
+.bu-riel__it[aria-current="page"], .bu-riel__grupo.is-current > summary { background: var(--rojo-suave); border-color: transparent; color: var(--rojo); font-weight: 600; }
 .bu-riel :focus-visible, .bu-cab-m :focus-visible, .bu-minf :focus-visible, .bu-mas :focus-visible { outline: 2px solid var(--rojo); outline-offset: 1px; }
 
 .bu-riel__grupo summary { list-style: none; }
@@ -27,6 +27,19 @@ body.bu-escena { padding-left: var(--riel-off); }
 .bu-riel__sub[aria-current="page"] { color: var(--rojo); font-weight: 700; }
 
 .bu-riel__pie { flex: none; padding-top: 8px; border-top: 1px solid var(--cristal-borde); }
+.bu-riel__temas { display: none; }
+@media (min-width: 1200px) and (min-height: 800px) {
+  :root:not(.riel-iconos) .bu-riel__temas {
+    display: flex; gap: 4px; padding: 4px; background: var(--plata); border-radius: 13px; margin-bottom: 10px;
+  }
+  .bu-riel__temas button {
+    flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 34px;
+    border-radius: 10px; font: 600 13px/1 var(--font-sans); color: var(--tinta-suave);
+  }
+  .bu-riel__temas button:hover { color: var(--accion); }
+  .bu-riel__temas [aria-pressed="true"] { color: var(--accion); background: var(--papel-alto); box-shadow: var(--bisel); }
+  .bu-riel__temas [aria-pressed="true"] svg { color: var(--laton); stroke-width: 2; }
+}
 .bu-riel__mesa { height: 42px; }
 .bu-riel__n { margin-left: auto; padding: 2px 7px; border-radius: 999px; background: var(--ceniza); color: var(--tinta); font: 700 11px/1.2 var(--font-sans); }
 .bu-riel__cuenta { display: flex; align-items: center; gap: 4px; }
@@ -57,9 +70,9 @@ body #desk-toggle::before, body #desk-toggle::after { display: none; }
   .bu-riel__toggle {
     position: absolute; top: 21px; right: -15px; display: grid; place-items: center;
     width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--plata-borde);
-    background: var(--papel-alto); color: var(--tinta-suave); box-shadow: var(--bisel); cursor: pointer;
+    background: var(--accion); color: var(--papel-alto); box-shadow: var(--bisel); cursor: pointer;
   }
-  .bu-riel__toggle:is(:hover, :focus-visible) { border-color: var(--laton-filo); color: var(--rojo); }
+  .bu-riel__toggle:is(:hover, :focus-visible) { border-color: var(--laton-filo); box-shadow: var(--aro); }
   .bu-riel__toggle::after { content: ""; position: absolute; inset: -6px; }
   .riel-iconos .bu-riel__toggle svg { transform: rotate(180deg); }
 }
@@ -173,3 +186,62 @@ body { background-image: url('/img/fondo-mexico-claro.svg'); background-repeat: 
 
 /* «Instalar la app»: ya instalada, no hace falta */
 @media (display-mode: standalone) { [data-instalar-app] { display: none !important; } }
+
+/* Buscador y marca de sección en las dos anchuras del menú. */
+.bu-riel .bu-riel__it { position: relative; }
+.bu-riel #nav-inicio { background: var(--plata); color: var(--tinta); margin-bottom: 14px; }
+.bu-riel #nav-inicio:hover { background: var(--rojo-suave); color: var(--accion); }
+.bu-riel :is(.bu-riel__it[aria-current="page"], .is-current > summary, .ruta-activa > .bu-riel__it)::before {
+  content: ""; position: absolute; left: -1px; width: 4px; height: 20px;
+  border-radius: 0 12px 12px 0; background: var(--accion);
+}
+.bu-riel__toggle svg { stroke-width: 2; }
+.bu-riel__n:not(:empty) { font-variant-numeric: tabular-nums; }
+@media (min-height: 761px) {
+  .riel-iconos .bu-riel:not(:has(details[open])) .bu-riel__it:is(:hover,:focus-visible) > span {
+    position: absolute; left: calc(100% + 18px); top: 50%; transform: translateY(-50%);
+    z-index: var(--z-desplegable); clip-path: none; width: max-content; max-width: min(280px,55vw);
+    height: auto; padding: 8px 12px; border-radius: 9px; background: var(--tinta);
+    color: var(--papel-alto); font: 600 13px/1.2 var(--font-sans); box-shadow: var(--sombra-flotante);
+    pointer-events: none;
+  }
+}
+@media (max-height: 760px) {
+  .bu-riel #nav-inicio { margin-bottom: 5px; }
+}
+
+/* La ruta en el flujo del contenido permite volver sin tapar los controles de cada vista. */
+#site-path:not([hidden]), #site-path [data-path-parts] {
+  display: flex; flex-wrap: wrap; gap: 0 9px; align-items: center;
+}
+#site-path {
+  width: 100%; flex: none; margin: 0 0 12px; color: var(--tinta-suave); font: 500 13px/1.4 var(--font-sans);
+}
+#site-path a { color: var(--accion); padding-block: 8px; text-decoration: none; font-weight: 600; }
+#site-path a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#site-path a:focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; border-radius: 3px; }
+#site-path [aria-hidden] { color: var(--laton); font-size: 18px; }
+#site-path [aria-current] { color: var(--tinta); }
+/* El mapa ocupa la pantalla completa y usa sus propias pestañas para volver. */
+#main-container:has(.pm-view.en-mapa) #site-path { display: none; }
+@media print { #site-path:not([hidden]) { display: none; } }
+
+.bu-tema-m {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--plata-borde); background: var(--plata); color: var(--tinta); cursor: pointer;
+}
+.bu-tema-m:hover { color: var(--accion); }
+:root:not([data-theme="dark"]) .bu-tema-m [data-tone="light"],
+[data-theme="dark"] .bu-tema-m [data-tone="dark"] { display: none; }
+@media (max-width: 767px), (max-width: 1199px) and (max-height: 699px) {
+  .bu-cab-m { padding-inline: max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right)); gap: 4px; }
+  .bu-cab-m__acciones { gap: 5px; padding-right: 45px; }
+  .bu-cab-m .ruta-movil { width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; }
+  .bu-cab-m .ruta-movil span { display: none; }
+  #site-path { margin-bottom: 8px; font-size: 12px; }
+}
+@media (max-width: 355px) {
+  .bu-cab-m .bu-marca { font-size: 14px; gap: 5px; }
+  .bu-cab-m .bu-marca__s { width: 22px; }
+}
+@media (max-width: 309px) { .bu-cab-m .bu-marca span { display: none; } }

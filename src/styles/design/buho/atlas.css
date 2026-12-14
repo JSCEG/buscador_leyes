@@ -107,3 +107,14 @@
     .lp-first:not(.con-guia) .plata-atlas .plata-owl::before { width: 86%; }
     .lp-first:not(.con-guia) .ruta-globo { min-width: min(304px,88vw); left: 50%; translate: -50% 0; }
 }
+
+/* En móvil, el acceso a la guía ya está junto a la marca. */
+.inicio-plata .plata-census:has(.lp-figures:empty) { visibility: hidden; }
+@media (max-width: 767px), (max-width: 1199px) and (max-height: 699px) {
+    .inicio-plata .plata-top .ruta-top, .inicio-plata .lp-first.con-guia .plata-top { display: none; }
+    .inicio-plata .lp-first.con-guia { grid-template-rows: auto auto; min-height: 0; }
+    .inicio-plata .lp-first.con-guia .plata-owl { grid-row: 1; }
+    .inicio-plata .lp-first.con-guia .lp-card { grid-row: 2; }
+    .inicio-plata .lp-first:not(.con-guia) .plata-top { justify-content: center; }
+    .inicio-plata .lp-first:not(.con-guia) .plata-census { display: flex; align-items: center; }
+}

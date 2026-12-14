@@ -26,4 +26,4 @@ export function closePage() {
 export const catalogArrives = () => window.dispatchEvent(new CustomEvent('search-ready', { detail: { summaries, relaciones: [] } }));
 export const onLanding = () => document.documentElement.classList.contains('landing-on');
 export const waitingRoute = () => document.documentElement.classList.contains('route-wait');
-export const gallerySections = () => document.querySelectorAll('#landing-view .lp-sec').length;
+export const landingShortcuts = () => document.querySelectorAll('html.landing-on #landing-view .atlas-item').length;

@@ -33,10 +33,10 @@ it('leaves the landing when an admin opens the content manager, and comes back w
   document.getElementById('nav-admin').click();
   await vi.advanceTimersByTimeAsync(150);
   expect(document.documentElement.classList.contains('landing-on')).toBe(false);
-  expect(document.querySelectorAll('#landing-view .lp-sec')).toHaveLength(0);
+  expect(document.querySelectorAll('html.landing-on #landing-view .atlas-item')).toHaveLength(0);
 
   document.getElementById('brand-home').click();
   await vi.advanceTimersByTimeAsync(150);
   expect(document.documentElement.classList.contains('landing-on')).toBe(true);
-  expect(document.querySelectorAll('#landing-view .lp-sec')).toHaveLength(6);
+  expect(document.querySelectorAll('html.landing-on #landing-view .atlas-item')).toHaveLength(10);
 });

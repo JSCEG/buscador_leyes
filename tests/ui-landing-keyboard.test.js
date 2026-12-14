@@ -32,7 +32,7 @@ it('can be used from the keyboard: the / shortcut, the theme radios, and focus a
   box.blur();
 
   // the theme group is one stop for Tab, and the arrows move through it
-  const options = [...document.querySelectorAll('.lp-themes [data-theme-choice]')];
+  const options = [...document.querySelectorAll('#nav-more-menu [data-theme-choice]')];
   const checked = () => options.find(option => option.getAttribute('aria-checked') === 'true');
   expect(options.filter(option => option.tabIndex === 0)).toEqual([checked()]);
   const light = options[0];

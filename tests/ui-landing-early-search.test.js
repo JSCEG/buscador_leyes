@@ -60,7 +60,7 @@ it('keeps a search made before the catalog arrived, and the logo still goes home
   await vi.advanceTimersByTimeAsync(150);
   expect(location.hash).toBe('');
   expect(document.documentElement.classList.contains('landing-on')).toBe(true);
-  expect(document.querySelectorAll('#landing-view .lp-sec')).toHaveLength(6);
+  expect(document.querySelectorAll('html.landing-on #landing-view .atlas-item')).toHaveLength(10);
   expect(results.classList.contains('hidden')).toBe(true);
   expect(window.__landingQuery).toBeUndefined();
 

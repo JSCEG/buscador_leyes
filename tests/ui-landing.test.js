@@ -47,7 +47,7 @@ it('keeps the same landing and owl when coming back from the guide and the searc
   expect(document.body.classList.contains('home-active')).toBe(false);
   expect(document.querySelector('#home-view .sh-tome')).toBeNull();
   expect(document.getElementById('site-intro')).toBeNull();
-  expect(document.querySelectorAll('#landing-view .lp-sec')).toHaveLength(6);
+  expect(document.querySelectorAll('html.landing-on #landing-view .atlas-item')).toHaveLength(10);
   expect(location.hash).toBe('');
 
   window.dispatchEvent(new CustomEvent('search-ready', { detail: { summaries, relaciones: [] } }));
@@ -72,7 +72,14 @@ it('keeps the same landing and owl when coming back from the guide and the searc
   expect(document.querySelector('#guia-plata').hidden).toBe(true);
   expect(document.querySelector('.lp-copy').inert).toBe(false);
   expect(document.getElementById('site-intro')).toBeNull();
-  document.querySelector('.plata-mode [data-mode="dark"]').click();
+  const theme = document.querySelector('#mobile-theme-toggle');
+  theme.click();
+  expect(theme.getAttribute('aria-label')).toBe('Activar modo día');
+  expect(document.querySelector('[data-quick-theme="dark"]').getAttribute('aria-pressed')).toBe('true');
+  document.querySelector('[data-quick-theme="light"]').click();
+  expect(theme.getAttribute('aria-label')).toBe('Activar modo noche');
+  expect(localStorage.getItem('app-theme')).toBe('light');
+  theme.click();
   expect(localStorage.getItem('app-theme')).toBe('dark');
 
   const form = document.getElementById('landing-search');
@@ -81,7 +88,7 @@ it('keeps the same landing and owl when coming back from the guide and the searc
   await vi.advanceTimersByTimeAsync(150);
   expect(landing()).toBe(false);
   expect(document.getElementById('search-input').value).toBe('interconexión');
-  expect(document.querySelectorAll('#landing-view .lp-sec')).toHaveLength(0);
+  expect(document.querySelectorAll('html.landing-on #landing-view .atlas-item')).toHaveLength(0);
 
   document.querySelector('[data-brand-home]').click();
   await vi.advanceTimersByTimeAsync(150);

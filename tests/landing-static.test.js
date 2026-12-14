@@ -2,12 +2,6 @@ import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 const html = readFileSync('index.html', 'utf8');
-const BOOKS = [
-  'bdfc48ed-5ff9-4746-9251-6e1fdc989c58', // RLSH
-  '8e404121-3502-4f47-937d-a43762c52da8', // LSE
-  'c30cb5dd-e944-52fd-8818-518a56b57fae', // PLADESE
-];
-
 /** Runs the boot script of <head> for an address; says whether it marks the landing. */
 function marks(pathname, hash = '') {
   const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).find(text => text.includes('landing-on'));
@@ -88,9 +82,6 @@ describe('landing first screen', () => {
     expect(view.querySelector('#landing-search button[type="submit"]').textContent.trim()).toBe('Buscar');
     expect(view.querySelector('.lp-more[href="#acervo"]').textContent).toContain('Ver todo');
     expect(view.textContent).toContain('Explora el acervo');
-    expect(view.textContent).toContain('Tu mesa de consulta');
-    expect(view.textContent).toContain('Junta artículos de varias leyes y léelos lado a lado.');
-    expect(view.querySelector('[data-landing-desk]').textContent.trim()).toBe('Abrir mi mesa');
   });
   it('renders the silver owl once, above the collection, before JavaScript starts', () => {
     expect(view.querySelectorAll('[data-owl-stage]')).toHaveLength(1);
@@ -100,20 +91,18 @@ describe('landing first screen', () => {
     expect(stage.querySelector('.lp-if-oscuro').getAttribute('src')).toBe('/img/buho-plata-oscuro.webp');
     expect(view.innerHTML).not.toContain('buho-bio-');
   });
-  it('links three real covers to their sheets', () => {
-    const links = [...view.querySelectorAll('[data-landing-books] a')];
-    expect(links.map(link => link.getAttribute('href'))).toEqual(BOOKS.map(id => `#ficha-${id}`));
-    links.forEach(link => {
-      expect(link.querySelector('.sh-cover')).not.toBeNull();
-      expect(link.getAttribute('aria-label')).toBeTruthy();
-    });
-  });
-  it('offers the four themes', () => {
-    const choices = [...view.querySelectorAll('[data-theme-choice]')].map(option => option.dataset.themeChoice);
-    expect(choices).toEqual(['light', 'dark', 'sepia', 'contraste']);
+  it('keeps one collection summary and delegates themes and tools to the shell', () => {
+    expect(view.querySelectorAll('[data-landing-card]')).toHaveLength(1);
+    expect(view.querySelector('.lp-strip, .plata-books, [data-landing-gallery], .plata-mode, [data-landing-desk]')).toBeNull();
+    const page = view.ownerDocument;
+    expect(page.querySelector('#cab-m-actions #mobile-theme-toggle')).not.toBeNull();
+    for (const menu of ['#nav-more-menu', '#mobile-menu-drawer']) {
+      const choices = [...page.querySelectorAll(menu + ' [data-theme-choice]')].map(option => option.dataset.themeChoice);
+      expect(choices).toEqual(['light', 'dark', 'sepia', 'contraste']);
+    }
   });
   it('has the places the view fills', () => {
-    ['[data-landing-bars]', '[data-landing-figures]', '[data-landing-gallery]', '[data-landing-foot]', '[data-landing-card]'].forEach(selector => {
+    ['[data-landing-bars]', '[data-landing-figures]', '[data-landing-foot]', '[data-landing-card]'].forEach(selector => {
       expect(view.querySelector(selector), selector).not.toBeNull();
     });
   });

@@ -14,6 +14,7 @@ import { renderBookView } from './book-view.js';
 import { initLandingGuide } from './landing-guide.js';
 import { openOwlGuide } from './site-intro.js';
 import { renderLandingView } from './landing-view.js';
+import { updateSitePath } from './site-path.js';
 import { openDialog, openFeedback, openLegalPage } from './site-dialogs.js';
 import { getTextPreview, highlightText, highlightHtml } from '../lib/article-preview.js';
 import { sanitizeArticleHtml, markScrollableTables, articlePreviewHtml } from '../lib/article-html.js';
@@ -152,16 +153,16 @@ export function initUI() {
                 history.replaceState(history.state, '', url);
             }
         }
-        const night = dark;
-        document.querySelectorAll('.plata-mode [data-mode]').forEach(button => {
-            button.setAttribute('aria-pressed', String(button.dataset.mode === (night ? 'dark' : 'light')));
-        });
+        document.getElementById('mobile-theme-toggle')?.setAttribute('aria-label', dark ? 'Activar modo día' : 'Activar modo noche');
         document.documentElement.dataset.theme = theme;
         document.documentElement.classList.toggle('dark-mode', dark);
 
         // Update icons
         document.getElementById('darkmode-icon-moon')?.classList.toggle('hidden', dark);
         document.getElementById('darkmode-icon-sun')?.classList.toggle('hidden', !dark);
+        document.querySelectorAll('[data-quick-theme]').forEach(button => {
+            button.setAttribute('aria-pressed', String(button.dataset.quickTheme === theme));
+        });
         document.querySelectorAll('[data-theme-choice]').forEach(option => {
             const checked = option.dataset.themeChoice === theme;
             option.setAttribute('aria-checked', String(checked));
@@ -215,17 +216,14 @@ export function initUI() {
 
     // Initialize dark mode from saved preference
     applyGlobalDark(isDark, THEMES.includes(storedTheme) ? storedTheme : undefined, !previewTheme);
-    document.querySelectorAll('.plata-mode [data-mode]').forEach(button => {
-        button.addEventListener('click', () => applyGlobalDark(button.dataset.mode === 'dark'));
-    });
-
+    document.getElementById('mobile-theme-toggle')?.addEventListener('click', () => applyGlobalDark(!isDark));
     document.getElementById('darkmode-toggle')?.addEventListener('click', () => applyGlobalDark(!isDark));
     // Theme selectors (drawer and reading preferences): light, dark, sepia or high contrast.
     // Delegated, because the law reader renders its preferences after start-up.
     document.addEventListener('click', event => {
-        const option = event.target.closest('[data-theme-choice]');
+        const option = event.target.closest('[data-theme-choice], [data-quick-theme]');
         if (!option) return;
-        const theme = option.dataset.themeChoice;
+        const theme = option.dataset.themeChoice || option.dataset.quickTheme;
         applyGlobalDark(theme === 'dark', theme);
     });
     document.addEventListener('keydown', event => {
@@ -499,6 +497,7 @@ export function initUI() {
         const theme = new URLSearchParams(location.search).get('tema');
         const query = theme === 'oscuro' || theme === 'claro' ? '?tema=' + theme : '';
         history.pushState(state, '', location.pathname + query + (hash || ''));
+        updateSitePath(activeNavId);
     }
 
     function explorerHash({ topicId, entityId } = {}) {
@@ -777,6 +776,7 @@ export function initUI() {
             showLandingView({ updateHistory: false });
         } else {
             await handleInitialHash();
+            updateSitePath(activeNavId);
         }
     });
     // El explorador local, Polos y la calculadora no necesitan esperar a que termine la consulta del acervo.
@@ -976,6 +976,7 @@ export function initUI() {
             mainContainer.classList.add('view-fade');
         }
         activeNavId = activeId;
+        updateSitePath(activeNavId);
         if (activeId !== 'nav-permisos') ['nav-permisos-sener', 'mobile-nav-permisos-sener'].forEach(id => document.getElementById(id)?.removeAttribute('aria-current'));
         NAV_IDS.forEach(id => {
             const el = document.getElementById(id);
@@ -1477,7 +1478,7 @@ export function initUI() {
                     <button id="crumb-inicio" aria-label="Ir al inicio">Inicio</button><span aria-hidden="true">›</span>
                     ${fromSearch ? '<button type="button" id="crumb-resultados">Resultados</button><span aria-hidden="true">›</span>' : ''}
                     <button id="crumb-categoria" aria-label="Volver al acervo">Acervo</button><span aria-hidden="true">›</span>
-                    <span class="lr-crumb-current" title="${escapeHtml(law.titulo)}">${escapeHtml(law.siglas || law.titulo)}</span>
+                    <span class="lr-crumb-current" aria-current="page" title="${escapeHtml(law.titulo)}">${escapeHtml(law.siglas || law.titulo)}</span>
                 </nav>
                 <div class="lr-head-main">
                     <div class="lr-head-text">
@@ -1497,7 +1498,7 @@ export function initUI() {
                     </div>
                     <div class="lr-actions">
                         <a href="#reto-ley=${encodeURIComponent(law.id)}" class="lr-btn lr-btn-quiz" id="law-quiz-btn" title="Preguntas rápidas sobre esta ley" hidden>Ponte a prueba</a>
-                        ${safeHttpUrl(law.url_original) ? `<a href="${escapeHtml(safeHttpUrl(law.url_original))}" target="_blank" rel="noopener noreferrer" class="lr-btn lr-btn-primary">Fuente oficial <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>` : ''}
+                        ${safeHttpUrl(law.url_original) ? `<a href="${escapeHtml(safeHttpUrl(law.url_original))}" rel="noopener noreferrer" class="lr-btn lr-btn-primary">Fuente oficial <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></a>` : ''}
                         <!-- Share button for the law -->
                         <div class="relative" id="law-share-wrapper">
                             <button id="law-share-btn" class="lr-btn">
@@ -3880,7 +3881,7 @@ export function initUI() {
         if (pinBtn) { pinBtn.dataset.pinArticle = id; syncPinButtons(pinBtn.parentElement); }
         let tabLink = document.getElementById('modal-newtab-btn');
         if (!tabLink && pinBtn) {
-            pinBtn.insertAdjacentHTML('beforebegin', '<a id="modal-newtab-btn" class="modal-newtab" target="_blank" rel="noopener" title="Abrir en una pestaña nueva, a pantalla completa" aria-label="Abrir en una pestaña nueva"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>');
+            pinBtn.insertAdjacentHTML('beforebegin', '<a id="modal-newtab-btn" class="modal-newtab" rel="noopener" title="Leer a pantalla completa" aria-label="Leer a pantalla completa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>');
             tabLink = document.getElementById('modal-newtab-btn');
         }
         if (tabLink) tabLink.href = `${location.pathname}${articlePageHash(id)}`;

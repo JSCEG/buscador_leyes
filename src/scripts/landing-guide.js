@@ -83,7 +83,8 @@ export function initLandingGuide(goHome) {
     const reduced = window.matchMedia?.('(prefers-reduced-motion:reduce)') || { matches: true };
     const touch = window.matchMedia?.('(pointer: coarse), (max-width: 800px)');
     const duration = 7000;
-    let panel,
+    let mobile,
+        panel,
         hero,
         stage,
         trigger,
@@ -249,7 +250,10 @@ export function initLandingGuide(goHome) {
         panel.hidden = false;
         sel('.lp-copy', hero).inert = true;
         trigger.setAttribute('aria-expanded', 'true');
+        mobile.setAttribute('aria-expanded', 'true');
         trigger.title = 'Cerrar guía';
+        mobile.setAttribute('aria-label', trigger.title);
+        mobile.innerHTML = x;
         trigger.innerHTML = x + '<span>Cerrar guía</span>';
         if (starting) waitingUntil = performance.now() + 2200;
         paso(i, auto);
@@ -269,11 +273,14 @@ export function initLandingGuide(goHome) {
         panel.hidden = true;
         sel('.lp-copy', hero).inert = false;
         trigger.setAttribute('aria-expanded', 'false');
+        mobile.setAttribute('aria-expanded', 'false');
         trigger.title = 'Iniciar recorrido';
+        mobile.setAttribute('aria-label', rail.title);
+        mobile.innerHTML = owlMark + '<span>Tour</span>';
         trigger.innerHTML = play + '<span>Tour del búho</span>';
         mark('');
         camera(null);
-        if (restore) trigger.focus({ preventScroll: true });
+        if (restore) (mobile.getClientRects().length ? mobile : trigger).focus({ preventScroll: true });
     }
     function clearPreview() {
         clearTimeout(hoverTimer);
@@ -307,12 +314,14 @@ export function initLandingGuide(goHome) {
         rail.innerHTML = owlMark + '<span>Tour del búho</span>';
         nav.append(rail);
         rail.onclick = () => abrir();
-        const mobile = document.createElement('button');
+        mobile = document.createElement('button');
         mobile.type = 'button';
         mobile.className = 'ruta-movil';
+        mobile.setAttribute('aria-expanded', 'false');
+        mobile.setAttribute('aria-controls', 'guia-plata');
         mobile.setAttribute('aria-label', rail.title);
         mobile.innerHTML = owlMark + '<span>Tour</span>';
-        mobile.onclick = rail.onclick;
+        mobile.onclick = () => idx >= 0 ? cerrar() : abrir();
         sel('#cab-m-actions')?.prepend(mobile);
         panel = document.createElement('section');
         panel.id = 'guia-plata';

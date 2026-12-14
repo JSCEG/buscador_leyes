@@ -31,6 +31,6 @@ it('leaves the landing when a link was touched before the app started', async ()
   await vi.advanceTimersByTimeAsync(150);
 
   expect(document.documentElement.classList.contains('landing-on')).toBe(false);
-  expect(document.querySelectorAll('#landing-view .lp-sec')).toHaveLength(0);
+  expect(document.querySelectorAll('html.landing-on #landing-view .atlas-item')).toHaveLength(0);
   expect(location.hash).toBe('#acervo');
 });

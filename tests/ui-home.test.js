@@ -81,7 +81,7 @@ it('keeps the shelf at its own address, with its sheet route and without disturb
   expect(document.querySelector('#home-view .sh-tome')).toBeNull();
   expect(document.getElementById('nav-leyes').getAttribute('aria-current')).toBeNull();
   // Its gallery is drawn once, however many times the visitor comes back.
-  expect(document.querySelectorAll('#landing-view .lp-sec')).toHaveLength(6);
+  expect(document.querySelectorAll('html.landing-on #landing-view .atlas-item')).toHaveLength(10);
 
   // The Acervo keeps its way to the shelf.
   document.getElementById('nav-leyes').click();

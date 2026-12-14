@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { getArticleById, getArticlesByLaw } from '../src/scripts/search-engine.js';
-import { catalogArrives, closePage, gallerySections, onLanding, openPage, waitingRoute } from './helpers/ui-page.js';
+import { catalogArrives, closePage, landingShortcuts, onLanding, openPage, waitingRoute } from './helpers/ui-page.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -31,5 +31,5 @@ it('arriving at an article waits without the search page, and closing it lands o
   await vi.advanceTimersByTimeAsync(400);
   expect(location.hash).toBe('');
   expect(onLanding()).toBe(true);
-  expect(gallerySections()).toBe(6);
+  expect(landingShortcuts()).toBe(10);
 });
