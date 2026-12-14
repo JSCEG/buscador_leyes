@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { LEVELS, rotateTile, traceGrid } from '../src/lib/reto-red.js';
+import { LEVELS, gridHint, rotateTile, traceGrid } from '../src/lib/reto-red.js';
+import { CONCEPTO } from '../src/data/como-funciona.js';
 import { mountGridGame } from '../src/scripts/reto-red.js';
 
 const solutions = [
@@ -35,7 +36,27 @@ describe('Enciende la ciudad', () => {
         expect(traceGrid(tiles).won).toBe(true);
     });
 
-    it('preserves the quiz, resets, advances through every level and replays', () => {
+    it.each(LEVELS)('gives useful, finite hints for $name, including after wrong turns', level => {
+        expect(CONCEPTO[level.concept]).toBeTruthy();
+        expect(traceGrid(level.tiles).won).toBe(false);
+        for (let offset = 0; offset < 4; offset++) {
+            const tiles = level.tiles.map((tile, i) => {
+                for (let k = 0; k < (i % 3 ? offset : 0); k++) tile = rotateTile(tile);
+                return tile;
+            });
+            let prefix = -1;
+            for (let turn = 0; turn < tiles.length && !traceGrid(tiles).won; turn++) {
+                const { index, turns, progress } = gridHint(level, tiles);
+                expect(progress).toBeGreaterThan(prefix);
+                prefix = progress;
+                for (let i = 0; i < turns; i++) tiles[index] = rotateTile(tiles[index]);
+            }
+            expect(traceGrid(tiles).won).toBe(true);
+            expect(gridHint(level, tiles)).toBeNull();
+        }
+    });
+
+    it('offers help when stuck, restores progress and leaves the quiz intact', () => {
         const root = document.createElement('section');
         root.innerHTML = '<div class="rt-stage">El reto de hoy</div>';
         const quiz = root.firstChild;
@@ -44,8 +65,15 @@ describe('Enciende la ciudad', () => {
         mountGridGame(root);
         for (const node of [root, get('.red-game'), get('.red-next')]) node.scrollIntoView = vi.fn();
         get('.red-launch button').click();
+        get('.red-owl button').click();
+        expect(get('.red-owl span').textContent).toContain('Fila 1, columna 2');
+        expect(get('.red-board').children[1].classList.contains('has-hint')).toBe(true);
         turn(1);
+        expect(get('.has-hint')).toBeNull();
         expect(get('.red-progress').textContent).toContain('1 giro');
+        get('.red-reset').click();
+        for (let i = 0; i < 4; i++) turn(8);
+        expect(get('.has-hint')).toBe(get('.red-board').children[1]);
         get('.red-reset').click();
         expect(get('.red-progress').textContent).toContain('0 giros');
         for (const moves of solutions) {
@@ -54,10 +82,20 @@ describe('Enciende la ciudad', () => {
             expect(get('.red-learn').getAttribute('href')).toMatch(/^#como-funciona=/);
             get('.red-next').click();
         }
-        expect(get('.red-level').textContent).toBe('Nivel 1 de 3');
+        expect(get('.red-level').value).toBe('3');
+        expect(get('.red-level').options).toHaveLength(12);
+        get('.red-level').value = '11';
+        get('.red-level').dispatchEvent(new Event('change'));
+        expect(get('.red-board').children).toHaveLength(25);
         get('.red-back').click();
         expect(get('.red-game').hidden).toBe(true);
         expect(get('.rt-stage')).toBe(quiz);
         expect(root.classList.contains('show-grid')).toBe(false);
+        const fresh = document.createElement('section');
+        mountGridGame(fresh);
+        fresh.querySelector('.red-game').scrollIntoView = vi.fn();
+        fresh.querySelector('.red-launch button').click();
+        expect(fresh.querySelector('.red-level').value).toBe('3');
+        localStorage.removeItem('buho-red-completados-v1');
     });
 });
