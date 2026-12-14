@@ -9,7 +9,6 @@
     border-color: transparent;
     color: var(--rojo);
     background: var(--rojo-suave);
-    box-shadow: inset 2px 0 0;
   }
   .bu-escena :is(.bu-riel__it, .bu-riel__sub, .lp-link, .tl-chip, .tl-order, .lp-chip):focus-visible,
   .tl-years :focus-visible, .lp-thumbs a:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }

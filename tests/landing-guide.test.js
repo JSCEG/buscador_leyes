@@ -56,8 +56,11 @@ afterEach(() => {
 const send = (type, key, source = frame) =>
   window.dispatchEvent(new MessageEvent('message', { source, origin: location.origin, data: { type, key } }));
 
-it('starts on the first homepage even after the old welcome, then gives the search back', () => {
-  localStorage.setItem('bienvenida-v1', '1');
+it('keeps search available on the first visit and starts the tour on request', () => {
+  guide.onArrival();
+  expect(panel().hidden).toBe(true);
+  expect(get('.lp-copy').inert).not.toBe(true);
+  history.replaceState(null, '', '/?guia=1');
   guide.onArrival();
   expect(title()).toBe('Buscar');
   expect(playing()).toBe(true);
@@ -65,6 +68,7 @@ it('starts on the first homepage even after the old welcome, then gives the sear
   expect(document.activeElement).toBe(document.body);
   get('.ruta-start').click();
   document.activeElement.blur();
+  history.replaceState(null, '', '/');
   guide.onArrival();
   expect(panel().hidden).toBe(true);
   expect(get('.lp-copy').inert).toBe(false);
@@ -105,6 +109,7 @@ it('respects a search in progress, data saving and reduced motion', () => {
 
 it('recovers from slow 3D startup and sends the current shot when ready', () => {
   const tell = vi.spyOn(frame, 'postMessage').mockImplementation(() => {});
+  history.replaceState(null, '', '/?guia=1');
   guide.onArrival();
   vi.advanceTimersByTime(9600);
   expect(title()).toBe('Acervo');
@@ -126,6 +131,7 @@ it('anchors the guide to the speech bubble in viewer coordinates on either layou
   vi.spyOn(bubble, 'getBoundingClientRect').mockReturnValue({ top: 200 });
   view.mockReturnValue({ left: 480, top: 140, width: 460 });
   tip.mockReturnValue({ left: 488, top: 290, width: 20, height: 20 });
+  history.replaceState(null, '', '/?guia=1');
   guide.onArrival();
   send('buho-listo');
   expect(tell).toHaveBeenCalledWith({ type: 'guia-etiqueta', x: 18, y: 160, edge: 'left' }, location.origin);

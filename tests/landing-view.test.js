@@ -25,6 +25,13 @@ beforeEach(() => {
 afterEach(() => { view?.destroy(); view = null; vi.unstubAllGlobals(); });
 
 describe('catalog on the first screen', () => {
+  it('provides ten accessible destinations around a single owl, even before the catalog arrives', () => {
+    const atlas = host.querySelector('.plata-atlas');
+    expect(atlas.querySelectorAll('[data-owl-stage]')).toHaveLength(1);
+    expect([...atlas.querySelectorAll('nav')].map(nav => nav.children.length)).toEqual([5, 5]);
+    const targets = [...atlas.querySelectorAll('.atlas-item')].map(item => item.getAttribute('href') || item.dataset.landingGo);
+    expect(targets).toEqual(['#acervo', '#cronologia', '#permisos', '#mapa-permisos', '#polos', '#explorar', 'nav-stats', '#como-funciona', '#reto', '#calculadora']);
+  });
   it('fills the bars with links to each collection, and the figures', () => {
     mount({});
     view.setCatalog(summaries);

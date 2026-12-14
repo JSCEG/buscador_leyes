@@ -1,7 +1,5 @@
 import { markWelcomeSeen } from './onboarding.js';
-import { BUHO_NAV, savesData } from './site-intro.js';
-
-const SEEN = 'recorrido-buho-v1';
+import { BUHO_NAV } from './site-intro.js';
 
 /** One guide per application. Navigation only replaces the 3D frame, never the stage. */
 export function initLandingGuide(goHome) {
@@ -204,14 +202,6 @@ export function initLandingGuide(goHome) {
     function paso(i, auto = playing) {
         if (i < 0 || i >= items.length) return;
         const s = items[i];
-        if (idx >= 0 && (i !== idx || finished) && !reduced.matches) {
-            for (const el of [title, description]) {
-                el.animate?.(
-                    [{ opacity: 0.55, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }],
-                    { duration: 200, easing: 'ease-out' },
-                );
-            }
-        }
         idx = i;
         elapsed = 0;
         finished = false;
@@ -263,10 +253,7 @@ export function initLandingGuide(goHome) {
         trigger.innerHTML = x + '<span>Cerrar guía</span>';
         if (starting) waitingUntil = performance.now() + 2200;
         paso(i, auto);
-        if (starting) {
-            markWelcomeSeen();
-            try { localStorage.setItem(SEEN, '1'); } catch { /* Navegación privada. */ }
-        }
+        if (starting) markWelcomeSeen();
         // Más and Ayuda can restart a tour that has scrolled out of sight.
         if (focus) autoplay.focus({ preventScroll: true });
         if (starting || focus) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -506,19 +493,11 @@ export function initLandingGuide(goHome) {
     );
     function onArrival() {
         if (!rootHome() || location.hash || location.pathname.startsWith('/instalar') || idx >= 0) return;
-        const query = new URLSearchParams(location.search);
-        const requested = query.get('guia');
+        // Leave the search and section links available until the visitor requests a tour.
+        const requested = new URLSearchParams(location.search).get('guia');
         if (requested === '1' || index(requested) >= 0) {
             abrir(Math.max(0, index(requested)), requested === '1' && !reduced.matches, false);
-            return;
         }
-        // Only the first visit to the homepage. Respect deep links, sign-in, and early interaction.
-        if (query.size || reduced.matches || savesData() || document.hidden || window.scrollY) return;
-        if (document.activeElement !== document.body || sel('#landing-search input')?.value) return;
-        try {
-            if (localStorage.getItem(SEEN)) return;
-        } catch { return; }
-        abrir(0, true, false);
     }
     function reset() {
         cerrar(false);

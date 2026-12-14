@@ -43,11 +43,20 @@
   }
   .bu-escena .bu-riel .bu-riel__it:is([aria-current="page"],.ruta-activa),
   .bu-escena .bu-riel :is(.is-current,.ruta-activa) > .bu-riel__it {
-    box-shadow: inset 3px 0 var(--laton-filo);
+    border-color: transparent;
+    box-shadow: none;
+    background: var(--rojo-suave);
+    font-weight: 700;
+    color: var(--accion);
+  }
+  .bu-escena .bu-riel :is([aria-current="page"].bu-riel__it,.is-current > summary,.ruta-activa > .bu-riel__it) > svg:first-child {
+    stroke-width: 2;
+    color: var(--laton);
   }
   .bu-escena #bottom-nav .bu-minf__it:is([aria-current="page"],.ruta-activa),
   body:has(.bu-mas__it[aria-current="page"]:not(.is-en-barra)) #bottom-nav:not(:has([aria-current="page"],.ruta-activa)) [data-more] {
-    box-shadow: inset 0 -2px var(--laton-filo);
+    box-shadow: none;
+    border-color: transparent;
   }
   .lp-iris {
     stroke: var(--laton);

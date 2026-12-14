@@ -67,7 +67,6 @@ html .bu-riel {
   color: var(--pl-gold);
   background: var(--rojo-suave);
   border-color: transparent;
-  box-shadow: inset 2px 0 0 currentColor;
 }
 .bu-riel .ruta-rail {
   color: var(--pl-gold);
