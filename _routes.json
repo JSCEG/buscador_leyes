@@ -5,6 +5,7 @@
     "/api/cne/*",
     "/api/mapa/*",
     "/api/permisos/*",
+    "/intro/plata/vivo.bin",
     "/ley/*",
     "/aprende/*",
     "/sitemap.xml"
