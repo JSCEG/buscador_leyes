@@ -21,21 +21,26 @@ export function montarSenal(canvas) {
         position = null;
         svg.classList.remove('visible');
     }
-    function start(x, y) {
+    function start(x, y, edge) {
         if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-        if (x === origin?.x && y === origin?.y) return;
-        origin = { x, y };
+        if (x === origin?.x && y === origin?.y && edge === origin.edge) return;
+        origin = { x, y, edge };
         hide();
     }
     function draw(x, y) {
-        if (!origin || !Number.isFinite(x) || !Number.isFinite(y) || y <= origin.y + 8) return hide();
+        if (!origin || !Number.isFinite(x) || !Number.isFinite(y)) return hide();
+        const fromLeft = origin.edge === 'left';
+        if ((fromLeft ? x - origin.x : origin.y - y) <= 8) return hide();
         // Una décima de píxel evita reescribir el SVG cuando la cámara está quieta.
         x = Math.round(x * 10) / 10;
         y = Math.round(y * 10) / 10;
         if (position?.x === x && position.y === y) return;
-        const dx = x - origin.x;
-        const diagonal = Math.min(Math.abs(dx), y - origin.y - 8);
-        const path = `M${origin.x},${origin.y} V${y - diagonal} L${origin.x + Math.sign(dx) * diagonal},${y} H${x}`;
+        // Salir perpendicular a la punta del globo, también en orientación horizontal.
+        const dx = x - origin.x, dy = y - origin.y;
+        const diagonal = fromLeft ? Math.min(Math.abs(dy), dx - 8) : Math.min(Math.abs(dx), -dy - 8);
+        const path = `M${origin.x},${origin.y} ` + (fromLeft
+            ? `H${x - diagonal} L${x},${origin.y + Math.sign(dy) * diagonal} V${y}`
+            : `V${y + diagonal} L${origin.x + Math.sign(dx) * diagonal},${y} H${x}`);
         for (const line of lines) line.setAttribute('d', path);
         pin.setAttribute('transform', `translate(${x} ${y})`);
         if (!position) svg.classList.add('visible');

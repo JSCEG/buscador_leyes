@@ -13,56 +13,56 @@ export function initLandingGuide(goHome) {
             'buscar',
             'Buscar',
             'Ojos',
-            'Busca “interconexión” y lee los artículos de cada ley que la menciona.',
+            'Escribe “interconexión” y te muestro en qué artículos aparece.',
             'ir al buscador',
         ],
         [
             'acervo',
             'Acervo',
             'Libros',
-            'Filtra las normas por tipo o dependencia y abre una ley para leerla como libro.',
+            'Filtra por tipo de norma y abre la ley como un libro.',
             'abrir el acervo',
         ],
         [
             'cronologia',
             'Cronología',
             'Columna',
-            'Explora por fecha las publicaciones de leyes, reglamentos y acuerdos.',
+            'Te muestro cuándo se publicó cada ley, reglamento o acuerdo.',
             'ver la cronología',
         ],
         [
             'permisos',
             'Permisos',
             'Garras',
-            'Filtra los permisos por sector y vigencia. Toca uno en el mapa para ver su titular.',
+            'Filtra por sector y vigencia. En el mapa puedes ver al titular.',
             'ir a Permisos',
         ],
         [
             'polos',
             'Polos',
             'Alas',
-            'Ubica cada polo de desarrollo en el mapa de México y consulta sus actividades.',
+            'Elige un polo de desarrollo en el mapa y te muestro sus actividades.',
             'ir a Polos',
         ],
         [
             'analisis',
             'Análisis',
             'Rostro',
-            'Sigue un tema a través de varias leyes y compara los artículos que lo abordan.',
+            'Elige un tema y compara lo que dicen distintas leyes sobre él.',
             'ir a Análisis',
         ],
         [
             'aprende',
             'Aprende',
             'Núcleo',
-            'Desarma una central solar o una refinería en 3D para ver cómo funciona.',
+            'Explora por dentro una central solar o una refinería en 3D.',
             'ir a Aprende',
         ],
         [
             'calculadora',
             'Calculadora',
             'Engranes',
-            'Elige las unidades de origen y destino para convertir una cantidad de energía.',
+            'Elige dos unidades y te ayudo a convertir la energía.',
             'abrir la calculadora',
         ],
     ];
@@ -94,6 +94,8 @@ export function initLandingGuide(goHome) {
         prev,
         next,
         autoplay,
+        bubble,
+        tip,
         title,
         description,
         link,
@@ -172,19 +174,30 @@ export function initLandingGuide(goHome) {
         autoplay.innerHTML = (finished ? again : v ? pause : play) + '<span>' + verb + '</span>';
         schedule();
     }
-    // El visor anima el punto. Solo necesita el borde de la etiqueta al cambiar de tamaño o de parada.
+    // El globo vive en la portada y el punto en el visor. Compartir el origen
+    // en píxeles del visor deja que el 3D mueva el otro extremo sin medir el DOM en cada cuadro.
     function alignLabel() {
-        if (!loaded || !part.textContent || !part.offsetWidth) return;
+        if (!loaded || bubble.hidden || finished) return;
+        const rect = tip.getBoundingClientRect();
+        const view = stage.getBoundingClientRect();
+        if (!rect.width || !view.width) return;
         send({
             type: 'guia-etiqueta',
-            x: part.offsetLeft + part.offsetWidth / 2,
-            y: part.offsetTop + part.offsetHeight - 1,
+            x: rect.left + rect.width / 2 - view.left,
+            y: rect.top + rect.height / 2 - view.top,
+            edge: rect.top < bubble.getBoundingClientRect().top ? 'bottom' : 'left',
         });
     }
     function showDestination(i) {
+        bubble.hidden = i < 0;
         link.hidden = i < 0;
         part.textContent = i < 0 || finished ? '' : items[i][2];
+        tip.hidden = finished;
         if (i < 0) return;
+        if (!finished) {
+            title.textContent = items[i][1];
+            description.textContent = items[i][3];
+        }
         link.querySelector('span').textContent = (touch?.matches ? 'Toca para ' : 'Haz clic para ') + items[i][4];
         alignLabel();
     }
@@ -202,8 +215,6 @@ export function initLandingGuide(goHome) {
         idx = i;
         elapsed = 0;
         finished = false;
-        title.textContent = s[1];
-        description.textContent = s[3];
         showDestination(i);
         sel('.ruta-num', panel).textContent = pad(i + 1) + ' / ' + pad(items.length);
         for (const [j, t] of tabs.entries()) {
@@ -227,7 +238,7 @@ export function initLandingGuide(goHome) {
         camera(null, true);
         mark('');
         title.textContent = '¿Qué buscas?';
-        description.textContent = 'Ya conoces las secciones. Vuelve a cualquier parada o busca tu primera palabra.';
+        description.textContent = 'Vuelve a cualquier parada o dime qué quieres buscar.';
         showDestination(0);
         sel('.ruta-num', panel).textContent = 'Fin del tour';
         live.textContent = 'Fin del recorrido. ' + description.textContent;
@@ -338,24 +349,26 @@ export function initLandingGuide(goHome) {
                 )
                 .join('') +
             '</div>' +
-            '<h1 class="ruta-titulo"></h1><p class="ruta-texto"></p>' +
             '<div class="ruta-mando"><button type="button" aria-label="Parada anterior" title="Parada anterior" data-prev>' +
             icon('m15 5-7 7 7 7') +
             '<span>Anterior</span></button><button type="button" data-play></button><button type="button" data-next></button></div>' +
             '<div class="sr-only" aria-live="polite" aria-atomic="true" data-live></div>';
-        copy.after(panel);
-        part = document.createElement('span');
-        part.className = 'ruta-pieza';
-        link = document.createElement('button');
-        link.type = 'button';
-        link.className = 'ruta-ir';
-        link.hidden = true;
-        link.innerHTML = '<span></span>' + icon('M4 12h16M13 5l7 7-7 7');
-        sel('.plata-owl', hero).append(part, link);
+        bubble = document.createElement('div');
+        bubble.className = 'ruta-globo';
+        bubble.hidden = true;
+        bubble.innerHTML =
+            '<span class="ruta-pico" aria-hidden="true"></span>' +
+            '<div class="ruta-cabecera"><h1 class="ruta-titulo"></h1><span class="ruta-pieza"></span></div>' +
+            '<p class="ruta-texto"></p>' +
+            '<button type="button" class="ruta-ir" hidden><span></span>' + icon('M4 12h16M13 5l7 7-7 7') + '</button>';
+        sel('.plata-owl', hero).append(bubble, panel);
+        tip = sel('.ruta-pico', bubble);
+        part = sel('.ruta-pieza', bubble);
+        link = sel('.ruta-ir', bubble);
+        title = sel('.ruta-titulo', bubble);
+        description = sel('.ruta-texto', bubble);
         touch?.addEventListener?.('change', () => showDestination(finished ? 0 : idx < 0 ? index(hovering) : idx));
         tabs = Array.from(panel.querySelectorAll('.ruta-tramos button'));
-        title = sel('.ruta-titulo', panel);
-        description = sel('.ruta-texto', panel);
         prev = sel('[data-prev]', panel);
         next = sel('[data-next]', panel);
         autoplay = sel('[data-play]', panel);
@@ -411,7 +424,7 @@ export function initLandingGuide(goHome) {
     stage = sel('[data-owl-stage]', hero);
     if (typeof ResizeObserver === 'function') {
         const labels = new ResizeObserver(alignLabel);
-        labels.observe(part);
+        labels.observe(bubble);
         labels.observe(stage);
     }
     if (typeof IntersectionObserver === 'function') {

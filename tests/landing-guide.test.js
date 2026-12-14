@@ -118,23 +118,27 @@ it('recovers from slow 3D startup and sends the current shot when ready', () => 
   expect(title()).toBe('Cronología');
 });
 
-it('aligns the line with the label when WebGL arrives and the section changes', () => {
+it('anchors the guide to the speech bubble in viewer coordinates on either layout', () => {
   const tell = vi.spyOn(frame, 'postMessage').mockImplementation(() => {});
-  const label = get('.ruta-pieza');
-  const box = { offsetWidth: 58, offsetLeft: 6, offsetTop: 13, offsetHeight: 28 };
-  for (const name of Object.keys(box)) {
-    Object.defineProperty(label, name, { configurable: true, get: () => box[name] });
-  }
-  try {
-    guide.onArrival();
-    send('buho-listo');
-    expect(tell).toHaveBeenCalledWith({ type: 'guia-etiqueta', x: 35, y: 40 }, location.origin);
-    box.offsetWidth = 92;
-    button('next').click();
-    expect(tell).toHaveBeenCalledWith({ type: 'guia-etiqueta', x: 52, y: 40 }, location.origin);
-  } finally {
-    for (const name of Object.keys(box)) delete label[name];
-  }
+  const bubble = get('.plata-owl .ruta-globo');
+  const view = vi.spyOn(get('[data-owl-stage]'), 'getBoundingClientRect');
+  const tip = vi.spyOn(get('.ruta-pico'), 'getBoundingClientRect');
+  vi.spyOn(bubble, 'getBoundingClientRect').mockReturnValue({ top: 200 });
+  view.mockReturnValue({ left: 480, top: 140, width: 460 });
+  tip.mockReturnValue({ left: 488, top: 290, width: 20, height: 20 });
+  guide.onArrival();
+  send('buho-listo');
+  expect(tell).toHaveBeenCalledWith({ type: 'guia-etiqueta', x: 18, y: 160, edge: 'left' }, location.origin);
+  view.mockReturnValue({ left: 18, top: -120, width: 340 });
+  tip.mockReturnValue({ left: 82, top: 190, width: 20, height: 20 });
+  button('next').click();
+  expect(tell).toHaveBeenCalledWith({ type: 'guia-etiqueta', x: 74, y: 320, edge: 'bottom' }, location.origin);
+  expect(bubble.querySelector('.ruta-titulo').textContent).toBe('Acervo');
+  expect(bubble.querySelector('.ruta-pieza').textContent).toBe('Libros');
+  expect(bubble.querySelector('.ruta-texto').textContent).toContain('ley');
+  expect(bubble.querySelector('.ruta-ir').textContent).toContain('abrir el acervo');
+  get('.ruta-start').click();
+  expect(bubble.hidden).toBe(true);
 });
 
 it('keeps playback across taps, arrows and step buttons, without overriding a pause', () => {
@@ -185,6 +189,8 @@ it('names the destination beside the owl on touchscreens and holds it until acti
 it('makes the rail preview clickable even before a tour starts', () => {
   send('guia-vista', 'calculadora');
   const link = get('.plata-owl .ruta-ir');
+  expect(get('.ruta-globo').hidden).toBe(false);
+  expect(get('.ruta-globo .ruta-texto').textContent).toContain('energía');
   expect(panel().hidden).toBe(true);
   expect(link.hidden).toBe(false);
   expect(link.textContent).toBe('Haz clic para abrir la calculadora');

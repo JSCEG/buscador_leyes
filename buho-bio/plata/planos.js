@@ -146,7 +146,7 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
     }
     const message = (d) => {
         if (d.type === 'guia-etiqueta') {
-            senal.start(d.x, d.y);
+            senal.start(d.x, d.y, d.edge);
             render();
         }
         if (d.type === 'guia-plano') show(d.key || null, !!d.tour, !!d.still);

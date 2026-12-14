@@ -225,28 +225,62 @@ html .sr-head .sr-eyebrow:before {
   color: var(--pl-on);
   background: var(--pl-hover, var(--pl-gold));
 }
-.ruta-pieza {
-  position: absolute;
-  left: 6px;
-  top: 13px;
-  padding: 6px 11px;
+/* El mensaje y el modelo comparten la escena. La punta es el inicio del trazo 3D. */
+.con-guia .plata-owl {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-content: center;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  height: auto;
+}
+.con-guia .lp-owl-stage {
+  grid-column: 2;
+  left: -18px;
+}
+.ruta-globo {
+  --papel-globo: var(--pl-surface);
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 30px);
+  background: var(--papel-globo);
   border: 1px solid var(--pl-rule);
   border-radius: 24px;
-  background: var(--pl-surface);
+  box-shadow: 0 10px 28px -16px #08152540;
+}
+html[data-theme="dark"] .ruta-globo {
+  --papel-globo: #161f2e;
+}
+.ruta-pico {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 50%;
+  left: 100%;
+  background: var(--papel-globo);
+  border: solid var(--pl-rule);
+  border-width: 1px 1px 0 0;
+  transform: translate(-50%, -50%) rotate(45deg);
   pointer-events: none;
+}
+.ruta-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ruta-pieza {
+  padding: 5px 9px;
+  border-radius: 22px;
+  background: var(--rojo-suave);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font: 700 11px/1.4 var(--font-sans);
+  letter-spacing: 0.08em;
+  font: 700 10px/1.4 var(--font-sans);
   color: var(--pl-gold);
-  gap: 9px;
 }
-.ruta-pieza:before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
+.ruta-globo[hidden],
 .ruta-ir[hidden],
 .ruta-pieza:empty,
 .con-guia .lp-copy,
@@ -255,12 +289,11 @@ html .sr-head .sr-eyebrow:before {
   display: none;
 }
 #guia-plata {
+  grid-column: 1;
   width: 100%;
-  max-width: 510px;
   min-width: 0;
   container-type: inline-size;
-  align-self: center;
-  padding: 12px 0 26px;
+  padding: 24px 4px 0;
 }
 #guia-plata button:focus-visible,
 .ruta-ir:focus-visible,
@@ -291,7 +324,7 @@ html .sr-head .sr-eyebrow:before {
 }
 .ruta-tramos {
   display: flex;
-  margin: 1px -3px 17px;
+  margin: 0 -3px 4px;
 }
 .ruta-tramos button {
   flex: 1;
@@ -328,16 +361,15 @@ html .sr-head .sr-eyebrow:before {
   border-radius: 4px;
 }
 .ruta-titulo {
-  font: 455 clamp(42px, min(5.1vw, 15cqi), 76px)/1.12 var(--font-display);
+  font: 455 clamp(28px, 3vw, 50px)/1.12 var(--font-display);
   color: var(--pl-text);
   letter-spacing: -0.046em;
   margin: 0;
 }
 .ruta-texto {
-  max-width: 32em;
-  margin: 17px 0 25px;
-  min-height: 5.2em;
-  font: 460 clamp(16px, 1.24vw, 20px)/1.67 var(--font-sans);
+  margin: 12px 0 18px;
+  min-height: 2lh;
+  font: 460 clamp(16px, 1.24vw, 19px)/1.5 var(--font-sans);
   color: var(--pl-dim);
   text-wrap: pretty;
 }
@@ -349,10 +381,7 @@ html .sr-head .sr-eyebrow:before {
   border: none;
 }
 .ruta-ir {
-  position: absolute;
-  inset: auto 0 2px;
-  z-index: 2;
-  margin: auto;
+  margin: 0;
   width: max-content;
   max-width: 100%;
   border-radius: 24px;
@@ -368,11 +397,48 @@ html .sr-head .sr-eyebrow:before {
 .ruta-ir svg {
   stroke-width: 1.9;
 }
+/* Se puede tocar el mensaje completo, incluso en la vista rápida. */
+.ruta-ir::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+/* La vista rápida del menú se superpone sin desplazar el buscador. */
+.lp-first:not(.con-guia) .ruta-globo {
+  position: absolute;
+  inset: auto 0 0;
+  max-width: 410px;
+  margin: auto;
+  padding: 12px 18px 3px;
+  border-radius: 18px;
+}
+.lp-first:not(.con-guia) .ruta-pico {
+  top: 0;
+  left: 22%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.lp-first:not(.con-guia) .ruta-cabecera {
+  display: none;
+}
+.lp-first:not(.con-guia) .ruta-texto {
+  min-height: 0;
+  font-size: 14px;
+  margin: 0;
+}
+.lp-first:not(.con-guia) .ruta-ir {
+  color: var(--pl-gold);
+  padding: 0;
+  background: transparent;
+  font-size: 14px;
+}
+.lp-first:not(.con-guia) .ruta-ir:hover {
+  text-decoration: underline;
+}
 .ruta-mando {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   width: 100%;
-  max-width: 390px;
   padding: 3px;
   border: 1px solid var(--pl-rule);
   background: var(--pl-surface);
@@ -416,10 +482,6 @@ html .sr-head .sr-eyebrow:before {
   .inicio-plata .con-guia {
     grid-template-rows: auto minmax(415px, 1fr) auto;
   }
-  .con-guia .plata-owl {
-    grid-column: 2;
-    grid-row: 2;
-  }
   .inicio-plata .lp-first.con-guia .lp-card {
     grid-row: 3;
   }
@@ -455,9 +517,9 @@ html .sr-head .sr-eyebrow:before {
     padding: 0 13px;
     gap: 8px;
   }
-  .ruta-texto {
-    min-height: 6.68em;
-  }
+}
+@media (min-width: 801px) and (max-width: 1099px) and (min-height: 541px) {
+  .ruta-texto { min-height: 3lh; }
 }
 @media (max-width: 800px) {
   .inicio-plata .plata-top {
@@ -474,26 +536,30 @@ html .sr-head .sr-eyebrow:before {
     padding-inline: 11px 14px;
   }
   .inicio-plata .lp-first.con-guia {
-    grid-template-rows: auto auto auto auto;
+    grid-template-rows: auto auto auto;
     gap: 9px;
   }
   .con-guia .plata-owl {
-    grid-row: 2;
-    height: clamp(182px, calc(100svh - 470px - env(safe-area-inset-bottom, 0px)), 440px);
+    grid-template-columns: minmax(0, 1fr);
   }
-  .ruta-pieza {
-    top: 0;
+  .con-guia .lp-owl-stage {
+    grid-column: 1;
+    position: relative;
     left: 0;
-    padding: 5px 9px;
-    font-size: 10px;
+    height: clamp(195px, calc(100svh - 444px - env(safe-area-inset-bottom, 0px)), 470px);
   }
-  .ruta-pieza:before {
-    display: none;
+  .con-guia .ruta-globo {
+    margin-top: -64px;
+    padding: 14px 17px;
+    border-radius: 20px;
+  }
+  .con-guia .ruta-pico {
+    top: 0;
+    left: 22%;
+    transform: translate(-50%, -50%) rotate(-45deg);
   }
   #guia-plata {
-    grid-row: 3;
-    padding: 5px 0 22px;
-    max-width: none;
+    padding: 15px 0 20px;
   }
   .ruta-meta {
     font-size: 10px;
@@ -506,13 +572,12 @@ html .sr-head .sr-eyebrow:before {
     font-size: 12px;
   }
   .ruta-titulo {
-    font-size: clamp(36px, 8vw, 46px);
+    font-size: clamp(26px, 7.5vw, 36px);
   }
   .ruta-texto {
     font-size: 15px;
-    margin: 8px 0 16px;
-    line-height: 1.5;
-    min-height: 4.5em;
+    margin: 6px 0 10px;
+    line-height: 1.4;
   }
   .ruta-tramos {
     margin: 0 -3px 3px;
@@ -521,11 +586,11 @@ html .sr-head .sr-eyebrow:before {
     height: 31px;
   }
   .ruta-ir {
+    width: 100%;
     font-size: 14px;
     padding: 0 16px;
     gap: 8px;
   }
-  .ruta-mando { max-width: none; }
   .ruta-ir svg {
     width: 16px;
     height: 16px;
@@ -565,15 +630,15 @@ html .sr-head .sr-eyebrow:before {
     padding-top: 6px;
     gap: 3px;
   }
-  .con-guia .plata-owl {
-    height: clamp(152px, calc(100svh - 414px - env(safe-area-inset-bottom, 0px)), 230px);
+  .con-guia .lp-owl-stage {
+    height: clamp(156px, calc(100svh - 406px - env(safe-area-inset-bottom, 0px)), 260px);
   }
-  #guia-plata { padding-top: 0; }
+  .con-guia .ruta-globo { padding: 9px 13px; margin-top: -53px; }
+  #guia-plata { padding-top: 9px; }
   .ruta-tramos { margin-block: 0; }
   .ruta-tramos button { height: 24px; }
-  .ruta-titulo { font-size: 30px; }
+  .ruta-titulo { font-size: 25px; }
   .ruta-texto {
-    min-height: 4.05em;
     font-size: 14px;
     line-height: 1.35;
     margin: 4px 0 9px;
@@ -581,7 +646,6 @@ html .sr-head .sr-eyebrow:before {
 }
 @media (min-width: 600px) and (max-height: 540px) {
   .inicio-plata .lp-first.con-guia {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     grid-template-rows: auto auto auto;
     padding-top: 8px;
     row-gap: 6px;
@@ -589,24 +653,55 @@ html .sr-head .sr-eyebrow:before {
   .con-guia .plata-census { display: none; }
   .con-guia .ruta-top { width: 100%; justify-content: space-between; }
   .con-guia .plata-owl {
-    grid-area: 2 / 2;
-    height: clamp(205px, calc(100svh - 100px), 410px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .con-guia .lp-owl-stage {
+    position: absolute;
+    grid-column: 2;
+    left: -18px;
+    height: auto;
+  }
+  .con-guia .ruta-globo {
+    margin: 0;
+    padding: 10px 14px 3px;
+    border-radius: 16px;
+  }
+  .con-guia .ruta-pico {
+    top: 50%;
+    left: 100%;
+    transform: translate(-50%, -50%) rotate(45deg);
   }
   #guia-plata {
-    grid-area: 2 / 1;
-    padding: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    align-items: center;
+    padding: 6px 0 0;
   }
-  .ruta-titulo { font-size: 34px; }
-  .ruta-meta { font-size: 10px; }
+  .ruta-mando { grid-column: 1 / -1; margin-top: 4px; }
+  .ruta-titulo { font-size: 24px; }
+  .ruta-meta { font-size: 0; gap: 0; }
+  .ruta-meta svg { display: none; }
+  .ruta-num { padding: 3px 7px; font-size: 11px; }
   .ruta-tramos { margin-block: 0 2px; }
   .ruta-tramos button { height: 24px; }
-  .ruta-texto { min-height: 4.05em; font-size: 14px; line-height: 1.35; margin: 4px 0 8px; }
-  .ruta-pieza { top: 0; font-size: 9px; }
-}
-@media (min-width: 600px) and (max-width: 1199px) and (max-height: 540px) {
-  .con-guia .plata-owl {
-    height: clamp(175px, calc(100svh - 169px - env(safe-area-inset-bottom, 0px)), 360px);
+  .ruta-texto { min-height: 2lh; font-size: 14px; line-height: 1.35; margin: 4px 0 0; }
+  .ruta-pieza { font-size: 9px; }
+  .con-guia .ruta-ir {
+    width: max-content;
+    padding: 0;
+    color: var(--pl-gold);
+    background: transparent;
+    font-size: 14px;
   }
+}
+@media (max-width: 370px), (min-width: 801px) and (max-width: 935px) {
+  .con-guia .ruta-ir {
+    padding-inline: 9px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .con-guia .ruta-ir svg { width: 16px; height: 16px; }
 }
 @media (max-width: 370px) {
   .ruta-movil span,
