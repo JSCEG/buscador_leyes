@@ -63,6 +63,7 @@ export function renderPolosView(container, { id = null, onRoute }) {
     const ctrl = new AbortController();
     const state = { data: null, features: new Map(), selected: null, figura: 'todas', estado: '', permits: {}, nearLayer: null };
     let map = null;
+    let mapResize;
     let nets = null;
     const markers = new Map();
     const $ = sel => container.querySelector(sel);
@@ -217,6 +218,10 @@ export function renderPolosView(container, { id = null, onRoute }) {
     function mountMap() {
         // A 320 px viewport is narrower than Mexico at zoom 4.
         map = L.map($('[data-map]'), { zoomControl: true, attributionControl: true, minZoom: 3, zoomSnap: 0.25 }).fitBounds(MEXICO);
+        if (typeof ResizeObserver === 'function') {
+            mapResize = new ResizeObserver(() => map?.invalidateSize({ pan: false }));
+            mapResize.observe($('[data-map]'));
+        }
         baseLayers(L, map)('mapa');
         nets = networkLayers(L, map);
         map.createPane('polos').style.zIndex = 420;
@@ -451,6 +456,7 @@ export function renderPolosView(container, { id = null, onRoute }) {
         },
         destroy() {
             ctrl.abort();
+            mapResize?.disconnect();
             map?.remove();
             map = null;
         },

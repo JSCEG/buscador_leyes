@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { openMoreSheet, syncRailGroups } from '../src/scripts/shell-more.js';
+import { initRailGroups, openMoreSheet, syncRailGroups } from '../src/scripts/shell-more.js';
 
 const KEPT_IDS = ['nav-leyes', 'nav-inicio', 'nav-cronologia', 'nav-permisos', 'nav-polos', 'nav-analisis', 'nav-stats', 'nav-reto', 'nav-ayuda',
   'nav-como-funciona', 'nav-favorites', 'nav-login-btn', 'nav-user-label', 'darkmode-toggle', 'darkmode-icon-moon', 'darkmode-icon-sun', 'keyboard-help-btn',
@@ -69,6 +69,30 @@ describe('app shell', () => {
     expect(group.open).toBe(true);
     expect(group.classList.contains('is-current')).toBe(true);
     expect(document.querySelector('[data-nav="aprende"]').classList.contains('is-current')).toBe(false);
+  });
+
+  it('restores the compact rail, dismisses its flyout and expands the active group', () => {
+    localStorage.setItem('buho-riel', 'compacto');
+    document.getElementById('nav-reto').setAttribute('aria-current', 'page');
+    initRailGroups();
+    const group = document.querySelector('[data-nav="aprende"]');
+    const toggle = document.querySelector('.bu-riel__toggle');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(group.open).toBe(false);
+    group.querySelector('summary').click();
+    expect(group.open).toBe(true);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(group.open).toBe(false);
+    expect(document.activeElement).toBe(group.querySelector('summary'));
+    toggle.click();
+    expect(document.documentElement.classList.contains('riel-iconos')).toBe(false);
+    expect(group.open).toBe(true);
+    expect(localStorage.getItem('buho-riel')).toBe('completo');
+    toggle.click();
+    expect(localStorage.getItem('buho-riel')).toBe('compacto');
+    expect(group.open).toBe(false);
+    toggle.click();
+    localStorage.removeItem('buho-riel');
   });
 });
 

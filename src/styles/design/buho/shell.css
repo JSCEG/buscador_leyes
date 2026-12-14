@@ -1,6 +1,6 @@
 /* El riel de iconos necesita altura para sus dos grupos y los submenús. */
 :root { --riel-w: 220px; --riel-off: 234px; }
-@media (max-width: 1199px) { :root { --riel-w: 72px; --riel-off: 86px; } }
+:where(.riel-iconos):root { --riel-w: 72px; --riel-off: 86px; }
 
 body.bu-escena { padding-left: var(--riel-off); }
 .bu-i { display: block; flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -52,22 +52,39 @@ body:has(#compare-bar) #desk-toggle { bottom: 114px; }
 body:not(.desk-open) #desk-toggle { display: flex; }
 body #desk-toggle::before, body #desk-toggle::after { display: none; }
 
-/* Solo iconos */
-@media (max-width: 1199px) {
-  .bu-riel { align-items: center; padding: 14px 8px 10px; }
-  .bu-riel .bu-marca { padding: 0 0 12px; }
-  .bu-riel .bu-marca span, .bu-riel__it > span, .bu-riel__chev, .bu-riel__n { display: none; }
-  .bu-riel__it { justify-content: center; width: 48px; height: 42px; padding: 0; }
-  .bu-riel__it .bu-i { width: 20px; height: 20px; }
-  .bu-riel__nav { overflow: visible; }
-  .bu-riel__grupo { position: relative; }
-  .bu-riel__subs { position: absolute; left: calc(100% + 14px); top: -6px; z-index: var(--z-desplegable); width: 210px; margin: 0; padding: 8px; border: 1px solid var(--cristal-borde); border-radius: var(--radius-lg); background: var(--cristal-fuerte); box-shadow: var(--sombra-flotante); }
-  .bu-riel__cuenta { flex-direction: column; }
-  .bu-riel__it > #nav-user-label { display: none; }
-  body #desk-toggle { left: 26px; bottom: 136px; width: 48px; height: 42px; padding: 0; justify-content: center; }
-  body:has(#compare-bar) #desk-toggle { bottom: 136px; }
-  body #desk-toggle .desk-toggle-label { display: none; }
-  body #desk-toggle .desk-badge { position: absolute; top: 0; right: 0; }
+.bu-riel__toggle { display: none; }
+@media (min-width: 1200px) {
+  .bu-riel__toggle {
+    position: absolute; top: 21px; right: -15px; display: grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--plata-borde);
+    background: var(--papel-alto); color: var(--tinta-suave); box-shadow: var(--bisel); cursor: pointer;
+  }
+  .bu-riel__toggle:is(:hover, :focus-visible) { border-color: var(--laton-filo); color: var(--rojo); }
+  .bu-riel__toggle::after { content: ""; position: absolute; inset: -6px; }
+  .riel-iconos .bu-riel__toggle svg { transform: rotate(180deg); }
+}
+
+/* El mismo riel sirve para tablet y para escritorio compacto. */
+:where(.riel-iconos) .bu-riel { align-items: center; padding: 14px 8px 10px; }
+:where(.riel-iconos) .bu-riel .bu-marca { padding: 0 0 12px; }
+:where(.riel-iconos) .bu-riel .bu-marca span, :where(.riel-iconos) .bu-riel__chev, :where(.riel-iconos) .bu-riel__n { display: none; }
+:where(.riel-iconos) .bu-riel__it > span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+:where(.riel-iconos) .bu-riel__it { justify-content: center; width: 48px; height: 42px; padding: 0; }
+:where(.riel-iconos) .bu-riel__it .bu-i { width: 20px; height: 20px; }
+:where(.riel-iconos) .bu-riel__nav { overflow: visible; }
+:where(.riel-iconos) .bu-riel__grupo { position: relative; }
+:where(.riel-iconos) .bu-riel__subs { position: absolute; left: calc(100% + 14px); top: -6px; z-index: var(--z-desplegable); width: 210px; margin: 0; padding: 8px; border: 1px solid var(--cristal-borde); border-radius: var(--radius-lg); background: var(--papel-alto); box-shadow: var(--sombra-flotante); }
+:where(.riel-iconos) .bu-riel__cuenta { flex-direction: column; }
+:where(.riel-iconos) body #desk-toggle { left: 26px; bottom: 136px; width: 48px; height: 42px; padding: 0; justify-content: center; }
+:where(.riel-iconos) body:has(#compare-bar) #desk-toggle { bottom: 136px; }
+:where(.riel-iconos) body #desk-toggle .desk-toggle-label { display: none; }
+:where(.riel-iconos) body #desk-toggle .desk-badge { position: absolute; top: 0; right: 0; }
+@media (max-height: 760px) {
+  .riel-iconos .bu-riel__nav { overflow-y: auto; scrollbar-width: thin; }
+  .riel-iconos .bu-riel__nav .bu-riel__it { margin-bottom: 0; }
+  .riel-iconos .bu-riel__nav .ruta-rail { margin-top: 4px; }
+  .riel-iconos .bu-riel__grupo { position: static; }
+  .riel-iconos .bu-riel__subs { top: clamp(0px, var(--grupo-y, 0px), 100% - 165px); left: calc(100% + 6px); }
 }
 @media (min-width: 1200px), (min-width: 768px) and (min-height: 700px) {
   .bu-cab-m, #bottom-nav.bu-minf, #mobile-menu-drawer, #mobile-menu-overlay { display: none; }
