@@ -276,10 +276,11 @@ async function display() {
         if (d.type === 'buho-elegir' && d.seccion === 'buscar') go('eyes');
     });
     function paint() {
-        ruta?.render();
         document.body.classList.toggle('zoomed', cam.zoom > 1.19);
         document.body.classList.toggle('spread', open > 0.35);
         renderer.render(scene, cam);
+        // Proyectar con las matrices actualizadas por el render de este mismo fotograma.
+        ruta?.render();
     }
     function request() {
         if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);

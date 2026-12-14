@@ -114,6 +114,55 @@ canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .con-lente .lente-guia {
   opacity: 1;
 }
+.senal-guia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: none;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  --contraborde: #101822;
+}
+.day .senal-guia {
+  --contraborde: #fff;
+}
+.senal-guia.visible {
+  display: block;
+}
+.senal-guia .borde {
+  stroke: var(--contraborde);
+  stroke-width: 4;
+  opacity: 0.72;
+}
+.senal-guia .aro {
+  fill: var(--contraborde);
+}
+.senal-guia .punto {
+  stroke: none;
+  fill: currentColor;
+}
+.senal-guia .pulso {
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.sin-movimiento) .senal-guia.visible .pulso {
+    animation: pulso-guia 1.65s ease-out infinite;
+  }
+}
+@keyframes pulso-guia {
+  0% { transform: scale(1); opacity: 1; }
+  32% { opacity: 0.88; }
+  92%, 100% { transform: scale(2.5); opacity: 0; }
+}
 .integrado canvas {
   clip-path: circle(120% at 50% var(--centro));
   transition: clip-path 0.3s ease-out;
@@ -182,5 +231,5 @@ canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
   <div class="hint"><span class="mouse">Acaricia su frente · Arrastra el cuerpo para girar · Rueda para acercar</span><span class="touch">Acaricia su frente o arrastra el cuerpo para girar</span></div>
  </footer>
 </main>
-<script src="visor.js?v=18147be2de8b"></script>
+<script src="visor.js?v=949190db854e"></script>
 </html>

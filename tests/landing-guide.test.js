@@ -118,6 +118,25 @@ it('recovers from slow 3D startup and sends the current shot when ready', () => 
   expect(title()).toBe('Cronología');
 });
 
+it('aligns the line with the label when WebGL arrives and the section changes', () => {
+  const tell = vi.spyOn(frame, 'postMessage').mockImplementation(() => {});
+  const label = get('.ruta-pieza');
+  const box = { offsetWidth: 58, offsetLeft: 6, offsetTop: 13, offsetHeight: 28 };
+  for (const name of Object.keys(box)) {
+    Object.defineProperty(label, name, { configurable: true, get: () => box[name] });
+  }
+  try {
+    guide.onArrival();
+    send('buho-listo');
+    expect(tell).toHaveBeenCalledWith({ type: 'guia-etiqueta', x: 35, y: 40 }, location.origin);
+    box.offsetWidth = 92;
+    button('next').click();
+    expect(tell).toHaveBeenCalledWith({ type: 'guia-etiqueta', x: 52, y: 40 }, location.origin);
+  } finally {
+    for (const name of Object.keys(box)) delete label[name];
+  }
+});
+
 it('keeps playback across taps, arrows and step buttons, without overriding a pause', () => {
   send('guia-elegir', 'buscar', window);
   expect(panel().hidden).toBe(true);

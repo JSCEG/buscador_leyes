@@ -172,11 +172,21 @@ export function initLandingGuide(goHome) {
         autoplay.innerHTML = (finished ? again : v ? pause : play) + '<span>' + verb + '</span>';
         schedule();
     }
+    // El visor anima el punto. Solo necesita el borde de la etiqueta al cambiar de tamaño o de parada.
+    function alignLabel() {
+        if (!loaded || !part.textContent || !part.offsetWidth) return;
+        send({
+            type: 'guia-etiqueta',
+            x: part.offsetLeft + part.offsetWidth / 2,
+            y: part.offsetTop + part.offsetHeight - 1,
+        });
+    }
     function showDestination(i) {
         link.hidden = i < 0;
         part.textContent = i < 0 || finished ? '' : items[i][2];
         if (i < 0) return;
         link.querySelector('span').textContent = (touch?.matches ? 'Toca para ' : 'Haz clic para ') + items[i][4];
+        alignLabel();
     }
     function paso(i, auto = playing) {
         if (i < 0 || i >= items.length) return;
@@ -399,6 +409,11 @@ export function initLandingGuide(goHome) {
     }
     create();
     stage = sel('[data-owl-stage]', hero);
+    if (typeof ResizeObserver === 'function') {
+        const labels = new ResizeObserver(alignLabel);
+        labels.observe(part);
+        labels.observe(stage);
+    }
     if (typeof IntersectionObserver === 'function') {
         const observer = new IntersectionObserver(
             (list) => {
@@ -420,6 +435,7 @@ export function initLandingGuide(goHome) {
         const { type, key } = e.data || {};
         if (type === 'buho-listo') {
             loaded = true;
+            alignLabel();
             if (idx >= 0 && !finished) camera(items[idx][0], true);
             schedule();
         }

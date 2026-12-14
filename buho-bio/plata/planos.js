@@ -1,5 +1,6 @@
 import * as T from 'three';
-import { PARTES } from '../modelo.js';
+import { LIBRO, PARTES } from '../modelo.js';
+import { montarSenal } from './senal.js';
 
 // Probar al presionar, antes de que la mirada alcance el puntero y desplace las pupilas.
 export function detectorOjos(body) {
@@ -50,6 +51,21 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
         marcas +
         '</g><path d="M250 4v14M250 482v14M4 250h14M482 250h14" stroke-width="2"/></svg>';
     canvas.before(view);
+    // Puntos locales del modelo de plata. La posición de cámara de cada plano es
+    // distinta del centro de la pieza, en especial al desplegar las alas.
+    const senal = montarSenal(canvas);
+    const point = new T.Vector3();
+    const anchors = {
+        buscar: [body.getObjectByName('Lente1'), -0.135, 0.035, 0.109],
+        acervo: [books.children[0], -0.98, 0, LIBRO.ancho / 2],
+        cronologia: [body.getObjectByName('Torax'), 0, 0.01, -0.53],
+        permisos: [body.getObjectByName('Pata0'), 0.13, -0.78, 0.34],
+        polos: [body.getObjectByName('Pluma3_4_1'), 0, 0.65, 0.06],
+        analisis: [body.getObjectByName('Cuello'), -0.09, 0.54, 0.82],
+        aprende: [body.getObjectByName('Anillo'), 0, 0, 0.106],
+        calculadora: [body.getObjectByName('Rueda0_0'), 0, 0, 0.055],
+    };
+    let width, height, centerY, radius;
     ctrl.enableZoom = false;
     ctrl.enablePan = false;
     let current = null,
@@ -66,6 +82,10 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
     const updateFrame = (w, h, top, bottom) => {
         const dia = Math.min(w * 0.92, (bottom - top) * 0.91);
         const cy = (bottom + top) * 0.5;
+        width = w;
+        height = h;
+        centerY = cy;
+        radius = dia / 2 - 3;
         doc.style.setProperty('--centro', cy + 'px');
         doc.style.setProperty('--diametro', dia + 'px');
         for (const key of Object.keys(planos)) {
@@ -77,6 +97,7 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
     const show = (key, lock = false, immediate = false) => {
         if (key && !Object.hasOwn(objetivos, key)) return;
         if (current === key && !held && !lock && !immediate) return;
+        if (current !== key) senal.hide();
         current = key;
         held = lock;
         // Mantener el borde circular hasta que el plano general quepa de nuevo.
@@ -97,12 +118,25 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
     function manual() {
         interrupt();
         current = null;
+        doc.classList.remove('con-destino');
+        senal.hide();
     }
     function render() {
         if (clipped && (!current || current === 'polos') && cam.zoom <= 1.06) {
             clipped = false;
             doc.classList.remove('con-lente');
         }
+        if (!current) return;
+        // No señalar la cara opuesta durante el giro ni lo que queda fuera de la lente.
+        if (Math.cos(ctrl.getAzimuthalAngle() - objetivos[current].yaw) < 0.35) return senal.hide();
+        const [piece, x, y, z] = anchors[current];
+        if (!piece) return senal.hide();
+        point.set(x, y, z).applyMatrix4(piece.matrixWorld).project(cam);
+        const px = (point.x + 1) * width / 2;
+        const py = (1 - point.y) * height / 2;
+        if (Math.abs(point.z) > 1 || px < 8 || px > width - 8 || Math.abs(py - centerY) > radius ||
+            (clipped && Math.hypot(px - width / 2, py - centerY) > radius)) return senal.hide();
+        senal.draw(px, py);
     }
     function pet() {
         interrupt();
@@ -111,6 +145,10 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
         }
     }
     const message = (d) => {
+        if (d.type === 'guia-etiqueta') {
+            senal.start(d.x, d.y);
+            render();
+        }
         if (d.type === 'guia-plano') show(d.key || null, !!d.tour, !!d.still);
         if (d.type === 'buho-elegir' && !held && !doc.classList.contains('sin-movimiento')) {
             show(d.seccion);
@@ -134,7 +172,7 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
             return;
         }
         apuntar(e);
-        down = [e.pointerId, e.clientX, e.clientY, eyeHit(ray.ray)];
+        down = [e.pointerId, e.clientX, e.clientY, eyeHit(ray.ray), senal.hit(e) ? current : null];
     });
     canvas.addEventListener('pointercancel', () => (down = null));
     canvas.addEventListener('pointermove', (e) => {
@@ -148,6 +186,10 @@ export function montarPlanos({ canvas, cam, body, books, ctrl, tell, home, fligh
         const start = down;
         down = null;
         if (!start || e.pointerId !== start[0] || Math.hypot(e.clientX - start[1], e.clientY - start[2]) > 6) return;
+        if (start[4]) {
+            if (start[4] === current) elegir(current);
+            return;
+        }
         apuntar(e);
         if (start[3] || eyeHit(ray.ray)) {
             elegir('buscar');
