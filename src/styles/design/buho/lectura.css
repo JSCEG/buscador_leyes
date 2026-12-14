@@ -252,7 +252,6 @@
   .bu-escena .lr-reading .lr-search {padding-inline:11px}
   .bu-escena .lr-reading .lr-search input {min-width:0}
   .bu-escena #law-articles-list .lr-art .lr-card-actions {flex-wrap:wrap;gap:5px}
-  .bu-escena #law-articles-list .reader-preview {text-align:left}
 }
 @media screen and (min-width:531px) and (max-width:760px) {
   .bu-escena .lr-header .lr-actions {display:flex}

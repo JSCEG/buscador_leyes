@@ -7,7 +7,7 @@ html.dark-mode #law-detail-container{
     --lr-border:var(--hairline);
     --lr-guinda:var(--col-ley);--lr-guinda-bg:color-mix(in srgb,var(--col-ley) 8%,transparent)
 }
-#law-detail-container :is(.lr-header,.lr-tabs,.lr-panel) :is(p,span,h1,h2,button,li){hyphens:manual!important}
+#law-detail-container :is(.lr-header,.lr-tabs,.lr-panel) :is(span,h1,h2,button,li){hyphens:manual!important}
 /* The article text of the cards is justified, so it keeps hyphenation. */
 #law-detail-container #law-articles-list :is(p.reader-preview,.reader-preview :is(p,li)){hyphens:auto!important;-webkit-hyphens:auto!important}
 #law-detail-container [data-category=leyes]{--lr-dot:var(--lr-guinda)}
@@ -50,7 +50,7 @@ html.dark-mode #law-detail-container{
 .lr-tabs [role=tab]:hover{color:var(--lr-ink)}
 .lr-tabs [role=tab]:focus-visible{outline:3px solid var(--lr-green);outline-offset:-3px}
 .lr-panel[hidden]{display:none!important}
-.lr-panel-intro{font-size:14px;color:var(--lr-muted);margin:0 0 14px!important;text-align:left!important}
+.lr-panel-intro{font-size:14px;color:var(--lr-muted);margin:0 0 14px!important}
 
 /* Reading layout */
 .lr-reading{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;align-items:start}
@@ -139,7 +139,7 @@ html.dark-mode .guide-card{background:color-mix(in srgb,var(--gold) 10%,var(--su
 /* ── Law header as a band in the collection's color, with the tabs riding its edge ── */
 #main-container:has(> #law-detail-container:not(.hidden)){padding-top:20px!important}
 #law-detail-container{margin-top:0!important}
-.lr-effects-note{margin:12px 0 0;max-width:72ch;text-align:left!important;hyphens:manual;font-size:13px;line-height:1.5;color:var(--lr-ink)}
+.lr-effects-note{margin:12px 0 0;max-width:72ch;font-size:13px;line-height:1.5;color:var(--lr-ink)}
 .lr-effects-link{padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 /* Share / more menus keep their light look */
 .lr-tabs{position:relative;z-index:2;margin:-40px 20px 26px!important}

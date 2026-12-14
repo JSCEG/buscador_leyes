@@ -1,0 +1,39 @@
+/* El texto corrido se justifica por defecto. La especificidad cero deja que
+   los componentes con alineación propia (portada, avisos, etc.) la conserven. */
+:where(
+  p, blockquote,
+  .pl-bullets li, .pm-proemio, .tr-article-text, .pn-latest-text,
+  .cf-steps li, .cf-thread-desc, .ce-linea-texto, .nx-topic-summary, .hp-list li,
+  .lp-summary-text, .lp-flow-copy, .desk-text, .desk-column-text, .cmp-text
+):not(:where(
+  table *, nav *, footer *, button *, summary *, [role="status"], [role="alert"],
+  .text-center, .text-right, .sr-only, .lp-lead, .sr-hero-intro, .sl-cutoff,
+  .lr-tit, .lr-fue, .lr-table-hint, .bk-badge, .bk-tx *,
+  .bu-menu__t, .bu-cuenta-nombre, .bu-cuenta-correo, .auth-admin-title,
+  .ap-eyebrow, .ap-law, .ap-path, .ap-note, .reader-published, .lr-eyebrow, .toc-guide-title,
+  .sr-eyebrow, .sr-path, .sr-group-count, .sr-empty *, .st-eyebrow, .st-updated,
+  .st-kpi-label, .st-kpi-value, .st-kpi-note, .st-stack-label,
+  .pl-kicker, .pl-cut, .pl-kpi-k, .pl-figura-k, .pl-legend, .pl-where,
+  .pm-autoridad, .pm-holder, .pm-alias, .pm-res-type, .pm-res-meta,
+  .pmm-h, .pmm-kv, .pmm-legend, .pmm-pop-kicker, .pmm-pop-num, .cs-pop-kicker,
+  .cf-kicker, .cf-mas-titulo, .cf-expr, .ce-kicker, .ce-principal, .ce-origen,
+  .rt-eyebrow, .rt-kind, .rt-answer-label, .rt-result *, .rt-start-title, .rt-start-meta,
+  .it-kicker, .it-acronym, .tl-eyebrow, .hp-eyebrow, .nx-eyebrow, .nx-topic-name,
+  .lp-eyebrow, .lp-cover-meta, .lp-cover-date, .sh-sheet-eyebrow, .sh-sheet-siglas,
+  .desk-count, .desk-card-law, .desk-card-source, .desk-side-kicker, .cmp-law, .cmp-path
+)) {
+  text-align: justify;
+  /* Con justify, auto deja la última línea al inicio y respeta los avisos centrados. */
+  text-align-last: auto;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+  overflow-wrap: anywhere;
+}
+
+/* Evitar que un guion automático corte el término buscado en dos resaltados. */
+:where(p, blockquote, .reader-text, .ap-text) mark {
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}

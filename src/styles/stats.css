@@ -13,7 +13,7 @@ html.dark-mode .st-dashboard{
 .st-dashboard :is(button,input,select){font:inherit;color:inherit}
 .st-dashboard :is(button,input,select,tr):focus-visible{outline:3px solid var(--st-c-reglamentos);outline-offset:2px}
 .st-dashboard :is(h1,h2){font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0;color:var(--st-ink)!important}
-.st-dashboard p{margin:0;text-align:left!important;hyphens:manual}
+.st-dashboard p{margin:0}
 .st-dashboard .st-updated{text-align:right!important}
 
 .st-header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:24px;border-bottom:3px solid var(--st-guinda);margin-bottom:24px}

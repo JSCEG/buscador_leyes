@@ -1,6 +1,5 @@
 /* Polos de Desarrollo para el Bienestar (#polos, #polo=<id>) */
 .pl-view{--pl-ink:var(--ink);--pl-muted:var(--ink-muted);--pl-card:var(--surface-1);--pl-border:var(--hairline);--pl-soft:var(--surface-sunken);--pl-accent:var(--brand);width:100%;max-width:1180px;margin:0 auto;padding:0 0 48px;color:var(--pl-ink)}
-.pl-view p{text-align:left!important;text-align-last:auto!important}
 .pl-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pl-loading{display:grid;gap:12px;padding:20px 0}
 .pl-loading i{display:block;height:16px;border-radius:8px;background:var(--pl-border);animation:pl-shine 1.3s linear infinite}
@@ -121,7 +120,6 @@
 .pl-bullets li+li{margin-top:10px}
 .pl-bullets li::before{content:"";position:absolute;left:4px;top:9px;width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
 .pl-bullets b{font-weight:600;color:var(--ink)}
-.pl-view .pl-bullets li{text-align:justify!important;hyphens:auto;-webkit-hyphens:auto}
 .pl-fuentes li+li{margin-top:6px}
 /* External link (LinkSet): link colour, gold underline, ↗ after the text. */
 .pl-link{color:var(--link,var(--brand));text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}

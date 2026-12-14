@@ -4,7 +4,7 @@
 }
 html.dark-mode .hp-view{background:transparent!important}
 .hp-view *{box-sizing:border-box}
-.hp-view :is(p,li,td,span,summary){text-align:left!important;hyphens:manual!important}
+.hp-view :is(td,span,summary){text-align:left!important;hyphens:manual!important}
 .hp-view :is(h1,h2,h3){margin:0;color:var(--hp-ink)!important}
 .hp-view :is(section,header){background:transparent!important}
 .hp-head{padding-bottom:22px;margin-bottom:26px;border-bottom:3px solid var(--hp-guinda)}

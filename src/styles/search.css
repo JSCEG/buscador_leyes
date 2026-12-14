@@ -11,8 +11,8 @@
 .sr-view :is(button,input){font:inherit;color:inherit}
 .sr-view button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .sr-view :is(button,input,a):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.sr-view :is(p,span,h1,h2,h3,button){hyphens:manual!important}
-.sr-view p{margin:0;text-align:left!important}
+.sr-view :is(span,h1,h2,h3,button){hyphens:manual!important}
+.sr-view p{margin:0}
 .sr-view :is(h1,h2,h3){margin:0;color:var(--ink)!important}
 /* Color de colección: el mismo código que el acervo. */
 .sr-view :is([data-category=leyes],[data-category=acuerdos]){--sr-dot:var(--col-ley)}

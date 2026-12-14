@@ -2,7 +2,6 @@
 .rt-view{--rt-ink:var(--ink);--rt-muted:var(--ink-muted);--rt-card:var(--surface-1);--rt-border:var(--hairline);--rt-soft:var(--surface-2);--rt-accent:var(--brand);--rt-ok:var(--success);--rt-ok-bg:var(--success-soft);--rt-bad:var(--danger);--rt-bad-bg:var(--danger-soft);width:100%;max-width:820px;margin:0 auto;padding:0 0 48px}
 .rt-head{color:var(--rt-ink)}
 .rt-eyebrow span{padding:3px 8px;border-radius:8px;background:var(--laton-claro);color:var(--laton)}
-.rt-intro{text-align:left!important}
 .rt-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .rt-stats span{padding:7px 11px;border-radius:12px;color:var(--rt-muted);background:var(--rt-card);border:1px solid var(--linea);font-size:13px}
 .rt-stats b{margin-right:3px;color:var(--rt-ink);font-size:16px}
@@ -22,7 +21,6 @@
 }
 .rt-stage{margin-top:18px;scroll-margin-top:84px}
 .rt-card{padding:22px 24px;border:1px solid var(--rt-border);border-radius:18px;background:var(--rt-card);color:var(--rt-ink);box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
-.rt-card p{text-align:left!important;text-align-last:auto!important}
 .rt-loading{display:grid;gap:12px}
 .rt-loading i{display:block;height:14px;border-radius:7px;background:var(--rt-border);animation:rt-shine 1.3s linear infinite}
 .rt-loading i:first-child{width:40%}
@@ -51,8 +49,7 @@
 .rt-kind .rt-new{background:var(--highlight);color:var(--accent-ink)}
 .rt-kind .rt-practice{background:color-mix(in srgb,var(--rt-accent) 14%,transparent);color:var(--rt-accent)}
 .rt-prompt{margin:0 0 12px;font:700 clamp(19px,2.6vw,23px)/1.25 var(--font-display);color:var(--rt-ink)}
-.rt-view .rt-body{text-align:left!important;text-align-last:auto!important}
-.rt-body{margin:0 0 16px;padding:14px 16px;border-left:4px solid var(--rt-accent);border-radius:0 12px 12px 0;background:var(--rt-soft);font-size:15px;line-height:1.6;color:var(--rt-ink);text-align:left;hyphens:none;overflow-wrap:anywhere}
+.rt-body{margin:0 0 16px;padding:14px 16px;border-left:4px solid var(--rt-accent);border-radius:0 12px 12px 0;background:var(--rt-soft);font-size:15px;line-height:1.6;color:var(--rt-ink);overflow-wrap:anywhere}
 .rt-hint{margin:0 0 12px;color:var(--rt-muted);font-size:14px}
 .rt-options{display:grid;gap:10px}
 .rt-option{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1.5px solid var(--rt-border);border-radius:14px;background:var(--rt-card);color:var(--rt-ink);text-align:left;font-size:15px;line-height:1.35;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
