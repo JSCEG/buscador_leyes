@@ -71,7 +71,7 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
         </form>
         <p class="pm-status" role="status" aria-live="polite" tabindex="-1"></p>
         <div class="pm-body" tabindex="-1"></div>
-        <p class="pm-source">Fuente: <a href="${REGISTRY_URL}" target="_blank" rel="noopener">Registro Público de la CNE</a>, en la copia que se actualiza cada semana. Para efectos legales, consulta el documento oficial en PDF.</p>`;
+        <p class="pm-source">Fuente: <a href="${REGISTRY_URL}" rel="noopener">Registro Público de la CNE</a>, en la copia que se actualiza cada semana. Para efectos legales, consulta el documento oficial en PDF.</p>`;
     container.replaceChildren(root);
 
     const form = root.querySelector('.pm-form');
@@ -117,7 +117,7 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
     };
 
     const rowKey = row => `${row.tabla || 'cne'}:${row.id || row.numero}`;
-    const pdfTool = (url, numero) => `<a class="pm-card-pdf" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Título de permiso ${esc(numero)} en PDF" title="Título de permiso (PDF)">PDF</a>`;
+    const pdfTool = (url, numero) => `<a class="pm-card-pdf" href="${esc(url)}" rel="noopener" aria-label="Título de permiso ${esc(numero)} en PDF" title="Título de permiso (PDF)">PDF</a>`;
 
     function estadoChip(estado) {
         return estado ? `<span class="pm-estado is-${ESTADO_TONE[estado] || 'off'}">${esc(estado)}</span>` : '';
@@ -247,7 +247,7 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
                     <p class="pm-holder">${esc(row.razonSocial || 'Titular sin dato')}</p>
                     ${row.tipo ? `<p class="pm-alias">${esc(row.tipo)}</p>` : ''}
                     <div class="pm-actions">
-                        <a class="pm-btn pm-btn-primary" data-pdf-link href="${esc(pdfInicial || '#')}" target="_blank" rel="noopener"${pdfInicial ? '' : ' hidden'}>Ver título de permiso (PDF)</a>
+                        <a class="pm-btn pm-btn-primary" data-pdf-link href="${esc(pdfInicial || '#')}" rel="noopener"${pdfInicial ? '' : ' hidden'}>Ver título de permiso (PDF)</a>
                         ${pinButtonHtml(permitPinId(row.numero))}
                         <button type="button" class="pm-btn pm-share">Copiar enlace</button>
                         <a class="pm-btn" href="${permitsHash({ mapPermit: row.numero })}" data-map-link${row.coordenadasValidas ? '' : ' hidden'}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ver en el mapa</a>
@@ -289,7 +289,7 @@ export function renderPermitsView(container, catalog = [], { onOpenLaw = () => {
         const resHost = body.querySelector('.pm-res');
         const pdfLink = body.querySelector('[data-pdf-link]');
         const pdfHtml = (url, resNum) => (url
-            ? `<a class="pm-res-pdf" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Ver resolución ${esc(resNum || '')} en PDF">${PDF_ICON}Ver resolución (PDF)</a>`
+            ? `<a class="pm-res-pdf" href="${esc(url)}" rel="noopener" aria-label="Ver resolución ${esc(resNum || '')} en PDF">${PDF_ICON}Ver resolución (PDF)</a>`
             : '<span class="pm-note">PDF aún no publicado</span>');
         resolucionesDelPermiso(row.numero, safeHttps(row.ligaResolucion)).then(({ list, ligas }) => {
             const tituloPdf = ligas?.ligaPermiso || pdfInicial;

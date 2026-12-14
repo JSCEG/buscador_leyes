@@ -427,7 +427,7 @@ export function mountCneTables({ L, map, root, getJson, signal, status }) {
         const stateName = r.efId ? STATE_NAME[String(r.efId).trim().padStart(2, '0')] || r.entidad : '';
         const address = [r.calle, r.colonia, r.codigoPostal ? `C.P. ${r.codigoPostal}` : '', r.municipio, stateName].filter(Boolean).join(', ');
         const point = validPoint(r.latitud, r.longitud);
-        const link = (href, text) => (safeHref(href) ? `<a class="pm-btn" href="${esc(safeHref(href))}" target="_blank" rel="noopener noreferrer">${text}</a>` : '');
+        const link = (href, text) => (safeHref(href) ? `<a class="pm-btn" href="${esc(safeHref(href))}" rel="noopener noreferrer">${text}</a>` : '');
         $('[data-cne-body]').innerHTML = `
             <div class="pmm-cne-top">
                 <button type="button" class="pm-btn" data-cne-back>← Volver a la tabla</button>

@@ -122,7 +122,7 @@ export function renderSearchResults(container, {
             <p class="sr-snippet">${excerpt}</p>
             <div class="sr-actions">
                 ${relationBadge(item.ley_id)}
-                ${dof ? `<a class="sr-action" href="${esc(dof)}" target="_blank" rel="noopener noreferrer">Fuente oficial ${external}</a>` : ''}
+                ${dof ? `<a class="sr-action" href="${esc(dof)}" rel="noopener noreferrer">Fuente oficial ${external}</a>` : ''}
                 ${pinButtonHtml(item.id)}
                 <button type="button" class="sr-action sr-fav ${fav ? 'is-fav' : ''}" data-favorite="${esc(item.id)}" title="${esc(title)}" aria-pressed="${fav}">${bookmark(fav)}<span>${fav ? 'Guardado' : 'Guardar'}</span></button>
             </div>

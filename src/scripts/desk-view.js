@@ -185,7 +185,7 @@ export function initDesk({ loadArticles, onOpenArticle, lawFor = () => null, not
             <div class="desk-card-foot">
                 ${row ? `<button type="button" class="desk-link" data-desk-expand="${esc(id)}" aria-expanded="${isOpen}" aria-controls="desk-text-${esc(id)}">${isOpen ? 'Contraer' : 'Ver completo'}</button>` : ''}
                 ${others.length ? `<select class="desk-copy" data-desk-copy="${esc(id)}" aria-label="Copiar el permiso ${esc(numero)} a otra mesa"><option value="">Copiar a…</option>${others.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('')}</select>` : ''}
-                ${pdf ? `<a class="desk-link" href="${esc(pdf)}" target="_blank" rel="noopener">Título (PDF)</a>` : ''}
+                ${pdf ? `<a class="desk-link" href="${esc(pdf)}" rel="noopener">Título (PDF)</a>` : ''}
                 <button type="button" class="desk-link" data-desk-open-permit="${esc(numero)}">Abrir ficha</button>
             </div>
         </li>`;

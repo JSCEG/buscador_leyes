@@ -25,7 +25,7 @@ export function renderInstrumentTimeline(container, data, { onOpenLaw, onOpenArt
                             ${entry.context ? `<p class="it-context">${escapeHtml(entry.context)}</p>` : ''}
                             <div class="it-actions">
                                 ${entry.current ? '<span class="it-open-current">Abierto ahora</span>' : `<a class="it-open" data-timeline-key="${escapeHtml(entry.key)}" href="#${entry.kind === 'instrument' ? 'ley' : 'art'}-${encodeURIComponent(entry.id)}" aria-label="Abrir ${escapeHtml(entry.title)}">Abrir documento <span aria-hidden="true">→</span></a>`}
-                                ${entry.source ? `<a class="it-source" href="${escapeHtml(entry.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.sourceLabel)} <span aria-hidden="true">↗</span></a>` : ''}
+                                ${entry.source ? `<a class="it-source" href="${escapeHtml(entry.source)}" rel="noopener noreferrer">${escapeHtml(entry.sourceLabel)} <span aria-hidden="true">↗</span></a>` : ''}
                             </div>
                         </div>
                     </li>`).join('')}

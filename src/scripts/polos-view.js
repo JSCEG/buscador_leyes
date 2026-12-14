@@ -165,7 +165,7 @@ export function renderPolosView(container, { id = null, onRoute }) {
 
 
             ${SEP}<h2 class="pl-h2">Fuentes oficiales</h2>
-            <ul class="pl-bullets pl-fuentes">${(data.fuentes || []).map(f => safeUrl(f.url) ? `<li><a class="pl-link pl-link--external" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.titulo)}</a></li>` : `<li>${esc(f.titulo)}</li>`).join('')}</ul>
+            <ul class="pl-bullets pl-fuentes">${(data.fuentes || []).map(f => safeUrl(f.url) ? `<li><a class="pl-link pl-link--external" href="${esc(f.url)}" rel="noopener">${esc(f.titulo)}</a></li>` : `<li>${esc(f.titulo)}</li>`).join('')}</ul>
         </section>`;
         renderList();
         mountMap();
@@ -399,7 +399,7 @@ export function renderPolosView(container, { id = null, onRoute }) {
             </dl>
             <h4>Trazabilidad oficial</h4>
             <ol class="pl-hitos">${hitosOrdenados(polo).map(h => `
-                <li><time>${esc(date(h.fecha))}</time><b>${esc(HITO[h.tipo] || 'Aviso')}</b><span>${safeUrl(h.url) ? `<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.titulo)}</a>` : esc(h.titulo)}</span></li>`).join('') || '<li class="pl-empty">Sin publicaciones registradas.</li>'}</ol>
+                <li><time>${esc(date(h.fecha))}</time><b>${esc(HITO[h.tipo] || 'Aviso')}</b><span>${safeUrl(h.url) ? `<a href="${esc(h.url)}" rel="noopener">${esc(h.titulo)}</a>` : esc(h.titulo)}</span></li>`).join('') || '<li class="pl-empty">Sin publicaciones registradas.</li>'}</ol>
             <h4>Qué hay cerca <small>(${RADIUS_KM} km)</small></h4>
             <div data-near-box><button type="button" class="pl-btn" data-near>Ver permisos de energía cercanos</button></div>`;
         detail.scrollTop = 0;

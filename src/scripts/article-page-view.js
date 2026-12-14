@@ -1,6 +1,5 @@
 /**
- * Full-page reading of one article (#lectura-<id>), meant to live in its own browser tab
- * while the reader keeps navigating the app in another one.
+ * Full-page reading of one article (#lectura-<id>), reachable from the article dialog.
  */
 import { articleHtml, markScrollableTables } from '../lib/article-html.js';
 import { collectionIcon } from '../lib/collection-icons.js';
@@ -35,7 +34,7 @@ export function renderArticlePage(container, { item, law, sourceUrl = '', onOpen
             <div class="ap-actions">
                 ${pinButtonHtml(item.id)}
                 ${law ? '<button type="button" class="ap-btn" data-ap-law>Ver la ley completa</button>' : ''}
-                ${sourceUrl ? `<a class="ap-btn" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">Fuente oficial ↗</a>` : ''}
+                ${sourceUrl ? `<a class="ap-btn" href="${esc(sourceUrl)}" rel="noopener noreferrer">Fuente oficial ↗</a>` : ''}
                 <button type="button" class="ap-btn" data-ap-print>Imprimir</button>
                 <button type="button" class="ap-btn" data-ap-app>Abrir en el lector</button>
             </div>

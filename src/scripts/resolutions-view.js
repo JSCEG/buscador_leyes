@@ -28,7 +28,7 @@ export function noResultsHint(numero = '') {
 /** The session: a link when its acta has a PDF, plain text otherwise. */
 export function actaHtml(row) {
     if (!row.acta) return '—';
-    return row.ligaActa ? `<a href="${esc(row.ligaActa)}" target="_blank" rel="noopener">${esc(row.acta)}</a>` : esc(row.acta);
+    return row.ligaActa ? `<a href="${esc(row.ligaActa)}" rel="noopener">${esc(row.acta)}</a>` : esc(row.acta);
 }
 
 export function renderResolutionsView(container, catalog = [], { resolution = null, filters = null, onRoute = () => {} } = {}) {
@@ -57,7 +57,7 @@ export function renderResolutionsView(container, catalog = [], { resolution = nu
         </form>
         <p class="pm-status" role="status" aria-live="polite"></p>
         <div class="pm-body"></div>
-        <p class="pm-source">Fuente: <a href="${RESOLUTIONS_URL}" target="_blank" rel="noopener">Resoluciones de la CNE</a>, en la copia que se actualiza cada semana. Para efectos legales, consulta el documento oficial en PDF.</p>`;
+        <p class="pm-source">Fuente: <a href="${RESOLUTIONS_URL}" rel="noopener">Resoluciones de la CNE</a>, en la copia que se actualiza cada semana. Para efectos legales, consulta el documento oficial en PDF.</p>`;
     container.replaceChildren(root);
 
     const form = root.querySelector('form');
@@ -71,7 +71,7 @@ export function renderResolutionsView(container, catalog = [], { resolution = nu
                 <span class="pm-holder pm-res-title">${esc(row.tipo || 'Resolución')}</span>
                 <span class="pm-meta">${row.modalidad ? `<span class="pm-tag">${esc(row.modalidad)}</span>` : ''}${row.acta ? `<span>${esc(row.acta)}</span>` : ''}</span>
             </button>
-            ${row.ligaResolucion ? `<span class="pm-card-tools"><a class="pm-card-pdf" href="${esc(row.ligaResolucion)}" target="_blank" rel="noopener" aria-label="Resolución ${esc(row.numero)} en PDF" title="Resolución (PDF)">PDF</a></span>` : ''}</li>`;
+            ${row.ligaResolucion ? `<span class="pm-card-tools"><a class="pm-card-pdf" href="${esc(row.ligaResolucion)}" rel="noopener" aria-label="Resolución ${esc(row.numero)} en PDF" title="Resolución (PDF)">PDF</a></span>` : ''}</li>`;
     }
 
     function drawList() {
@@ -118,7 +118,7 @@ export function renderResolutionsView(container, catalog = [], { resolution = nu
                     <div class="pm-card-top"><span class="pm-num">${esc(row.tipo || 'Resolución')}${row.modalidad ? ` · ${esc(row.modalidad)}` : ''}</span><span class="pm-date">${esc(fechaLabel(row.fecha))}</span></div>
                     <h2 id="pm-res-detail-title">${esc(row.numero)}</h2>
                     <div class="pm-actions">
-                        ${row.ligaResolucion ? `<a class="pm-btn pm-btn-primary" href="${esc(row.ligaResolucion)}" target="_blank" rel="noopener">${PDF_ICON}Ver resolución (PDF)</a>` : ''}
+                        ${row.ligaResolucion ? `<a class="pm-btn pm-btn-primary" href="${esc(row.ligaResolucion)}" rel="noopener">${PDF_ICON}Ver resolución (PDF)</a>` : ''}
                         <button type="button" class="pm-btn pm-share">Copiar enlace</button>
                     </div>
                 </div>

@@ -16,7 +16,7 @@ export const skeleton = n => `<div class="pm-list">${'<div class="pm-card pm-ske
 export const failure = (what, url) => `
     <div class="pm-error">
         <p role="alert"><strong>No pudimos consultar ${what}.</strong> Intenta de nuevo en unos momentos o consulta el portal oficial.</p>
-        <a class="pm-btn" href="${url}" target="_blank" rel="noopener">Abrir el sitio de la CNE</a>
+        <a class="pm-btn" href="${url}" rel="noopener">Abrir el sitio de la CNE</a>
     </div>`;
 
 export function showRetry(host, message, retry) {

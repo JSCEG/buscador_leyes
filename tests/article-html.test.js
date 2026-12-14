@@ -160,3 +160,10 @@ describe('wrapped lines in plain articles', () => {
         expect(text(plain).replace(/<br>/g, ' ')).toBe(plain.replace(/\n/g, ' '));
     });
 });
+
+it('keeps source links in the same tab even when supplied HTML requests a new one', () => {
+    const root = document.createElement('div');
+    root.innerHTML = sanitizeArticleHtml('<p><a href="https://example.org/ley" target="_blank">Ley</a></p>');
+    expect(root.querySelector('a').href).toBe('https://example.org/ley');
+    expect(root.querySelector('a').target).toBe('');
+});

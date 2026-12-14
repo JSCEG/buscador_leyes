@@ -95,7 +95,6 @@ function sourceLink(url, label) {
     if (!target) return null;
     const link = el('a', 'rs-source-link', label);
     link.href = target;
-    link.target = '_blank';
     link.rel = 'noopener noreferrer';
     return link;
 }

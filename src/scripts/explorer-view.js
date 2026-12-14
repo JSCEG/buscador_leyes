@@ -87,7 +87,7 @@ function referencesMarkup(references, heading = 'Fundamentos') {
   return `<section class="nx-sources" aria-label="${esc(heading)}"><h3>${icon('book')}${esc(heading)}<span class="nx-count">${references.length}</span></h3>${references.length ? `<ul class="nx-source-grid">${references.map(ref => {
     const url = safeUrl(ref.url);
     const action = ref.articleId ? `<button class="nx-link" data-open-article="${esc(ref.articleId)}">Leer artículo ${icon('arrow')}</button>`
-      : url ? `<a class="nx-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Abrir fuente ${icon('open')}</a>`
+      : url ? `<a class="nx-link" href="${esc(url)}" rel="noopener noreferrer">Abrir fuente ${icon('open')}</a>`
       : '<span class="nx-pending">Aún no está enlazada al acervo</span>';
     const quote = ref.quote ? `<blockquote>${esc(excerpt(ref.quote, 320))}</blockquote>` : ref.articleId ? `<p class="nx-preview" data-preview-for="${esc(ref.articleId)}"><span class="nx-skeleton"></span><span class="nx-skeleton"></span></p>` : '';
     return `<li class="nx-source"><strong>${esc(ref.label || 'Referencia documental')}</strong>${quote}${action}</li>`;

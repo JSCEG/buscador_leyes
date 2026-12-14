@@ -62,7 +62,7 @@ function sheetHTML(law) {
             <div class="sh-sheet-actions" data-sheet-line>
                 <button type="button" class="bu-btn bu-btn-primario sh-sheet-read" data-sheet-read>${ICONS.read}Leer</button>
                 <button type="button" class="bu-btn bu-btn-contorno" data-sheet-share>${ICONS.share}Compartir</button>
-                ${source ? `<a class="bu-btn bu-btn-contorno" data-sheet-source href="${esc(source)}" target="_blank" rel="noopener noreferrer">${ICONS.source}Ver fuente original</a>` : ''}
+                ${source ? `<a class="bu-btn bu-btn-contorno" data-sheet-source href="${esc(source)}" rel="noopener noreferrer">${ICONS.source}Ver fuente original</a>` : ''}
             </div>
             <div class="sh-sheet-details" data-sheet-line>
                 <dl>

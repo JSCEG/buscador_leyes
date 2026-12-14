@@ -32,7 +32,7 @@ function seg(clave, etiqueta, lista, actual, atributo = `data-seg="${clave}"`) {
 }
 const campo = (etiqueta, control, { clase = '', ayuda = '' } = {}) => `<label class="ce-campo ${clase}"><span class="ce-etq">${esc(etiqueta)}</span><span class="bu-campo">${control}</span>${ayuda ? `<span class="ce-ayuda">${esc(ayuda)}</span>` : ''}</label>`;
 const entrada = (atributos, valor, placeholder = '') => `<input type="text" inputmode="decimal" autocomplete="off" ${atributos} value="${esc(valor)}" placeholder="${esc(placeholder)}">`;
-const enlaceFuente = f => (/^https?:/.test(f.url) ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.titulo)}</a>` : `<a href="${esc(f.url)}">${esc(f.titulo)}</a>`);
+const enlaceFuente = f => (/^https?:/.test(f.url) ? `<a href="${esc(f.url)}" rel="noopener">${esc(f.titulo)}</a>` : `<a href="${esc(f.url)}">${esc(f.titulo)}</a>`);
 
 /** A line of a small calculation: fixed decimals when it says so, pesos with two decimals, the rest by class. */
 function valorLinea(l) {
@@ -173,7 +173,7 @@ export function renderCalculadoraView(container, { ruta = null, onRoute = () => 
         const filas = [r.principal, ...r.otras].map(c => `<tr><td class="ce-num">${esc(formatoClase(c.valor, c.clase))} ${esc(simboloUnidad(c.unidad))}</td><td>${esc(c.etiqueta)}</td><td class="ce-rotulo">${esc(origenCifra(c))}</td></tr>`).join('');
         const fuentes = r.fuentes.map(f => {
             const externo = /^https?:/.test(f.url);
-            return `<li><a href="${esc(f.url)}"${externo ? ' target="_blank" rel="noopener"' : ''}>${esc(f.titulo)}</a>. ${esc(f.emisor)}, ${esc(fechaFuente(f))}.</li>`;
+            return `<li><a href="${esc(f.url)}"${externo ? ' rel="noopener"' : ''}>${esc(f.titulo)}</a>. ${esc(f.emisor)}, ${esc(fechaFuente(f))}.</li>`;
         }).join('');
         return `${base}<ol class="ce-pasos">${r.pasos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
             <table class="ce-cifras"><caption>Todas las cifras</caption><tbody>${filas}</tbody></table>

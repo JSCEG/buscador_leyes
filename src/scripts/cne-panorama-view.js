@@ -48,7 +48,7 @@ export function renderPanoramaView(container) {
     root.innerHTML = `
         <p class="pm-status" role="status" aria-live="polite">Reuniendo las cifras de la CNE…</p>
         <div class="pn-body"><div class="pn-kpis">${'<div class="pn-kpi pm-skel"><i></i><i></i></div>'.repeat(4)}</div></div>
-        <p class="pm-source">Fuente: registro de permisos y <a href="${RESOLUTIONS_URL}" target="_blank" rel="noopener">resoluciones de la CNE</a>, en la copia que se actualiza cada semana. Las cifras se guardan 12 horas en este navegador.</p>`;
+        <p class="pm-source">Fuente: registro de permisos y <a href="${RESOLUTIONS_URL}" rel="noopener">resoluciones de la CNE</a>, en la copia que se actualiza cada semana. Las cifras se guardan 12 horas en este navegador.</p>`;
     container.replaceChildren(root);
     const status = root.querySelector('.pm-status');
     const body = root.querySelector('.pn-body');

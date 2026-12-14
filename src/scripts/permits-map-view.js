@@ -405,7 +405,7 @@ export async function renderPermitsMapView(container, { permit = null } = {}) {
                 <a class="pm-btn pm-btn-primary" href="${permitsHash({ permit: p.numeroPermiso })}">Ficha y normativa</a>
                 <button type="button" class="pm-btn" data-share="${esc(p.numeroPermiso)}">Compartir</button>
                 <span data-links="${esc(p.numeroPermiso)}">${linksHtml(p.numeroPermiso)}</span>
-                ${(p.precision || 'exacta') === 'exacta' ? `<a class="pm-btn" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lon}" target="_blank" rel="noopener">Street View</a>` : ''}
+                ${(p.precision || 'exacta') === 'exacta' ? `<a class="pm-btn" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lon}" rel="noopener">Street View</a>` : ''}
             </div></div>`;
     }
 
@@ -416,10 +416,10 @@ export async function renderPermitsMapView(container, { permit = null } = {}) {
         const l = linksCache.get(numero);
         // Without a link in the registry the popup stays without these buttons.
         if (!l?.encontrado) return '';
-        const link = (href, text) => (href ? `<a class="pm-btn" href="${esc(href)}" target="_blank" rel="noopener">${text}</a>` : '');
+        const link = (href, text) => (href ? `<a class="pm-btn" href="${esc(href)}" rel="noopener">${text}</a>` : '');
         const resolutions = l.resoluciones || [];
         return link(l.ligaPermiso, 'Ver permiso') + link(l.ligaResolucion, 'Ver resolución')
-            + (resolutions.length > 1 ? `<details class="pmm-res"><summary>Resoluciones (${resolutions.length})</summary><ul>${resolutions.map(r => `<li><a href="${esc(r.liga)}" target="_blank" rel="noopener">${esc(r.numero)}</a></li>`).join('')}</ul></details>` : '');
+            + (resolutions.length > 1 ? `<details class="pmm-res"><summary>Resoluciones (${resolutions.length})</summary><ul>${resolutions.map(r => `<li><a href="${esc(r.liga)}" rel="noopener">${esc(r.numero)}</a></li>`).join('')}</ul></details>` : '');
     }
     async function fillLinks(popup, numero) {
         if (linksCache.has(numero)) return;
@@ -645,7 +645,7 @@ export async function renderPermitsMapView(container, { permit = null } = {}) {
                     ${cat ? `<dt>Categoría</dt><dd>${cat}</dd>` : ''}
                     ${t.intensidadKt ? `<dt>Viento</dt><dd>${Math.round(t.intensidadKt * KT_KMH)} km/h</dd>` : ''}
                     ${t.presionMb ? `<dt>Presión</dt><dd>${t.presionMb} mb</dd>` : ''}</dl>
-                    ${t.aviso ? `<div class="pmm-pop-actions"><a class="pm-btn" href="${esc(t.aviso)}" target="_blank" rel="noopener">Aviso NHC</a></div>` : ''}</div>`, { className: 'pmm-popup' }).addTo(stormLayer);
+                    ${t.aviso ? `<div class="pmm-pop-actions"><a class="pm-btn" href="${esc(t.aviso)}" rel="noopener">Aviso NHC</a></div>` : ''}</div>`, { className: 'pmm-popup' }).addTo(stormLayer);
             });
             stormLayer.addTo(map);
             state.cones = byKind.cono.map(f => {

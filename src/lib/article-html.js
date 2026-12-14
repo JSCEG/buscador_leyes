@@ -24,7 +24,7 @@ function clean(root) {
                 && /^\s*(javascript|data|vbscript):/i.test(attr.value);
             if (name.startsWith('on') || name === 'style' || unsafeUrl) node.removeAttribute(attr.name);
         }
-        if (node.tagName === 'A') { node.setAttribute('target', '_blank'); node.setAttribute('rel', 'noopener noreferrer'); }
+        if (node.tagName === 'A') { node.removeAttribute('target'); node.setAttribute('rel', 'noopener noreferrer'); }
     }
 }
 

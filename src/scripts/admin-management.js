@@ -57,7 +57,7 @@ export function initAdminManagement() {
                     <div class="text-[10px] text-gray-400 flex items-center gap-2">
                         <span class="flex items-center gap-1">
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-                            ${safeAdminUrl(law.url_original) ? `<a href="${esc(safeAdminUrl(law.url_original))}" target="_blank" rel="noopener noreferrer" class="hover:text-guinda truncate max-w-[200px]">Ver en DOF</a>` : 'Sin enlace'}
+                            ${safeAdminUrl(law.url_original) ? `<a href="${esc(safeAdminUrl(law.url_original))}" rel="noopener noreferrer" class="hover:text-guinda truncate max-w-[200px]">Ver en DOF</a>` : 'Sin enlace'}
                         </span>
                         <span class="w-1 h-1 bg-gray-200 rounded-full"></span>
                         <span>ID: ${esc(law.id.substring(0, 8))}...</span>

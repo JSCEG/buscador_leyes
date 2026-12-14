@@ -120,7 +120,7 @@ export function renderTramitesView(container, catalog = [], { tramite = null, on
                 if (!alive || !resHost.isConnected) return;
                 resHost.innerHTML = rows.length ? `
                     <ol class="pn-latest">${rows.map(row => `
-                        <li><a href="${esc(row.href)}"${row.external ? ' target="_blank" rel="noopener"' : ''}>
+                        <li><a href="${esc(row.href)}"${row.external ? ' rel="noopener"' : ''}>
                             <span class="pn-latest-top"><b>${esc(row.numero)}</b><time>${esc(fechaLabel(row.fecha))}</time></span>
                             ${row.tipo ? `<span class="pn-latest-type">${esc(row.tipo)}</span>` : ''}
                             ${row.texto ? `<span class="pn-latest-text">${esc(row.texto)}</span>` : ''}

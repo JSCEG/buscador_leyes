@@ -228,7 +228,7 @@ export function renderCneSenerView(host, { catalog = () => [], onOpenLaw = () =>
             <div class="pmm-pop-actions">
                 <button type="button" class="pm-btn pm-btn-primary" data-open-record="${esc(row.tabla)}" data-numero="${esc(row.numero)}">Ficha y fuente</button>
                 ${row.autoridad === 'CNE' ? `<a class="pm-btn" href="${esc(permitsHash({ permit: row.numero }))}">Normativa y resoluciones</a>` : ''}
-                <a class="pm-btn" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${row.latitud},${row.longitud}" target="_blank" rel="noopener">Street View</a>
+                <a class="pm-btn" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${row.latitud},${row.longitud}" rel="noopener">Street View</a>
             </div></div>`;
     }
 
@@ -392,7 +392,7 @@ export function renderCneSenerView(host, { catalog = () => [], onOpenLaw = () =>
                     ${law ? `<dt>Ley aplicable</dt><dd>${lawEntry ? `<button type="button" class="cs-link" data-open-law="${esc(row.leyAplicable)}">${esc(law)}</button>` : esc(law)}</dd>` : ''}
                 </dl>
                 ${links.length || row.autoridad === 'CNE' || title ? `<div class="cs-actions">
-                    ${links.map(link => `<a class="cs-btn cs-btn-primary" href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label)}</a>`).join('')}
+                    ${links.map(link => `<a class="cs-btn cs-btn-primary" href="${esc(link.href)}" rel="noopener">${esc(link.label)}</a>`).join('')}
                     ${row.autoridad === 'CNE' ? `<a class="cs-btn" href="${esc(permitsHash({ permit: row.numero }))}">Ver resoluciones y anexos</a>` : ''}
                     ${title ? `<button type="button" class="cs-btn" data-open-record="${esc(title.tabla)}" data-numero="${esc(title.numero)}">Ver el título ${esc(title.numero)}</button>` : ''}
                 </div>` : ''}

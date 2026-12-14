@@ -779,7 +779,7 @@ function renderOfficialSourceLink(value) {
     }
 
     return `
-        <a data-animate class="lp-source-link" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer" title="Abrir fuente oficial en nueva pestaña">
+        <a data-animate class="lp-source-link" href="${escapeAttr(url)}" rel="noopener noreferrer" title="Abrir fuente oficial">
             <span>Consultar fuente oficial</span>
             <strong>${escapeHtml(url)}</strong>
         </a>

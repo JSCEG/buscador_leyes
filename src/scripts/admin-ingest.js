@@ -152,7 +152,7 @@ async function fetchAndRenderManageLaws() {
                 <tr class="hover:bg-gray-50/80 transition-colors group">
                     <td class="px-6 py-4">
                         <div class="font-bold text-gray-800 line-clamp-1" title="${esc(ley.titulo)}">${esc(ley.titulo)}</div>
-                        ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-600 hover:underline flex items-center gap-1 mt-0.5">
+                        ${url ? `<a href="${esc(url)}" rel="noopener noreferrer" class="text-[10px] text-blue-600 hover:underline flex items-center gap-1 mt-0.5">
                             <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg> Ver fuente
                         </a>` : ''}
                     </td>

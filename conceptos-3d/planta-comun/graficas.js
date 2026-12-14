@@ -97,7 +97,7 @@ export const seccionColores = (fluidos, nota, titulo = 'Colores de los tubos') =
 export const seccionFuentes = (fuentes, leyes = []) => `<section class="g-curva h-fuentes" aria-labelledby="h-fuentes-t">
     <div class="g-curva-cab"><b id="h-fuentes-t">Fuentes</b></div>
     <ul>
-        ${fuentes.map(f => `<li><span class="h-fuente-para">${f.para}</span><a href="${f.url}" target="_blank" rel="noopener">${f.titulo}</a><small>${f.autor}, ${f.fecha}${f.editorial ? `. ${f.editorial}` : ''}</small></li>`).join('')}
+        ${fuentes.map(f => `<li><span class="h-fuente-para">${f.para}</span><a href="${f.url}" target="_top" rel="noopener">${f.titulo}</a><small>${f.autor}, ${f.fecha}${f.editorial ? `. ${f.editorial}` : ''}</small></li>`).join('')}
         ${leyes.map(l => `<li><span class="h-fuente-para">${l.para}</span><b>${l.titulo}</b><small>${l.nota}</small></li>`).join('')}
     </ul>
 </section>`;
