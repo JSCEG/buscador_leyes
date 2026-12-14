@@ -81,14 +81,24 @@
   }
   .bu-escena .sr-facet.is-active .sr-facet-count,
   .bu-escena .lr-crumb-current::before { box-shadow: var(--aro); }
-  .bu-escena :is(.pmm-map,.pl-map) .leaflet-control-zoom {
+  /* El mapa neutro es común a Polos, CNE y SENER, incluso si se entra por un enlace directo.
+     Solo se tiñen las teselas. Las redes, el satélite y los marcadores mantienen sus colores. */
+  .map-tiles-neutral { filter: grayscale(1) contrast(.92) brightness(1.04); }
+  html.dark-mode .map-tiles-neutral {
+    filter: grayscale(1) invert(1) brightness(.82) contrast(.9) sepia(.24) hue-rotate(165deg) saturate(2);
+  }
+  html[data-theme="sepia"] .map-tiles-neutral { filter: grayscale(1) sepia(.26); }
+  html[data-theme="contraste"] .map-tiles-neutral { filter: grayscale(1) contrast(1.18); }
+  .bu-escena :is(.cs-map-wrap,.cs-filters,.cs-legend) { border-color: var(--plata-borde); box-shadow: var(--bisel); }
+  .bu-escena .cs-legend { background-color: var(--papel-alto); }
+  .bu-escena :is(.pmm-map,.pl-map,.cs-map) .leaflet-control-zoom {
     border: 1px solid var(--oro-fino);
     border-radius: 15px;
     background: var(--papel-alto);
     box-shadow: var(--bisel);
     overflow: hidden;
   }
-  .bu-escena .pl-map .leaflet-control-zoom a {
+  .bu-escena :is(.pl-map,.cs-map) .leaflet-control-zoom a {
     height: 40px;
     width: 40px;
     line-height: 40px;
@@ -96,11 +106,14 @@
     border-color: var(--plata-borde);
     color: var(--tinta);
   }
-  .bu-escena :is(.pl-map,.pmm-map) .leaflet-control-zoom a:focus-visible {
+  .bu-escena :is(.pl-map,.pmm-map,.cs-map) .leaflet-control-zoom a:focus-visible {
     outline: 2px solid var(--laton);
     outline-offset: -3px;
   }
-  .bu-escena .pl-map .leaflet-control-zoom a:hover { color: var(--laton); background-color: var(--plata); }
+  .bu-escena :is(.pl-map,.cs-map) .leaflet-control-zoom a:hover { color: var(--laton); background-color: var(--plata); }
+  .bu-escena :is(.pmm-cl,.bux-marker):is(:hover,:focus-visible) svg {
+    filter: drop-shadow(0 0 3px var(--laton-filo));
+  }
   .bu-escena :is(.sr-item,.lr-art):is(:hover,:focus-within) :is(.sr-open,.lr-read-more) { color: var(--laton); }
 
   /* No desplazar contenedores que posicionan menús o capas de Leaflet. */

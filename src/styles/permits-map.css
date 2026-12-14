@@ -344,9 +344,6 @@ html.dark-mode .pmm [data-sector="sener"],html.dark-mode .pmm-pin-wrap [data-sec
 .pmm-popup .leaflet-popup-content-wrapper{position:relative;overflow:hidden;border-radius:var(--radius-lg);background:var(--surface-1);color:var(--ink);box-shadow:var(--shadow-md)}
 .pmm-popup .leaflet-popup-content-wrapper::before{content:"";position:absolute;inset:0 18px auto;height:3px;border-radius:0 0 3px 3px;background:var(--brand)}
 .pmm-popup .leaflet-popup-tip{background:var(--surface-1)}
-/* Mapa base neutro: OpenStreetMap en grises (sin carreteras naranjas), invertido en modo oscuro. */
-.map-tiles-neutral{filter:grayscale(1) contrast(.92) brightness(1.04)}
-html.dark-mode .map-tiles-neutral{filter:grayscale(1) invert(1) brightness(.82) contrast(.9)}
 /* Marcadores por tecnología (MarkerSet): el mapa sube el que está bajo el cursor sin cambiar su tamaño;
    una ubicación aproximada se ve tenue. */
 .bux-marker{background:none;border:0;line-height:0}

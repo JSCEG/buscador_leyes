@@ -6,7 +6,7 @@
 import { infraIcon } from './infra-icons.js';
 import { techMarkerSVG } from './tech-markers.js';
 
-/** Base maps. Default: OpenStreetMap drawn in neutral gray (inverted in dark mode, see permits-map.css),
+/** Base maps. Default: OpenStreetMap drawn in neutral gray (inverted in dark mode, see metales.css),
  * so the CENACE voltage colours never compete with orange roads. Esri's gray canvas stopped answering
  * and CARTO now asks for an API key. */
 const BASES = {
