@@ -81,6 +81,21 @@ describe('permits section', () => {
     expect(host.querySelector('[data-authority]').textContent).toContain('CNE');
     expect(host.querySelector('.pm-view').classList.contains('en-sener')).toBe(false);
   });
+  it('keeps SENER scrollable and leaves the full-screen map lock to its owner', async () => {
+    const { renderCneSenerView } = await import('../src/scripts/cne-sener-view.js');
+    vi.stubGlobal('matchMedia', () => ({ matches: true, removeEventListener: vi.fn() }));
+    view = renderCneSenerView(host);
+    expect(document.body.classList.contains('pmm-open')).toBe(false);
+    expect(host.querySelector('[data-map-drag]').getAttribute('aria-pressed')).toBe('false');
+    document.body.classList.add('pmm-open');
+    try {
+      view.destroy();
+      view = null;
+      expect(document.body.classList.contains('pmm-open')).toBe(true);
+    } finally {
+      document.body.classList.remove('pmm-open');
+    }
+  });
   it('shows only the tabs of the authority on screen', () => {
     const shown = aut => !host.querySelector(`.pm-tab-grupo[data-aut="${aut}"]`).hidden;
     view = renderCneView(host, () => [], {});

@@ -54,6 +54,7 @@ export function renderCneSenerView(host, { catalog = () => [], onOpenLaw = () =>
     let mapShown = true;
     const icons = new Map();
     const narrow = () => matchMedia('(max-width: 720px)').matches;
+    const touchMap = matchMedia('(any-pointer: coarse), (max-width: 1023px)');
 
     host.innerHTML = `
         <div class="cs-view">
@@ -83,12 +84,13 @@ export function renderCneSenerView(host, { catalog = () => [], onOpenLaw = () =>
                     <div class="pmm-tools">
                         <button type="button" class="pm-btn" data-layers-toggle aria-expanded="true" aria-controls="cs-layers">Capas</button>
                         <button type="button" class="pm-btn" data-mexico>Todo México</button>
+                        <button type="button" class="pm-btn" data-map-drag aria-controls="cs-map" aria-pressed="false" hidden>Mover mapa</button>
                         <button type="button" class="pm-btn" data-fullscreen>Pantalla completa</button>
                         <button type="button" class="pm-btn pmm-desk" data-desk aria-label="Mi mesa de consulta">Mi mesa <span class="pmm-desk-count" data-desk-count>0</span></button>
                     </div>
                     <div class="pmm-suggest" data-suggest hidden></div>
                 </div>
-                <div class="cs-map" data-map aria-label="Mapa de títulos de la SENER"></div>
+                <div id="cs-map" class="cs-map" data-map aria-label="Mapa de títulos de la SENER"></div>
                 <aside class="pmm-panel cs-layers" id="cs-layers" data-layers aria-label="Capas del mapa">
                     <p class="pmm-h">Infraestructura</p>
                     ${NETWORKS.map(n => `<label class="pmm-layer"><input type="checkbox" data-network="${n.key}"><span class="pmm-line" style="--line:${n.swatch}"></span><span>${n.label}<small data-network-note="${n.key}">${n.short}</small></span></label>`).join('')}
@@ -146,6 +148,21 @@ export function renderCneSenerView(host, { catalog = () => [], onOpenLaw = () =>
     }).catch(() => { if (!destroyed) $('[data-updates]').innerHTML = '<span class="cs-muted">Fecha de actualización no disponible.</span>'; });
 
     // ---------- map ----------
+    // Embedded maps leave the page free to scroll. On touch screens, opt in to dragging.
+    function syncMapInput(drag = false) {
+        if (!map) return;
+        const fullscreen = document.fullscreenElement === $('[data-map-root]');
+        const toggle = $('[data-map-drag]');
+        toggle.hidden = fullscreen || !touchMap.matches;
+        toggle.setAttribute('aria-pressed', String(drag));
+        toggle.textContent = drag ? 'Listo' : 'Mover mapa';
+        if (toggle.hidden || drag) map.dragging.enable();
+        else map.dragging.disable();
+        if (fullscreen) map.scrollWheelZoom.enable();
+        else map.scrollWheelZoom.disable();
+    }
+    const resetMapInput = () => syncMapInput();
+
     async function setupMap() {
         L = (await import('leaflet')).default;
         await import('leaflet/dist/leaflet.css');
@@ -170,8 +187,8 @@ export function renderCneSenerView(host, { catalog = () => [], onOpenLaw = () =>
             if (!framed && $('[data-map]').clientWidth > 0) { framed = true; map.fitBounds(MEXICO); }
         });
         resizeObserver.observe($('[data-map]'));
-        map.on('focus', () => map.scrollWheelZoom.enable());
-        map.on('blur', () => map.scrollWheelZoom.disable());
+        resetMapInput();
+        touchMap.addEventListener('change', resetMapInput);
         map.createPane('cs-states').style.zIndex = 380;
     }
 
@@ -250,6 +267,7 @@ export function renderCneSenerView(host, { catalog = () => [], onOpenLaw = () =>
     function showMap(shown) {
         if (shown === mapShown) return;
         mapShown = shown;
+        if (!shown) resetMapInput();
         const root = $('[data-map-root]');
         if (!shown && document.fullscreenElement === root) document.exitFullscreen?.();
         root.classList.toggle('sin-ubicacion', !shown);
@@ -257,6 +275,7 @@ export function renderCneSenerView(host, { catalog = () => [], onOpenLaw = () =>
     }
 
     async function load() {
+        if (destroyed) return;
         loadCtrl?.abort();
         loadCtrl = new AbortController();
         const { signal } = loadCtrl;
@@ -498,6 +517,8 @@ export function renderCneSenerView(host, { catalog = () => [], onOpenLaw = () =>
             return;
         }
         if (t.closest('[data-mexico]')) { map?.fitBounds(MEXICO); return; }
+        const drag = t.closest('[data-map-drag]');
+        if (drag) { syncMapInput(drag.getAttribute('aria-pressed') !== 'true'); return; }
         if (t.closest('[data-fullscreen]')) {
             if (document.fullscreenElement) document.exitFullscreen(); else $('[data-map-root]').requestFullscreen?.();
             return;
@@ -531,11 +552,11 @@ export function renderCneSenerView(host, { catalog = () => [], onOpenLaw = () =>
         const on = document.fullscreenElement === $('[data-map-root]');
         const btn = $('[data-fullscreen]');
         if (btn) btn.textContent = on ? 'Salir de pantalla completa' : 'Pantalla completa';
+        resetMapInput();
         setTimeout(() => map?.invalidateSize({ pan: false }), 60);
     };
     document.addEventListener('fullscreenchange', onFullscreen);
     // «Mi mesa» lives in the bar here, as in the Mapa tab: the floating button would sit on the map.
-    document.body.classList.add('pmm-open');
     const deskToggle = document.getElementById('desk-toggle');
     const syncDesk = () => {
         const n = deskToggle?.querySelector('.desk-badge')?.textContent || '0';
@@ -579,7 +600,7 @@ export function renderCneSenerView(host, { catalog = () => [], onOpenLaw = () =>
             document.removeEventListener('fullscreenchange', onFullscreen);
             if (document.fullscreenElement === $('[data-map-root]')) document.exitFullscreen?.();
             deskObserver.disconnect();
-            document.body.classList.remove('pmm-open');
+            touchMap.removeEventListener('change', resetMapInput);
             suggestCtrl?.abort();
             host.removeEventListener('click', onClick);
             host.removeEventListener('click', onPopupClick, true);
