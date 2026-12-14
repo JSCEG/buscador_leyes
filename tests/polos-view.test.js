@@ -22,7 +22,7 @@ describe('navegación de Polos', () => {
       corte: '2026-11-10',
       definicion: 'Definición oficial. La figura nació en el Istmo.',
       polos: [
-        { id: 'p1', figura: 'PODEBI', estado: 'Chiapas', nombre: 'Arriaga', estatus: 'vigente' },
+        { id: 'p1', figura: 'PODEBI', estado: 'Chiapas', nombre: 'Arriaga', estatus: 'vigente', lat: 16.23, lng: -93.9 },
         { id: 'p2', figura: 'PODECOBI', estado: 'Campeche', nombre: 'Campeche', estatus: 'vigente' },
       ],
     };
@@ -31,6 +31,12 @@ describe('navegación de Polos', () => {
     const onRoute = vi.fn();
     view = renderPolosView(host, { onRoute });
     await vi.waitFor(() => expect(host.querySelector('[data-list] button')).toBeTruthy());
+    const row = host.querySelector('[data-polo="p1"]');
+    row.focus();
+    expect(host.querySelector('.pl-pin.pl-preview')).toBeTruthy();
+    expect(row.getAttribute('aria-pressed')).toBe('false');
+    row.blur();
+    expect(host.querySelector('.pl-pin.pl-preview')).toBeNull();
     const about = host.querySelector('details');
     about.querySelector('summary').click();
     expect(about.open).toBe(true);

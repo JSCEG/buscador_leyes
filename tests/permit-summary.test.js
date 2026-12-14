@@ -13,6 +13,21 @@ function setup() {
 
 afterEach(() => vi.resetAllMocks());
 
+it('draws both arcs only when the two statuses account for the whole group', async () => {
+    const { panel, view } = setup();
+    const arcs = () => [...panel.querySelectorAll('.pm-arco')].map(el => el.getAttribute('stroke-dasharray'));
+    getPermisos.mockImplementation(async (_, params) => ({
+        total: params.q === 'vacío' ? 0 : params.estatus === 'Vigente' ? 3
+            : params.estatus === 'No vigente' ? 1 : params.q === 'parcial' ? 6 : 4,
+    }));
+    await view.update({});
+    expect(arcs()).toEqual(['75 100', '25 100']);
+    await view.update({ titular: 'parcial' });
+    expect(arcs()).toEqual(['0 100', '0 100']);
+    await view.update({ titular: 'vacío' });
+    expect(arcs()).toEqual(['0 100', '0 100']);
+});
+
 it('keeps overlapping market counts separate from the register total and caches them across pages', async () => {
     const { view, count } = setup();
     getPermisos.mockImplementation(async (_, params) => ({ total: params.mercado ? 6 : params.estatus ? 5 : 10 }));

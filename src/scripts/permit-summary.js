@@ -13,9 +13,17 @@ export function mountPermitSummary(panel, select, showResults) {
     panel.innerHTML = `
         <div class="pm-balance">
             <button type="button" class="pm-total" data-estatus="" title="Ver todos los permisos de este grupo">
+                <svg class="pm-dial" viewBox="0 0 72 72" aria-hidden="true">
+                    <circle class="pm-escala" cx="36" cy="36" r="34" pathLength="120" stroke-dasharray="1 3"/>
+                    <circle class="pm-base" cx="36" cy="36" r="28"/>
+                    <g transform="rotate(-90 36 36)">
+                        <circle class="pm-arco" cx="36" cy="36" r="28" pathLength="100"/>
+                        <circle class="pm-arco" cx="36" cy="36" r="28" pathLength="100" transform="translate(0 72) scale(1 -1)"/>
+                    </g>
+                    <use href="#buho-mark" x="24" y="22" width="24" height="28"/>
+                </svg>
                 <span data-scope></span><strong data-count>—</strong>
             </button>
-            <div class="pm-split" aria-hidden="true"><i></i><i></i></div>
             <div class="pm-pair">${statuses.map(([value, label]) => `
                 <button type="button" data-estatus="${value}">
                     <span>${label}</span><strong data-count>—</strong> <small></small>
@@ -38,7 +46,7 @@ export function mountPermitSummary(panel, select, showResults) {
     const jump = panel.querySelector('[data-jump]');
     const totals = [...panel.querySelectorAll('[data-estatus]')];
     const markets = [...panel.querySelectorAll('[data-mercado]')];
-    const parts = [...panel.querySelectorAll('.pm-split i')];
+    const parts = [...panel.querySelectorAll('.pm-arco')];
 
     function update(state, retry = false) {
         panel.hidden = false;
@@ -73,7 +81,8 @@ export function mountPermitSummary(panel, select, showResults) {
             const [total, ...counts] = jobs.map(j => cache.get(j.id));
             const complete = total > 0 && counts[0] + counts[1] === total;
             parts.forEach((part, i) => {
-                part.style.width = complete ? `${100 * counts[i] / total}%` : '0';
+                // Dos arcos desde las doce. Un registro incompleto deja el anillo vacío.
+                part.setAttribute('stroke-dasharray', `${complete ? 100 * counts[i] / total : 0} 100`);
                 totals[i + 1].querySelector('small').textContent = complete ? ` (${percent.format(counts[i] / total)})` : '';
             });
             const values = counts.slice(2);

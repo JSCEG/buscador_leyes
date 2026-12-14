@@ -1,0 +1,117 @@
+/* El latón señala la selección. El gris satinado separa los controles del papel.
+   Los colores de las colecciones, los sectores y el estado del registro son independientes. */
+@media screen {
+  body {
+    --plata: #edf0f3;
+    --plata-borde: #cbd1d6;
+    --plata-luz: #ffffffed;
+    --oro-fino: color-mix(in srgb, var(--laton-filo) 67%, var(--plata-borde));
+    --bisel: inset 0 1px 0 var(--plata-luz), 0 5px 14px -11px #17263266;
+    --aro: 0 0 0 2px var(--papel-alto), 0 0 0 3px var(--laton-filo);
+  }
+  [data-theme="dark"] body {
+    --plata: #202c3c;
+    --plata-borde: #435164;
+    --plata-luz: #dbe8fa18;
+  }
+  [data-theme="sepia"] body {
+    --plata: color-mix(in srgb, var(--papel) 90%, var(--laton));
+    --plata-borde: var(--linea);
+    --plata-luz: #fff8e680;
+  }
+  [data-theme="contraste"] body {
+    --plata: var(--papel-alto);
+    --plata-borde: var(--tinta);
+    --bisel: none;
+  }
+
+  /* El ojo del monograma y el ala de las cabeceras. */
+  .bu-marca__ojo { stroke: var(--laton-filo); stroke-width: 10; paint-order: stroke; }
+  .bu-escena :is(.ac-eyebrow,.tl-eyebrow,.sr-eyebrow,.pl-kicker,.nx-header .nx-eyebrow,
+    .st-header .st-eyebrow,.cf-portada .cf-kicker,.rt-eyebrow,.hp-eyebrow,.ce-kicker)::before {
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: 33px;
+    height: 15px;
+    border-radius: 0;
+    background: var(--laton);
+    mask: url("./ala.svg") center / contain no-repeat;
+  }
+  .bu-escena :is(.bu-riel,.bu-cab-m,#bottom-nav.bu-minf,.bu-mas__panel) {
+    border-color: var(--plata-borde);
+  }
+  .bu-escena .bu-riel .bu-riel__it:is([aria-current="page"],.ruta-activa),
+  .bu-escena .bu-riel :is(.is-current,.ruta-activa) > .bu-riel__it {
+    box-shadow: inset 3px 0 var(--laton-filo);
+  }
+  .bu-escena #bottom-nav .bu-minf__it:is([aria-current="page"],.ruta-activa),
+  body:has(.bu-mas__it[aria-current="page"]:not(.is-en-barra)) #bottom-nav:not(:has([aria-current="page"],.ruta-activa)) [data-more] {
+    box-shadow: inset 0 -2px var(--laton-filo);
+  }
+  .lp-iris {
+    stroke: var(--laton);
+    stroke-width: 1.7;
+    stroke-dasharray: 11 12;
+    transform-origin: 10.8px 10.8px;
+  }
+  :is(.lp-search,.bu-caja):focus-within .lp-iris { stroke-dasharray: 23 0; transform: rotate(125deg); }
+  .bu-escena :is(.lp-search,.bu-caja,.ac-search-box,.tl-search,.pmm-search,.lr-search):focus-within {
+    border-color: var(--laton-filo);
+    box-shadow: 0 0 0 3px color-mix(in srgb,var(--laton-filo) 20%,transparent);
+  }
+  .bu-escena :is(.plata-mode,.ruta-mando,.sr-view-switch,.lr-tabs,.pm-aut-switch,.pm-tab-grupo,.cf-route-bar),
+  #detail-modal .reader-modes {
+    background-color: var(--plata);
+    border-color: var(--plata-borde);
+    box-shadow: var(--bisel);
+  }
+  .bu-escena :is(.plata-mode,.sr-view-switch,.lr-tabs,.lr-idx-tabs,.pm-aut-switch,.pm-tab-grupo,.cf-ficha-tabs)
+    :is([aria-selected="true"],[aria-pressed="true"],[aria-current="page"],.is-on),
+  #detail-modal .reader-modes [data-reader-mode][aria-pressed="true"] {
+    box-shadow: inset 0 -2px var(--laton-filo);
+  }
+  .bu-escena :is(.ac-bar,.tl-years,.ce-cab,.sr-group,.lr-header,.st-kpi,.pl-kpi,.pm-form,.cf-ficha,.pm-summary,.ruta-globo) {
+    border-color: var(--plata-borde);
+    box-shadow: var(--bisel);
+  }
+  .bu-escena :is(.sr-item,.lr-art,.tl-item,.ac-cartel,.pm-card):focus-within,
+  .bu-escena #law-articles-list .lr-art:focus-within {
+    border-color: var(--laton-filo);
+  }
+  .bu-escena .sr-facet.is-active .sr-facet-count,
+  .bu-escena .lr-crumb-current::before { box-shadow: var(--aro); }
+  .bu-escena :is(.pmm-map,.pl-map) .leaflet-control-zoom {
+    border: 1px solid var(--oro-fino);
+    border-radius: 15px;
+    background: var(--papel-alto);
+    box-shadow: var(--bisel);
+    overflow: hidden;
+  }
+  .bu-escena .pl-map .leaflet-control-zoom a {
+    height: 40px;
+    width: 40px;
+    line-height: 40px;
+    background-color: var(--papel-alto);
+    border-color: var(--plata-borde);
+    color: var(--tinta);
+  }
+  .bu-escena :is(.pl-map,.pmm-map) .leaflet-control-zoom a:focus-visible {
+    outline: 2px solid var(--laton);
+    outline-offset: -3px;
+  }
+  .bu-escena .pl-map .leaflet-control-zoom a:hover { color: var(--laton); background-color: var(--plata); }
+  .bu-escena :is(.sr-item,.lr-art):is(:hover,:focus-within) :is(.sr-open,.lr-read-more) { color: var(--laton); }
+
+  /* No desplazar contenedores que posicionan menús o capas de Leaflet. */
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-iris { transition: transform .28s ease-out, stroke-dasharray .22s ease-out; }
+    :is(.bu-riel__it,.bu-minf__it,.bu-marca) > svg:first-child {
+      transition: scale .17s ease-out, color .17s;
+    }
+    :is(.bu-riel__it,.bu-minf__it,.bu-marca):is(:hover,:focus-visible) > svg:first-child { scale: 1.09; }
+    .bu-escena :is(.bu-btn,.pm-btn,.cf-seguir,.ruta-start,.sr-action,.pl-btn,.lr-btn,.ruta-ir):active:not(:disabled) {
+      scale: .98;
+    }
+  }
+}

@@ -374,6 +374,57 @@ a.cf-tema:focus-visible{outline:2px solid var(--cf-accent);outline-offset:3px}
 }
 @media (prefers-reduced-motion:reduce){.cf-mercado,.cf-tema{transition:none}.cf-mercado:hover,a.cf-tema:hover{transform:none}}
 
+/* El aro acompaña el recorrido, del mercado a la pieza elegida en el modelo. */
+@media screen {
+  .cf-view .cf-mercado {
+    background:var(--plata);
+    border-color:var(--plata-borde);
+    box-shadow:var(--bisel);
+  }
+  .cf-view .cf-mercado.is-active {
+    background:var(--papel-alto);
+    border-color:var(--laton-filo);
+    box-shadow:inset 0 0 0 1px var(--oro-fino),0 6px 18px -12px #563a1570;
+  }
+  .cf-view .cf-mercado.is-active strong { color:var(--accion) }
+  .cf-view .cf-mercado-img { position:relative; border:1px solid var(--plata-borde) }
+  .cf-view .cf-mercado.is-active .cf-mercado-img::after {
+    content:""; position:absolute; right:6px; bottom:6px;
+    width:10px; height:10px; border-radius:50%;
+    background:var(--accion); box-shadow:var(--aro);
+  }
+  .cf-view .cf-mercado-txt .cf-mercado-meta { color:var(--laton); font-weight:700 }
+  .cf-view .cf-seguir { gap:12px; justify-content:space-between; text-align:left; text-wrap:pretty }
+  .cf-seguir svg { width:19px; height:19px; flex:none }
+  .cf-portada .cf-progress-bar span { background:var(--plata-borde) }
+  html[data-theme="contraste"] .cf-portada .cf-progress-bar span:not(.is-done) {
+    background:var(--papel-alto);
+    box-shadow:inset 0 0 0 1px var(--tinta);
+  }
+  .cf-portada .cf-progress-bar .is-preview { background:var(--accion); transform:scaleY(1.55) }
+  .cf-view a.cf-tema { border-color:var(--plata-borde); box-shadow:var(--bisel); overflow:hidden }
+  .cf-view .cf-tema-num { color:var(--laton); box-shadow:var(--aro); top:15px; left:15px }
+  .cf-view :is(.cf-mercado,a.cf-tema):is(:hover,:focus-visible,:active) { border-color:var(--laton-filo) }
+  .cf-view a.cf-tema:is(:hover,:focus-visible,:active) .cf-tema-num { background:var(--accion); color:var(--on-accion) }
+  .cf-concept .cf-parts [data-part-n].is-selected .cf-num,
+  .cf-concept .cf-part-banner .cf-num { box-shadow:var(--aro) }
+  .cf-concept .cf-parts div[data-part-n].is-selected {
+    border-color:var(--laton-filo);
+    background:var(--papel-alto);
+    box-shadow:inset 3px 0 var(--laton-filo);
+  }
+  .cf-concept .cf-ficha-tabs { background:var(--plata) }
+  .cf-concept .cf-ficha-tab.is-active { border-color:var(--laton-filo) }
+  .cf-concept .cf-figure { border-color:var(--plata-borde) }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .cf-mercado-img img,.cf-tema-img img { transition:transform .33s cubic-bezier(.2,.7,.2,1) }
+  .cf-view :is(.cf-mercado,a.cf-tema):is(:hover,:focus-visible,:active) img { transform:scale(1.055) }
+  .cf-seguir svg,.cf-progress-bar span { transition:transform .18s ease-out,background-color .18s }
+  .cf-seguir:is(:hover,:focus-visible) svg { transform:translateX(3px) }
+  .cf-view :is(.cf-tema,.cf-mercado):active { transform:scale(.985) }
+}
+
 /* Flechas de la ruta: botones claros con texto; «Siguiente» es la acción principal */
 .cf-route-bar-meta{grid-template-columns:minmax(0,auto) 1fr minmax(0,auto)}
 .cf-route-arrow{width:auto;min-width:44px;height:44px;gap:6px;padding:0 16px;border:1.5px solid var(--cf-border);border-radius:999px;background:var(--cf-card);color:var(--cf-ink);font-size:14px;font-weight:700;box-shadow:0 2px 8px -4px #0a070733}

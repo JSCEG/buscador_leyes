@@ -224,7 +224,10 @@ export function renderComoFuncionaView(container, catalog, { id = null, onOpenLa
 
                 <div class="cf-temas-cab">
                     <h2>${currentSector === 'hidrocarburos' ? 'Mercado de hidrocarburos' : 'Mercado eléctrico'}</h2>
-                    ${nextUnseen ? `<a class="cf-seguir" href="#como-funciona=${esc(nextUnseen.id)}">${seenInSector > 0 && seenInSector < activeConcepts.length ? 'Seguir' : 'Empezar'}: ${nextStepIdx}. ${esc(nextUnseen.titulo)} →</a>` : ''}
+                    ${nextUnseen ? `<a class="cf-seguir" href="#como-funciona=${esc(nextUnseen.id)}">
+                        <span>${seenInSector > 0 && seenInSector < activeConcepts.length ? 'Seguir' : 'Empezar'} · ${nextStepIdx}. ${esc(nextUnseen.titulo)}</span>
+                        <svg class="bu-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+                    </a>` : ''}
                 </div>
                 <div class="cf-progress-bar" role="img" aria-label="${seenInSector} de ${activeConcepts.length} temas vistos">${activeConcepts.map(c => `<span${done.has(c.id) ? ' class="is-done"' : ''}></span>`).join('')}</div>
                 <ol class="cf-temas">
@@ -303,11 +306,19 @@ export function renderComoFuncionaView(container, catalog, { id = null, onOpenLa
                 </div>
             </section>`;
 
+        // El segmento de cada tema responde también al teclado. Solo abrirlo cuenta como visto.
+        const segments = container.querySelectorAll('.cf-progress-bar span');
+        container.querySelectorAll('a.cf-tema').forEach((link, i) => {
+            const preview = () => segments[i].classList.toggle('is-preview', link.matches(':hover,:focus-visible,:active'));
+            for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) link.addEventListener(event, preview);
+        });
         container.querySelectorAll('.cf-mercado').forEach(btn => {
             btn.addEventListener('click', () => {
+                const restoreFocus = btn.matches(':focus-visible');
                 currentSector = btn.dataset.sector;
                 try { localStorage.setItem(MERCADO_KEY, currentSector); } catch { /* sin almacenamiento */ }
                 showList();
+                if (restoreFocus) container.querySelector('.cf-mercado.is-active')?.focus({ preventScroll: true });
             });
         });
         container.querySelectorAll('[data-open-siglas]').forEach(btn => {

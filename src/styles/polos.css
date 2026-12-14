@@ -169,3 +169,19 @@
 .pl-pin{background:none;border:0}
 .pl-legend-pin{display:inline-flex;align-items:center;gap:6px}
 .pl-legend-pin svg{width:16px;height:20px;filter:none!important}
+@media screen {
+  .pl-view .pl-kpi { background:var(--papel-alto) }
+  .pl-view .pl-kpi-k { color:var(--laton) }
+  .pl-view .pl-map { border:1px solid var(--oro-fino); box-shadow:var(--bisel) }
+  .pl-view :is(.pl-side,.pl-detail,.pl-filters,.pl-layers,.pl-list) { border-color:var(--plata-borde) }
+  .pl-view .pl-chips button:not(.is-on) { background:var(--plata); border-color:var(--plata-borde) }
+  .pl-view .pl-chips .is-on,.pl-view .pl-list .is-on { box-shadow:inset 0 -2px var(--laton-filo) }
+  .pl-view .pl-list button:is(:hover,:focus-visible,.is-on) i { box-shadow:var(--aro) }
+  .pl-view .pl-list button:focus-visible { outline-offset:-2px }
+  .pl-map .pl-pin.pl-preview { z-index:2000!important }
+  .pl-map .pl-pin:is(:hover,:focus-visible,.pl-preview)::before {
+    content:""; position:absolute; inset:0 1px auto; height:34px; border-radius:50%;
+    pointer-events:none; box-shadow:var(--aro);
+  }
+  .pl-view .pl-legend { padding:10px 12px; border-radius:12px; background:var(--plata) }
+}

@@ -176,11 +176,42 @@ export function renderPolosView(container, { id = null, onRoute }) {
     }
 
     function renderList() {
+        clearPreview();
         const items = filtered().sort((a, b) => (a.estatus === 'abrogada') - (b.estatus === 'abrogada') || a.estado.localeCompare(b.estado, 'es') || a.nombre.localeCompare(b.nombre, 'es'));
         $('[data-list]').innerHTML = items.map(p => `
             <li><button type="button" data-polo="${esc(p.id)}" class="${p.id === state.selected ? 'is-on' : ''} ${p.estatus === 'abrogada' ? 'is-off' : ''}" style="--c:${FIGURA[p.figura]?.color}">
                 <i></i><span><b>${esc(p.nombre)}</b><small>${esc(p.figura)} · ${esc(p.estado)}${p.estatus === 'abrogada' ? ' · abrogada' : ''}</small></span>
             </button></li>`).join('') || '<li class="pl-empty">Sin polos con este filtro.</li>';
+        for (const row of container.querySelectorAll('[data-list] [data-polo]')) {
+            const id = row.dataset.polo;
+            row.setAttribute('aria-pressed', String(id === state.selected));
+            row.addEventListener('pointerenter', event => {
+                if (event.pointerType === 'mouse') preview(id);
+            });
+            row.addEventListener('pointerleave', () => clearPreview(id));
+            row.addEventListener('focus', () => {
+                if (row.matches(':focus-visible')) preview(id);
+            });
+            row.addEventListener('blur', () => clearPreview(id));
+        }
+    }
+
+    // Identifica el punto de la lista sin mover el mapa ni cambiar la ruta o la selección.
+    let previewId = null;
+    function preview(id) {
+        clearPreview();
+        const pin = markers.get(id)?.pin;
+        if (!pin?.getElement()) return;
+        previewId = id;
+        pin.getElement().classList.add('pl-preview');
+        pin.openTooltip();
+    }
+    function clearPreview(id = previewId) {
+        if (!id || previewId !== id) return;
+        const pin = markers.get(id)?.pin;
+        pin?.getElement()?.classList.remove('pl-preview');
+        pin?.closeTooltip();
+        previewId = null;
     }
 
     function mountMap() {
