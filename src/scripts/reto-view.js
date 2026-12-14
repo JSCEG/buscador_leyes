@@ -8,6 +8,7 @@ import {
     buildReto, buildLawPractice, planPassages, planComplete, isCorrect, resultLine, retoNumber, dayKey, streakFrom, seededRandom, RETO_LENGTH,
 } from '../lib/reto-engine.js';
 import { loadAllDefinitions, loadArticlesOf } from './reto-data.js';
+import { mountGridGame } from './reto-red.js';
 import { TRAMITES } from '../data/tramites.js';
 import { shortTitle } from '../lib/short-title.js';
 import '../styles/reto.css';
@@ -308,5 +309,6 @@ export function renderRetoView(container, catalog, { onOpenLaw = () => {}, lawId
 
     drawStats();
     intro();
+    if (!lawMode) mountGridGame(root);
     return { destroy: () => { alive = false; root.remove(); } };
 }

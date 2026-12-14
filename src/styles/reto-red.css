@@ -1,0 +1,91 @@
+/* Enciende la ciudad. El tablero sólo sustituye al reto mientras está abierto. */
+.rt-view.show-grid > :is(.rt-head,.rt-stage,.red-launch),
+.rt-view.is-playing .red-launch,
+.rt-view .red-game[hidden],
+.rt-view .red-game [hidden] { display: none; }
+.rt-view, .red-game { scroll-margin-top: 76px; }
+.red-launch { margin-top: 14px; }
+.red-launch .rt-go { gap: 8px; }
+.red-launch svg, .red-field > span svg {
+    width: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round;
+}
+.rt-view .red-game {
+    --energy: var(--laton);
+    max-width: 660px; margin-inline: auto; padding: 14px clamp(12px, 3vw, 30px) 20px;
+}
+.red-game h1 {
+    font: 525 clamp(26px,4vw,37px)/1.12 var(--font-display); letter-spacing: -.03em;
+    color: var(--tinta); margin: 8px 0; outline: none;
+}
+.red-guide { margin: 0; font: 400 15px/1.45 var(--font-sans); color: var(--tinta-suave); }
+.red-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.red-level, .red-progress { color: var(--tinta); font: 600 14px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; }
+.red-level { color: var(--energy); }
+.red-back, .red-reset, .red-learn {
+    background: none; border: 0; color: var(--rojo); cursor: pointer; padding: 0;
+    font: 650 14px/1.35 var(--font-sans); min-height: 44px; flex: none;
+}
+.red-learn { display: flex; align-items: center; margin-top: 6px; }
+.red-game :is(.red-back,.red-reset,.red-learn):hover { text-decoration: underline; text-underline-offset: 3px; }
+.red-game :is(button,a):focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; z-index: 1; }
+.red-field {
+    display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px;
+    max-width: 450px; margin: 20px auto; align-items: start;
+}
+.red-field > span {
+    display: grid; justify-items: center; align-content: center; height: calc(100% / var(--size)); position: relative;
+    font: 650 12px/1.35 var(--font-sans); color: var(--tinta-suave);
+}
+.red-field > span svg { width: 66%; }
+.red-field .red-source, .red-field .red-target { padding-top: 14px; }
+.red-field .red-source, .red-game.is-won .red-target { color: var(--energy); }
+.red-target { align-self: end; }
+.red-field > span::after {
+    content: ""; position: absolute; width: 24%; height: 3px; top: calc(50% - 1.5px); background: currentColor;
+}
+.red-source::after { right: -4px; }
+.red-target::after { left: -4px; }
+.red-board {
+    display: grid; grid-template-columns: repeat(var(--size), minmax(0, 1fr));
+    gap: 3px; padding: 4px; background: var(--plata-borde); border-radius: 15px; box-shadow: var(--bisel);
+}
+.red-tile {
+    aspect-ratio: 1; background: var(--papel-alto); color: var(--tinta-suave); cursor: pointer;
+    border-radius: 10px; border: 0; padding: 0; min-width: 0; touch-action: manipulation;
+}
+.red-tile svg { display: block; width: 100%; transform: rotate(var(--turn)); }
+.red-tile path { fill: none; stroke: currentColor; stroke-width: 5; }
+.red-tile circle:first-of-type { fill: var(--papel-alto); stroke: currentColor; stroke-width: 2.5; }
+.red-tile .red-pulse { display: none; }
+.red-tile.is-live { color: var(--energy); background: var(--laton-claro); }
+.red-tile.is-live path { stroke-width: 8; }
+.red-tile.is-live circle:last-of-type { fill: var(--rojo); }
+.red-tile:disabled { opacity: 1; cursor: default; }
+.red-next { scroll-margin-bottom: 145px; }
+@media (hover: hover) {
+    .red-tile:enabled:hover { box-shadow: inset 0 0 0 2px var(--rojo); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .red-tile svg { transition: transform .2s ease-out; }
+    .red-tile.is-live .red-pulse {
+        display: block; stroke-width: 2; stroke: var(--papel-alto); stroke-dasharray: 3 13;
+        animation: red-signal 1s linear infinite;
+    }
+    .red-tile.is-reversed .red-pulse { animation-direction: reverse; }
+    .red-game.is-won .red-target svg { animation: red-light .5s ease-out; }
+}
+@keyframes red-signal { to { stroke-dashoffset: -32; } }
+@keyframes red-light { 50% { transform: scale(1.18); } }
+@media (max-width: 520px) {
+    .red-field { grid-template-columns: 42px minmax(0, 1fr) 42px; margin-block: 16px; }
+    .red-field > span { font-size: 11px; }
+    .red-bar { flex-wrap: wrap; }
+    .red-progress { font-size: 13px; }
+    .red-game.is-won .red-next { width: 100%; margin-top: 4px; }
+    .red-guide { font-size: 14px; }
+}
+@media (max-width: 360px) {
+    .rt-view .red-game { padding-inline: 8px; }
+    .red-field { grid-template-columns: 34px minmax(0, 1fr) 34px; }
+    .red-field > span { font-size: 10px; }
+}
