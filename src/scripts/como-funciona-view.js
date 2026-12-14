@@ -244,7 +244,7 @@ export function renderComoFuncionaView(container, catalog, { id = null, onOpenLa
                 <div class="cf-mas">
                     <p class="cf-mas-titulo">Para saber más</p>
                     ${hilo ? `<details class="cf-section cf-plegable">
-                        <summary><h2>El recorrido en cuatro pasos</h2></summary>
+                        <summary><h2>El recorrido</h2></summary>
                         <p>${esc(hilo.resumen)}</p>
                         <ol class="cf-thread-stages">
                             ${hilo.etapas.map(etapa => `

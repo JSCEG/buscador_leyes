@@ -2572,7 +2572,7 @@ export const CONCEPTOS = [
 export const HILO_SECTOR = {
     electricidad: {
         subtitulo: 'De la corriente que llega a tu casa a la regla que decide quién la produce',
-        resumen: 'La luz que prendes se está produciendo en ese mismo segundo en alguna central del país: la red no guarda electricidad. En cinco pasos verás qué es la corriente, con qué máquinas se produce, cómo viaja por las redes hasta tu casa, y cómo se reparte quién la genera: por ley, el Estado debe aportar al menos 54 % de la energía que entra a la red en un año, y el resto pueden producirlo empresas privadas.',
+        resumen: 'Cuando prendes la luz, ¿de dónde viene la electricidad? Sigue su camino desde una central hasta tu casa y descubre quién la genera. Puedes empezar por la corriente o elegir el tema que más te interese.',
         etapas: [
             {
                 num: 'I',
@@ -2608,7 +2608,7 @@ export const HILO_SECTOR = {
     },
     hidrocarburos: {
         subtitulo: 'Del petróleo bajo tierra al precio que pagas en la gasolinera',
-        resumen: 'El petróleo y el gas que hay bajo tierra son de la Nación: así lo dice el artículo 27 de la Constitución. En cuatro pasos verás su camino del pozo a la bomba de gasolina y quién decide en cada tramo: la SENER planea, la SENER y la CNE dan los permisos y Hacienda fija los impuestos.',
+        resumen: '¿Cómo llega la gasolina a tu coche? Sigue el camino del petróleo desde el pozo hasta la gasolinera. Elige un tema para descubrir qué pasa en cada etapa y quién toma las decisiones.',
         etapas: [
             {
                 num: 'I',
