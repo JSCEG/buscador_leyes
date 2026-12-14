@@ -89,7 +89,7 @@ it('keeps the same landing and owl when coming back from the guide and the searc
   expect(document.querySelectorAll('[data-owl-stage]')).toHaveLength(1);
   expect(document.querySelector('.lp-first [data-owl-stage]')).toBe(stage);
   expect(document.documentElement.dataset.theme).toBe('dark');
-  expect(document.querySelector('.plata-expand').getAttribute('href')).toContain('tema=oscuro');
+  expect(document.querySelector('a[href*="/intro/plata/visor"]')).toBeNull();
   document.querySelector('[data-abrir-buho]').click();
   expect(document.getElementById('site-intro')).toBeNull();
   expect(document.querySelector('#guia-plata').hidden).toBe(false);

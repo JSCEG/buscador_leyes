@@ -152,7 +152,6 @@ html .bu-riel__nav .bu-riel__it:hover {
   text-wrap: balance;
 }
 .inicio-plata .lp-bar:focus-visible,
-.plata-expand:focus-visible,
 .plata-mode button:focus-visible,
 .ruta-start:focus-visible {
   outline: 2px solid var(--pl-gold);
@@ -161,15 +160,13 @@ html .bu-riel__nav .bu-riel__it:hover {
 }
 .bu-riel .bu-riel__it > .bu-i:first-child,
 .bu-mas__it > .bu-i:first-child,
-.plata-mode .bu-i,
-.plata-expand .bu-i {
+.plata-mode .bu-i {
   width: 20px;
   height: 20px;
   flex: none;
   stroke-width: 1.7;
 }
-.plata-mode .bu-i,
-.plata-expand .bu-i {
+.plata-mode .bu-i {
   width: 18px;
   height: 18px;
 }

@@ -31,7 +31,6 @@ async function readModel() {
         for (let i = 0; i < raw.length; i++) data[i] = raw.charCodeAt(i);
         const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
         bytes = await new Response(stream).arrayBuffer();
-        $('#download').href = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
         window.buhoOffline = null;
     } else {
         const response = await fetch('vivo.bin');
@@ -40,7 +39,6 @@ async function readModel() {
             'DecompressionStream' in window
                 ? await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
                 : gunzipSync(new Uint8Array(await response.arrayBuffer())).buffer;
-        if (!embedded) $('#download').href = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
     }
     return (await new GLTFLoader().parseAsync(bytes, '')).scene;
 }
@@ -482,7 +480,11 @@ async function display() {
     });
     canvas.addEventListener('webglcontextrestored', () => location.reload());
 }
-display().catch((e) => {
+// El modelo de la web sólo se monta en el marco de la portada del mismo sitio.
+if (!(integrado && window.frameElement?.classList.contains('lp-owl-frame')) &&
+    !(location.protocol === 'file:' && window.buhoOffline)) {
+    location.replace('/');
+} else display().catch((e) => {
     console.error(e);
     tell({ type: 'buho-error' });
     $('#status').textContent = 'No se pudo abrir el visor. Prueba con Chrome o Edge con WebGL activo.';

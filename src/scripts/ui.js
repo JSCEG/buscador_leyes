@@ -156,8 +156,6 @@ export function initUI() {
         document.querySelectorAll('.plata-mode [data-mode]').forEach(button => {
             button.setAttribute('aria-pressed', String(button.dataset.mode === (night ? 'dark' : 'light')));
         });
-        const expand = document.querySelector('.plata-expand');
-        if (expand) expand.href = '/intro/plata/visor.html?tema=' + (night ? 'oscuro' : 'claro');
         document.documentElement.dataset.theme = theme;
         document.documentElement.classList.toggle('dark-mode', dark);
 

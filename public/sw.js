@@ -52,6 +52,10 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   if (url.origin !== self.location.origin) return;
 
+  // El modelo solo se sirve por la ruta del visor. No reutilizar su respuesta
+  // guardada como recurso de una navegación independiente.
+  if (url.pathname === '/intro/plata/vivo.bin') return;
+
   // Remote originals are checked on the server and held only in reader memory.
   // Do not persist them, including when opening a PDF in a separate tab.
   if (url.pathname.startsWith('/api/reader/')) return;

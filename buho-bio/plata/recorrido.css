@@ -284,7 +284,6 @@ html[data-theme="dark"] .ruta-globo {
 .ruta-ir[hidden],
 .ruta-pieza:empty,
 .con-guia .lp-copy,
-.con-guia .plata-expand,
 #guia-plata[hidden] {
   display: none;
 }
