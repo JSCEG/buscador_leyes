@@ -13,6 +13,17 @@ const VECINOS = 2; // each state links to its nearest neighbours
 const PULSOS = 22; // links that carry a travelling pulse
 
 const distancia = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const r1 = n => Math.round(n * 10) / 10;
+
+/** A transmission line between two substations: not straight, it turns once, like a real line follows the land. */
+export function trazoDeLinea(a, b, i = 0) {
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+    const largo = Math.hypot(dx, dy) || 1;
+    const lado = i % 2 ? 1 : -1;
+    const desvio = 0.12 * largo * lado;
+    const m = [a[0] + dx * 0.45 - (dy / largo) * desvio, a[1] + dy * 0.45 + (dx / largo) * desvio];
+    return `M${r1(a[0])} ${r1(a[1])}L${r1(m[0])} ${r1(m[1])}L${r1(b[0])} ${r1(b[1])}`;
+}
 
 /** Links between each state's centre and its nearest neighbours, without repeats, shortest first. */
 export function enlacesDeEstados(estados = MEXICO_STATES, vecinos = VECINOS) {
@@ -65,13 +76,17 @@ export function montarMapaFondo(doc = document) {
     MEXICO_STATES.forEach(s => barrido.append(nodo('path', { d: s.d })));
 
     const enlaces = enlacesDeEstados();
+    // the transmission network: a faint line, its towers as short ticks across it (the map symbol), substations at the
+    // states' centres
     const red = nodo('g', { class: 'mf-red' });
+    const torres = nodo('g', { class: 'mf-torres' });
     const pulsos = nodo('g', { class: 'mf-pulsos' });
     const llegadas = nodo('g', { class: 'mf-llegadas' });
     const cada = Math.max(1, Math.floor(enlaces.length / PULSOS));
     enlaces.forEach(({ a, b }, i) => {
-        const d = `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
+        const d = trazoDeLinea(a, b, i);
         red.append(nodo('path', { d }));
+        torres.append(nodo('path', { d }));
         // spread the pulses over the whole network, not only the shortest links
         if (i % cada !== 0 || pulsos.childElementCount >= PULSOS) return;
         const n = pulsos.childElementCount;
@@ -87,13 +102,13 @@ export function montarMapaFondo(doc = document) {
 
     const puntos = nodo('g', { class: 'mf-puntos' });
     MEXICO_STATES.forEach((s, i) => {
-        const c = nodo('circle', { cx: s.at[0], cy: s.at[1], r: 2.4 });
+        const c = nodo('rect', { x: s.at[0] - 2.2, y: s.at[1] - 2.2, width: 4.4, height: 4.4, rx: .6 });
         c.style.setProperty('--i', i);
         if (i % 4 === 0) c.classList.add('mf-late');
         puntos.append(c);
     });
 
-    svg.append(defs, estados, barrido, red, pulsos, llegadas, puntos);
+    svg.append(defs, estados, barrido, red, torres, pulsos, llegadas, puntos);
     capa.append(svg);
     doc.body.prepend(capa);
     doc.documentElement.classList.add('mapa-vivo');

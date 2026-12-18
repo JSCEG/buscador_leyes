@@ -21,7 +21,8 @@ describe('animated map of Mexico behind the site', () => {
     expect(document.body.firstElementChild).toBe(capa);
     expect(capa.getAttribute('aria-hidden')).toBe('true');
     expect(capa.querySelectorAll('.mf-estados path')).toHaveLength(MEXICO_STATES.length);
-    expect(capa.querySelectorAll('.mf-puntos circle')).toHaveLength(MEXICO_STATES.length);
+    expect(capa.querySelectorAll('.mf-puntos rect')).toHaveLength(MEXICO_STATES.length);
+    expect(capa.querySelectorAll('.mf-torres path')).toHaveLength(capa.querySelectorAll('.mf-red path').length);
     expect(capa.querySelectorAll('.mf-pulso').length).toBeGreaterThan(12);
     expect(capa.querySelectorAll('.mf-llegadas circle')).toHaveLength(capa.querySelectorAll('.mf-pulso').length);
     expect(capa.querySelectorAll('.mf-barrido path')).toHaveLength(MEXICO_STATES.length);
