@@ -8,6 +8,7 @@ import { initUI } from './scripts/ui.js';
 import { initPasswordRecovery } from './scripts/password-recovery.js';
 import { initAuth, isAdmin, onAuthChange } from './scripts/auth.js';
 import { mountAuthModal, mountAdminPanel } from './lib/deferred-markup.js';
+import { montarMapaFondo } from './lib/mapa-fondo.js';
 
 // The content manager (PDF parsing, editing) is only for admins: load it when the server says so.
 let adminReady = null;
@@ -41,6 +42,8 @@ const isAppPath = (pathname = location.pathname) => ['/', '/index.html'].include
 document.addEventListener('DOMContentLoaded', () => {
   // The sign-in dialog is not in index.html (see deferred-markup.js): add it before anything wires it.
   mountAuthModal();
+  // The map of Mexico behind every section, now alive (the still image stays as the fallback).
+  montarMapaFondo();
   // /ley/… and /aprende/… (search engines, shared links): open that content.
   const fromSeoPage = takeSeoRoute();
   // /instalar (the link sent by WhatsApp): the install screen instead of the usual invitation.

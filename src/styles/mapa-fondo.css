@@ -1,0 +1,52 @@
+/* The animated map of Mexico behind every section (src/lib/mapa-fondo.js). Same place and size as the still image it
+   replaces (shell.css), which stays as the fallback without JavaScript. */
+:root {
+    --mf-trazo: #9b2247; --mf-trazo-a: .085;
+    --mf-red: #9b2247; --mf-red-a: .05;
+    --mf-pulso: #b8893f; --mf-punto: #b8893f;
+}
+[data-theme="dark"] { --mf-trazo: #e57a9a; --mf-trazo-a: .1; --mf-red: #c9ced6; --mf-red-a: .06; --mf-pulso: #e2c08d; --mf-punto: #e2c08d; }
+[data-theme="sepia"] { --mf-trazo: #7a4a2a; --mf-trazo-a: .09; --mf-red: #7a4a2a; --mf-red-a: .05; --mf-pulso: #9a6a2a; --mf-punto: #9a6a2a; }
+[data-theme="contraste"] { --mf-trazo: #000; --mf-trazo-a: .06; --mf-red: #000; --mf-red-a: .04; --mf-pulso: #000; --mf-punto: #000; }
+
+/* With the live map in place, the still image goes; html keeps the page colour, so the layer shows through body. */
+html.mapa-vivo body { background-image: none; background-color: transparent; }
+
+#mapa-fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+#mapa-fondo .mf-svg {
+    --w: min(1500px, 135vw);
+    position: absolute; width: var(--w); height: calc(var(--w) * .627);
+    left: calc((100% - var(--w)) * .58); top: calc((100% - var(--w) * .627) * .56);
+    overflow: visible;
+}
+@media (max-width: 767px) {
+    #mapa-fondo .mf-svg { --w: 190vw; left: calc((100% - var(--w)) * .5); top: calc((100% - var(--w) * .627) * .62); }
+}
+
+.mf-estados { fill: none; stroke: var(--mf-trazo); stroke-opacity: var(--mf-trazo-a); stroke-width: 1.1; stroke-linejoin: round; }
+.mf-estados path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: mf-trazar 2.6s cubic-bezier(.3, .6, .2, 1) calc(var(--i) * 45ms) both; }
+@keyframes mf-trazar { from { stroke-dashoffset: 1; } }
+
+.mf-red { fill: none; stroke: var(--mf-red); stroke-opacity: var(--mf-red-a); stroke-width: .8; stroke-dasharray: 2 4; }
+
+/* a short bright dash runs along a link, then rests; each link starts at its own time */
+.mf-pulsos { fill: none; stroke: var(--mf-pulso); stroke-width: 2; stroke-linecap: round; }
+.mf-pulsos path { stroke-dasharray: .14 .86; stroke-dashoffset: 1; opacity: 0; animation: mf-pulso 6s ease-in-out calc(2.2s + var(--i) * .6s) infinite; }
+@keyframes mf-pulso {
+    0% { stroke-dashoffset: 1; opacity: 0; }
+    8% { opacity: .75; }
+    40% { stroke-dashoffset: 0; opacity: .75; }
+    48%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.mf-puntos { fill: var(--mf-punto); }
+.mf-puntos circle { opacity: .22; animation: mf-aparecer .6s ease-out calc(1.2s + var(--i) * 45ms) both; }
+.mf-puntos .mf-late { transform-box: fill-box; transform-origin: center; animation: mf-aparecer .6s ease-out calc(1.2s + var(--i) * 45ms) both, mf-latir 3.4s ease-in-out calc(2.6s + var(--i) * 170ms) infinite; }
+@keyframes mf-aparecer { from { opacity: 0; } }
+@keyframes mf-latir { 50% { opacity: .6; transform: scale(2); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .mf-estados path, .mf-puntos circle, .mf-puntos .mf-late { animation: none; }
+    .mf-pulsos { display: none; }
+}
+@media print { #mapa-fondo { display: none; } }
