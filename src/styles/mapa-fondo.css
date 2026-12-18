@@ -3,11 +3,11 @@
 :root {
     --mf-trazo: #9b2247; --mf-trazo-a: .085;
     --mf-red: #9b2247; --mf-red-a: .05;
-    --mf-pulso: #b8893f; --mf-punto: #b8893f;
+    --mf-pulso: #b8893f; --mf-punto: #b8893f; --mf-barrido-a: .35;
 }
-[data-theme="dark"] { --mf-trazo: #e57a9a; --mf-trazo-a: .1; --mf-red: #c9ced6; --mf-red-a: .06; --mf-pulso: #e2c08d; --mf-punto: #e2c08d; }
-[data-theme="sepia"] { --mf-trazo: #7a4a2a; --mf-trazo-a: .09; --mf-red: #7a4a2a; --mf-red-a: .05; --mf-pulso: #9a6a2a; --mf-punto: #9a6a2a; }
-[data-theme="contraste"] { --mf-trazo: #000; --mf-trazo-a: .06; --mf-red: #000; --mf-red-a: .04; --mf-pulso: #000; --mf-punto: #000; }
+[data-theme="dark"] { --mf-trazo: #e57a9a; --mf-trazo-a: .1; --mf-red: #c9ced6; --mf-red-a: .06; --mf-pulso: #e2c08d; --mf-punto: #e2c08d; --mf-barrido-a: .45; }
+[data-theme="sepia"] { --mf-trazo: #7a4a2a; --mf-trazo-a: .09; --mf-red: #7a4a2a; --mf-red-a: .05; --mf-pulso: #9a6a2a; --mf-punto: #9a6a2a; --mf-barrido-a: .3; }
+[data-theme="contraste"] { --mf-trazo: #000; --mf-trazo-a: .06; --mf-red: #000; --mf-red-a: .04; --mf-pulso: #000; --mf-punto: #000; --mf-barrido-a: 0; }
 
 /* With the live map in place, the still image goes; html keeps the page colour, so the layer shows through body. */
 html.mapa-vivo body { background-image: none; background-color: transparent; }
@@ -29,14 +29,28 @@ html.mapa-vivo body { background-image: none; background-color: transparent; }
 
 .mf-red { fill: none; stroke: var(--mf-red); stroke-opacity: var(--mf-red-a); stroke-width: .8; stroke-dasharray: 2 4; }
 
-/* a short bright dash runs along a link, then rests; each link starts at its own time */
-.mf-pulsos { fill: none; stroke: var(--mf-pulso); stroke-width: 2; stroke-linecap: round; }
-.mf-pulsos path { stroke-dasharray: .14 .86; stroke-dashoffset: 1; opacity: 0; animation: mf-pulso 6s ease-in-out calc(2.2s + var(--i) * .6s) infinite; }
+/* a slow sweep of light that brightens the states it crosses */
+.mf-barrido { fill: none; stroke-width: 1.6; stroke-linejoin: round; opacity: var(--mf-barrido-a); }
+.mf-barrido-luz { stop-color: var(--mf-pulso); }
+
+/* a short bright dash runs along a link with a soft halo, then rests; each link starts at its own time */
+.mf-pulsos { fill: none; stroke: var(--mf-pulso); stroke-linecap: round; }
+.mf-pulso path { stroke-dasharray: .14 1; stroke-dashoffset: .14; opacity: 0; animation: mf-pulso 6s ease-in-out calc(2.2s + var(--i) * .45s) infinite; }
+.mf-halo { stroke-width: 7; --mf-max: .16; }
+.mf-nucleo { stroke-width: 2; --mf-max: .85; }
 @keyframes mf-pulso {
-    0% { stroke-dashoffset: 1; opacity: 0; }
-    8% { opacity: .75; }
-    40% { stroke-dashoffset: 0; opacity: .75; }
-    48%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    0% { stroke-dashoffset: .14; opacity: 0; }
+    8% { opacity: var(--mf-max); }
+    34% { opacity: var(--mf-max); }
+    40%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+/* where the pulse lands, the state flashes: same period and delay, peaking as the dash arrives */
+.mf-llegadas { fill: var(--mf-pulso); }
+.mf-llegadas circle { opacity: 0; transform-box: fill-box; transform-origin: center; animation: mf-llegada 6s ease-out calc(2.2s + var(--i) * .45s) infinite; }
+@keyframes mf-llegada {
+    0%, 36% { opacity: 0; transform: scale(.2); }
+    41% { opacity: .55; transform: scale(1); }
+    60%, 100% { opacity: 0; transform: scale(2.2); }
 }
 
 .mf-puntos { fill: var(--mf-punto); }
@@ -47,6 +61,6 @@ html.mapa-vivo body { background-image: none; background-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
     .mf-estados path, .mf-puntos circle, .mf-puntos .mf-late { animation: none; }
-    .mf-pulsos { display: none; }
+    .mf-pulsos, .mf-llegadas, .mf-barrido { display: none; }
 }
 @media print { #mapa-fondo { display: none; } }
