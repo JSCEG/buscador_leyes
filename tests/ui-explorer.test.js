@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { renderAnalisisView } from '../src/scripts/analisis.js';
 import { getArticleById, getArticlesByLaw } from '../src/scripts/search-engine.js';
+import { mountAuthModal, mountAdminPanel } from '../src/lib/deferred-markup.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -17,7 +18,7 @@ afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
 it('restores explorer routes and article return context without adding history while handling popstate', async () => {
     vi.useFakeTimers();
-    document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML;
+    document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML; mountAuthModal(); mountAdminPanel();
     const initialRoute = '#explorar?tema=planeacion-vinculante&entidad=pladese';
     history.replaceState(null, '', `/${initialRoute}`);
     const push = vi.spyOn(history, 'pushState');

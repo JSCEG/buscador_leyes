@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { getArticlesByLaw, getThemesByLawName, searchArticles } from '../src/scripts/search-engine.js';
+import { mountAuthModal, mountAdminPanel } from '../src/lib/deferred-markup.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -33,6 +34,7 @@ it('loads the acervo once ready and preserves its independent route, filters and
   getThemesByLawName.mockResolvedValue([]);
   const html = readFileSync('index.html', 'utf8');
   document.body.innerHTML = new DOMParser().parseFromString(html, 'text/html').body.innerHTML;
+  mountAuthModal(); mountAdminPanel();
   history.replaceState(null, '', '/');
   const errors = [];
   const onError = event => errors.push(event.error);

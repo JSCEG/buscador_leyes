@@ -7,11 +7,12 @@ import { initSearch } from './scripts/search-engine.js';
 import { initUI } from './scripts/ui.js';
 import { initPasswordRecovery } from './scripts/password-recovery.js';
 import { initAuth, isAdmin, onAuthChange } from './scripts/auth.js';
+import { mountAuthModal, mountAdminPanel } from './lib/deferred-markup.js';
 
 // The content manager (PDF parsing, editing) is only for admins: load it when the server says so.
 let adminReady = null;
-const loadAdmin = () => (adminReady ||= Promise.all([import('./scripts/admin-ingest.js'), import('./scripts/admin-management.js')])
-  .then(([ingest, management]) => { ingest.initAdminIngest(); management.initAdminManagement(); }));
+const loadAdmin = () => (adminReady ||= (mountAdminPanel(), Promise.all([import('./scripts/admin-ingest.js'), import('./scripts/admin-management.js')])
+  .then(([ingest, management]) => { ingest.initAdminIngest(); management.initAdminManagement(); })));
 import { initMarquee } from './lib/marquee.js';
 import { initPrintBrand } from './lib/print-brand.js';
 import { initConnectionBanner } from './lib/connection-banner.js';
@@ -38,6 +39,8 @@ import './styles/design/buho/atlas.css';
 const isAppPath = (pathname = location.pathname) => ['/', '/index.html'].includes(pathname.replace(/\/{2,}/g, '/'));
 
 document.addEventListener('DOMContentLoaded', () => {
+  // The sign-in dialog is not in index.html (see deferred-markup.js): add it before anything wires it.
+  mountAuthModal();
   // /ley/… and /aprende/… (search engines, shared links): open that content.
   const fromSeoPage = takeSeoRoute();
   // /instalar (the link sent by WhatsApp): the install screen instead of the usual invitation.
@@ -107,9 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileNavInicioBtn = document.getElementById('mobile-nav-inicio');
   
   const hideAdminView = () => {
-      document.getElementById('admin-ingest-container').classList.add('opacity-0');
+      document.getElementById('admin-ingest-container')?.classList.add('opacity-0');
       setTimeout(() => {
-          document.getElementById('admin-ingest-container').classList.add('hidden');
+          document.getElementById('admin-ingest-container')?.classList.add('hidden');
       }, 500);
   };
 

@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { getArticleById, getArticlesByLaw, getThemesByLawName } from '../src/scripts/search-engine.js';
 import { mountReaderSource } from '../src/scripts/reader-source-view.js';
 import { getReaderSource } from '../src/lib/reader-source.js';
+import { mountAuthModal, mountAdminPanel } from '../src/lib/deferred-markup.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -57,7 +58,7 @@ it('reads a real structured instrument, shares preferences, switches source lazi
         sources.push(source);
         return source;
     });
-    document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML;
+    document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML; mountAuthModal(); mountAdminPanel();
     localStorage.removeItem('sener-reader-preferences-v1');
     localStorage.setItem('app-dark-mode', 'false');
     history.replaceState(null, '', `/#ley-${ley.id}`);

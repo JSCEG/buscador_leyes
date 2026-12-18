@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { getArticleById, getArticlesByLaw, getThemesByLawName } from '../src/scripts/search-engine.js';
+import { mountAuthModal, mountAdminPanel } from '../src/lib/deferred-markup.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -26,7 +27,7 @@ it('closing an article returns the address to the document behind it', async () 
     getArticlesByLaw.mockResolvedValue([article, { ...article, id: 'art-2', articulo_label: 'Artículo 2' }]);
     getArticleById.mockImplementation(async id => ({ ...article, id }));
     getThemesByLawName.mockResolvedValue([]);
-    document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML;
+    document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML; mountAuthModal(); mountAdminPanel();
     const settle = () => vi.advanceTimersByTimeAsync(400);
 
     history.replaceState(null, '', '/#ley-ley-a');

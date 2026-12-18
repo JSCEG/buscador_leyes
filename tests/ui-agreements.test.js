@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { getArticlesByLaw, getThemesByLawName } from '../src/scripts/search-engine.js';
+import { mountAuthModal, mountAdminPanel } from '../src/lib/deferred-markup.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -19,7 +20,7 @@ it('renders the real agreement, pagination, index and filtered cards without nes
     const articles = articulos.map(row => ({ ...row, texto: row.contenido, articulo_label: row.identificador, ley_origen: ley.titulo }));
     getArticlesByLaw.mockResolvedValue(articles);
     getThemesByLawName.mockResolvedValue([]);
-    document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML;
+    document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML; mountAuthModal(); mountAdminPanel();
     history.replaceState(null, '', `/#ley-${ley.id}`);
     const { initUI } = await import('../src/scripts/ui.js');
     initUI();

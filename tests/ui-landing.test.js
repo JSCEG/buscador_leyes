@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { searchArticles, searchCountsByLawId } from '../src/scripts/search-engine.js';
+import { mountAuthModal, mountAdminPanel } from '../src/lib/deferred-markup.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -28,7 +29,7 @@ it('keeps the same landing and owl when coming back from the guide and the searc
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   searchArticles.mockResolvedValue({ data: [], total: 0 });
   searchCountsByLawId.mockResolvedValue([]);
-  document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML;
+  document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML; mountAuthModal(); mountAdminPanel();
   history.replaceState(null, '', '/');
   document.documentElement.classList.add('landing-on');
   localStorage.clear();
