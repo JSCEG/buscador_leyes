@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { initRailGroups, openMoreSheet, syncRailGroups } from '../src/scripts/shell-more.js';
+import { mountAuthModal, mountAdminPanel } from '../src/lib/deferred-markup.js';
 
 const KEPT_IDS = ['nav-leyes', 'nav-inicio', 'nav-cronologia', 'nav-permisos', 'nav-polos', 'nav-analisis', 'nav-stats', 'nav-reto', 'nav-ayuda',
   'nav-como-funciona', 'nav-favorites', 'nav-login-btn', 'nav-user-label', 'darkmode-toggle', 'darkmode-icon-moon', 'darkmode-icon-sun', 'keyboard-help-btn',
@@ -10,7 +11,7 @@ const KEPT_IDS = ['nav-leyes', 'nav-inicio', 'nav-cronologia', 'nav-permisos', '
   'nav-calculadora', 'mobile-nav-calculadora'];
 
 const loadIndex = () => {
-  document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML;
+  document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML; mountAuthModal(); mountAdminPanel();
 };
 
 describe('app shell', () => {

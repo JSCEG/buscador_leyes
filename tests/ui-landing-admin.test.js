@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
+import { mountAuthModal, mountAdminPanel } from '../src/lib/deferred-markup.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -22,7 +23,7 @@ it('leaves the landing when an admin opens the content manager, and comes back w
   vi.stubGlobal('cancelAnimationFrame', clearTimeout);
   vi.stubGlobal('matchMedia', q => ({ matches: q.includes('reduce'), addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-  document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML;
+  document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML; mountAuthModal(); mountAdminPanel();
   history.replaceState(null, '', '/');
   document.documentElement.classList.add('landing-on');
 

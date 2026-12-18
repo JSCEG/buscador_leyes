@@ -10,8 +10,9 @@ vi.mock('../src/scripts/auth.js', () => ({
   verifyCurrentPassword: vi.fn(),
 }));
 
-const html = readFileSync('index.html', 'utf8');
-const accountBlock = () => html.slice(html.indexOf('id="auth-logged-in"'), html.indexOf('<!-- Main Search Area -->'));
+// The sign-in dialog is written by JavaScript, not shipped in index.html (src/lib/deferred-markup.js).
+const html = readFileSync('src/lib/deferred-markup.js', 'utf8');
+const accountBlock = () => html.slice(html.indexOf('id="auth-logged-in"'), html.indexOf('const ADMIN_PANEL'));
 
 describe('account window', () => {
   it('uses the Búho system, not the previous components', () => {

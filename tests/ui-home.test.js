@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { getArticlesByLaw, getThemesByLawName, searchArticles, searchCountsByLawId } from '../src/scripts/search-engine.js';
+import { mountAuthModal, mountAdminPanel } from '../src/lib/deferred-markup.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -36,6 +37,7 @@ it('keeps the shelf at its own address, with its sheet route and without disturb
   searchCountsByLawId.mockResolvedValue({});
   const html = readFileSync('index.html', 'utf8');
   document.body.innerHTML = new DOMParser().parseFromString(html, 'text/html').body.innerHTML;
+  mountAuthModal(); mountAdminPanel();
   const settle = () => vi.advanceTimersByTimeAsync(150);
   const isHome = () => document.body.classList.contains('home-active');
   const isLanding = () => document.documentElement.classList.contains('landing-on');
@@ -174,7 +176,7 @@ it('keeps the shelf at its own address, with its sheet route and without disturb
 });
 
 it('uses the approved headline, without italics', () => {
-  document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML;
+  document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML; mountAuthModal(); mountAdminPanel();
   const heading = document.querySelector('#hero-section h1');
   expect(heading.textContent.trim()).toBe('Busca un término en el marco energético');
   expect(heading.querySelector('em, i')).toBeNull();

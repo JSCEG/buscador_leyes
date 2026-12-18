@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { getArticleById, getArticlesByLaw, getThemesByLawName } from '../src/scripts/search-engine.js';
 import { relatedDocumentLabel } from '../src/lib/related-document.js';
+import { mountAuthModal, mountAdminPanel } from '../src/lib/deferred-markup.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -27,7 +28,7 @@ it('keeps all 48 LCNE fragments and distinguishes reviewed complements through f
     getArticlesByLaw.mockResolvedValue(articles);
     getThemesByLawName.mockResolvedValue([]);
     getArticleById.mockImplementation(id => Promise.resolve(articles.find(a => a.id === id)));
-    document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML;
+    document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML; mountAuthModal(); mountAdminPanel();
     history.replaceState(null, '', `/#ley-${ley.id}`);
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     const { initUI } = await import('../src/scripts/ui.js');

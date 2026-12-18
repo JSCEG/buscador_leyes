@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { getArticlesByLaw, getThemesByLawName } from '../src/scripts/search-engine.js';
+import { mountAuthModal, mountAdminPanel } from '../src/lib/deferred-markup.js';
 
 vi.mock('../src/lib/supabase.js', () => ({ supabase: {} }));
 vi.mock('../src/scripts/search-engine.js', () => ({
@@ -19,7 +20,7 @@ it('a law opened from another law can be read as a book, and the first book is g
   vi.useFakeTimers();
   getArticlesByLaw.mockImplementation(async law => articlesOf(String(law?.id ?? law).includes('b') ? 'b' : 'a'));
   getThemesByLawName.mockResolvedValue([]);
-  document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML;
+  document.body.innerHTML = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html').body.innerHTML; mountAuthModal(); mountAdminPanel();
   history.replaceState(null, '', '/#ley-a');
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   const { initUI } = await import('../src/scripts/ui.js');
