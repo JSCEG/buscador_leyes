@@ -1,0 +1,266 @@
+[
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "46747144-10be-55d8-aa88-a024d45a62da",
+  "fragmento": "Preámbulo",
+  "paginas": [
+   201
+  ],
+  "anclas": 11,
+  "texto_sin_espacios_sha256": "7b6511ed150d6353ca2c14adda045cb2f087f9edf4bc0dfb3f0836d93760d8c8"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "777983cd-7d1a-56df-8ceb-e587385d1393",
+  "fragmento": "Considerandos",
+  "paginas": [
+   201,
+   202
+  ],
+  "anclas": 91,
+  "texto_sin_espacios_sha256": "30112a955926def68594666134b89f314337c6e97312c63373651e226e0f1845"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "237b97e6-9e78-5654-b500-8ab2fb9873ac",
+  "fragmento": "Artículo Único",
+  "paginas": [
+   202
+  ],
+  "anclas": 6,
+  "texto_sin_espacios_sha256": "30c7dfb63708771891c686d99c676516b0a1cceb264f413304bff2767b11dbdc"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "10a19e95-a306-57a7-832a-2fcac173621b",
+  "fragmento": "Artículo 1",
+  "paginas": [
+   203
+  ],
+  "anclas": 8,
+  "texto_sin_espacios_sha256": "560f903503369c005be038defd372d54edb16bf3f04c57337bbfc7078acff243"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "208c145c-663c-51a4-9514-7d34a1435fe0",
+  "fragmento": "Artículo 2",
+  "paginas": [
+   203
+  ],
+  "anclas": 3,
+  "texto_sin_espacios_sha256": "0334471aa71fb0be36be167f39098c4f0ccfe0d7d3fbb685fa94139330abe60b"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "2e7649aa-73cc-5300-a7fc-1d78c77c07f9",
+  "fragmento": "Artículo 3",
+  "paginas": [
+   203
+  ],
+  "anclas": 8,
+  "texto_sin_espacios_sha256": "898fa903146f512e4cab19013b8049fa0d17c4fbc95d7a52bf9a9f02bfbf80fb"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "c5140aed-b5e3-590b-89b2-20abf09ac6d3",
+  "fragmento": "Artículo 4",
+  "paginas": [
+   203
+  ],
+  "anclas": 31,
+  "texto_sin_espacios_sha256": "8fd292b11862fb37d9b2c9a38ba3b7a4124d814660beb03f089cb57c32dda32a"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "603a2e47-10c2-599b-91b3-1992a379bf3a",
+  "fragmento": "Artículo 5",
+  "paginas": [
+   204
+  ],
+  "anclas": 12,
+  "texto_sin_espacios_sha256": "a2ae01d7e673182058236625ae900f22fc876e96ee366f0ea8f1d69d9f043d23"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "846ba1f1-f817-5726-beea-0d0b46e83b2c",
+  "fragmento": "Artículo 6",
+  "paginas": [
+   204
+  ],
+  "anclas": 10,
+  "texto_sin_espacios_sha256": "f3337de041ff1dc3a1f225ae3fc4edad904fff5f42d06e1c0821888cc240bc20"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "673d0534-78f9-5b19-a7d4-b6fe730c792e",
+  "fragmento": "Artículo 7",
+  "paginas": [
+   204
+  ],
+  "anclas": 5,
+  "texto_sin_espacios_sha256": "17dda3a94e1b675782c4b78c735c772becaf4b37bdf718c7da198cb7d435dc22"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "1a25e1cc-9904-503a-8f51-fe8782ebe1a1",
+  "fragmento": "Transitorio primero",
+  "paginas": [
+   204
+  ],
+  "anclas": 3,
+  "texto_sin_espacios_sha256": "429821cfe1ee6870de2270d13ba2fc536a98a3e71bf9bf9456dcf96c1f987117"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "a64db86e-763b-5c9c-b913-1edbcbef75e2",
+  "fragmento": "Transitorio segundo",
+  "paginas": [
+   204
+  ],
+  "anclas": 4,
+  "texto_sin_espacios_sha256": "5ce347a39ce82c70148204f35abd057ff03eb7b56c744b8fe150ad9992c78ad9"
+ },
+ {
+  "instrumento": "DACG-PV-BIOCOMBUSTIBLES",
+  "id": "6c53a678-e40f-536e-a366-03b23ccdd038",
+  "fragmento": "Firma",
+  "paginas": [
+   204
+  ],
+  "anclas": 2,
+  "texto_sin_espacios_sha256": "b1a5f1a2638c10d915ed470615b673dd5f4ec7ceb30b007ad2002e08bd0f9027"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "bfa31a92-18bd-5d75-bdaa-ac625ebfb22d",
+  "fragmento": "Preámbulo",
+  "paginas": [
+   204
+  ],
+  "anclas": 11,
+  "texto_sin_espacios_sha256": "02d6f5b25a52c725b1d98b789a6d00d620209cb726d2997eb9d7933ebf21afab"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "efd8a413-9fee-5a0c-aaba-ab9fd908ff7d",
+  "fragmento": "Considerandos",
+  "paginas": [
+   204,
+   205,
+   206
+  ],
+  "anclas": 74,
+  "texto_sin_espacios_sha256": "0b9c4048cffe138d680734e3a0fa9824393b16f86f52b1572524a60de1d861cf"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "b52c4c12-74a1-54b5-a81d-b11cc7f1c0ee",
+  "fragmento": "Artículo Único",
+  "paginas": [
+   206
+  ],
+  "anclas": 6,
+  "texto_sin_espacios_sha256": "931bb7bce9f0f5579a5d7244a7dee7bb309e834f097512d6a07e36372be524b4"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "dc5da78c-88aa-5a58-a89d-48bb7a936eeb",
+  "fragmento": "Artículo 1",
+  "paginas": [
+   206
+  ],
+  "anclas": 5,
+  "texto_sin_espacios_sha256": "f6e1337499c3f96ef4d64710b8d02df53b99e155497cba8fad11e3317ab73990"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "3326067e-f942-52bd-b38e-85a2009a15e9",
+  "fragmento": "Artículo 2",
+  "paginas": [
+   206
+  ],
+  "anclas": 3,
+  "texto_sin_espacios_sha256": "ee8d1bad9d20903249ce5d273819c88e255fed7cc36c4ab31270ba2831e6ad1c"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "5d72a815-b2f4-5cb7-a99d-c3b55c791e58",
+  "fragmento": "Artículo 3",
+  "paginas": [
+   206
+  ],
+  "anclas": 6,
+  "texto_sin_espacios_sha256": "8f193bf99b642b1edeaa474e5f983571b6561df0ea067b99ccbc527974631fd2"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "a1562494-821b-5ecd-8a77-ad7e97703121",
+  "fragmento": "Artículo 4",
+  "paginas": [
+   206,
+   207
+  ],
+  "anclas": 39,
+  "texto_sin_espacios_sha256": "9262061b9a8641c53ad32c68356296e5b10867e0b7465f2688776d3cb33caa6b"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "e3b56ec7-3df6-506b-9878-aafb8bd84ed8",
+  "fragmento": "Artículo 5",
+  "paginas": [
+   207
+  ],
+  "anclas": 11,
+  "texto_sin_espacios_sha256": "1d1ddb3562f40064d44b681ff9e5add17e43d63983c0d83ee2ef7a8bab7a0c49"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "d588f19f-ccc0-5e70-87c4-7d1a45bdad15",
+  "fragmento": "Artículo 6",
+  "paginas": [
+   207
+  ],
+  "anclas": 10,
+  "texto_sin_espacios_sha256": "866ec41423a85aa26ce23a4302d3784459f7156ed7d5ae3bc657bba16c6703d0"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "19b554dd-9db4-5502-b35d-1b381c719134",
+  "fragmento": "Artículo 7",
+  "paginas": [
+   207
+  ],
+  "anclas": 5,
+  "texto_sin_espacios_sha256": "17dda3a94e1b675782c4b78c735c772becaf4b37bdf718c7da198cb7d435dc22"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "098e93d6-d56e-505a-98b6-bb1cad9b5a6d",
+  "fragmento": "Transitorio primero",
+  "paginas": [
+   207
+  ],
+  "anclas": 3,
+  "texto_sin_espacios_sha256": "6237e421b140ddb2376ba0d76360c087cc39a8e9a9c9e7d3cff21dfd88061db0"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "4133ef80-58e5-543b-822e-93735d6b5ffe",
+  "fragmento": "Transitorio segundo",
+  "paginas": [
+   207
+  ],
+  "anclas": 4,
+  "texto_sin_espacios_sha256": "ec96acaac8e2b553d19b74f01213e403e855f826bf3b03e51d5d0cf84b78d0ea"
+ },
+ {
+  "instrumento": "DACG-PV-GEOTERMIA",
+  "id": "94947eca-664a-5a5f-9c75-cebb818dac4d",
+  "fragmento": "Firma",
+  "paginas": [
+   207
+  ],
+  "anclas": 2,
+  "texto_sin_espacios_sha256": "b1a5f1a2638c10d915ed470615b673dd5f4ec7ceb30b007ad2002e08bd0f9027"
+ }
+]

@@ -1,0 +1,5838 @@
+{
+ "sources": {
+  "dof-matutina-20261218-619ba9ed7fc1": {
+   "id": "dof-matutina-20261218-619ba9ed7fc1",
+   "title": "DOF · 18 de diciembre de 2026",
+   "instrumentIds": [
+    "845d91e3-2663-535b-8c6d-7eb3cdfee74e",
+    "81ff8649-3bab-5cf8-80a2-038e5feca59d"
+   ],
+   "transport": "remote-pdf",
+   "sha256": "619ba9ed7fc190a083314201ab28e320dee32d4ed46811cc92a011f0b4def82a",
+   "originalUrl": "https://sidof.segob.gob.mx/notas/getNewsletter/18-12-2026/Matutina/331585",
+   "pdfUrl": "/api/reader/dof-matutina-20261218-619ba9ed7fc1",
+   "pageCount": 434,
+   "pages": [
+    {
+     "number": 1,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 2,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 3,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 4,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 5,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 6,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 7,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 8,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 9,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 10,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 11,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 12,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 13,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 14,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 15,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 16,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 17,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 18,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 19,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 20,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 21,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 22,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 23,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 24,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 25,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 26,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 27,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 28,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 29,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 30,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 31,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 32,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 33,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 34,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 35,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 36,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 37,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 38,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 39,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 40,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 41,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 42,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 43,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 44,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 45,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 46,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 47,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 48,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 49,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 50,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 51,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 52,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 53,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 54,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 55,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 56,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 57,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 58,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 59,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 60,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 61,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 62,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 63,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 64,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 65,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 66,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 67,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 68,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 69,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 70,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 71,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 72,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 73,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 74,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 75,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 76,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 77,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 78,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 79,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 80,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 81,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 82,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 83,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 84,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 85,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 86,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 87,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 88,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 89,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 90,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 91,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 92,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 93,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 94,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 95,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 96,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 97,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 98,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 99,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 100,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 101,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 102,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 103,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 104,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 105,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 106,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 107,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 108,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 109,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 110,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 111,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 112,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 113,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 114,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 115,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 116,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 117,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 118,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 119,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 120,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 121,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 122,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 123,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 124,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 125,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 126,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 127,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 128,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 129,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 130,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 131,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 132,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 133,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 134,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 135,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 136,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 137,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 138,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 139,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 140,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 141,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 142,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 143,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 144,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 145,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 146,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 147,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 148,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 149,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 150,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 151,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 152,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 153,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 154,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 155,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 156,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 157,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 158,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 159,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 160,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 161,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 162,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 163,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 164,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 165,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 166,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 167,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 168,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 169,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 170,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 171,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 172,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 173,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 174,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 175,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 176,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 177,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 178,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 179,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 180,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 181,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 182,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 183,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 184,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 185,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 186,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 187,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 188,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 189,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 190,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 191,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 192,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 193,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 194,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 195,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 196,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 197,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 198,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 199,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 200,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 201,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 202,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 203,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 204,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 205,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 206,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 207,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 208,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 209,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 210,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 211,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 212,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 213,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 214,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 215,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 216,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 217,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 218,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 219,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 220,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 221,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 222,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 223,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 224,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 225,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 226,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 227,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 228,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 229,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 230,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 231,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 232,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 233,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 234,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 235,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 236,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 237,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 238,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 239,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 240,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 241,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 242,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 243,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 244,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 245,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 246,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 247,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 248,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 249,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 250,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 251,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 252,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 253,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 254,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 255,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 256,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 257,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 258,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 259,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 260,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 261,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 262,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 263,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 264,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 265,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 266,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 267,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 268,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 269,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 270,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 271,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 272,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 273,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 274,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 275,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 276,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 277,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 278,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 279,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 280,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 281,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 282,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 283,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 284,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 285,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 286,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 287,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 288,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 289,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 290,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 291,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 292,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 293,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 294,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 295,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 296,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 297,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 298,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 299,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 300,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 301,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 302,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 303,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 304,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 305,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 306,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 307,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 308,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 309,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 310,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 311,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 312,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 313,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 314,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 315,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 316,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 317,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 318,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 319,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 320,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 321,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 322,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 323,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 324,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 325,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 326,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 327,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 328,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 329,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 330,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 331,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 332,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 333,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 334,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 335,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 336,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 337,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 338,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 339,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 340,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 341,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 342,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 343,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 344,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 345,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 346,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 347,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 348,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 349,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 350,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 351,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 352,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 353,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 354,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 355,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 356,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 357,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 358,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 359,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 360,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 361,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 362,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 363,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 364,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 365,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 366,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 367,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 368,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 369,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 370,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 371,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 372,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 373,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 374,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 375,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 376,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 377,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 378,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 379,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 380,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 381,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 382,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 383,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 384,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 385,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 386,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 387,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 388,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 389,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 390,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 391,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 392,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 393,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 394,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 395,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 396,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 397,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 398,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 399,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 400,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 401,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 402,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 403,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 404,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 405,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 406,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 407,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 408,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 409,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 410,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 411,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 412,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 413,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 414,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 415,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 416,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 417,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 418,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 419,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 420,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 421,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 422,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 423,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 424,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 425,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 426,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 427,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 428,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 429,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 430,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 431,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 432,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 433,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 434,
+     "width": 612.0,
+     "height": 792.0
+    }
+   ]
+  }
+ },
+ "articles": {
+  "46747144-10be-55d8-aa88-a024d45a62da": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Preámbulo",
+   "type": "preambulo",
+   "pageNumbers": [
+    201
+   ],
+   "contentSha256": "705af1cbe44db7281f1da707083a626ce2ca3f6d569dc5d5250fb22c769e4f0c",
+   "anchors": [
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      80.0,
+      529.34,
+      89.96
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      90.44,
+      490.78,
+      100.4
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      106.33,
+      509.67,
+      116.38
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      99.36,
+      122.06,
+      529.49,
+      132.1
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      132.85,
+      529.54,
+      142.9
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      143.65,
+      529.57,
+      153.7
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      154.45,
+      532.1,
+      164.5
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      165.25,
+      529.55,
+      175.3
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      176.05,
+      529.39,
+      186.1
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      186.85,
+      529.52,
+      196.9
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      197.59,
+      288.51,
+      207.64
+     ]
+    }
+   ]
+  },
+  "777983cd-7d1a-56df-8ceb-e587385d1393": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Considerandos",
+   "type": "apartado",
+   "pageNumbers": [
+    201,
+    202
+   ],
+   "contentSha256": "800a76b0b1ce9c8234581c07f20ddc3531c6aeaf9c5364a3b288f2da67b6b759",
+   "anchors": [
+    {
+     "page": 201,
+     "bbox": [
+      268.98,
+      212.48,
+      345.19,
+      222.44
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      99.36,
+      227.23,
+      529.54,
+      237.27
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      238.03,
+      529.54,
+      248.07
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      248.83,
+      529.5,
+      258.87
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      259.63,
+      529.52,
+      269.67
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      270.37,
+      267.08,
+      280.41
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      99.37,
+      285.24,
+      529.49,
+      295.29
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      296.04,
+      529.5,
+      306.09
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      306.84,
+      529.49,
+      316.89
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      317.58,
+      311.61,
+      327.62
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      99.37,
+      332.4,
+      529.47,
+      342.45
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      343.2,
+      529.59,
+      353.25
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      354.0,
+      531.96,
+      364.05
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      364.8,
+      529.52,
+      374.85
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      375.6,
+      529.47,
+      385.65
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      386.4,
+      529.53,
+      396.45
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      397.2,
+      529.53,
+      407.25
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      408.0,
+      529.51,
+      418.05
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      418.8,
+      529.42,
+      428.85
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      429.6,
+      529.53,
+      439.65
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      440.4,
+      529.53,
+      450.45
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      451.14,
+      400.11,
+      461.18
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      99.37,
+      466.02,
+      529.43,
+      476.06
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      476.82,
+      529.55,
+      486.86
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      487.62,
+      529.53,
+      497.66
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      498.35,
+      185.51,
+      508.4
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      99.37,
+      513.23,
+      529.51,
+      523.27
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      524.03,
+      529.48,
+      534.07
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      534.83,
+      529.53,
+      544.87
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      545.63,
+      529.53,
+      555.67
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      556.43,
+      529.4,
+      566.47
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      567.23,
+      529.38,
+      577.27
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      578.03,
+      532.08,
+      588.07
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      588.77,
+      310.53,
+      598.81
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      99.37,
+      603.59,
+      529.5,
+      613.63
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      614.39,
+      529.58,
+      624.43
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      625.19,
+      529.56,
+      635.23
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      635.94,
+      513.08,
+      646.0
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      99.36,
+      650.83,
+      529.51,
+      660.88
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.96,
+      661.63,
+      529.48,
+      671.68
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      672.43,
+      529.53,
+      682.48
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      683.23,
+      529.44,
+      693.28
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      694.03,
+      529.5,
+      704.08
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      704.83,
+      529.53,
+      714.88
+     ]
+    },
+    {
+     "page": 201,
+     "bbox": [
+      84.97,
+      715.57,
+      490.57,
+      725.61
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      99.36,
+      59.06,
+      529.47,
+      69.1
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      71.0,
+      529.51,
+      81.04
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      82.94,
+      529.47,
+      92.99
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      94.88,
+      529.54,
+      104.93
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      106.88,
+      529.47,
+      116.93
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      118.82,
+      203.97,
+      128.87
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      99.36,
+      135.81,
+      529.51,
+      145.85
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      147.75,
+      529.51,
+      157.79
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      159.69,
+      395.0,
+      169.74
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      99.36,
+      176.73,
+      529.55,
+      186.77
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      188.67,
+      529.49,
+      198.72
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      200.62,
+      529.52,
+      210.66
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      212.56,
+      529.48,
+      222.6
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      224.5,
+      529.43,
+      234.55
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.96,
+      236.5,
+      529.49,
+      246.54
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      248.44,
+      529.51,
+      258.49
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      260.38,
+      529.48,
+      270.43
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      272.33,
+      332.52,
+      282.37
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      99.37,
+      289.31,
+      529.51,
+      299.35
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      301.31,
+      529.48,
+      311.35
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      313.25,
+      529.48,
+      323.29
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      325.19,
+      529.46,
+      335.24
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      337.14,
+      529.51,
+      347.18
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      349.08,
+      448.65,
+      359.12
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      99.37,
+      366.12,
+      529.49,
+      376.16
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      378.06,
+      529.51,
+      388.1
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      390.0,
+      529.48,
+      400.05
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      401.95,
+      529.52,
+      411.99
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      413.89,
+      529.51,
+      423.93
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      425.83,
+      479.58,
+      435.88
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      99.37,
+      442.87,
+      529.55,
+      452.91
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      454.81,
+      529.49,
+      464.86
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      466.75,
+      529.52,
+      476.8
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      478.7,
+      529.51,
+      488.74
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      490.64,
+      313.52,
+      500.68
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      99.37,
+      507.68,
+      529.49,
+      517.72
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      519.62,
+      529.48,
+      529.66
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      531.56,
+      529.53,
+      541.61
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      543.51,
+      529.5,
+      553.55
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      555.45,
+      356.58,
+      565.49
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      99.37,
+      572.49,
+      529.5,
+      582.53
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      584.43,
+      529.53,
+      594.47
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      596.37,
+      529.48,
+      606.42
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      608.32,
+      529.49,
+      618.36
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      620.25,
+      529.52,
+      630.3
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      632.17,
+      167.47,
+      642.29
+     ]
+    }
+   ]
+  },
+  "237b97e6-9e78-5654-b500-8ab2fb9873ac": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo Único",
+   "type": "ordinario",
+   "pageNumbers": [
+    202
+   ],
+   "contentSha256": "ee8ef1fb8d9f15f0d701abac23bd6631afa3be0de2680f8dcb10dba9257b69d2",
+   "anchors": [
+    {
+     "page": 202,
+     "bbox": [
+      103.99,
+      649.28,
+      510.2,
+      659.24
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      96.85,
+      661.22,
+      517.35,
+      671.19
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      152.47,
+      673.17,
+      461.73,
+      683.13
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      99.37,
+      690.08,
+      529.56,
+      700.12
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      702.02,
+      529.53,
+      712.06
+     ]
+    },
+    {
+     "page": 202,
+     "bbox": [
+      84.97,
+      713.96,
+      506.47,
+      724.01
+     ]
+    }
+   ]
+  },
+  "10a19e95-a306-57a7-832a-2fcac173621b": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 1",
+   "type": "ordinario",
+   "pageNumbers": [
+    203
+   ],
+   "contentSha256": "42732ae7f0b97e9f5c86488cd9cc6a855bb8d893953c4f3baa12fa67105a1a01",
+   "anchors": [
+    {
+     "page": 203,
+     "bbox": [
+      118.26,
+      58.64,
+      498.77,
+      68.68
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      145.21,
+      70.16,
+      471.77,
+      80.2
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      183.48,
+      81.61,
+      431.0,
+      91.66
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      99.36,
+      98.17,
+      529.53,
+      108.22
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      109.69,
+      529.52,
+      119.74
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      121.21,
+      529.49,
+      131.26
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      132.67,
+      529.51,
+      142.71
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      144.19,
+      237.94,
+      154.23
+     ]
+    }
+   ]
+  },
+  "208c145c-663c-51a4-9514-7d34a1435fe0": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 2",
+   "type": "ordinario",
+   "pageNumbers": [
+    203
+   ],
+   "contentSha256": "092e8ba9b81da6af0eb2e6e49143c1d3be3c23f3ab6b118b4ea72f2f261b273c",
+   "anchors": [
+    {
+     "page": 203,
+     "bbox": [
+      99.36,
+      160.75,
+      529.53,
+      170.79
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      172.21,
+      529.54,
+      182.25
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      183.73,
+      480.04,
+      193.77
+     ]
+    }
+   ]
+  },
+  "2e7649aa-73cc-5300-a7fc-1d78c77c07f9": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 3",
+   "type": "ordinario",
+   "pageNumbers": [
+    203
+   ],
+   "contentSha256": "9f2ef5f03460b9cac27b8e0869bb4d1d62502596d8051eb9ccbc403bd65482d8",
+   "anchors": [
+    {
+     "page": 203,
+     "bbox": [
+      99.36,
+      200.29,
+      529.51,
+      210.33
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      211.81,
+      529.55,
+      221.85
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      223.26,
+      529.56,
+      233.31
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      234.78,
+      529.49,
+      244.83
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      246.3,
+      529.48,
+      256.35
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      257.76,
+      529.54,
+      267.8
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      269.28,
+      529.46,
+      279.32
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      280.8,
+      321.62,
+      290.84
+     ]
+    }
+   ]
+  },
+  "c5140aed-b5e3-590b-89b2-20abf09ac6d3": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 4",
+   "type": "ordinario",
+   "pageNumbers": [
+    203
+   ],
+   "contentSha256": "27bd318f2a60beae70ba99d726d45dbcc05755520f0a834a2cee9096dee86533",
+   "anchors": [
+    {
+     "page": 203,
+     "bbox": [
+      99.36,
+      297.3,
+      529.5,
+      307.34
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      308.82,
+      434.61,
+      318.86
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      99.36,
+      325.38,
+      529.43,
+      335.42
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      336.9,
+      529.44,
+      346.94
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.97,
+      348.35,
+      355.55,
+      358.4
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      120.97,
+      364.91,
+      529.51,
+      374.96
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      120.97,
+      376.43,
+      457.17,
+      386.48
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      120.97,
+      392.99,
+      435.66,
+      403.04
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      120.96,
+      409.49,
+      378.04,
+      419.54
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      99.35,
+      426.05,
+      529.45,
+      436.1
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.95,
+      437.57,
+      529.43,
+      447.61
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.95,
+      449.09,
+      293.58,
+      459.13
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      120.95,
+      465.59,
+      463.03,
+      475.63
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      99.35,
+      482.15,
+      529.54,
+      492.19
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.95,
+      493.67,
+      529.53,
+      503.71
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.95,
+      505.19,
+      529.47,
+      515.23
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.95,
+      516.64,
+      207.53,
+      526.69
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      99.35,
+      533.2,
+      529.5,
+      543.25
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.95,
+      544.72,
+      529.5,
+      554.77
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.95,
+      556.18,
+      529.51,
+      566.23
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.95,
+      567.7,
+      352.61,
+      577.75
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      120.95,
+      584.26,
+      529.51,
+      594.34
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      120.96,
+      595.82,
+      517.67,
+      605.86
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      99.36,
+      612.31,
+      529.53,
+      622.36
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      623.83,
+      529.46,
+      633.88
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      635.35,
+      529.48,
+      645.4
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      84.96,
+      646.81,
+      189.44,
+      656.85
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      120.96,
+      663.37,
+      350.5,
+      673.41
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      120.96,
+      679.93,
+      253.49,
+      689.97
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      120.96,
+      696.49,
+      386.99,
+      706.53
+     ]
+    },
+    {
+     "page": 203,
+     "bbox": [
+      120.96,
+      713.05,
+      405.58,
+      723.09
+     ]
+    }
+   ]
+  },
+  "603a2e47-10c2-599b-91b3-1992a379bf3a": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 5",
+   "type": "ordinario",
+   "pageNumbers": [
+    204
+   ],
+   "contentSha256": "66803da42c633f3ec2d3e5f03b7e3cb1772ecd1367d4f84732de913d2bd385ea",
+   "anchors": [
+    {
+     "page": 204,
+     "bbox": [
+      99.36,
+      58.09,
+      529.48,
+      68.14
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      68.89,
+      529.53,
+      78.94
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      79.69,
+      529.56,
+      89.74
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      90.43,
+      287.06,
+      100.48
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      99.36,
+      105.31,
+      529.47,
+      115.35
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      116.11,
+      529.49,
+      126.15
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      126.91,
+      529.5,
+      136.95
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      137.71,
+      529.56,
+      147.75
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      148.45,
+      431.05,
+      158.49
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      99.36,
+      163.27,
+      529.49,
+      173.31
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      174.07,
+      529.49,
+      184.11
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      184.81,
+      127.41,
+      194.85
+     ]
+    }
+   ]
+  },
+  "846ba1f1-f817-5726-beea-0d0b46e83b2c": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 6",
+   "type": "ordinario",
+   "pageNumbers": [
+    204
+   ],
+   "contentSha256": "5fb16d8071e654f15c2bbbfd7c01e9f5319d1284a4df619afc2a9d742a33e2c8",
+   "anchors": [
+    {
+     "page": 204,
+     "bbox": [
+      99.36,
+      199.68,
+      529.48,
+      209.73
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      210.48,
+      529.49,
+      220.53
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      221.28,
+      529.51,
+      231.33
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      232.08,
+      529.44,
+      242.13
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      242.88,
+      529.51,
+      252.93
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      253.62,
+      513.03,
+      263.66
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      99.35,
+      268.5,
+      529.45,
+      278.54
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      279.3,
+      529.47,
+      289.34
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      290.1,
+      529.44,
+      300.14
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      300.83,
+      216.02,
+      310.88
+     ]
+    }
+   ]
+  },
+  "673d0534-78f9-5b19-a7d4-b6fe730c792e": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 7",
+   "type": "ordinario",
+   "pageNumbers": [
+    204
+   ],
+   "contentSha256": "afe7d7b84c2714e0e415708bbbdb5212d92fef9054ffe2bee56859eae6096cdc",
+   "anchors": [
+    {
+     "page": 204,
+     "bbox": [
+      99.35,
+      315.66,
+      529.51,
+      325.7
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      326.39,
+      281.07,
+      336.44
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      99.35,
+      341.27,
+      529.48,
+      351.31
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      352.07,
+      529.35,
+      362.11
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      362.81,
+      175.5,
+      372.85
+     ]
+    }
+   ]
+  },
+  "1a25e1cc-9904-503a-8f51-fe8782ebe1a1": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio primero",
+   "type": "transitorio",
+   "pageNumbers": [
+    204
+   ],
+   "contentSha256": "568677f119d2ad32da1a3bbd8f24df8a721bf0c5062e629dd3af6ac73bd26f3c",
+   "anchors": [
+    {
+     "page": 204,
+     "bbox": [
+      271.49,
+      378.84,
+      342.72,
+      388.8
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      99.35,
+      393.53,
+      529.47,
+      403.58
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      404.27,
+      134.9,
+      414.31
+     ]
+    }
+   ]
+  },
+  "a64db86e-763b-5c9c-b913-1edbcbef75e2": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio segundo",
+   "type": "transitorio",
+   "pageNumbers": [
+    204
+   ],
+   "contentSha256": "0af946ecc31907e6a60ba0b8dcd19f1f4566152b4666ae9a07865ebf54c8baa8",
+   "anchors": [
+    {
+     "page": 204,
+     "bbox": [
+      99.35,
+      419.15,
+      529.45,
+      429.19
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      429.95,
+      529.52,
+      439.99
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.95,
+      440.75,
+      529.52,
+      450.79
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      451.48,
+      184.96,
+      461.53
+     ]
+    }
+   ]
+  },
+  "6c53a678-e40f-536e-a366-03b23ccdd038": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Firma",
+   "type": "apartado",
+   "pageNumbers": [
+    204
+   ],
+   "contentSha256": "a792a51181c86e9f05e4c0dbb32a27d7b35aa6b372b59b20a2f999399570e128",
+   "anchors": [
+    {
+     "page": 204,
+     "bbox": [
+      99.36,
+      466.31,
+      529.58,
+      476.35
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      477.04,
+      164.46,
+      487.09
+     ]
+    }
+   ]
+  },
+  "bfa31a92-18bd-5d75-bdaa-ac625ebfb22d": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Preámbulo",
+   "type": "preambulo",
+   "pageNumbers": [
+    204
+   ],
+   "contentSha256": "13e8cf11c32b9639615eee125e39ea639b623f23e77dbc271fc55668263e5b81",
+   "anchors": [
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      523.62,
+      529.34,
+      533.58
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      534.48,
+      443.62,
+      544.45
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      550.87,
+      509.67,
+      560.92
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      99.36,
+      566.77,
+      529.49,
+      576.82
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      577.57,
+      529.54,
+      587.62
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      588.38,
+      529.63,
+      598.42
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      599.17,
+      529.56,
+      609.22
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      609.97,
+      529.59,
+      620.02
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      620.78,
+      529.55,
+      630.82
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      631.58,
+      529.48,
+      641.62
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      642.31,
+      128.44,
+      652.36
+     ]
+    }
+   ]
+  },
+  "efd8a413-9fee-5a0c-aaba-ab9fd908ff7d": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Considerandos",
+   "type": "apartado",
+   "pageNumbers": [
+    204,
+    205,
+    206
+   ],
+   "contentSha256": "f48e26467fec08c8f7afe69f3b41bf02ba4e3d78faab7076ee030f3a25464d25",
+   "anchors": [
+    {
+     "page": 204,
+     "bbox": [
+      268.98,
+      658.28,
+      345.19,
+      668.24
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      99.36,
+      672.97,
+      529.48,
+      683.02
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      683.78,
+      529.54,
+      693.82
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.96,
+      694.58,
+      529.5,
+      704.62
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.97,
+      705.38,
+      529.46,
+      715.42
+     ]
+    },
+    {
+     "page": 204,
+     "bbox": [
+      84.97,
+      716.11,
+      267.08,
+      726.16
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      99.36,
+      58.33,
+      529.57,
+      68.38
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      69.43,
+      529.49,
+      79.48
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      80.53,
+      529.48,
+      90.57
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      91.63,
+      311.6,
+      101.67
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      99.36,
+      107.76,
+      529.47,
+      117.81
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      118.86,
+      529.58,
+      128.9
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      129.96,
+      532.01,
+      140.0
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      141.05,
+      529.51,
+      151.1
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      152.15,
+      529.46,
+      162.19
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      163.25,
+      529.52,
+      173.29
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      174.34,
+      529.47,
+      184.39
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      185.44,
+      529.51,
+      195.49
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      196.54,
+      529.42,
+      206.58
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      207.64,
+      529.52,
+      217.68
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      218.73,
+      529.51,
+      228.78
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      229.83,
+      375.57,
+      239.87
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      99.35,
+      245.97,
+      529.51,
+      256.01
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      257.06,
+      529.53,
+      267.11
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      268.16,
+      529.51,
+      278.2
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      279.26,
+      185.5,
+      289.3
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      99.35,
+      295.46,
+      529.49,
+      305.5
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      306.55,
+      529.46,
+      316.6
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      317.65,
+      529.51,
+      327.7
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      328.75,
+      529.51,
+      338.79
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      339.85,
+      529.38,
+      349.89
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      350.94,
+      529.5,
+      360.99
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      362.04,
+      532.06,
+      372.08
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      373.14,
+      286.96,
+      383.18
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      99.35,
+      389.27,
+      529.47,
+      399.32
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      400.37,
+      529.5,
+      410.41
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      411.47,
+      529.54,
+      421.51
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      422.56,
+      124.43,
+      432.61
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      99.35,
+      438.7,
+      529.46,
+      448.75
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      449.8,
+      529.45,
+      459.84
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      460.9,
+      529.47,
+      470.94
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      471.99,
+      529.44,
+      482.04
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      483.09,
+      529.61,
+      493.13
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      494.19,
+      529.52,
+      504.23
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      505.28,
+      529.48,
+      515.33
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      516.38,
+      445.6,
+      526.42
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      99.35,
+      532.52,
+      529.5,
+      542.56
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      543.61,
+      529.45,
+      553.66
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      554.71,
+      529.49,
+      564.76
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      565.81,
+      529.52,
+      575.85
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      576.91,
+      529.47,
+      586.95
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      588.0,
+      529.51,
+      598.05
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      599.1,
+      529.47,
+      609.15
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      610.21,
+      529.44,
+      620.38
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      621.43,
+      529.47,
+      631.47
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      632.53,
+      265.55,
+      642.57
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      99.36,
+      648.66,
+      529.52,
+      658.71
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      659.76,
+      529.52,
+      669.8
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      670.86,
+      529.53,
+      680.9
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      681.95,
+      529.51,
+      692.0
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.96,
+      693.05,
+      529.47,
+      703.09
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      704.15,
+      529.48,
+      714.19
+     ]
+    },
+    {
+     "page": 205,
+     "bbox": [
+      84.95,
+      715.24,
+      266.61,
+      725.29
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      99.36,
+      58.94,
+      529.48,
+      68.98
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.96,
+      70.82,
+      529.47,
+      80.86
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.96,
+      82.63,
+      529.51,
+      92.68
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.96,
+      94.51,
+      529.44,
+      104.56
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.96,
+      106.33,
+      346.97,
+      116.37
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      99.37,
+      123.25,
+      529.53,
+      133.29
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.97,
+      135.07,
+      529.51,
+      145.11
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.97,
+      146.95,
+      529.46,
+      156.99
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.97,
+      158.76,
+      532.01,
+      168.81
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.97,
+      170.64,
+      529.52,
+      180.69
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.97,
+      182.46,
+      167.46,
+      192.5
+     ]
+    }
+   ]
+  },
+  "b52c4c12-74a1-54b5-a81d-b11cc7f1c0ee": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo Único",
+   "type": "ordinario",
+   "pageNumbers": [
+    206
+   ],
+   "contentSha256": "f84a4a74e77847b7a7c3daa376070aa8b316401658f829fa5d1068888eb89005",
+   "anchors": [
+    {
+     "page": 206,
+     "bbox": [
+      103.99,
+      199.51,
+      510.2,
+      209.47
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      106.75,
+      211.32,
+      507.5,
+      221.29
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      177.01,
+      223.2,
+      437.24,
+      233.17
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      99.38,
+      240.0,
+      529.57,
+      250.04
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.98,
+      251.81,
+      529.55,
+      261.86
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.98,
+      263.69,
+      445.98,
+      273.74
+     ]
+    }
+   ]
+  },
+  "dc5da78c-88aa-5a58-a89d-48bb7a936eeb": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 1",
+   "type": "ordinario",
+   "pageNumbers": [
+    206
+   ],
+   "contentSha256": "ed42acd9977711280c19be95663d4e83095adc93daa0cedc44e211bba1f3a96e",
+   "anchors": [
+    {
+     "page": 206,
+     "bbox": [
+      88.04,
+      280.55,
+      526.44,
+      290.6
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      86.0,
+      292.43,
+      528.47,
+      302.48
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      99.39,
+      309.29,
+      529.56,
+      319.33
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.99,
+      321.17,
+      529.5,
+      331.21
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.99,
+      332.99,
+      290.59,
+      343.03
+     ]
+    }
+   ]
+  },
+  "3326067e-f942-52bd-b38e-85a2009a15e9": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 2",
+   "type": "ordinario",
+   "pageNumbers": [
+    206
+   ],
+   "contentSha256": "156644511955fc3a5b000fc8b74f7aadffbb2ef8fb0470689255f8f570a38958",
+   "anchors": [
+    {
+     "page": 206,
+     "bbox": [
+      99.39,
+      349.91,
+      529.55,
+      359.95
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.99,
+      361.79,
+      532.08,
+      371.83
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.99,
+      373.6,
+      473.7,
+      383.65
+     ]
+    }
+   ]
+  },
+  "5d72a815-b2f4-5cb7-a99d-c3b55c791e58": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 3",
+   "type": "ordinario",
+   "pageNumbers": [
+    206
+   ],
+   "contentSha256": "a09b27de6ceb7e64535dbd0ae3635cf0c23377e61772e467de9ea5214b655406",
+   "anchors": [
+    {
+     "page": 206,
+     "bbox": [
+      99.39,
+      390.52,
+      529.54,
+      400.57
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.99,
+      402.34,
+      529.58,
+      412.38
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.99,
+      414.22,
+      529.51,
+      424.26
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.99,
+      426.04,
+      529.54,
+      436.08
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.98,
+      437.92,
+      529.57,
+      447.96
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.98,
+      449.73,
+      390.06,
+      459.78
+     ]
+    }
+   ]
+  },
+  "a1562494-821b-5ecd-8a77-ad7e97703121": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 4",
+   "type": "ordinario",
+   "pageNumbers": [
+    206,
+    207
+   ],
+   "contentSha256": "f32ccc907110f5825379f90ee3a221434a555132c5f259e4bbe65e9e50a203ea",
+   "anchors": [
+    {
+     "page": 206,
+     "bbox": [
+      99.38,
+      466.65,
+      529.45,
+      476.7
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.98,
+      478.47,
+      360.62,
+      488.51
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      99.39,
+      495.39,
+      529.5,
+      505.43
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.99,
+      507.27,
+      529.51,
+      517.31
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.99,
+      519.09,
+      529.56,
+      529.13
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.99,
+      530.97,
+      126.96,
+      541.01
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      120.99,
+      547.82,
+      529.54,
+      557.87
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      120.99,
+      559.7,
+      260.51,
+      569.75
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      120.99,
+      576.56,
+      461.56,
+      586.61
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      120.98,
+      593.48,
+      366.61,
+      603.53
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      99.37,
+      610.41,
+      529.47,
+      620.5
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.96,
+      622.27,
+      529.48,
+      632.32
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.96,
+      634.15,
+      529.51,
+      644.2
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.96,
+      645.97,
+      303.05,
+      656.01
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      120.96,
+      662.89,
+      478.11,
+      672.93
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      99.36,
+      679.81,
+      529.54,
+      689.85
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.96,
+      691.63,
+      529.49,
+      701.67
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.96,
+      703.51,
+      529.48,
+      713.55
+     ]
+    },
+    {
+     "page": 206,
+     "bbox": [
+      84.96,
+      715.32,
+      207.54,
+      725.37
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      99.36,
+      58.09,
+      529.51,
+      68.14
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.96,
+      68.89,
+      529.52,
+      78.94
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.96,
+      79.69,
+      529.46,
+      89.74
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.96,
+      90.43,
+      439.59,
+      100.48
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      120.96,
+      105.19,
+      529.48,
+      115.24
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      120.95,
+      115.99,
+      529.49,
+      126.04
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      120.95,
+      126.73,
+      347.96,
+      136.77
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      99.35,
+      141.49,
+      529.52,
+      151.53
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.95,
+      152.29,
+      529.49,
+      162.33
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.95,
+      163.09,
+      532.0,
+      173.13
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.95,
+      173.83,
+      433.0,
+      183.87
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      120.95,
+      188.59,
+      529.54,
+      198.63
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      120.95,
+      199.39,
+      529.48,
+      209.43
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      120.95,
+      210.12,
+      167.45,
+      220.17
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      99.35,
+      224.88,
+      529.47,
+      234.93
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.95,
+      235.68,
+      529.47,
+      245.73
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.95,
+      246.48,
+      529.49,
+      256.53
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.95,
+      257.22,
+      211.93,
+      267.26
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      120.95,
+      271.92,
+      345.51,
+      281.96
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      120.95,
+      286.61,
+      405.57,
+      296.66
+     ]
+    }
+   ]
+  },
+  "e3b56ec7-3df6-506b-9878-aafb8bd84ed8": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 5",
+   "type": "ordinario",
+   "pageNumbers": [
+    207
+   ],
+   "contentSha256": "e95f68bd6fb8a918245d7c4c4201e6f8537338f7e11f603a509b6bc06c11aa40",
+   "anchors": [
+    {
+     "page": 207,
+     "bbox": [
+      99.34,
+      301.37,
+      529.52,
+      311.42
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      312.17,
+      529.48,
+      322.22
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      322.97,
+      529.48,
+      333.02
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      333.71,
+      287.05,
+      343.75
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      99.34,
+      348.47,
+      529.45,
+      358.51
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      359.21,
+      162.42,
+      369.25
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      99.34,
+      373.9,
+      512.06,
+      383.95
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      99.34,
+      388.66,
+      529.47,
+      398.71
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      399.4,
+      318.56,
+      409.45
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      99.34,
+      414.16,
+      529.47,
+      424.21
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      424.9,
+      388.11,
+      434.94
+     ]
+    }
+   ]
+  },
+  "d588f19f-ccc0-5e70-87c4-7d1a45bdad15": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 6",
+   "type": "ordinario",
+   "pageNumbers": [
+    207
+   ],
+   "contentSha256": "a02df5ffed0571fe9f07a78a3c935367c7846c93d1b35168259ee59fb3356084",
+   "anchors": [
+    {
+     "page": 207,
+     "bbox": [
+      99.34,
+      439.66,
+      529.49,
+      449.7
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      450.46,
+      529.42,
+      460.5
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      461.26,
+      529.44,
+      471.3
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      472.06,
+      529.53,
+      482.1
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      482.86,
+      529.43,
+      492.9
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      493.6,
+      442.61,
+      503.64
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      99.34,
+      508.36,
+      529.46,
+      518.4
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      519.16,
+      529.49,
+      529.2
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      529.96,
+      529.46,
+      540.0
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      540.69,
+      186.4,
+      550.74
+     ]
+    }
+   ]
+  },
+  "19b554dd-9db4-5502-b35d-1b381c719134": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 7",
+   "type": "ordinario",
+   "pageNumbers": [
+    207
+   ],
+   "contentSha256": "afe7d7b84c2714e0e415708bbbdb5212d92fef9054ffe2bee56859eae6096cdc",
+   "anchors": [
+    {
+     "page": 207,
+     "bbox": [
+      99.34,
+      555.45,
+      529.5,
+      565.5
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.94,
+      566.19,
+      281.06,
+      576.23
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      99.34,
+      580.96,
+      529.5,
+      591.04
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.96,
+      591.79,
+      529.38,
+      601.84
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.96,
+      602.53,
+      175.51,
+      612.58
+     ]
+    }
+   ]
+  },
+  "098e93d6-d56e-505a-98b6-bb1cad9b5a6d": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio primero",
+   "type": "transitorio",
+   "pageNumbers": [
+    207
+   ],
+   "contentSha256": "d94ca44de68c11d4ac78f56f030cddb59dd2911808593e5986fcbc7c4ce083c2",
+   "anchors": [
+    {
+     "page": 207,
+     "bbox": [
+      271.5,
+      617.36,
+      342.73,
+      627.32
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      99.36,
+      631.99,
+      532.01,
+      642.03
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.96,
+      642.73,
+      156.96,
+      652.77
+     ]
+    }
+   ]
+  },
+  "4133ef80-58e5-543b-822e-93735d6b5ffe": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio segundo",
+   "type": "transitorio",
+   "pageNumbers": [
+    207
+   ],
+   "contentSha256": "d5ddebd90925d261aa374dd7fa05f3b1eb34520b421b6d0d95ad41a138c5bb14",
+   "anchors": [
+    {
+     "page": 207,
+     "bbox": [
+      99.36,
+      657.49,
+      529.51,
+      667.53
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.96,
+      668.29,
+      529.52,
+      678.33
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.96,
+      679.09,
+      529.52,
+      689.13
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.96,
+      689.82,
+      131.92,
+      699.87
+     ]
+    }
+   ]
+  },
+  "94947eca-664a-5a5f-9c75-cebb818dac4d": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Firma",
+   "type": "apartado",
+   "pageNumbers": [
+    207
+   ],
+   "contentSha256": "a792a51181c86e9f05e4c0dbb32a27d7b35aa6b372b59b20a2f999399570e128",
+   "anchors": [
+    {
+     "page": 207,
+     "bbox": [
+      99.36,
+      704.58,
+      529.58,
+      714.63
+     ]
+    },
+    {
+     "page": 207,
+     "bbox": [
+      84.96,
+      715.38,
+      164.46,
+      725.43
+     ]
+    }
+   ]
+  }
+ }
+}
