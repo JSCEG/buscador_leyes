@@ -5,7 +5,7 @@ html[data-theme="light"] {
   --pl-rule: #24334424;
   --pl-rail: #fcfcfaed;
   --pl-surface: #fff;
-  --pl-gold: #e2c08d; /* el amarillo del modo noche (antes guinda) */
+  --pl-gold: #e3a540; /* el ámbar de los ojos del búho (antes guinda) */
 }
 html[data-theme="light"] .inicio-plata .lp-search {
   box-shadow:
@@ -13,10 +13,7 @@ html[data-theme="light"] .inicio-plata .lp-search {
     0 16px 32px -19px #44394935;
 }
 html[data-theme="light"] .lp-title span {
-  color: inherit;
-  text-decoration: underline .3em #e2c08d;
-  text-underline-offset: -.16em;
-  text-decoration-skip-ink: none;
+  color: #1f5f8b;
 }
 html[data-theme="dark"] .lp-title span {
   color: #ebc793;
