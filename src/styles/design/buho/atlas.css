@@ -118,3 +118,34 @@
     .inicio-plata .lp-first:not(.con-guia) .plata-top { justify-content: center; }
     .inicio-plata .lp-first:not(.con-guia) .plata-census { display: flex; align-items: center; }
 }
+
+/* Escritorio: el buscador manda, la cifra se lee como sello y el búho queda al centro con un halo, sin anillos de más.
+   El celular se queda como está. */
+@media (min-width: 768px) {
+    .lp-first:not(.con-guia) .lp-search {
+        max-width: 720px; min-height: 62px; border-radius: 18px;
+        box-shadow: 0 18px 44px color-mix(in srgb, var(--laton) 16%, transparent);
+    }
+    .lp-first:not(.con-guia) .lp-search input { font-size: 17px; }
+    .lp-first:not(.con-guia) .lp-search .bu-btn { height: 50px; padding-inline: 26px; }
+    .lp-first:not(.con-guia) .plata-topics { gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .lp-first:not(.con-guia) .plata-topics button {
+        padding: 6px 14px; border: 1px solid var(--plata-borde); border-radius: 999px; text-decoration: none;
+        background: color-mix(in srgb, var(--papel-alto) 70%, transparent); color: var(--tinta); cursor: pointer;
+    }
+    .lp-first:not(.con-guia) .plata-topics button:hover { border-color: var(--laton); color: var(--laton-filo, var(--tinta)); }
+    .inicio-plata .lp-first:not(.con-guia) .plata-census {
+        padding: 7px 14px; border: 1px solid var(--plata-borde); border-radius: 999px;
+        background: color-mix(in srgb, var(--papel-alto) 65%, transparent); backdrop-filter: blur(8px);
+    }
+    /* un solo trazo fino alrededor del búho (sin el anillo punteado ni el doble brillo) y un halo de luz detrás */
+    .lp-first:not(.con-guia) .plata-atlas .plata-owl::before {
+        outline: 0; box-shadow: none; border-color: color-mix(in srgb, var(--oro-fino) 75%, transparent);
+    }
+    .lp-first:not(.con-guia) .plata-atlas .plata-owl::after {
+        content: ""; position: absolute; top: 44%; left: 50%; width: calc(var(--field) * .66); aspect-ratio: 1;
+        transform: translate(-50%,-50%); border-radius: 50%; pointer-events: none; z-index: -1;
+        background: radial-gradient(closest-side, color-mix(in srgb, var(--laton) 20%, transparent), transparent);
+    }
+    .lp-first:not(.con-guia) .plata-atlas .plata-owl { isolation: isolate; }
+}
