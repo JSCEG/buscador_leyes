@@ -1,0 +1,9126 @@
+{
+ "sources": {
+  "dof-matutina-20261218-619ba9ed7fc1": {
+   "id": "dof-matutina-20261218-619ba9ed7fc1",
+   "title": "DOF · 18 de diciembre de 2026",
+   "instrumentIds": [
+    "0b524785-1e80-579a-a106-18524623e73c"
+   ],
+   "transport": "remote-pdf",
+   "sha256": "619ba9ed7fc190a083314201ab28e320dee32d4ed46811cc92a011f0b4def82a",
+   "originalUrl": "https://sidof.segob.gob.mx/notas/getNewsletter/18-12-2026/Matutina/331585",
+   "pdfUrl": "/api/reader/dof-matutina-20261218-619ba9ed7fc1",
+   "pageCount": 434,
+   "pages": [
+    {
+     "number": 1,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 2,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 3,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 4,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 5,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 6,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 7,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 8,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 9,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 10,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 11,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 12,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 13,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 14,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 15,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 16,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 17,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 18,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 19,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 20,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 21,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 22,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 23,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 24,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 25,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 26,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 27,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 28,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 29,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 30,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 31,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 32,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 33,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 34,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 35,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 36,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 37,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 38,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 39,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 40,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 41,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 42,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 43,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 44,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 45,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 46,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 47,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 48,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 49,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 50,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 51,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 52,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 53,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 54,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 55,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 56,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 57,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 58,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 59,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 60,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 61,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 62,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 63,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 64,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 65,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 66,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 67,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 68,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 69,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 70,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 71,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 72,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 73,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 74,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 75,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 76,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 77,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 78,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 79,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 80,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 81,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 82,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 83,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 84,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 85,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 86,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 87,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 88,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 89,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 90,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 91,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 92,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 93,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 94,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 95,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 96,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 97,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 98,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 99,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 100,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 101,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 102,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 103,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 104,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 105,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 106,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 107,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 108,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 109,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 110,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 111,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 112,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 113,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 114,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 115,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 116,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 117,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 118,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 119,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 120,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 121,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 122,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 123,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 124,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 125,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 126,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 127,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 128,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 129,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 130,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 131,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 132,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 133,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 134,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 135,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 136,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 137,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 138,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 139,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 140,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 141,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 142,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 143,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 144,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 145,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 146,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 147,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 148,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 149,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 150,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 151,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 152,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 153,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 154,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 155,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 156,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 157,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 158,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 159,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 160,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 161,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 162,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 163,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 164,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 165,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 166,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 167,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 168,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 169,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 170,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 171,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 172,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 173,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 174,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 175,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 176,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 177,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 178,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 179,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 180,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 181,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 182,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 183,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 184,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 185,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 186,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 187,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 188,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 189,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 190,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 191,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 192,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 193,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 194,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 195,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 196,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 197,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 198,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 199,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 200,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 201,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 202,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 203,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 204,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 205,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 206,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 207,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 208,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 209,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 210,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 211,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 212,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 213,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 214,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 215,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 216,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 217,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 218,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 219,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 220,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 221,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 222,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 223,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 224,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 225,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 226,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 227,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 228,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 229,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 230,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 231,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 232,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 233,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 234,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 235,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 236,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 237,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 238,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 239,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 240,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 241,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 242,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 243,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 244,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 245,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 246,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 247,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 248,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 249,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 250,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 251,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 252,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 253,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 254,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 255,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 256,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 257,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 258,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 259,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 260,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 261,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 262,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 263,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 264,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 265,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 266,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 267,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 268,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 269,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 270,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 271,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 272,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 273,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 274,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 275,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 276,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 277,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 278,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 279,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 280,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 281,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 282,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 283,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 284,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 285,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 286,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 287,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 288,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 289,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 290,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 291,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 292,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 293,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 294,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 295,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 296,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 297,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 298,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 299,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 300,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 301,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 302,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 303,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 304,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 305,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 306,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 307,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 308,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 309,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 310,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 311,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 312,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 313,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 314,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 315,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 316,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 317,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 318,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 319,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 320,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 321,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 322,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 323,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 324,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 325,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 326,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 327,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 328,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 329,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 330,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 331,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 332,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 333,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 334,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 335,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 336,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 337,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 338,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 339,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 340,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 341,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 342,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 343,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 344,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 345,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 346,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 347,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 348,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 349,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 350,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 351,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 352,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 353,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 354,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 355,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 356,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 357,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 358,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 359,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 360,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 361,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 362,
+     "width": 792.0,
+     "height": 612.0
+    },
+    {
+     "number": 363,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 364,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 365,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 366,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 367,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 368,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 369,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 370,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 371,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 372,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 373,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 374,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 375,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 376,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 377,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 378,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 379,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 380,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 381,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 382,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 383,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 384,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 385,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 386,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 387,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 388,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 389,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 390,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 391,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 392,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 393,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 394,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 395,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 396,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 397,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 398,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 399,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 400,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 401,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 402,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 403,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 404,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 405,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 406,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 407,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 408,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 409,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 410,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 411,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 412,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 413,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 414,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 415,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 416,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 417,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 418,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 419,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 420,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 421,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 422,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 423,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 424,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 425,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 426,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 427,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 428,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 429,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 430,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 431,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 432,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 433,
+     "width": 612.0,
+     "height": 792.0
+    },
+    {
+     "number": 434,
+     "width": 612.0,
+     "height": 792.0
+    }
+   ]
+  }
+ },
+ "articles": {
+  "9f19aa01-b2f5-512a-9634-ae4cfd590cd7": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Preámbulo",
+   "type": "preambulo",
+   "pageNumbers": [
+    184
+   ],
+   "contentSha256": "5cc1914c5b0860a90bfac4cdd5d4016c3423f6add75dd0c0d9310b95f609620e",
+   "anchors": [
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      63.92,
+      529.23,
+      73.88
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      74.24,
+      529.24,
+      84.21
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      84.62,
+      529.32,
+      94.58
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      95.0,
+      213.45,
+      104.96
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      110.95,
+      529.52,
+      121.0
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      121.27,
+      512.67,
+      131.32
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      99.36,
+      137.77,
+      529.46,
+      147.82
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      149.59,
+      529.48,
+      159.63
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      161.35,
+      529.39,
+      171.4
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      173.17,
+      529.4,
+      183.21
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      184.99,
+      529.47,
+      195.03
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      196.75,
+      529.62,
+      206.79
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      208.57,
+      529.52,
+      218.61
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      220.38,
+      529.55,
+      230.43
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      232.15,
+      529.52,
+      242.19
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      243.96,
+      529.52,
+      254.01
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      255.78,
+      529.53,
+      265.82
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      267.54,
+      529.58,
+      277.59
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      279.36,
+      410.56,
+      289.4
+     ]
+    }
+   ]
+  },
+  "29a14982-d16b-5532-a6d0-cbf05d2049a4": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Considerandos",
+   "type": "apartado",
+   "pageNumbers": [
+    184,
+    185
+   ],
+   "contentSha256": "109e3d9b78dd5d6c2d3a4db9cc0fbf78fc380f59fae37ccce3e6c7af845b4aab",
+   "anchors": [
+    {
+     "page": 184,
+     "bbox": [
+      268.99,
+      296.34,
+      345.2,
+      306.31
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      99.37,
+      313.07,
+      529.54,
+      323.12
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      324.84,
+      529.52,
+      334.88
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      336.65,
+      529.5,
+      346.7
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      348.47,
+      529.5,
+      358.51
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      360.23,
+      529.55,
+      370.28
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      372.05,
+      529.49,
+      382.09
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      383.87,
+      529.58,
+      393.91
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      395.63,
+      487.7,
+      405.67
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      99.37,
+      412.49,
+      529.63,
+      422.53
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      424.3,
+      529.58,
+      434.35
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.97,
+      436.07,
+      529.54,
+      446.11
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      447.88,
+      311.67,
+      457.93
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      99.36,
+      464.74,
+      529.48,
+      474.79
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      476.56,
+      529.52,
+      486.6
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      488.32,
+      529.53,
+      498.37
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      500.14,
+      529.45,
+      510.18
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      511.96,
+      372.67,
+      522.0
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      99.36,
+      528.76,
+      529.5,
+      538.8
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      540.58,
+      529.4,
+      550.62
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      552.39,
+      529.48,
+      562.44
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      564.16,
+      529.44,
+      574.2
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      575.97,
+      529.45,
+      586.02
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      587.79,
+      210.52,
+      597.83
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      99.36,
+      604.65,
+      529.46,
+      614.69
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      616.41,
+      529.51,
+      626.45
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      628.23,
+      529.54,
+      638.27
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      640.04,
+      529.51,
+      650.09
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      651.81,
+      178.04,
+      661.85
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      99.36,
+      668.66,
+      529.45,
+      678.71
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      680.48,
+      529.5,
+      690.52
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      692.24,
+      529.52,
+      702.29
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      704.06,
+      529.51,
+      714.1
+     ]
+    },
+    {
+     "page": 184,
+     "bbox": [
+      84.96,
+      715.88,
+      349.6,
+      725.92
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      57.91,
+      529.5,
+      67.96
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      68.53,
+      529.44,
+      78.58
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      79.09,
+      529.56,
+      89.14
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      89.71,
+      529.49,
+      99.76
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      100.33,
+      158.49,
+      110.38
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      115.21,
+      529.49,
+      125.25
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      125.83,
+      529.49,
+      135.87
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      136.39,
+      529.48,
+      146.43
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      147.01,
+      304.5,
+      157.05
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      161.88,
+      529.52,
+      171.93
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      172.5,
+      529.46,
+      182.55
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      183.12,
+      529.34,
+      193.17
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      193.68,
+      529.53,
+      203.72
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      204.3,
+      529.5,
+      214.34
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      214.92,
+      149.48,
+      224.96
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      229.8,
+      529.49,
+      239.84
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      240.42,
+      529.46,
+      250.46
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      250.97,
+      529.38,
+      261.02
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      261.59,
+      529.51,
+      271.64
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      272.21,
+      307.57,
+      282.26
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      287.09,
+      529.47,
+      297.14
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      297.71,
+      529.52,
+      307.76
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      308.27,
+      529.43,
+      318.31
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      318.89,
+      529.44,
+      328.93
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      329.51,
+      529.46,
+      339.55
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      340.07,
+      529.49,
+      350.11
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      350.69,
+      529.48,
+      360.73
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      361.31,
+      155.96,
+      371.35
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      376.18,
+      303.64,
+      386.23
+     ]
+    }
+   ]
+  },
+  "1a0a3b2e-7f84-5ce9-9ec2-ebb88a86091b": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 1",
+   "type": "ordinario",
+   "pageNumbers": [
+    185
+   ],
+   "contentSha256": "edc3b37e1a118c848e8b714f725d486cf7b8c34203caf9ce454e7c3809a44d7f",
+   "anchors": [
+    {
+     "page": 185,
+     "bbox": [
+      116.58,
+      391.97,
+      497.72,
+      401.93
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      402.59,
+      514.82,
+      412.55
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      113.7,
+      413.15,
+      500.61,
+      423.11
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      118.2,
+      423.77,
+      495.92,
+      433.73
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      116.64,
+      434.39,
+      497.6,
+      444.35
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      280.5,
+      449.14,
+      334.02,
+      459.18
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      241.26,
+      464.01,
+      373.26,
+      474.06
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      478.95,
+      529.51,
+      489.0
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      489.51,
+      529.43,
+      499.55
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      500.13,
+      529.48,
+      510.17
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      510.75,
+      529.52,
+      520.79
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      521.31,
+      328.74,
+      531.35
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      536.25,
+      106.84,
+      546.29
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      120.96,
+      536.25,
+      503.56,
+      546.29
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      551.12,
+      109.33,
+      561.17
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      120.93,
+      551.12,
+      296.0,
+      561.17
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      566.0,
+      111.82,
+      576.05
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      120.9,
+      566.0,
+      281.57,
+      576.05
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      580.94,
+      112.84,
+      590.99
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      120.96,
+      580.94,
+      248.95,
+      590.99
+     ]
+    }
+   ]
+  },
+  "4090313d-749b-5de8-a162-a8a48ab19e8e": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 2",
+   "type": "ordinario",
+   "pageNumbers": [
+    185
+   ],
+   "contentSha256": "4202e2459a92f0de3872fa4010f8e48c98d16d04ae34267a751bbde634b9cee2",
+   "anchors": [
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      595.82,
+      529.49,
+      605.86
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      606.44,
+      529.53,
+      616.48
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      617.0,
+      440.13,
+      627.04
+     ]
+    }
+   ]
+  },
+  "bbdc5bcb-7185-5f9b-999e-9bb00baf248a": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 3",
+   "type": "ordinario",
+   "pageNumbers": [
+    185,
+    186
+   ],
+   "contentSha256": "9b0b0b2df3946128c652e37f7469b04019462815f4fc68ee37a9347d7093a674",
+   "anchors": [
+    {
+     "page": 185,
+     "bbox": [
+      99.36,
+      631.94,
+      529.41,
+      641.98
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      642.49,
+      529.43,
+      652.54
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      653.11,
+      529.5,
+      663.16
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      663.73,
+      529.43,
+      673.78
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      674.29,
+      529.52,
+      684.33
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      684.91,
+      529.47,
+      694.95
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      695.53,
+      529.76,
+      705.57
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      706.09,
+      529.47,
+      716.13
+     ]
+    },
+    {
+     "page": 185,
+     "bbox": [
+      84.96,
+      716.71,
+      288.04,
+      726.75
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      99.36,
+      58.09,
+      106.84,
+      68.14
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      58.09,
+      529.47,
+      68.14
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      68.89,
+      529.53,
+      78.94
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      79.69,
+      392.62,
+      89.74
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      99.36,
+      95.29,
+      109.36,
+      105.34
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      95.29,
+      529.52,
+      105.34
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      106.09,
+      529.47,
+      116.14
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      116.89,
+      529.43,
+      126.94
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      127.69,
+      303.11,
+      137.74
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      99.36,
+      143.29,
+      111.89,
+      153.33
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      143.29,
+      529.43,
+      153.33
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      154.09,
+      529.57,
+      164.13
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      164.89,
+      529.49,
+      174.93
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      175.69,
+      239.95,
+      185.73
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      99.36,
+      191.29,
+      112.84,
+      201.33
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      191.29,
+      529.6,
+      201.33
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      202.09,
+      529.57,
+      212.13
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      212.89,
+      529.47,
+      222.93
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      223.69,
+      529.48,
+      233.73
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      234.49,
+      529.55,
+      244.53
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      245.29,
+      529.47,
+      255.33
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      256.09,
+      529.46,
+      266.13
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      266.89,
+      529.47,
+      276.93
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      277.69,
+      529.35,
+      287.73
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      288.49,
+      337.16,
+      298.53
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      99.36,
+      304.08,
+      110.38,
+      314.13
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      304.08,
+      529.5,
+      314.13
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.96,
+      314.88,
+      529.55,
+      324.93
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      325.68,
+      529.48,
+      335.73
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      336.48,
+      529.49,
+      346.53
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      347.28,
+      529.49,
+      357.33
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      358.08,
+      529.43,
+      368.13
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      368.88,
+      529.49,
+      378.93
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      379.68,
+      529.45,
+      389.73
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      390.48,
+      453.15,
+      400.53
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      99.37,
+      406.08,
+      112.83,
+      416.12
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      406.08,
+      529.5,
+      416.12
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      416.88,
+      529.51,
+      426.92
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      427.68,
+      529.53,
+      437.72
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      438.48,
+      529.49,
+      448.52
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      120.97,
+      449.28,
+      220.06,
+      459.32
+     ]
+    }
+   ]
+  },
+  "d7591204-f865-51b2-9401-5ace65193699": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 4",
+   "type": "ordinario",
+   "pageNumbers": [
+    186
+   ],
+   "contentSha256": "ec55bea51984a0433dbd740704ee566e779b9e1e0c12dfd93371d60ac4ad1495",
+   "anchors": [
+    {
+     "page": 186,
+     "bbox": [
+      99.37,
+      464.88,
+      529.49,
+      474.92
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      475.68,
+      185.5,
+      485.72
+     ]
+    }
+   ]
+  },
+  "59387609-94f2-5ddc-90cf-3a85c2439256": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 5",
+   "type": "ordinario",
+   "pageNumbers": [
+    186
+   ],
+   "contentSha256": "ef10194ac6320114174c9498d1b1964337089f3719106fde4704511b9b61a20b",
+   "anchors": [
+    {
+     "page": 186,
+     "bbox": [
+      99.37,
+      491.27,
+      529.49,
+      501.32
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      502.07,
+      529.48,
+      512.12
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      512.87,
+      529.46,
+      522.92
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      523.67,
+      529.42,
+      533.72
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      534.47,
+      294.05,
+      544.52
+     ]
+    }
+   ]
+  },
+  "d966b85f-9b72-5042-add1-5570800f2ec8": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 6",
+   "type": "ordinario",
+   "pageNumbers": [
+    186
+   ],
+   "contentSha256": "a51787bf3336d20f9ed9a57b6776a179b61714d5298854560ae0162b2210247e",
+   "anchors": [
+    {
+     "page": 186,
+     "bbox": [
+      99.37,
+      550.07,
+      529.47,
+      560.11
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      560.87,
+      529.51,
+      570.91
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      571.67,
+      214.11,
+      581.71
+     ]
+    }
+   ]
+  },
+  "2dee1ad1-05ed-5892-b31d-883bf5fdf269": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 7",
+   "type": "ordinario",
+   "pageNumbers": [
+    186
+   ],
+   "contentSha256": "ec131c714f6b9f96e3ddad021f70be687b44d11bb206fb6bf7f5a6f66fe7c84c",
+   "anchors": [
+    {
+     "page": 186,
+     "bbox": [
+      99.37,
+      587.27,
+      529.53,
+      597.31
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      598.07,
+      529.33,
+      608.11
+     ]
+    }
+   ]
+  },
+  "2d39e76c-ec89-5164-85cc-72339d1f19d6": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 8",
+   "type": "ordinario",
+   "pageNumbers": [
+    186
+   ],
+   "contentSha256": "62f60710660f81d8c52c6930f313883240af88a1c2cac38638fc04dfef59ab91",
+   "anchors": [
+    {
+     "page": 186,
+     "bbox": [
+      99.37,
+      613.66,
+      529.41,
+      623.71
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      624.46,
+      529.49,
+      634.51
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      635.26,
+      375.13,
+      645.31
+     ]
+    }
+   ]
+  },
+  "a5e80e62-dc2f-508c-9dff-49615d7c2ab3": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 9",
+   "type": "ordinario",
+   "pageNumbers": [
+    186
+   ],
+   "contentSha256": "e98fc73f26f17529b565de2038809b2a8f17826ff1ba9b77d1d5f1aa2a81ac9d",
+   "anchors": [
+    {
+     "page": 186,
+     "bbox": [
+      99.37,
+      650.86,
+      529.48,
+      660.91
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      661.66,
+      529.48,
+      671.71
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      672.46,
+      529.69,
+      682.51
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      683.26,
+      529.5,
+      693.31
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      694.06,
+      529.49,
+      704.11
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      704.86,
+      529.5,
+      714.91
+     ]
+    },
+    {
+     "page": 186,
+     "bbox": [
+      84.97,
+      715.66,
+      316.63,
+      725.71
+     ]
+    }
+   ]
+  },
+  "368defe3-95bb-55e3-8331-8d5035461d55": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 10",
+   "type": "ordinario",
+   "pageNumbers": [
+    187
+   ],
+   "contentSha256": "15bbe671a7f6f36c9079de1aed7ba60c95f547b4c2c4e8606cbd94f7018ce9d8",
+   "anchors": [
+    {
+     "page": 187,
+     "bbox": [
+      99.36,
+      58.57,
+      529.52,
+      68.62
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.96,
+      69.92,
+      529.48,
+      79.96
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.96,
+      81.26,
+      529.44,
+      91.3
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.96,
+      92.66,
+      468.63,
+      102.7
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      99.36,
+      109.04,
+      106.84,
+      119.08
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.96,
+      109.04,
+      514.25,
+      119.08
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      99.36,
+      125.42,
+      109.33,
+      135.46
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.93,
+      125.42,
+      515.17,
+      135.46
+     ]
+    }
+   ]
+  },
+  "56ef0ac1-fa76-59a4-8065-29983dff03ae": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 11",
+   "type": "ordinario",
+   "pageNumbers": [
+    187
+   ],
+   "contentSha256": "57137b3931e0a34d7249b768be68a90aa022597cc1892aa9f975bd0c5fe336be",
+   "anchors": [
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      141.86,
+      529.36,
+      151.91
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      153.2,
+      489.26,
+      163.25
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      169.58,
+      106.85,
+      179.63
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.97,
+      169.58,
+      529.55,
+      179.63
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.97,
+      180.92,
+      355.61,
+      190.97
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      197.36,
+      109.35,
+      207.41
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.95,
+      197.36,
+      478.25,
+      207.41
+     ]
+    }
+   ]
+  },
+  "e6be2dde-dcbe-5fc4-a90c-7e281de7c093": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 12",
+   "type": "ordinario",
+   "pageNumbers": [
+    187
+   ],
+   "contentSha256": "788e4c95cf7e2077472e7a51ba7d00ff6ab0bcb00b2f6d5c8e1af5986e015e20",
+   "anchors": [
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      213.74,
+      529.5,
+      223.79
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      225.08,
+      529.59,
+      235.13
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      236.42,
+      529.48,
+      246.47
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      247.76,
+      185.5,
+      257.81
+     ]
+    }
+   ]
+  },
+  "90acd9e5-2d63-5272-a93a-eaaa7b0ef1eb": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 13",
+   "type": "ordinario",
+   "pageNumbers": [
+    187
+   ],
+   "contentSha256": "178df44a28fe0c9fe5a4847645c1abda1ce6b7e35ce00b88f8decfc06f41dff4",
+   "anchors": [
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      264.21,
+      529.52,
+      274.25
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      275.55,
+      529.46,
+      285.59
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      286.89,
+      337.09,
+      296.93
+     ]
+    }
+   ]
+  },
+  "f3bbdec7-b170-5750-9114-282f950379c6": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 14",
+   "type": "ordinario",
+   "pageNumbers": [
+    187
+   ],
+   "contentSha256": "e33276b7c8c140a68a5dbaabc163985eae3b10a30151b112f720cdddfc0bff1d",
+   "anchors": [
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      303.27,
+      529.47,
+      313.31
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      314.67,
+      529.55,
+      324.71
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      326.01,
+      529.36,
+      336.05
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      337.35,
+      468.55,
+      347.39
+     ]
+    }
+   ]
+  },
+  "17e8ddee-6653-5674-904d-d2b5142fe4c3": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 15",
+   "type": "ordinario",
+   "pageNumbers": [
+    187
+   ],
+   "contentSha256": "d2d316cbb381081af2bd6da4d6d6d12b3eeed4eaa12bdf9d03061cf879b882ea",
+   "anchors": [
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      353.73,
+      529.53,
+      363.77
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      365.07,
+      529.47,
+      375.11
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      376.47,
+      395.08,
+      386.52
+     ]
+    }
+   ]
+  },
+  "872e8dfa-5b6e-5b65-bb8e-31325358f797": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 16",
+   "type": "ordinario",
+   "pageNumbers": [
+    187
+   ],
+   "contentSha256": "b7dc03512132dedfa6952c7673bb695a169d4c2ea40cf8d2cbbffde1a51d2e1d",
+   "anchors": [
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      392.85,
+      529.47,
+      402.9
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      404.19,
+      252.0,
+      414.24
+     ]
+    }
+   ]
+  },
+  "613fd24a-eead-5f8d-88e6-96e3af661891": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 17",
+   "type": "ordinario",
+   "pageNumbers": [
+    187
+   ],
+   "contentSha256": "128d7645dc108def14a25d46d52a552cfa8dcf26a59dcd5d44091dc153e7c315",
+   "anchors": [
+    {
+     "page": 187,
+     "bbox": [
+      279.25,
+      420.57,
+      335.3,
+      430.62
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      240.49,
+      437.02,
+      374.06,
+      447.06
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      453.4,
+      529.47,
+      463.44
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      464.74,
+      510.9,
+      474.78
+     ]
+    }
+   ]
+  },
+  "1fb4896c-6b9e-558c-a119-0f28f0ad1958": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 18",
+   "type": "ordinario",
+   "pageNumbers": [
+    187
+   ],
+   "contentSha256": "c50c22bb13b8b36a4a80eac2001ac89e7ba8f950687bc3ce4a0d581558219a28",
+   "anchors": [
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      481.18,
+      529.51,
+      491.22
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      492.52,
+      529.49,
+      502.56
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      503.86,
+      529.53,
+      513.9
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      515.2,
+      133.95,
+      525.24
+     ]
+    }
+   ]
+  },
+  "162939f4-44f6-5743-a37a-98b55c2bdc42": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 19",
+   "type": "ordinario",
+   "pageNumbers": [
+    187
+   ],
+   "contentSha256": "ff899e29c8faffe6280f8e45a7aae1c88fa80589ebb73be68cccca57290164ac",
+   "anchors": [
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      531.58,
+      529.5,
+      541.62
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      542.98,
+      529.58,
+      553.03
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      84.97,
+      554.32,
+      320.53,
+      564.37
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      570.7,
+      106.84,
+      580.75
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.96,
+      570.7,
+      529.51,
+      580.75
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.97,
+      582.04,
+      529.41,
+      592.09
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.97,
+      593.38,
+      456.13,
+      603.43
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      609.83,
+      109.34,
+      619.87
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.94,
+      609.83,
+      487.65,
+      619.87
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      626.21,
+      111.84,
+      636.25
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.92,
+      626.21,
+      529.54,
+      636.25
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.97,
+      637.55,
+      246.53,
+      647.59
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      653.99,
+      112.84,
+      664.03
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.96,
+      653.99,
+      529.49,
+      664.03
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.97,
+      665.33,
+      332.08,
+      675.37
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      99.37,
+      681.71,
+      110.34,
+      691.75
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.91,
+      681.71,
+      529.52,
+      691.75
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.97,
+      693.05,
+      529.49,
+      703.09
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.97,
+      704.39,
+      529.51,
+      714.43
+     ]
+    },
+    {
+     "page": 187,
+     "bbox": [
+      120.97,
+      715.79,
+      307.04,
+      725.84
+     ]
+    }
+   ]
+  },
+  "68a1f17e-62de-59e8-aba4-ffe7b84607cd": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 20",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "790f6b17d10b3666e89108a8c4107c31ce9ca288e9a8f2d961648d974c97726f",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      57.91,
+      529.49,
+      67.96
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      68.53,
+      529.44,
+      78.58
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      79.09,
+      529.44,
+      89.14
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      89.71,
+      196.53,
+      99.76
+     ]
+    }
+   ]
+  },
+  "6b138d2e-067f-54dd-8736-8002185d21cc": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 21",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "7ccfeb25c8f7752a6d6280229f701e8e0c0a2a6c6975cf83218aa1a094998c0d",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      104.29,
+      529.69,
+      114.34
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      114.91,
+      307.07,
+      124.96
+     ]
+    }
+   ]
+  },
+  "54f42bc3-539e-5f71-9e7f-4f1fc208e6ef": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 22",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "029be5aa5333fe59a17c16bf607e5f32868876da56139411a4268c8792e49bf3",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      129.49,
+      529.42,
+      139.54
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      140.11,
+      514.17,
+      150.16
+     ]
+    }
+   ]
+  },
+  "a27ba6ed-3780-5aae-9899-f089a10a42e6": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 23",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "0f05c1bcc2bd656570edb33343a87147223847548aa557c88f740fd200b482cd",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      154.69,
+      529.45,
+      164.74
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      165.31,
+      529.51,
+      175.36
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      175.93,
+      326.64,
+      185.98
+     ]
+    }
+   ]
+  },
+  "1c3f36e7-1bc8-55bb-8fa6-cfe56f090373": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 24",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "9af3cc299e34d05fa3e739d85dc109028257145a7852c2ae49298c0bdd5650fc",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      190.51,
+      529.49,
+      200.56
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      201.13,
+      529.53,
+      211.18
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      211.69,
+      281.57,
+      221.73
+     ]
+    }
+   ]
+  },
+  "210c8241-4f0c-5e53-9e37-b62443681974": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 25",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "4715dcfb845ba2c3d100bc7b031de9ccba529fb6cbba7a89fd47c13eb8864845",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      226.33,
+      529.49,
+      236.38
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      236.89,
+      529.42,
+      246.93
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      247.51,
+      143.48,
+      257.55
+     ]
+    }
+   ]
+  },
+  "91de96df-cd43-5636-af78-fd6aeebdb952": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 26",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "746068ec5cdc08d30fa95cea69e63bad3b0dc7dc53af1543af741dca5073e498",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      262.09,
+      529.51,
+      272.13
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      272.71,
+      529.48,
+      282.75
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      283.33,
+      196.49,
+      293.37
+     ]
+    }
+   ]
+  },
+  "ed108f57-451f-518c-bd6f-97a2c39fd823": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 27",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "239f4fb86becdf8175335a058c5c48011d9e6a739439e5a24b917d75d3b39b16",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      297.91,
+      529.47,
+      307.95
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      308.53,
+      529.53,
+      318.57
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      319.09,
+      294.09,
+      329.13
+     ]
+    }
+   ]
+  },
+  "067ff983-37b2-5fba-9ce8-b61a8ea32764": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 28",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "a29d72bfe770057707e2ccff2eb2f25dd8c031b178cdab2c9bbe2daf850958e3",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      333.73,
+      529.48,
+      343.77
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      344.29,
+      529.45,
+      354.33
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      354.91,
+      199.54,
+      364.95
+     ]
+    }
+   ]
+  },
+  "560f4c0c-8aa5-5393-9e92-1a2218bf3852": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 29",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "674f0495dee436b851be003cfe1132cd74e671aeed778d51db91c43367280260",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      369.49,
+      529.51,
+      379.53
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      380.11,
+      493.78,
+      390.15
+     ]
+    }
+   ]
+  },
+  "e896cb34-169f-5b57-a0c4-da687858f385": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 30",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "d2f6fe5f5d44ecd07f369b034950b778515e3dc563ea9a3f566a5b0af4c61a5d",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      394.69,
+      529.42,
+      404.73
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      405.31,
+      529.52,
+      415.35
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      415.93,
+      529.43,
+      425.97
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      426.48,
+      529.43,
+      436.53
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      437.1,
+      512.14,
+      447.15
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      451.68,
+      529.5,
+      461.73
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      462.3,
+      529.49,
+      472.35
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      472.92,
+      365.17,
+      482.97
+     ]
+    }
+   ]
+  },
+  "eec52a77-d8fc-54c6-bb49-1406641707be": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 31",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "578b135fdb43ccca255da62f90852199b7f1d4af8d0bd1f0bd1b24e9ed52af78",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      99.36,
+      487.5,
+      529.52,
+      497.55
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      498.12,
+      529.44,
+      508.17
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.96,
+      508.68,
+      465.24,
+      518.72
+     ]
+    }
+   ]
+  },
+  "22d8f9ad-5554-569f-8171-d0f4212f1181": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 32",
+   "type": "ordinario",
+   "pageNumbers": [
+    188
+   ],
+   "contentSha256": "c278920c9474628280770d5fd3d513973e698720c28b98c6b51dd64722cac6f4",
+   "anchors": [
+    {
+     "page": 188,
+     "bbox": [
+      277.98,
+      523.32,
+      336.49,
+      533.37
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      225.49,
+      537.9,
+      389.02,
+      547.95
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      99.37,
+      552.48,
+      529.43,
+      562.53
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      84.97,
+      563.1,
+      278.16,
+      573.15
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      99.37,
+      577.68,
+      106.84,
+      587.73
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      120.95,
+      577.68,
+      529.44,
+      587.73
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      120.97,
+      588.3,
+      529.49,
+      598.35
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      120.97,
+      598.92,
+      409.21,
+      608.97
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      99.37,
+      613.5,
+      109.34,
+      623.55
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      120.94,
+      613.5,
+      486.59,
+      623.55
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      120.97,
+      628.08,
+      131.45,
+      638.13
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      142.56,
+      628.08,
+      245.04,
+      638.13
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      120.97,
+      642.73,
+      131.45,
+      652.77
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      142.56,
+      642.73,
+      527.23,
+      652.77
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      120.97,
+      657.31,
+      130.94,
+      667.35
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      142.54,
+      657.31,
+      310.09,
+      667.35
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      120.97,
+      671.89,
+      131.45,
+      681.93
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      142.57,
+      671.89,
+      311.22,
+      681.93
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      120.97,
+      686.53,
+      131.45,
+      696.57
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      142.56,
+      686.53,
+      294.17,
+      696.57
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      99.37,
+      701.11,
+      111.84,
+      711.15
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      120.92,
+      701.11,
+      309.05,
+      711.15
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      99.37,
+      715.69,
+      112.83,
+      725.73
+     ]
+    },
+    {
+     "page": 188,
+     "bbox": [
+      120.95,
+      715.69,
+      261.01,
+      725.73
+     ]
+    }
+   ]
+  },
+  "bc6edbe0-919d-5f3f-ac1a-fc4832b47196": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 33",
+   "type": "ordinario",
+   "pageNumbers": [
+    189
+   ],
+   "contentSha256": "4f08c438c505a77b4ec9e649d150a701e3b41bea7dc77efc73c48c9990192c6d",
+   "anchors": [
+    {
+     "page": 189,
+     "bbox": [
+      99.36,
+      58.09,
+      529.43,
+      68.14
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.96,
+      68.89,
+      529.47,
+      78.94
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.96,
+      79.69,
+      529.51,
+      89.74
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.96,
+      90.49,
+      529.52,
+      100.54
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.96,
+      101.29,
+      529.4,
+      111.34
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.96,
+      112.09,
+      529.45,
+      122.14
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.96,
+      122.89,
+      219.31,
+      132.94
+     ]
+    }
+   ]
+  },
+  "9f0c0e51-9c7a-50a7-ad46-97a479ecbc57": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 34",
+   "type": "ordinario",
+   "pageNumbers": [
+    189
+   ],
+   "contentSha256": "29d21594fe4891f5a108331cdc25952b5f343866c4e1fa23df5f0966d73d4b38",
+   "anchors": [
+    {
+     "page": 189,
+     "bbox": [
+      277.5,
+      137.9,
+      337.02,
+      147.94
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.47,
+      152.9,
+      494.05,
+      162.94
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.72,
+      163.7,
+      493.74,
+      173.74
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      153.48,
+      174.5,
+      461.09,
+      184.54
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      282.96,
+      189.5,
+      331.52,
+      199.55
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      137.46,
+      204.51,
+      476.99,
+      214.55
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      99.35,
+      219.51,
+      529.47,
+      229.55
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.95,
+      230.31,
+      529.5,
+      240.35
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.95,
+      241.11,
+      529.43,
+      251.15
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.95,
+      251.91,
+      529.43,
+      261.95
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.95,
+      262.71,
+      529.45,
+      272.75
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.95,
+      273.51,
+      434.22,
+      283.55
+     ]
+    }
+   ]
+  },
+  "8dc08101-b74d-56ad-8892-8450a664dcd8": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 35",
+   "type": "ordinario",
+   "pageNumbers": [
+    189
+   ],
+   "contentSha256": "64518e56aab865f694337e816ffafeef5325c667f4c65c9f31d211ff56d775ba",
+   "anchors": [
+    {
+     "page": 189,
+     "bbox": [
+      281.74,
+      288.51,
+      332.76,
+      298.56
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      109.66,
+      303.52,
+      504.81,
+      313.56
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      99.34,
+      318.52,
+      529.43,
+      328.56
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.94,
+      329.32,
+      529.5,
+      339.36
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.94,
+      340.12,
+      529.46,
+      350.16
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.94,
+      350.92,
+      529.44,
+      360.96
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.94,
+      361.72,
+      143.0,
+      371.76
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      99.34,
+      376.72,
+      106.83,
+      386.77
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.95,
+      376.72,
+      529.5,
+      386.77
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.94,
+      387.52,
+      529.5,
+      397.57
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.94,
+      398.32,
+      529.49,
+      408.37
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.94,
+      409.12,
+      262.65,
+      419.17
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      99.34,
+      424.12,
+      109.33,
+      434.17
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.92,
+      424.12,
+      529.5,
+      434.17
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.94,
+      434.92,
+      529.48,
+      444.97
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.94,
+      445.72,
+      529.46,
+      455.77
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.94,
+      456.52,
+      333.56,
+      466.57
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      99.34,
+      471.53,
+      111.81,
+      481.57
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.9,
+      471.53,
+      529.54,
+      481.57
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.95,
+      482.33,
+      529.55,
+      492.37
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.95,
+      493.13,
+      529.49,
+      503.17
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.95,
+      503.93,
+      383.67,
+      513.97
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      99.35,
+      518.93,
+      112.82,
+      528.97
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.94,
+      518.93,
+      529.49,
+      528.97
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.95,
+      529.73,
+      529.43,
+      539.77
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.95,
+      540.53,
+      529.5,
+      550.57
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.95,
+      551.33,
+      529.48,
+      561.37
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.95,
+      562.13,
+      188.45,
+      572.17
+     ]
+    }
+   ]
+  },
+  "8d613cfb-b632-5c81-83ee-d70c2ed51012": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 36",
+   "type": "ordinario",
+   "pageNumbers": [
+    189,
+    190
+   ],
+   "contentSha256": "f5196f7683ad43b5c58036c2f4d15bead25b73a4573652727ac2d075ad8d92c2",
+   "anchors": [
+    {
+     "page": 189,
+     "bbox": [
+      99.35,
+      577.13,
+      529.43,
+      587.18
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.95,
+      587.93,
+      529.43,
+      597.98
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.95,
+      598.73,
+      529.48,
+      608.78
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.95,
+      609.53,
+      529.53,
+      619.58
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.95,
+      620.33,
+      529.42,
+      630.38
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.95,
+      631.13,
+      529.58,
+      641.18
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      84.96,
+      641.93,
+      154.46,
+      651.98
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      99.36,
+      656.94,
+      106.84,
+      666.98
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.96,
+      656.94,
+      529.49,
+      666.98
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.96,
+      667.74,
+      529.45,
+      677.78
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.96,
+      678.54,
+      262.67,
+      688.58
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      99.36,
+      693.54,
+      109.34,
+      703.58
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.93,
+      693.54,
+      529.54,
+      703.58
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.96,
+      704.34,
+      529.47,
+      714.38
+     ]
+    },
+    {
+     "page": 189,
+     "bbox": [
+      120.96,
+      715.14,
+      312.04,
+      725.18
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      99.36,
+      58.09,
+      111.82,
+      68.14
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.91,
+      58.09,
+      529.5,
+      68.14
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.97,
+      68.89,
+      529.43,
+      78.94
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.97,
+      79.63,
+      305.58,
+      89.68
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      99.37,
+      95.11,
+      112.84,
+      105.16
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.96,
+      95.11,
+      529.42,
+      105.16
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.97,
+      105.91,
+      529.55,
+      115.96
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.97,
+      116.65,
+      352.13,
+      126.69
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      99.37,
+      132.07,
+      110.35,
+      142.11
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.93,
+      132.07,
+      529.5,
+      142.11
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.97,
+      142.87,
+      529.48,
+      152.91
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.98,
+      153.6,
+      411.13,
+      163.65
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      99.38,
+      169.08,
+      112.84,
+      179.13
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.96,
+      169.08,
+      529.46,
+      179.13
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.98,
+      179.88,
+      529.47,
+      189.93
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.98,
+      190.62,
+      417.27,
+      200.66
+     ]
+    }
+   ]
+  },
+  "fefe9e75-c15f-5e30-a6f7-d47d29b730d2": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 37",
+   "type": "ordinario",
+   "pageNumbers": [
+    190
+   ],
+   "contentSha256": "f44d004c28e953460eab6431637a0ddbcd8b3fabedbe12e988a600b72db27fcc",
+   "anchors": [
+    {
+     "page": 190,
+     "bbox": [
+      99.38,
+      206.1,
+      529.56,
+      216.14
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.98,
+      216.9,
+      529.52,
+      226.94
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.98,
+      227.7,
+      529.45,
+      237.74
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.98,
+      238.5,
+      529.5,
+      248.54
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      249.3,
+      529.58,
+      259.34
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      260.04,
+      131.98,
+      270.08
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      99.37,
+      275.45,
+      529.53,
+      285.5
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      286.25,
+      529.51,
+      296.3
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      297.05,
+      529.47,
+      307.1
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      307.85,
+      529.44,
+      317.9
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      318.65,
+      529.52,
+      328.7
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      329.45,
+      529.51,
+      339.5
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      340.25,
+      529.54,
+      350.3
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      350.99,
+      251.98,
+      361.03
+     ]
+    }
+   ]
+  },
+  "34684f99-f2cc-5e6b-b5d0-44bff0588400": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 38",
+   "type": "ordinario",
+   "pageNumbers": [
+    190
+   ],
+   "contentSha256": "049e13c785b041500f7af0cfd01ede0ebba272f07fb422ee68d982680373d85d",
+   "anchors": [
+    {
+     "page": 190,
+     "bbox": [
+      99.37,
+      366.47,
+      529.45,
+      376.51
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      377.27,
+      529.43,
+      387.31
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      388.07,
+      529.42,
+      398.11
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      398.87,
+      529.52,
+      408.91
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      409.67,
+      529.55,
+      419.71
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.97,
+      420.41,
+      230.58,
+      430.45
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      99.37,
+      435.89,
+      106.86,
+      445.93
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.98,
+      435.89,
+      529.46,
+      445.93
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.97,
+      446.69,
+      529.53,
+      456.73
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.97,
+      457.42,
+      198.05,
+      467.47
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      99.37,
+      472.84,
+      109.33,
+      482.89
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.92,
+      472.84,
+      529.45,
+      482.89
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.97,
+      483.64,
+      529.5,
+      493.69
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.97,
+      494.38,
+      333.58,
+      504.42
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      99.37,
+      509.86,
+      111.84,
+      519.9
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.92,
+      509.86,
+      529.5,
+      519.9
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.96,
+      520.6,
+      411.66,
+      530.64
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      99.36,
+      536.08,
+      112.82,
+      546.12
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.94,
+      536.08,
+      529.47,
+      546.12
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.96,
+      546.88,
+      529.52,
+      556.92
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.96,
+      557.68,
+      529.48,
+      567.72
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.96,
+      568.48,
+      529.51,
+      578.52
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.96,
+      579.21,
+      353.12,
+      589.26
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      99.36,
+      594.63,
+      110.35,
+      604.67
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.93,
+      594.63,
+      529.55,
+      604.67
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      120.96,
+      605.37,
+      438.29,
+      615.41
+     ]
+    }
+   ]
+  },
+  "63b6cb5a-90ba-531d-b794-522d02b9966a": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 39",
+   "type": "ordinario",
+   "pageNumbers": [
+    190
+   ],
+   "contentSha256": "c2dd741fc189a2450dba7917bc6b27138c08033436972bad82e5db872af1a0e1",
+   "anchors": [
+    {
+     "page": 190,
+     "bbox": [
+      280.5,
+      620.78,
+      334.04,
+      630.83
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      127.44,
+      636.26,
+      487.13,
+      646.31
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      220.5,
+      647.0,
+      394.0,
+      657.04
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      99.36,
+      662.42,
+      529.5,
+      672.46
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.96,
+      673.22,
+      529.45,
+      683.26
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.96,
+      684.02,
+      529.43,
+      694.06
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.96,
+      694.82,
+      529.5,
+      704.86
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.95,
+      705.62,
+      529.49,
+      715.66
+     ]
+    },
+    {
+     "page": 190,
+     "bbox": [
+      84.95,
+      716.35,
+      152.45,
+      726.4
+     ]
+    }
+   ]
+  },
+  "f83ca7a2-980d-5fae-8aa3-44e7fc1b4a27": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 40",
+   "type": "ordinario",
+   "pageNumbers": [
+    191
+   ],
+   "contentSha256": "0cd01edab70157c47aeb5ff7860d9d0330d94996ceb8d5d5862386463245e38f",
+   "anchors": [
+    {
+     "page": 191,
+     "bbox": [
+      278.76,
+      59.12,
+      335.74,
+      69.16
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      95.94,
+      76.21,
+      518.46,
+      86.26
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      99.36,
+      93.25,
+      529.52,
+      103.3
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      84.96,
+      105.37,
+      321.62,
+      115.42
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      99.36,
+      122.47,
+      106.85,
+      132.52
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.97,
+      122.47,
+      527.14,
+      132.52
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      99.36,
+      139.51,
+      109.33,
+      149.56
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.93,
+      139.51,
+      529.44,
+      149.56
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      151.57,
+      529.48,
+      161.62
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      163.69,
+      166.02,
+      173.74
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      99.36,
+      180.73,
+      111.85,
+      190.78
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.92,
+      180.73,
+      529.48,
+      190.78
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      192.79,
+      274.05,
+      202.84
+     ]
+    }
+   ]
+  },
+  "c66f821d-30f7-5a8b-b143-514a70bf0cbf": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 41",
+   "type": "ordinario",
+   "pageNumbers": [
+    191
+   ],
+   "contentSha256": "911c1f2159f64f0385f989aa0a850d214c29fe7779153b3bd897665f7470aad2",
+   "anchors": [
+    {
+     "page": 191,
+     "bbox": [
+      99.36,
+      209.83,
+      529.54,
+      219.87
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      84.96,
+      221.89,
+      529.42,
+      231.93
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      84.96,
+      234.01,
+      394.19,
+      244.06
+     ]
+    }
+   ]
+  },
+  "095ac4af-5b18-58cb-854b-b53219092d30": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 42",
+   "type": "ordinario",
+   "pageNumbers": [
+    191,
+    192,
+    193
+   ],
+   "contentSha256": "e1f5f0e73769d446ec5a00fee8d41197b675b785efdbd3dcbb3ca71bfeb2006e",
+   "anchors": [
+    {
+     "page": 191,
+     "bbox": [
+      99.36,
+      251.05,
+      529.53,
+      261.09
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      84.96,
+      263.11,
+      529.52,
+      273.15
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      84.96,
+      275.17,
+      529.42,
+      285.21
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      84.96,
+      287.23,
+      529.49,
+      297.27
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      84.96,
+      299.23,
+      529.48,
+      309.27
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      84.96,
+      311.35,
+      254.98,
+      321.39
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      99.36,
+      328.45,
+      106.84,
+      338.49
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      328.45,
+      247.15,
+      338.49
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      345.55,
+      131.44,
+      355.59
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.55,
+      345.55,
+      298.56,
+      355.59
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      362.65,
+      131.44,
+      372.69
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      362.65,
+      272.02,
+      372.69
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      379.75,
+      131.44,
+      389.79
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      379.75,
+      323.61,
+      389.79
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      396.85,
+      131.44,
+      406.89
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      396.85,
+      333.16,
+      406.89
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      99.36,
+      413.95,
+      109.33,
+      423.99
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.94,
+      413.95,
+      407.73,
+      423.99
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      431.05,
+      131.44,
+      441.09
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      431.05,
+      409.22,
+      441.09
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      448.09,
+      131.44,
+      458.13
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      448.09,
+      529.49,
+      458.13
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      460.15,
+      529.54,
+      470.19
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      472.21,
+      529.55,
+      482.25
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      484.33,
+      471.27,
+      494.37
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      501.43,
+      131.44,
+      511.47
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      501.43,
+      367.16,
+      511.47
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      518.47,
+      131.44,
+      528.51
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      518.47,
+      529.41,
+      528.51
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      530.59,
+      333.23,
+      540.63
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      99.36,
+      547.69,
+      111.83,
+      557.73
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.91,
+      547.69,
+      457.23,
+      557.73
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      564.73,
+      131.44,
+      574.77
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      564.73,
+      529.53,
+      574.77
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      576.72,
+      529.57,
+      586.77
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      588.78,
+      529.55,
+      598.83
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      600.91,
+      380.67,
+      610.95
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      617.94,
+      131.44,
+      627.99
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      617.94,
+      529.46,
+      627.99
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      630.07,
+      408.72,
+      640.11
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      647.17,
+      131.45,
+      657.21
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      647.17,
+      437.05,
+      657.21
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      99.36,
+      664.27,
+      112.83,
+      674.31
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.95,
+      664.27,
+      388.13,
+      674.31
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      681.37,
+      131.44,
+      691.41
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      681.37,
+      319.15,
+      691.41
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      698.47,
+      133.97,
+      708.51
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.56,
+      698.47,
+      352.21,
+      708.51
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      120.96,
+      715.57,
+      133.97,
+      725.61
+     ]
+    },
+    {
+     "page": 191,
+     "bbox": [
+      142.57,
+      715.57,
+      333.29,
+      725.61
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      99.36,
+      58.45,
+      110.35,
+      68.5
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.92,
+      58.45,
+      360.64,
+      68.5
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      74.77,
+      131.44,
+      84.82
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      74.77,
+      526.23,
+      84.82
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      91.03,
+      131.44,
+      101.08
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      91.03,
+      527.31,
+      101.08
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      99.36,
+      107.35,
+      112.84,
+      117.4
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      107.35,
+      219.99,
+      117.4
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      123.67,
+      131.43,
+      133.71
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.55,
+      123.67,
+      529.44,
+      133.71
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      134.89,
+      529.45,
+      144.94
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      146.17,
+      245.13,
+      156.21
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      162.43,
+      131.43,
+      172.48
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.54,
+      162.43,
+      529.47,
+      172.48
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      173.71,
+      235.61,
+      183.75
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      190.03,
+      131.43,
+      200.07
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.55,
+      190.03,
+      529.54,
+      200.07
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      201.25,
+      206.06,
+      211.29
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      217.57,
+      131.44,
+      227.61
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      217.57,
+      529.48,
+      227.61
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      228.79,
+      391.71,
+      238.83
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      99.36,
+      245.11,
+      384.85,
+      255.15
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      261.42,
+      131.43,
+      271.47
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.55,
+      261.42,
+      317.68,
+      271.47
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      277.69,
+      131.44,
+      287.73
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      277.69,
+      377.66,
+      287.73
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      294.0,
+      131.43,
+      304.05
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.55,
+      294.0,
+      365.2,
+      304.05
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      99.36,
+      310.32,
+      392.12,
+      320.36
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      326.58,
+      131.46,
+      336.63
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.58,
+      326.58,
+      244.61,
+      336.63
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      342.9,
+      131.44,
+      352.94
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      342.9,
+      306.69,
+      352.94
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      359.22,
+      131.44,
+      369.26
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.55,
+      359.22,
+      292.67,
+      369.26
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      375.48,
+      131.45,
+      385.52
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.57,
+      375.48,
+      236.12,
+      385.52
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      99.36,
+      391.8,
+      112.83,
+      401.84
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.95,
+      391.8,
+      529.55,
+      401.84
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      403.02,
+      529.51,
+      413.06
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      414.3,
+      449.03,
+      424.34
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      430.61,
+      131.43,
+      440.66
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.55,
+      430.61,
+      471.7,
+      440.66
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      446.88,
+      153.05,
+      456.92
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      164.17,
+      446.88,
+      220.66,
+      456.92
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      463.19,
+      153.04,
+      473.24
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      164.16,
+      463.19,
+      272.74,
+      473.24
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      479.51,
+      152.53,
+      489.55
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      164.13,
+      479.51,
+      361.29,
+      489.55
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      495.77,
+      131.43,
+      505.82
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.55,
+      495.77,
+      529.46,
+      505.82
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      507.05,
+      529.53,
+      517.1
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      518.27,
+      322.17,
+      528.32
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      99.36,
+      534.54,
+      110.42,
+      544.58
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      121.0,
+      534.54,
+      529.51,
+      544.58
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      545.76,
+      165.99,
+      555.8
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      561.96,
+      131.43,
+      572.0
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      561.96,
+      529.48,
+      572.0
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      573.18,
+      529.48,
+      583.23
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      584.41,
+      260.59,
+      594.45
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      600.67,
+      131.44,
+      610.71
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      600.67,
+      529.46,
+      610.71
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      611.83,
+      267.61,
+      621.87
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      628.09,
+      131.44,
+      638.14
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      628.09,
+      515.17,
+      638.14
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      644.35,
+      131.43,
+      654.4
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.55,
+      644.35,
+      529.48,
+      654.4
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      142.56,
+      655.58,
+      473.86,
+      665.62
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      99.36,
+      671.78,
+      112.82,
+      681.82
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.94,
+      671.78,
+      529.53,
+      681.82
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      683.0,
+      529.52,
+      693.04
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      694.22,
+      529.4,
+      704.27
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      705.38,
+      529.47,
+      715.43
+     ]
+    },
+    {
+     "page": 192,
+     "bbox": [
+      120.96,
+      716.61,
+      223.53,
+      726.65
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      99.36,
+      58.15,
+      529.52,
+      68.2
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      69.07,
+      471.71,
+      79.12
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      84.97,
+      131.43,
+      95.02
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      142.55,
+      84.97,
+      529.43,
+      95.02
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      142.55,
+      95.89,
+      529.49,
+      105.94
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      142.55,
+      106.81,
+      463.79,
+      116.85
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      122.77,
+      131.42,
+      132.81
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      142.54,
+      122.77,
+      529.48,
+      132.81
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      142.55,
+      133.63,
+      507.7,
+      143.67
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      99.35,
+      149.59,
+      529.56,
+      159.63
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      160.5,
+      469.2,
+      170.55
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      176.46,
+      131.43,
+      186.5
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      142.55,
+      176.46,
+      217.57,
+      186.5
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      192.36,
+      131.43,
+      202.41
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      142.55,
+      192.36,
+      264.07,
+      202.41
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      208.32,
+      131.42,
+      218.36
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      142.54,
+      208.32,
+      529.49,
+      218.36
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      142.55,
+      219.24,
+      197.56,
+      229.28
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      235.19,
+      131.43,
+      245.24
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      142.55,
+      235.19,
+      529.48,
+      245.24
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      142.55,
+      246.06,
+      410.78,
+      256.1
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      262.01,
+      529.59,
+      272.06
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      272.93,
+      529.5,
+      282.97
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      283.85,
+      191.95,
+      293.89
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      99.35,
+      299.75,
+      529.48,
+      309.79
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      120.95,
+      310.67,
+      276.14,
+      320.71
+     ]
+    }
+   ]
+  },
+  "fea84ee9-9d39-5f9a-9a52-cfa2ee313a58": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 43",
+   "type": "ordinario",
+   "pageNumbers": [
+    193
+   ],
+   "contentSha256": "b44d99bf2f91ce06356e20c3f6b74eba583109fc1ec96d29d4754611be63e5f9",
+   "anchors": [
+    {
+     "page": 193,
+     "bbox": [
+      277.49,
+      326.62,
+      337.01,
+      336.67
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      141.23,
+      342.58,
+      473.23,
+      352.63
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      180.47,
+      353.44,
+      434.02,
+      363.49
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      99.35,
+      369.46,
+      529.44,
+      379.51
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      380.44,
+      529.52,
+      390.49
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      391.36,
+      529.39,
+      401.41
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      402.34,
+      129.97,
+      412.39
+     ]
+    }
+   ]
+  },
+  "a83e8acf-c584-5a2c-b54f-346d9f297404": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 44",
+   "type": "ordinario",
+   "pageNumbers": [
+    193
+   ],
+   "contentSha256": "4e21397682861845681e4083ef19481ee573f1609449d2607c675c5ee748eb54",
+   "anchors": [
+    {
+     "page": 193,
+     "bbox": [
+      99.35,
+      418.3,
+      529.48,
+      428.34
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      429.28,
+      529.44,
+      439.32
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      440.2,
+      126.97,
+      450.24
+     ]
+    }
+   ]
+  },
+  "07c9dac9-3a0f-5835-8f6b-0d651a6c807d": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 45",
+   "type": "ordinario",
+   "pageNumbers": [
+    193
+   ],
+   "contentSha256": "b668c30d65e1b282d79e5cf4bbc0f89e8f6b3db0f9b4c76b0adcdcc962ee6718",
+   "anchors": [
+    {
+     "page": 193,
+     "bbox": [
+      99.35,
+      456.22,
+      529.48,
+      466.26
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      467.2,
+      529.38,
+      477.24
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      478.11,
+      490.83,
+      488.16
+     ]
+    }
+   ]
+  },
+  "6764a1bd-e859-5801-b84e-1b03223ffab6": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 46",
+   "type": "ordinario",
+   "pageNumbers": [
+    193
+   ],
+   "contentSha256": "b7bd4a245d15cbd7f4b9d24f4e6b58800c83c3034be2c45bf2c0dffb3891e2c8",
+   "anchors": [
+    {
+     "page": 193,
+     "bbox": [
+      99.35,
+      494.13,
+      529.44,
+      504.18
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      505.05,
+      529.48,
+      515.09
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      516.03,
+      529.45,
+      526.07
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      526.95,
+      190.5,
+      536.99
+     ]
+    }
+   ]
+  },
+  "f394883e-b5a3-56e8-9716-a19585f3c013": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 47",
+   "type": "ordinario",
+   "pageNumbers": [
+    193
+   ],
+   "contentSha256": "2be65aa0d8acc0dfce3449d30aa687a81987c1e9f8e421b692ed4c6fb0e82558",
+   "anchors": [
+    {
+     "page": 193,
+     "bbox": [
+      99.35,
+      542.97,
+      529.44,
+      553.01
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      553.88,
+      529.49,
+      563.93
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      564.86,
+      129.98,
+      574.91
+     ]
+    }
+   ]
+  },
+  "05e6a62e-e0d7-505d-bbd3-e855c7f24723": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 48",
+   "type": "ordinario",
+   "pageNumbers": [
+    193
+   ],
+   "contentSha256": "471219ad2e1c46b38b49d6ce71d4ca80e36d8062a6e159e8e56ca6c20aea317f",
+   "anchors": [
+    {
+     "page": 193,
+     "bbox": [
+      99.35,
+      580.88,
+      529.47,
+      590.93
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      591.8,
+      529.49,
+      601.84
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      602.78,
+      316.1,
+      612.82
+     ]
+    }
+   ]
+  },
+  "0e758fa5-4e9b-5a34-b5f3-3bb4a770c79e": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 49",
+   "type": "ordinario",
+   "pageNumbers": [
+    193
+   ],
+   "contentSha256": "7e8fd41ffbe124db8b99c4b2c2403964a9dfa78075a28b2af377481a8d08203a",
+   "anchors": [
+    {
+     "page": 193,
+     "bbox": [
+      99.35,
+      618.74,
+      529.49,
+      628.78
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      629.72,
+      529.5,
+      639.76
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      640.63,
+      212.01,
+      650.68
+     ]
+    }
+   ]
+  },
+  "2b87a8ca-99d2-550a-91b8-27c2803c9a71": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 50",
+   "type": "ordinario",
+   "pageNumbers": [
+    193
+   ],
+   "contentSha256": "2ba2de21ef1369bdeb08ff11964b16c90b7e2cd6c6a271ea1c5297512bcb4d9b",
+   "anchors": [
+    {
+     "page": 193,
+     "bbox": [
+      99.35,
+      656.65,
+      529.51,
+      666.7
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      667.57,
+      529.44,
+      677.62
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      678.55,
+      185.48,
+      688.6
+     ]
+    }
+   ]
+  },
+  "5696fe19-ff34-585b-9348-2fcb2423da88": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Artículo 51",
+   "type": "ordinario",
+   "pageNumbers": [
+    193
+   ],
+   "contentSha256": "9b54ed033ab8b6ef30c7cfaf3b5d64c938c3b7edae7d7149e2a1db25f2d0ce29",
+   "anchors": [
+    {
+     "page": 193,
+     "bbox": [
+      99.35,
+      694.57,
+      529.5,
+      704.62
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      705.49,
+      529.51,
+      715.53
+     ]
+    },
+    {
+     "page": 193,
+     "bbox": [
+      84.95,
+      716.47,
+      461.11,
+      726.51
+     ]
+    }
+   ]
+  },
+  "8fe870cd-eb64-5423-b445-c6ab3c7d22d9": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio primero",
+   "type": "transitorio",
+   "pageNumbers": [
+    194
+   ],
+   "contentSha256": "1425b4fd8034214f454c1c2b5ed6d373b7512b8c5dc2111f8ac925adac07f799",
+   "anchors": [
+    {
+     "page": 194,
+     "bbox": [
+      271.5,
+      58.4,
+      342.72,
+      68.36
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      99.36,
+      73.69,
+      529.5,
+      83.74
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      84.49,
+      529.48,
+      94.54
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      95.29,
+      529.43,
+      105.34
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      106.09,
+      529.49,
+      116.14
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      116.89,
+      343.13,
+      126.94
+     ]
+    }
+   ]
+  },
+  "326c062d-d00b-550f-a4ec-5d08341c3d5e": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio segundo",
+   "type": "transitorio",
+   "pageNumbers": [
+    194
+   ],
+   "contentSha256": "e701e07857f149db29e84b6d7df397debf8eeaf7f51d19183db5557072f80689",
+   "anchors": [
+    {
+     "page": 194,
+     "bbox": [
+      99.36,
+      132.49,
+      529.53,
+      142.53
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      143.29,
+      529.43,
+      153.33
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      154.09,
+      529.43,
+      164.13
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      164.89,
+      529.48,
+      174.93
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      175.69,
+      529.47,
+      185.73
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      186.49,
+      529.51,
+      196.53
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      197.29,
+      529.49,
+      207.33
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      208.09,
+      323.76,
+      218.13
+     ]
+    }
+   ]
+  },
+  "49367eb6-3993-5a4a-b310-1160f348ba2c": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio tercero",
+   "type": "transitorio",
+   "pageNumbers": [
+    194
+   ],
+   "contentSha256": "389a0fbeac0bceb1a763a28a3c1afa70038072a6af1332d05311dac5fdb8ba73",
+   "anchors": [
+    {
+     "page": 194,
+     "bbox": [
+      99.36,
+      223.69,
+      529.53,
+      233.73
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      234.49,
+      529.46,
+      244.53
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      245.29,
+      529.44,
+      255.33
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      256.09,
+      529.5,
+      266.13
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.96,
+      266.89,
+      529.48,
+      276.93
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      277.69,
+      281.98,
+      287.73
+     ]
+    }
+   ]
+  },
+  "6b2c05f3-f446-5e94-8e4e-ef60ccb0957b": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio cuarto",
+   "type": "transitorio",
+   "pageNumbers": [
+    194
+   ],
+   "contentSha256": "c7811fa898b1aabafa0bdef62160a3e3a7df87d059bd7306973ad122b6ebfeb2",
+   "anchors": [
+    {
+     "page": 194,
+     "bbox": [
+      99.35,
+      293.28,
+      529.4,
+      303.33
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      304.08,
+      529.43,
+      314.13
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      314.88,
+      529.53,
+      324.93
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      325.68,
+      131.97,
+      335.73
+     ]
+    }
+   ]
+  },
+  "bc6e85f4-0efb-5d8f-bf38-1f7dab58f701": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio quinto",
+   "type": "transitorio",
+   "pageNumbers": [
+    194
+   ],
+   "contentSha256": "823139c019ccc2796024eff16daf210dd5a33dd07fc1c12aa0ebfc07ab2ea2f2",
+   "anchors": [
+    {
+     "page": 194,
+     "bbox": [
+      99.35,
+      341.28,
+      529.47,
+      351.32
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      352.08,
+      529.5,
+      362.12
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      362.88,
+      529.5,
+      372.92
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      373.68,
+      529.56,
+      383.72
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      384.48,
+      529.55,
+      394.52
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      395.28,
+      354.97,
+      405.32
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      99.35,
+      410.88,
+      529.51,
+      420.92
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      421.68,
+      529.53,
+      431.72
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      432.48,
+      529.54,
+      442.52
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      443.28,
+      529.45,
+      453.32
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      454.08,
+      191.5,
+      464.12
+     ]
+    }
+   ]
+  },
+  "6cb048d8-558b-5c5f-98ce-1b2ce792decf": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio sexto",
+   "type": "transitorio",
+   "pageNumbers": [
+    194
+   ],
+   "contentSha256": "9d5206045c61b70fe0a9715249e9a60b61ecea5dc0d92975e7cc74ebd619a790",
+   "anchors": [
+    {
+     "page": 194,
+     "bbox": [
+      99.35,
+      469.67,
+      529.48,
+      479.72
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      480.47,
+      529.47,
+      490.52
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      491.27,
+      529.52,
+      501.32
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      502.07,
+      529.36,
+      512.12
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      512.87,
+      529.34,
+      522.92
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      523.67,
+      529.4,
+      533.72
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      534.47,
+      285.49,
+      544.52
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      99.35,
+      550.07,
+      529.51,
+      560.11
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      560.87,
+      529.59,
+      570.91
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      571.67,
+      529.54,
+      581.71
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      582.47,
+      529.48,
+      592.51
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      593.27,
+      529.54,
+      603.31
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      604.07,
+      374.09,
+      614.11
+     ]
+    }
+   ]
+  },
+  "f0980f81-8295-534f-a6b5-3491c25184c4": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio séptimo",
+   "type": "transitorio",
+   "pageNumbers": [
+    194
+   ],
+   "contentSha256": "c583d0318f7315c4e0a2c43e724c4fcd73d2b1ec128effcebb0a999ac65af69c",
+   "anchors": [
+    {
+     "page": 194,
+     "bbox": [
+      99.35,
+      619.67,
+      529.49,
+      629.71
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      630.47,
+      529.51,
+      640.51
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      641.27,
+      277.67,
+      651.31
+     ]
+    }
+   ]
+  },
+  "5cb777f6-e357-5cdc-9375-7d1245dc4d9c": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Transitorio octavo",
+   "type": "transitorio",
+   "pageNumbers": [
+    194
+   ],
+   "contentSha256": "7beb0c5f0ee2ed00c85fef4fb793ed2aaf7d83bbff0a9a56baf22ce73c791b9c",
+   "anchors": [
+    {
+     "page": 194,
+     "bbox": [
+      99.35,
+      656.86,
+      529.52,
+      666.91
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      667.66,
+      529.47,
+      677.71
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      678.46,
+      415.21,
+      688.51
+     ]
+    }
+   ]
+  },
+  "1c5488f7-10f8-5435-999a-2c91f991af48": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "Firma",
+   "type": "apartado",
+   "pageNumbers": [
+    194
+   ],
+   "contentSha256": "cb9e7846d9ec757b8f874392c93127bd7652793820240d6a13aec2e56aafb78e",
+   "anchors": [
+    {
+     "page": 194,
+     "bbox": [
+      99.35,
+      694.06,
+      529.55,
+      704.11
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      704.86,
+      529.43,
+      714.91
+     ]
+    },
+    {
+     "page": 194,
+     "bbox": [
+      84.95,
+      715.66,
+      250.54,
+      725.71
+     ]
+    }
+   ]
+  },
+  "e6a16d48-d236-581a-bab2-742ba83c8dba": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "FF-ASEA-066 · Hoja 1 de 6",
+   "type": "anexo",
+   "pageNumbers": [
+    195
+   ],
+   "contentSha256": "0a68d708f8263423795c61c2c8d5630750db191e25eccae7440eb603ce485461",
+   "anchors": [
+    {
+     "page": 195,
+     "bbox": [
+      84.96,
+      73.44,
+      527.18,
+      686.16
+     ]
+    }
+   ]
+  },
+  "746753b3-faa2-5983-b7ea-6b8d5b7e7d9e": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "FF-ASEA-066 · Hoja 2 de 6",
+   "type": "anexo",
+   "pageNumbers": [
+    196
+   ],
+   "contentSha256": "4766786b10097eb91a382813c2e06c23097fe07f88054d1392f439d635fb37d6",
+   "anchors": [
+    {
+     "page": 196,
+     "bbox": [
+      84.96,
+      73.44,
+      527.24,
+      685.56
+     ]
+    }
+   ]
+  },
+  "2ac34f0a-fdea-5113-8295-1dbdc37c7b8e": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "FF-ASEA-066 · Hoja 3 de 6",
+   "type": "anexo",
+   "pageNumbers": [
+    197
+   ],
+   "contentSha256": "a238a5b2a4385c8eaf5baae823093921df10d61c7aa248ced46cdb9ead29b5c7",
+   "anchors": [
+    {
+     "page": 197,
+     "bbox": [
+      85.14,
+      73.44,
+      527.1,
+      685.08
+     ]
+    }
+   ]
+  },
+  "4515b612-fa75-57af-b01f-3e6234bba95c": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "FF-ASEA-066 · Hoja 4 de 6",
+   "type": "anexo",
+   "pageNumbers": [
+    198
+   ],
+   "contentSha256": "42a56d74bfbbad4a737e8938d1c23bfd3e399c2c473ffb6f09655a51662f86f4",
+   "anchors": [
+    {
+     "page": 198,
+     "bbox": [
+      84.96,
+      73.44,
+      527.45,
+      686.16
+     ]
+    }
+   ]
+  },
+  "f2820bf2-9d30-543e-bdb4-cf0cf3f13b0c": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "FF-ASEA-066 · Hoja 5 de 6",
+   "type": "anexo",
+   "pageNumbers": [
+    199
+   ],
+   "contentSha256": "dd55a404220b60d7d2e8e9448bcec4f520eeac9a7fa5e26758ba02c102481f6d",
+   "anchors": [
+    {
+     "page": 199,
+     "bbox": [
+      84.96,
+      73.44,
+      527.45,
+      686.16
+     ]
+    }
+   ]
+  },
+  "ebbdd1e6-e85d-5ddb-bf02-8442f87debd7": {
+   "sourceId": "dof-matutina-20261218-619ba9ed7fc1",
+   "label": "FF-ASEA-066 · Hoja 6 de 6",
+   "type": "anexo",
+   "pageNumbers": [
+    200
+   ],
+   "contentSha256": "768f7ce9870dfa307fc0a4ded55072e99f801cae74e84614b687fd76a4589d32",
+   "anchors": [
+    {
+     "page": 200,
+     "bbox": [
+      84.96,
+      73.38,
+      527.39,
+      684.3
+     ]
+    }
+   ]
+  }
+ }
+}
