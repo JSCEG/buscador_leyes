@@ -12,12 +12,11 @@ html[data-theme="light"] .inicio-plata .lp-search {
     0 4px 5px -5px #3a2c1522,
     0 16px 32px -19px #44394935;
 }
-html[data-theme="light"] .lp-title span {
-  color: #0f6b6f;
-  font-style: italic;
-}
-html[data-theme="dark"] .lp-title span {
-  color: #ebc793;
+/* El título va en un solo color, sin palabra resaltada ni cursiva, como los titulares editoriales. */
+html .lp-title span {
+  color: inherit;
+  font-style: normal;
+  font-weight: inherit;
 }
 .inicio-plata .plata-books {
   justify-content: space-between;
