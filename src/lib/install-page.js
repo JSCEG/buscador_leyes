@@ -79,6 +79,7 @@ export function initInstallPage() {
             <img class="ip-mark" src="/img/icon-192.png" alt="" width="96" height="96" decoding="async">
             <h1 id="ip-title">Buscador Jurídico</h1>
             <p class="ip-sub">Leyes, reglamentos y permisos del sector energético, en tu celular.</p>
+            <p class="ip-hint">Es una app web: no se descarga ningún archivo. Tu navegador la agrega a la pantalla de inicio y puedes quitarla cuando quieras.</p>
             <div class="ip-body" data-body></div>
             <button type="button" class="ip-skip" data-skip>Seguir en el navegador</button>
         </div>`;
