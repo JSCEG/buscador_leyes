@@ -140,12 +140,11 @@ html .sr-head .sr-eyebrow:before {
   background: var(--pl-gold);
 }
 .inicio-plata .lp-title span {
-  color: var(--pl-gold-tinta);
-  font-weight: 400;
+  color: inherit;
   white-space: nowrap;
 }
 .inicio-plata .lp-title {
-  letter-spacing: -0.052em;
+  letter-spacing: -0.03em;
   line-height: 1.025;
 }
 .inicio-plata .lp-lead {

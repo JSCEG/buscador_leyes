@@ -6,7 +6,7 @@
 .lp-first { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: clamp(20px, 3vw, 44px); row-gap: clamp(18px, 3svh, 32px); min-height: 100svh; box-sizing: border-box; padding: clamp(24px, 5svh, 56px) 0 clamp(16px, 3svh, 28px); }
 .lp-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-width: 0; }
 .lp-title { font: 500 clamp(40px, 4.9vw, 72px)/1.03 var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
-.lp-title span { color: var(--rojo); white-space: nowrap; }
+.lp-title span { white-space: nowrap; }
 .lp-lead { max-width: 34em; margin-top: clamp(14px, 2.4svh, 22px); font: 400 clamp(15.5px, 1.25vw, 18px)/1.5 var(--font-sans); color: var(--tinta-suave); }
 
 .lp-search { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: min(100%, 520px); min-height: 56px; margin-top: clamp(18px, 3svh, 28px); padding: 6px 6px 6px 16px; border-radius: 16px; color: var(--tinta-suave); }
