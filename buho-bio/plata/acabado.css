@@ -5,7 +5,7 @@ html[data-theme="light"] {
   --pl-rule: #24334424;
   --pl-rail: #fcfcfaed;
   --pl-surface: #fff;
-  --pl-gold: #902445;
+  --pl-gold: #815b21; /* latón del búho (antes guinda) */
 }
 html[data-theme="light"] .inicio-plata .lp-search {
   box-shadow:
@@ -13,7 +13,7 @@ html[data-theme="light"] .inicio-plata .lp-search {
     0 16px 32px -19px #44394935;
 }
 html[data-theme="light"] .lp-title span {
-  color: #88314b;
+  color: #8a6424;
 }
 html[data-theme="dark"] .lp-title span {
   color: #ebc793;

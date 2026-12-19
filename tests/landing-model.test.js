@@ -23,6 +23,12 @@ describe('typeBars', () => {
     expect(bars[0].share).toBe(0.25);
     expect(bars[1].share).toBe(1);
   });
+  it('names the newest dated document of each collection', () => {
+    const [leyes] = typeBars([law('a', 'ley', 1, '2024-05-01'), law('b', 'ley', 1, '2025-03-18', { titulo: 'Ley del Sector Eléctrico' }), law('c', 'ley', 1)]);
+    expect(leyes.latest.name).toBe('Ley del Sector Eléctrico');
+    expect(leyes.latest.date).toBeTruthy();
+    expect(typeBars([law('d', 'ley', 1)])[0].latest).toBeNull();
+  });
   it('is empty without documents', () => { expect(typeBars([])).toEqual([]); });
 });
 

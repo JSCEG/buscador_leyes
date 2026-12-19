@@ -16,9 +16,9 @@ html[data-theme="light"] {
   --pl-paper: #f5f6f7;
   --pl-raised: #e7ecf1;
   --pl-slab: #fff;
-  --pl-hover: #751733;
+  --pl-hover: #6a4a19;
   --pl-faint: #5d6a7c;
-  --pl-gold: #922043;
+  --pl-gold: #815b21;
 }
 html:is([data-theme="light"], [data-theme="dark"]) {
   --tinta: var(--pl-text);

@@ -26,7 +26,7 @@ export function renderLandingView(host, { summaries = null, onSearch = () => {},
 
     function setCatalog(list) {
         if (destroyed) return;
-        bars.innerHTML = typeBars(list).map(({ id, label, count, share }) => `
+        bars.innerHTML = typeBars(list).map(({ id, label, count, share, latest }) => `
             <li>
                 <a class="lp-bar" data-category="${esc(id)}" href="#acervo?grupo=${encodeURIComponent(id)}"
                     aria-label="${esc(label)}, ${count} ${count === 1 ? 'documento' : 'documentos'}">
@@ -34,6 +34,7 @@ export function renderLandingView(host, { summaries = null, onSearch = () => {},
                     <b>${count}</b>
                     <span class="lp-label">${esc(label)}</span>
                     <span class="lp-meter" aria-hidden="true" style="--w:${(share * 100).toFixed(2)}%"></span>
+                    ${latest ? `<span class="lp-latest"><span>Lo más reciente</span> ${esc(latest.name)}${latest.date ? ` <time>${esc(latest.date)}</time>` : ''}</span>` : ''}
                 </a>
             </li>`).join('');
         card.dataset.state = 'ready';

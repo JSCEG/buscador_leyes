@@ -324,8 +324,9 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
 :root, [data-theme="light"] {
   --papel: #f6f6f3; --papel-alto: #ffffff; --ceniza: #eceeec; --linea: #d8dcd9; --enlace: #69737a;
   --tinta: #222831; --tinta-suave: #505d69;
-  --rojo: #902445; --rojo-suave: #90244512; --rojo-halo: #90244538;
-  --accion: #902445; --on-accion: #ffffff; --exito: #2e6b3f; --error: #b3261e; --info-b: #0f6e82;
+  /* de día, el acento es el latón del búho (antes guinda) */
+  --rojo: #815b21; --rojo-suave: #815b2114; --rojo-halo: #815b2138;
+  --accion: #815b21; --on-accion: #ffffff; --exito: #2e6b3f; --error: #b3261e; --info-b: #0f6e82;
   --gris-50: #f7f7f5; --gris-100: #eeeeec; --gris-200: #dcdcd9; --gris-300: #c4c4c0; --gris-400: #a5a5a1; --gris-500: #85857f; --gris-600: #64645f; --gris-700: #454541; --gris-800: #2b2b28; --gris-900: #161614;
   --cristal: #ffffffd9; --cristal-fuerte: #fcfcfaf5; --cristal-borde: #23334820; --cristal-borde-hover: #0a070766; --cristal-brillo: #ffffffb3;
   --sombra-cristal: 0 1px 2px #0a07070d, 0 12px 32px -14px #0a070726; --sombra-flotante: 0 2px 4px #0a07070f, 0 24px 56px -20px #0a070740;
@@ -333,7 +334,7 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
   --lb-bg: #ffffff; --lb-bg2: #f4f4f2; --lb-ink: #0a0707; --lb-suave: #5b5e63; --lb-edge: #0a07072e; --lb-logo-plate: transparent;
   --col-leyes: #9b2247; --col-reglamentos: #2e6fb0; --col-acuerdos: #0e8a6e; --col-dacg: #0e7f99; --col-convocatorias: #a8720c; --col-normas: #b84f29; --col-otros: #5e6671;
   --aut-sener: #0f6e82; --on-aut-sener: #ffffff;
-  --brand-hover: #7a1b38; --on-brand: #ffffff; --brand-soft: #f3e3e8; --primary-hover: #2b2b28; --ink-2: #454541; --surface-2: #f7f7f5; --border: #85857f; --on-primary: #f4f4f2;
+  --brand-hover: #6a4a19; --on-brand: #ffffff; --brand-soft: #f5ecdc; --primary-hover: #2b2b28; --ink-2: #454541; --surface-2: #f7f7f5; --border: #85857f; --on-primary: #f4f4f2;
 }
 [data-theme="dark"] {
   --papel: #0b111d; --papel-alto: #151f2e; --ceniza: #202b3b; --linea: #344154; --enlace: #6b6f7a;
