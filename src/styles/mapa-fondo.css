@@ -1,11 +1,13 @@
 /* The animated map of Mexico behind every section (src/lib/mapa-fondo.js). Same place and size as the still image it
    replaces (shell.css), which stays as the fallback without JavaScript. */
 :root {
-    --mf-trazo: #9b2247; --mf-trazo-a: .085;
-    --mf-red: #5d6a78; --mf-red-a: .09;
-    --mf-pulso: #b8893f; --mf-punto: #b8893f; --mf-barrido-a: .35;
+    /* day: on white, all in gold tones */
+    --mf-trazo: #a07a36; --mf-trazo-a: .16;
+    --mf-red: #b8893f; --mf-red-a: .14;
+    --mf-pulso: #b8893f; --mf-punto: #b8893f; --mf-barrido-a: .4;
 }
-[data-theme="dark"] { --mf-trazo: #e57a9a; --mf-trazo-a: .1; --mf-red: #c9ced6; --mf-red-a: .08; --mf-pulso: #e2c08d; --mf-punto: #e2c08d; --mf-barrido-a: .45; }
+/* night: white on black, with gold light */
+[data-theme="dark"] { --mf-trazo: #ffffff; --mf-trazo-a: .09; --mf-red: #ffffff; --mf-red-a: .07; --mf-pulso: #e2c08d; --mf-punto: #e2c08d; --mf-barrido-a: .45; }
 [data-theme="sepia"] { --mf-trazo: #7a4a2a; --mf-trazo-a: .09; --mf-red: #7a4a2a; --mf-red-a: .05; --mf-pulso: #9a6a2a; --mf-punto: #9a6a2a; --mf-barrido-a: .3; }
 [data-theme="contraste"] { --mf-trazo: #000; --mf-trazo-a: .06; --mf-red: #000; --mf-red-a: .04; --mf-pulso: #000; --mf-punto: #000; --mf-barrido-a: 0; }
 
