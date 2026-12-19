@@ -1,5 +1,6 @@
 import { markWelcomeSeen } from './onboarding.js';
 import { BUHO_NAV } from './site-intro.js';
+import { desmaterializar } from '../lib/desmaterializar.js';
 
 /** One guide per application. Navigation only replaces the 3D frame, never the stage. */
 export function initLandingGuide(goHome) {
@@ -269,8 +270,13 @@ export function initLandingGuide(goHome) {
         finished = false;
         overLink = false;
         showDestination(-1);
-        hero.classList.remove('con-guia');
-        panel.hidden = true;
+        // the guide's message dematerializes, then the landing comes back (at once with reduced motion);
+        // reopening meanwhile keeps it open
+        desmaterializar(panel, () => {
+            if (idx >= 0) return;
+            hero.classList.remove('con-guia');
+            panel.hidden = true;
+        });
         sel('.lp-copy', hero).inert = false;
         trigger.setAttribute('aria-expanded', 'false');
         mobile.setAttribute('aria-expanded', 'false');

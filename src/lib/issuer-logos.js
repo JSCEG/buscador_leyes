@@ -1,13 +1,10 @@
 /**
- * The authority shown on a document's cover. Each logo is an official file in public/img/instituciones/,
- * registered here once it exists; without a file the cover shows the authority's short name.
+ * The authority shown on a document's cover, by its short name. No official logos: the site is an independent
+ * project, and government emblems on a non-gob.mx domain read as impersonation to anti-phishing filters.
  */
 import { issuerOf } from './issuer.js';
 
-export const ISSUER_LOGOS = Object.freeze({
-    sener: '/img/instituciones/sener.png',
-    ejecutivo: '/img/instituciones/ejecutivo.png',
-});
+export const ISSUER_LOGOS = Object.freeze({});
 
 /** @returns {{ id: string, short: string, label: string, logo: string|null }|null} null when the document does not say */
 export function issuerMark(law, logos = ISSUER_LOGOS) {

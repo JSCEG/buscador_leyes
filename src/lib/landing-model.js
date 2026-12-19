@@ -12,11 +12,20 @@ export function catalogFigures(summaries) {
     };
 }
 
-/** One bar per collection that has documents, in the acervo's order, scaled to the largest (0 to 1). */
+/** The newest dated document of a collection, named in words, or null. */
+function latestOf(items) {
+    const dated = items.filter(law => /^\d{4}/.test(String(law?.fecha_publicacion ?? '')));
+    if (!dated.length) return null;
+    const newest = dated.reduce((a, b) => (String(b.fecha_publicacion) > String(a.fecha_publicacion) ? b : a));
+    const cover = coverData(newest);
+    return { name: cover.name, date: cover.date };
+}
+
+/** One bar per collection that has documents, in the acervo's order, scaled to the largest (0 to 1), with its newest document. */
 export function typeBars(summaries) {
     const groups = groupAcervo(list(summaries)).filter(group => group.items.length);
     const max = Math.max(0, ...groups.map(group => group.items.length));
-    return groups.map(group => ({ id: group.id, label: group.label, count: group.items.length, share: group.items.length / max }));
+    return groups.map(group => ({ id: group.id, label: group.label, count: group.items.length, share: group.items.length / max, latest: latestOf(group.items) }));
 }
 
 /** The latest documents with a publication date, newest first. */

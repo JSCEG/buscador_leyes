@@ -24,9 +24,11 @@ describe('issuer on the cover', () => {
       expect(existsSync(`public${path}`), path).toBe(true);
     }
   });
-  it('shows the SENER file on its documents', () => {
+  it('names SENER in words, without official logos (an independent site must not show government emblems)', () => {
     const sener = { titulo: 'Acuerdo de la Secretaría de Energía', siglas: 'SENER-X', tipo: 'acuerdo' };
-    expect(coverHTML(sener)).toContain('<img src="/img/instituciones/sener.png" alt="Secretaría de Energía"');
+    expect(Object.keys(ISSUER_LOGOS)).toEqual([]);
+    expect(coverHTML(sener)).not.toContain('<img');
+    expect(coverHTML(sener)).toContain('SENER');
   });
   it('shows nothing rather than guess when the document does not say', () => {
     const unknown = { titulo: 'Documento sin autoridad', siglas: 'X', tipo: 'otros' };

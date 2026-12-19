@@ -1,11 +1,11 @@
 html[data-theme="light"] {
-  --pl-paper: #f6f6f3;
-  --pl-text: #222831;
-  --pl-dim: #53606a;
-  --pl-rule: #24334424;
-  --pl-rail: #fcfcfaed;
+  --pl-paper: #eef4f4;
+  --pl-text: #13252b;
+  --pl-dim: #4a5e64;
+  --pl-rule: #0f4b4f24;
+  --pl-rail: #fbfdfded;
   --pl-surface: #fff;
-  --pl-gold: #902445;
+  --pl-gold: #0e5f63; /* el verde petróleo del vidrio del búho (antes guinda) */
 }
 html[data-theme="light"] .inicio-plata .lp-search {
   box-shadow:
@@ -13,7 +13,8 @@ html[data-theme="light"] .inicio-plata .lp-search {
     0 16px 32px -19px #44394935;
 }
 html[data-theme="light"] .lp-title span {
-  color: #88314b;
+  color: #0f6b6f;
+  font-style: italic;
 }
 html[data-theme="dark"] .lp-title span {
   color: #ebc793;
@@ -64,7 +65,7 @@ html[data-theme="dark"] .lp-title span {
 }
 .inicio-plata .lp-desk-ico {
   background: var(--rojo-suave);
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
 }
 .inicio-plata .plata-topics button {
   text-decoration-style: dotted;
@@ -73,7 +74,7 @@ html[data-theme="dark"] .lp-title span {
   text-decoration-style: solid;
 }
 html .bu-riel__nav .bu-riel__it:hover {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
 }
 @media (max-width: 800px) {
   .inicio-plata .plata-books .lp-stage {
@@ -105,7 +106,7 @@ html .bu-riel__nav .bu-riel__it:hover {
 }
 .plata-mode button:focus-visible,
 .ruta-start:focus-visible {
-  outline: 2px solid var(--pl-gold);
+  outline: 2px solid var(--pl-gold-tinta);
   outline-offset: 4px;
   border-radius: 9px;
 }

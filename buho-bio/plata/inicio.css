@@ -1,15 +1,18 @@
 html {
-  --pl-gold: #8e2545;
-  --pl-on: #fff;
-  --pl-paper: #f6f8fa;
-  --pl-text: #152334;
-  --pl-dim: #4e5c6c;
+  /* de día: el amarillo del modo noche como relleno, texto oscuro encima; el dorado oscuro para textos */
+  --pl-gold: #0e5f63;
+  --pl-gold-tinta: #0f6b6f;
+  --pl-on: #ffffff;
+  --pl-paper: #eef4f4;
+  --pl-text: #13252b;
+  --pl-dim: #4a5e64;
   --pl-rule: #233b5626;
   --pl-surface: #ffffffed;
   --pl-rail: #fefeffdb;
 }
 html[data-theme="dark"] {
   --pl-gold: #efc581;
+  --pl-gold-tinta: #efc581;
   --pl-on: #171d26;
   --pl-paper: #0b111d;
   --pl-text: #f1f3f7;
@@ -20,6 +23,7 @@ html[data-theme="dark"] {
 }
 html:is([data-theme="sepia"], [data-theme="contraste"]) {
   --pl-gold: var(--accion);
+  --pl-gold-tinta: var(--accion);
   --pl-on: var(--on-accion);
   --pl-paper: var(--papel);
   --pl-text: var(--tinta);
@@ -42,13 +46,13 @@ html:is([data-theme="light"], [data-theme="dark"]) .bu-riel {
   box-shadow: 0 8px 32px #0b14200a;
 }
 .bu-marca .bu-marca__s {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
 }
 .bu-riel .bu-riel__it:hover {
   background: color-mix(in srgb, var(--pl-gold) 9%, transparent);
 }
 .bu-riel .bu-riel__it[aria-current="page"] {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
   border-color: transparent;
   background: color-mix(in srgb, var(--pl-gold) 11%, transparent);
 }
@@ -98,7 +102,7 @@ html:is([data-theme="light"], [data-theme="dark"]) .bu-riel {
   cursor: pointer;
 }
 .plata-mode button:hover {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
 }
 html:not([data-theme="dark"]) .plata-mode [data-mode="light"],
 html[data-theme="dark"] .plata-mode [data-mode="dark"] {
@@ -111,7 +115,7 @@ html[data-theme="dark"] .plata-mode [data-mode="dark"] {
   text-decoration: none;
 }
 .plata-census svg {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
   width: 21px;
   height: 21px;
 }
@@ -159,7 +163,7 @@ html[data-theme="dark"] .plata-mode [data-mode="dark"] {
   margin-top: clamp(22px, 3.7vh, 38px);
 }
 .inicio-plata .lp-search:focus-within {
-  border-color: var(--pl-gold);
+  border-color: var(--pl-gold-tinta);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--pl-gold) 17%, transparent);
 }
 .inicio-plata .lp-search input {
@@ -201,7 +205,7 @@ html[data-theme="dark"] .plata-mode [data-mode="dark"] {
 }
 .plata-topics button:hover,
 .plata-census:hover {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
 }
 .plata-owl {
   position: relative;
@@ -261,7 +265,7 @@ html[data-theme="dark"] .plata-mode [data-mode="dark"] {
   transform: none;
 }
 .inicio-plata :is(a, button):focus-visible {
-  outline: 2px solid var(--pl-gold);
+  outline: 2px solid var(--pl-gold-tinta);
   outline-offset: 4px;
 }
 @media (min-width: 801px) and (max-width: 999px) {

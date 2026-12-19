@@ -82,7 +82,7 @@ export function renderShelfView(host, { summaries = [], status = 'loading', onSe
         <div class="sh-folders" role="group" aria-label="Colecciones" hidden></div>
         <footer class="sh-foot">
             <button type="button" class="sh-foot-browse" data-sh-browse>Ver todos los documentos</button>
-            <p>Herramienta de consulta y apoyo. El texto con validez jurídica es el publicado en el Diario Oficial de la Federación o en la fuente oficial de cada documento.</p>
+            <p>Herramienta de consulta y apoyo. El texto con validez jurídica es el publicado en el Diario Oficial de la Federación o en la fuente oficial de cada documento. Proyecto independiente: no es un sitio oficial del Gobierno de México, de la SENER ni de la CNE.</p>
             <nav aria-label="Información del sitio">
                 <a href="#" data-legal="terminos">Términos de uso</a>
                 <a href="#" data-legal="privacidad">Privacidad</a>

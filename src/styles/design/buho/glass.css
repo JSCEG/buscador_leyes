@@ -4,14 +4,15 @@
 }
 .bu-cristal {
   background-color: var(--cristal);
-  -webkit-backdrop-filter: blur(var(--blur-cristal)) saturate(160%);
-  backdrop-filter: blur(var(--blur-cristal)) saturate(160%);
-  box-shadow: var(--sombra-cristal), inset 0 1px 0 var(--cristal-brillo);
+  -webkit-backdrop-filter: blur(var(--blur-cristal)) saturate(180%);
+  backdrop-filter: blur(var(--blur-cristal)) saturate(180%);
+  /* brillo en el canto de arriba y un filo de luz en todo el borde, como vidrio */
+  box-shadow: var(--sombra-cristal), inset 0 1px 0 var(--cristal-brillo), inset 0 0 0 1px color-mix(in srgb, var(--cristal-brillo) 40%, transparent);
 }
 .bu-cristal-fuerte {
   background-color: var(--cristal-fuerte);
-  -webkit-backdrop-filter: blur(var(--blur-flotante)) saturate(160%);
-  backdrop-filter: blur(var(--blur-flotante)) saturate(160%);
-  box-shadow: var(--sombra-flotante), inset 0 1px 0 var(--cristal-brillo);
+  -webkit-backdrop-filter: blur(var(--blur-flotante)) saturate(180%);
+  backdrop-filter: blur(var(--blur-flotante)) saturate(180%);
+  box-shadow: var(--sombra-flotante), inset 0 1px 0 var(--cristal-brillo), inset 0 0 0 1px color-mix(in srgb, var(--cristal-brillo) 40%, transparent);
 }
 [data-theme="contraste"] .bu-cristal, [data-theme="contraste"] .bu-cristal-fuerte { background-image: none; }
