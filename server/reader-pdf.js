@@ -11,6 +11,7 @@ export const MAX_STREAMED_PDF_BYTES = 96 * 1024 * 1024;
 const IDLE_TIMEOUT = 30000;
 const TOTAL_TIMEOUT = 240000;
 const reviewedDofPdfs = new Set([
+    'https://sidof.segob.gob.mx/notas/getNewsletter/17-12-2026/Matutina/331568',
     'https://sidof.segob.gob.mx/notas/getNewsletter/16-12-2026/Vespertina/331548',
     'https://sidof.segob.gob.mx/notas/getNewsletter/18-12-2026/Matutina/331585',
     'https://www.cenace.gob.mx/DocsMEM/OpeMdo/BuzonNotificaciones/Of.%20CENACE-DOPS-492-2026.pdf',
