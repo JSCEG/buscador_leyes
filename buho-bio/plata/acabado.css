@@ -13,7 +13,10 @@ html[data-theme="light"] .inicio-plata .lp-search {
     0 16px 32px -19px #44394935;
 }
 html[data-theme="light"] .lp-title span {
-  color: #8a6424;
+  color: inherit;
+  text-decoration: underline .3em #e2c08d;
+  text-underline-offset: -.16em;
+  text-decoration-skip-ink: none;
 }
 html[data-theme="dark"] .lp-title span {
   color: #ebc793;

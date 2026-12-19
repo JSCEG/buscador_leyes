@@ -325,7 +325,8 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
   --papel: #f6f6f3; --papel-alto: #ffffff; --ceniza: #eceeec; --linea: #d8dcd9; --enlace: #69737a;
   --tinta: #222831; --tinta-suave: #505d69;
   /* de día, el acento es el latón del búho (antes guinda) */
-  --rojo: #7a5a22; --rojo-suave: #7a5a2214; --rojo-halo: #7a5a2238;
+  /* de día: el amarillo del modo noche como relleno y subrayado; el texto de acento, oscuro */
+  --rojo: #222831; --rojo-suave: #e2c08d4d; --rojo-halo: #e2c08d99;
   --accion: #e2c08d; --on-accion: #1d160b; --exito: #2e6b3f; --error: #b3261e; --info-b: #0f6e82;
   --gris-50: #f7f7f5; --gris-100: #eeeeec; --gris-200: #dcdcd9; --gris-300: #c4c4c0; --gris-400: #a5a5a1; --gris-500: #85857f; --gris-600: #64645f; --gris-700: #454541; --gris-800: #2b2b28; --gris-900: #161614;
   --cristal: #ffffffd9; --cristal-fuerte: #fcfcfaf5; --cristal-borde: #23334820; --cristal-borde-hover: #0a070766; --cristal-brillo: #ffffffb3;
@@ -421,7 +422,7 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
 
 /* Plata satinada, detalles de latón y ojo de la marca. Los colores de las colecciones conservan su significado. */
 :root, [data-theme="light"] {
-  --laton: #815b21; --laton-claro: #f7eace; --laton-filo: #bb914e; --acento-tinta: #7a5a22;
+  --laton: #815b21; --laton-claro: #f7eace; --laton-filo: #bb914e; --acento-tinta: #222831;
   --ojo-buho: #c51e3e; --pupila-buho: #181c22; --ink-2: #333d47;
 }
 [data-theme="dark"] {
