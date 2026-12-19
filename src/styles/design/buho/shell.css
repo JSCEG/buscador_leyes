@@ -245,3 +245,9 @@ body { background-image: url('/img/fondo-mexico-claro.svg'); background-repeat: 
   .bu-cab-m .bu-marca__s { width: 22px; }
 }
 @media (max-width: 309px) { .bu-cab-m .bu-marca span { display: none; } }
+
+/* Las listas de los desplegables las pinta el sistema: con el sistema en modo oscuro y el sitio de día salían con fondo
+   oscuro y letra oscura. Las opciones llevan el fondo y la letra del tema, y el control sigue el esquema del sitio. */
+select { color-scheme: light; }
+[data-theme="dark"] select { color-scheme: dark; }
+select option, select optgroup { background-color: var(--papel-alto); color: var(--tinta); }

@@ -2,12 +2,12 @@
    replaces (shell.css), which stays as the fallback without JavaScript. */
 :root {
     /* day: the owl's green glass, teal on pale mint */
-    --mf-trazo: #2f7f80; --mf-trazo-a: .2;
-    --mf-red: #2f7f80; --mf-red-a: .16;
-    --mf-pulso: #16878a; --mf-punto: #16878a; --mf-barrido-a: .4;
+    --mf-trazo: #2f7f80; --mf-trazo-a: .12;
+    --mf-red: #2f7f80; --mf-red-a: .1; --mf-llegada-a: .28;
+    --mf-pulso: #16878a; --mf-punto: #16878a; --mf-barrido-a: .3;
 }
 /* night: white on black, with gold light */
-[data-theme="dark"] { --mf-trazo: #ffffff; --mf-trazo-a: .09; --mf-red: #ffffff; --mf-red-a: .07; --mf-pulso: #e2c08d; --mf-punto: #e2c08d; --mf-barrido-a: .45; }
+[data-theme="dark"] { --mf-trazo: #ffffff; --mf-trazo-a: .09; --mf-red: #ffffff; --mf-red-a: .07; --mf-pulso: #e2c08d; --mf-punto: #e2c08d; --mf-barrido-a: .45; --mf-llegada-a: .55; }
 [data-theme="sepia"] { --mf-trazo: #7a4a2a; --mf-trazo-a: .09; --mf-red: #7a4a2a; --mf-red-a: .05; --mf-pulso: #9a6a2a; --mf-punto: #9a6a2a; --mf-barrido-a: .3; }
 [data-theme="contraste"] { --mf-trazo: #000; --mf-trazo-a: .06; --mf-red: #000; --mf-red-a: .04; --mf-pulso: #000; --mf-punto: #000; --mf-barrido-a: 0; }
 
@@ -54,7 +54,7 @@ html.mapa-vivo body { background-image: none; background-color: transparent; }
 .mf-llegadas circle { opacity: 0; transform-box: fill-box; transform-origin: center; animation: mf-llegada 6s ease-out calc(2.2s + var(--i) * .45s) infinite; }
 @keyframes mf-llegada {
     0%, 36% { opacity: 0; transform: scale(.2); }
-    41% { opacity: .55; transform: scale(1); }
+    41% { opacity: var(--mf-llegada-a, .55); transform: scale(1); }
     60%, 100% { opacity: 0; transform: scale(2.2); }
 }
 
