@@ -1,10 +1,10 @@
 /* The animated map of Mexico behind every section (src/lib/mapa-fondo.js). Same place and size as the still image it
    replaces (shell.css), which stays as the fallback without JavaScript. */
 :root {
-    /* day: steel lines on porcelain, the owl's amber for the light */
-    --mf-trazo: #4f6b86; --mf-trazo-a: .16;
-    --mf-red: #4f6b86; --mf-red-a: .13;
-    --mf-pulso: #d4952f; --mf-punto: #d4952f; --mf-barrido-a: .4;
+    /* day: the owl's green glass, teal on pale mint */
+    --mf-trazo: #2f7f80; --mf-trazo-a: .2;
+    --mf-red: #2f7f80; --mf-red-a: .16;
+    --mf-pulso: #16878a; --mf-punto: #16878a; --mf-barrido-a: .4;
 }
 /* night: white on black, with gold light */
 [data-theme="dark"] { --mf-trazo: #ffffff; --mf-trazo-a: .09; --mf-red: #ffffff; --mf-red-a: .07; --mf-pulso: #e2c08d; --mf-punto: #e2c08d; --mf-barrido-a: .45; }

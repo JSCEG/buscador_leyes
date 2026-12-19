@@ -1,11 +1,11 @@
 html {
   /* de día: el amarillo del modo noche como relleno, texto oscuro encima; el dorado oscuro para textos */
-  --pl-gold: #e3a540;
-  --pl-gold-tinta: #1f5f8b;
-  --pl-on: #1b2430;
-  --pl-paper: #f6f8fa;
-  --pl-text: #152334;
-  --pl-dim: #4e5c6c;
+  --pl-gold: #0e5f63;
+  --pl-gold-tinta: #0f6b6f;
+  --pl-on: #ffffff;
+  --pl-paper: #eef4f4;
+  --pl-text: #13252b;
+  --pl-dim: #4a5e64;
   --pl-rule: #233b5626;
   --pl-surface: #ffffffed;
   --pl-rail: #fefeffdb;

@@ -322,12 +322,12 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
 
 /* Sistema Búho. Los nombres anteriores quedan como alias mientras cada hoja migra. */
 :root, [data-theme="light"] {
-  /* Día con la paleta del búho: porcelana y plata, texto grafito, el ámbar de sus ojos para actuar y el azul acero
-     del centro del ojo para el acento de texto (enlaces, sección activa). */
-  --papel: #f5f6f7; --papel-alto: #ffffff; --ceniza: #eceff2; --linea: #d6dce3; --enlace: #66717d;
-  --tinta: #1b2430; --tinta-suave: #4d5a68;
-  --rojo: #1f5f8b; --rojo-suave: #1f5f8b14; --rojo-halo: #1f5f8b38;
-  --accion: #e3a540; --on-accion: #1b2430; --exito: #2e6b3f; --error: #b3261e; --info-b: #0f6e82;
+  /* Día con el vidrio verde del búho: fondo menta muy claro, texto grafito y verde petróleo para actuar y para el
+     acento de texto (enlaces, sección activa, íconos). */
+  --papel: #eef4f4; --papel-alto: #ffffff; --ceniza: #e5eeee; --linea: #d2e0e0; --enlace: #5f7378;
+  --tinta: #13252b; --tinta-suave: #4a5e64;
+  --rojo: #0f6b6f; --rojo-suave: #0f6b6f14; --rojo-halo: #0f6b6f38;
+  --accion: #0e5f63; --on-accion: #ffffff; --exito: #2e6b3f; --error: #b3261e; --info-b: #0f6e82;
   --gris-50: #f7f7f5; --gris-100: #eeeeec; --gris-200: #dcdcd9; --gris-300: #c4c4c0; --gris-400: #a5a5a1; --gris-500: #85857f; --gris-600: #64645f; --gris-700: #454541; --gris-800: #2b2b28; --gris-900: #161614;
   --cristal: #ffffffd9; --cristal-fuerte: #fcfcfaf5; --cristal-borde: #23334820; --cristal-borde-hover: #0a070766; --cristal-brillo: #ffffffb3;
   --sombra-cristal: 0 1px 2px #0a07070d, 0 12px 32px -14px #0a070726; --sombra-flotante: 0 2px 4px #0a07070f, 0 24px 56px -20px #0a070740;
@@ -335,7 +335,7 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
   --lb-bg: #ffffff; --lb-bg2: #f4f4f2; --lb-ink: #0a0707; --lb-suave: #5b5e63; --lb-edge: #0a07072e; --lb-logo-plate: transparent;
   --col-leyes: #3a4a5c; --col-reglamentos: #2e6fb0; --col-acuerdos: #0e8a6e; --col-dacg: #0e7f99; --col-convocatorias: #a8720c; --col-normas: #b84f29; --col-otros: #8a929c;
   --aut-sener: #0f6e82; --on-aut-sener: #ffffff;
-  --brand-hover: #d4952f; --on-brand: #1b2430; --brand-soft: #fbefd9; --primary-hover: #2b2b28; --ink-2: #454541; --surface-2: #f7f7f5; --border: #85857f; --on-primary: #f4f4f2;
+  --brand-hover: #0b4f52; --on-brand: #ffffff; --brand-soft: #dcefed; --primary-hover: #2b2b28; --ink-2: #454541; --surface-2: #f7f7f5; --border: #85857f; --on-primary: #f4f4f2;
 }
 [data-theme="dark"] {
   --papel: #0b111d; --papel-alto: #151f2e; --ceniza: #202b3b; --linea: #344154; --enlace: #6b6f7a;
@@ -422,7 +422,7 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
 
 /* Plata satinada, detalles de latón y ojo de la marca. Los colores de las colecciones conservan su significado. */
 :root, [data-theme="light"] {
-  --laton: #815b21; --laton-claro: #f7eace; --laton-filo: #c9a062; --acento-tinta: #1f5f8b;
+  --laton: #0f6b6f; --laton-claro: #dcefed; --laton-filo: #7fb3b2; --acento-tinta: #0f6b6f;
   --ojo-buho: #c51e3e; --pupila-buho: #181c22; --ink-2: #333d47;
 }
 [data-theme="dark"] {

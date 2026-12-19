@@ -156,6 +156,9 @@
 /* De día las fechas de «Lo más reciente» van en grafito. */
 html[data-theme="light"] .lp-latest time { color: var(--tinta); font-weight: 600; }
 /* De día las líneas de los accesos van en plata acero y sus puntos en el ámbar del búho. */
-html[data-theme="light"] .atlas-line { color: #b4bfcb; }
+html[data-theme="light"] .atlas-line { color: #9cc7c6; }
 html[data-theme="light"] .atlas-line::before, html[data-theme="light"] .atlas-line::after { background: var(--accion); }
-html[data-theme="light"] .atlas-hex::before { background: #c3ccd6; }
+html[data-theme="light"] .atlas-hex::before { background: #b9d6d5; }
+/* «Tour del búho» con contorno de día; se llena al pasar el mouse. */
+html[data-theme="light"] .ruta-start { background: var(--pl-surface); color: #0f6b6f; border: 1.5px solid #0f6b6f; }
+html[data-theme="light"] .ruta-start:hover { background: #0e5f63; color: #fff; }

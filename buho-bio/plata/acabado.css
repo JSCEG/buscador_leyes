@@ -1,11 +1,11 @@
 html[data-theme="light"] {
-  --pl-paper: #f6f6f3;
-  --pl-text: #222831;
-  --pl-dim: #53606a;
-  --pl-rule: #24334424;
-  --pl-rail: #fcfcfaed;
+  --pl-paper: #eef4f4;
+  --pl-text: #13252b;
+  --pl-dim: #4a5e64;
+  --pl-rule: #0f4b4f24;
+  --pl-rail: #fbfdfded;
   --pl-surface: #fff;
-  --pl-gold: #e3a540; /* el ámbar de los ojos del búho (antes guinda) */
+  --pl-gold: #0e5f63; /* el verde petróleo del vidrio del búho (antes guinda) */
 }
 html[data-theme="light"] .inicio-plata .lp-search {
   box-shadow:
@@ -13,7 +13,8 @@ html[data-theme="light"] .inicio-plata .lp-search {
     0 16px 32px -19px #44394935;
 }
 html[data-theme="light"] .lp-title span {
-  color: #1f5f8b;
+  color: #0f6b6f;
+  font-style: italic;
 }
 html[data-theme="dark"] .lp-title span {
   color: #ebc793;
