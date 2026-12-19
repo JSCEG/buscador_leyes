@@ -1,0 +1,436 @@
+[
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "78f45cc8-2089-5ac7-a1f7-f72f6626acbb",
+  "fragmento": "Preámbulo",
+  "paginas": [
+   5
+  ],
+  "anclas": 17,
+  "texto_sin_espacios_sha256": "3352cb401cb33ef6cf332ab8593a451c191d80254474451d08a8587a1d3bc9d6"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "6b222d93-2abd-5b97-9876-e1d75c226578",
+  "fragmento": "Considerandos",
+  "paginas": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "anclas": 162,
+  "texto_sin_espacios_sha256": "f7ef0a7d4b6566909ba029dd799b88f55261d7ab2a0a3f02eaf1c285c64e30a0"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "d62b3868-4268-50b9-807a-d870352c1fcb",
+  "fragmento": "Artículo Único",
+  "paginas": [
+   8
+  ],
+  "anclas": 6,
+  "texto_sin_espacios_sha256": "0cf56c1e2060cda19b7be8cd5964378b50bb38823fbc6a562c089f4b6cef5b17"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "59a52e32-7c4b-5d97-9320-72f7c740e0f0",
+  "fragmento": "Artículo 1",
+  "paginas": [
+   8
+  ],
+  "anclas": 7,
+  "texto_sin_espacios_sha256": "8a230f252f6c73f2e626c2be3f9caeda59b5d459d9533bf428cb560fd8341f75"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "f7fdbc66-70e6-568a-a39b-0b5bbaf6c345",
+  "fragmento": "Artículo 2",
+  "paginas": [
+   8
+  ],
+  "anclas": 11,
+  "texto_sin_espacios_sha256": "09ec7652c909a41c9f51c411787620322cbf74c6baa8830d04b9c623ea67e575"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "4320d141-25ea-5211-8244-602817421ad1",
+  "fragmento": "Artículo 3",
+  "paginas": [
+   8,
+   9
+  ],
+  "anclas": 47,
+  "texto_sin_espacios_sha256": "3680cb574f3deac54fc323ff7b30fcbd4d24528c477ca2771e837efa989eb974"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "74849afa-8471-536b-8f2f-8343baab0e89",
+  "fragmento": "Artículo 4",
+  "paginas": [
+   9
+  ],
+  "anclas": 18,
+  "texto_sin_espacios_sha256": "e1791361f95dd1aed5244ffab479f355d844650a198c8e89d6953c552f605440"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "bb228cfc-4303-5d5e-b2f2-f92d3bb7cd1c",
+  "fragmento": "Artículo 5",
+  "paginas": [
+   9
+  ],
+  "anclas": 5,
+  "texto_sin_espacios_sha256": "950f9c93c987536b40585cac065cf6b70efce2b2b6c0c608ef889d6cb6f6901f"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "2b714356-3b92-5941-b73a-54cdf0cda736",
+  "fragmento": "Artículo 6",
+  "paginas": [
+   9
+  ],
+  "anclas": 8,
+  "texto_sin_espacios_sha256": "182bd3a021c6328cc3c49019bf33e7e580647e32cca3f38d5330fa208c2bf7fe"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "3ab9a887-bdbf-5f75-909e-69683432d699",
+  "fragmento": "Artículo 7",
+  "paginas": [
+   10,
+   11,
+   12
+  ],
+  "anclas": 166,
+  "texto_sin_espacios_sha256": "bb308fdd598d3383ceb037686a11a66436abb0479c73027fdebf7db41c623628"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "104a2f34-ec92-52e5-92b3-7a862c3f406d",
+  "fragmento": "Artículo 8",
+  "paginas": [
+   12
+  ],
+  "anclas": 18,
+  "texto_sin_espacios_sha256": "c69a33da319c44c9b0afc43c538931d74dd081d4567d4a66dea5cd3797bb9ee1"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "45e4e93b-c1ca-57b3-8418-8283629998c9",
+  "fragmento": "Artículo 9",
+  "paginas": [
+   12
+  ],
+  "anclas": 13,
+  "texto_sin_espacios_sha256": "cdd62a2c38aef8ff58043b7c2f87f68deb6d45985a0d321d805447fb36875752"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "dd23a764-24fe-5db3-b092-df7c61cb7d6f",
+  "fragmento": "Artículo 10",
+  "paginas": [
+   12
+  ],
+  "anclas": 8,
+  "texto_sin_espacios_sha256": "e132d6230d537554ebabc141cb52ab4a5bc91061a7a993da6b0dee7462340f96"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "6977590e-90cb-57bf-ab04-14dda3c0ef2b",
+  "fragmento": "Artículo 11",
+  "paginas": [
+   13
+  ],
+  "anclas": 5,
+  "texto_sin_espacios_sha256": "35bd1093f9a212eaa736863e086159273c5ec5ce534d300abf9303144ef8eb06"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "d574ed02-77cb-5e5d-a5fd-1fe6ed30d503",
+  "fragmento": "Artículo 12",
+  "paginas": [
+   13
+  ],
+  "anclas": 12,
+  "texto_sin_espacios_sha256": "6e35cfdf9d71c7934290ccf28ce681249ce43e574df566ca28853c2195676f76"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "a36c81e8-cbd4-5371-a32b-2aca84ccb01c",
+  "fragmento": "Artículo 13",
+  "paginas": [
+   13
+  ],
+  "anclas": 18,
+  "texto_sin_espacios_sha256": "d3fdaf56de2dcdc5eda118b5065d8772359a7fdc5038d9aff2ac976cf74c5840"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "2d9fe52b-596d-53b4-9a80-58162e4f5424",
+  "fragmento": "Artículo 14",
+  "paginas": [
+   13
+  ],
+  "anclas": 7,
+  "texto_sin_espacios_sha256": "11131eff852e3429af4829a30246d77eaf77e1ba71430c621199a8b33b3193f5"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "729fc258-e4a9-58d7-a9a6-d947b23f4b1e",
+  "fragmento": "Artículo 15",
+  "paginas": [
+   13
+  ],
+  "anclas": 11,
+  "texto_sin_espacios_sha256": "66d9db637a1b34a082fbb6514352566065c132e4770178a5ae92bbdc9f19f5d3"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "04d7c0c2-4996-5b40-ba93-7ecb654e26c5",
+  "fragmento": "Artículo 16",
+  "paginas": [
+   14
+  ],
+  "anclas": 16,
+  "texto_sin_espacios_sha256": "08e156d8b34f962a98a225d89a41f47c7c08ef60fdfd240406c762e275a44e68"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "5755f1fe-7a8b-56ba-a97d-cd2106c1bb37",
+  "fragmento": "Artículo 17",
+  "paginas": [
+   14
+  ],
+  "anclas": 10,
+  "texto_sin_espacios_sha256": "b3515b367667bd287db8c403125c5081be53d42b796b757ce3aae69ac373ef80"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "8a8c359a-8b1c-5f9e-b30c-3171e23e190a",
+  "fragmento": "Artículo 18",
+  "paginas": [
+   14
+  ],
+  "anclas": 15,
+  "texto_sin_espacios_sha256": "7f24be1f14c7cf4084e7e92924a984f9454b77383fc93f33e1e907b073e9c27a"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "144972b7-8e35-5713-86a5-f03895bc602e",
+  "fragmento": "Artículo 19",
+  "paginas": [
+   14
+  ],
+  "anclas": 9,
+  "texto_sin_espacios_sha256": "1ea2859ca5d7a57c0616184429d0d40c5899112750390135aa766230a8fef9e6"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "9478aec7-27a0-5147-a507-1ba0d95aed8a",
+  "fragmento": "Artículo 20",
+  "paginas": [
+   15
+  ],
+  "anclas": 24,
+  "texto_sin_espacios_sha256": "21766b3f3a95ce9d74c0638c33c759ac6675ba3d9cbf62bec30da419025e55f9"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "b732cf9c-71d2-5125-919e-0b3790d508dd",
+  "fragmento": "Artículo 21",
+  "paginas": [
+   15
+  ],
+  "anclas": 4,
+  "texto_sin_espacios_sha256": "a25b1a3c234e28c4fcd4e8b0a1dfd076401488f7b57b55c76b0a2cf5d7a4a330"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "474b3124-dcb4-5e34-a635-238af3ec730e",
+  "fragmento": "Transitorio primero",
+  "paginas": [
+   15
+  ],
+  "anclas": 3,
+  "texto_sin_espacios_sha256": "2ba83c98ba1492b2b7984fe1a7a1b494919739e71d2fe6cc26b725f7a4351f00"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "5caab8af-a112-5a57-b49c-3c08eace34b6",
+  "fragmento": "Transitorio segundo",
+  "paginas": [
+   15
+  ],
+  "anclas": 3,
+  "texto_sin_espacios_sha256": "31c6ac28a94d0e0f19bc00fb06ae08d165919347b6fc4f0861a318ac25815b35"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "cfe54551-2611-594b-bdf2-7b9d2e79f43a",
+  "fragmento": "Transitorio tercero",
+  "paginas": [
+   15
+  ],
+  "anclas": 14,
+  "texto_sin_espacios_sha256": "04509c181645b3b71085b4d3c10f9b5a10f392ef0cb1ff8f9176ffa7611435f3"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "bd6669d3-9f0c-529c-b778-e4fa043443c9",
+  "fragmento": "Transitorio cuarto",
+  "paginas": [
+   15
+  ],
+  "anclas": 5,
+  "texto_sin_espacios_sha256": "9c2bbb7cde5c00eafcd2c91a438fa391f24688535a9902c6da944ee0db04eaba"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "8363eabf-6bcd-520c-81d9-6c0c67a5ab00",
+  "fragmento": "Firma",
+  "paginas": [
+   15
+  ],
+  "anclas": 1,
+  "texto_sin_espacios_sha256": "d8b6eda381d51f95276ddac67ea64701ff6d787cab9db2a2cbe0073be68add8f"
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "64997fbb-6cd7-5023-beb6-760ac45b6522",
+  "fragmento": "Anexo I · Inscripción · Hoja 1 de 7",
+  "paginas": [
+   16
+  ],
+  "anclas": 1,
+  "sidof_sha256": "1d434a13a9cb5f55a308c0be41eb0fac0fd92ab0aa101375101260b11217fcad",
+  "error_medio_por_banda": [
+   1.805,
+   0.0
+  ]
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "e3bb73d9-28d2-5a38-99ea-14ed4ca8be7e",
+  "fragmento": "Anexo I · Inscripción · Hoja 2 de 7",
+  "paginas": [
+   17
+  ],
+  "anclas": 1,
+  "sidof_sha256": "d80ecd6b1f0aa856d30386bb7bb1248eb3fcf8ccf102b5c7bfa4e99340059e26",
+  "error_medio_por_banda": [
+   1.515,
+   0.0
+  ]
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "22b08abf-b2da-57d2-b836-6f6e95bae6b2",
+  "fragmento": "Anexo I · Inscripción · Hoja 3 de 7",
+  "paginas": [
+   18
+  ],
+  "anclas": 1,
+  "sidof_sha256": "1e8c54064216be85dedb113fd3c45af1595ed68b888d1ddccbb728bbb1c2ef04",
+  "error_medio_por_banda": [
+   1.903,
+   0.0
+  ]
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "17d77eeb-ced0-5164-859e-4dc5b4136148",
+  "fragmento": "Anexo I · Inscripción · Hoja 4 de 7",
+  "paginas": [
+   19
+  ],
+  "anclas": 1,
+  "sidof_sha256": "07b96d34a4f13dd2315943f02d5aa2913957cc79e6c1661b87209a3f812e324a",
+  "error_medio_por_banda": [
+   2.341
+  ]
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "0fb79436-b22f-5d82-b78f-8ac9628380f1",
+  "fragmento": "Anexo I · Instructivo · Hoja 5 de 7",
+  "paginas": [
+   20
+  ],
+  "anclas": 1,
+  "sidof_sha256": "01b1b813c2854eb7cc8fec919cf0f92892626a53b730ec9d9a5eef5c67012a72",
+  "error_medio_por_banda": [
+   2.744,
+   0.0
+  ]
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "f7fa6050-f57f-54ba-8d91-748f30dd9dca",
+  "fragmento": "Anexo I · Instructivo · Hoja 6 de 7",
+  "paginas": [
+   21
+  ],
+  "anclas": 1,
+  "sidof_sha256": "f96f0c3d492501271007390129f677ddd89cacb2415eccee52fb32cff7d30ce5",
+  "error_medio_por_banda": [
+   2.39,
+   0.0
+  ]
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "18f39f73-01ae-570e-a7f3-6e79e1b795e9",
+  "fragmento": "Anexo I · Instructivo · Hoja 7 de 7",
+  "paginas": [
+   22
+  ],
+  "anclas": 1,
+  "sidof_sha256": "d962314a9b97866d09774ef38a75e4c214fabad3005f00994dfedbd19ef0abd4",
+  "error_medio_por_banda": [
+   3.899
+  ]
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "2ba845b3-eeda-54fa-a275-aa1890fdc8e8",
+  "fragmento": "Anexo II · Constancia de registro",
+  "paginas": [
+   23
+  ],
+  "anclas": 1,
+  "sidof_sha256": "01d6c61421be2e0619c1c9ed9d00a703aa72162a12d61081cd20c6acd5308512",
+  "error_medio_por_banda": [
+   1.041,
+   0.0
+  ]
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "3fb4ce17-b488-5f8b-9328-a82f6be94cd8",
+  "fragmento": "Anexo III · Corrección",
+  "paginas": [
+   24
+  ],
+  "anclas": 1,
+  "sidof_sha256": "d669b7f4fb6aa7e39759b262bc5cb9ffa33bacc08c3128be4db77dc72259b38c",
+  "error_medio_por_banda": [
+   1.283,
+   0.0
+  ]
+ },
+ {
+  "instrumento": "CNE-REGISTRO-AUP-2026",
+  "id": "31a82b3a-f2e8-5cdf-a507-89479281b13b",
+  "fragmento": "Anexo IV · Cancelación",
+  "paginas": [
+   25
+  ],
+  "anclas": 1,
+  "sidof_sha256": "069e9223323179628cbcc7b13bd0601ca63e7618c342f4984dfceaecdcd5fa8a",
+  "error_medio_por_banda": [
+   1.019,
+   0.0
+  ]
+ }
+]
