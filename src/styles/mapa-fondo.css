@@ -1,0 +1,71 @@
+/* The animated map of Mexico behind every section (src/lib/mapa-fondo.js). Same place and size as the still image it
+   replaces (shell.css), which stays as the fallback without JavaScript. */
+:root {
+    /* day: on white, all in gold tones */
+    --mf-trazo: #a07a36; --mf-trazo-a: .16;
+    --mf-red: #b8893f; --mf-red-a: .14;
+    --mf-pulso: #b8893f; --mf-punto: #b8893f; --mf-barrido-a: .4;
+}
+/* night: white on black, with gold light */
+[data-theme="dark"] { --mf-trazo: #ffffff; --mf-trazo-a: .09; --mf-red: #ffffff; --mf-red-a: .07; --mf-pulso: #e2c08d; --mf-punto: #e2c08d; --mf-barrido-a: .45; }
+[data-theme="sepia"] { --mf-trazo: #7a4a2a; --mf-trazo-a: .09; --mf-red: #7a4a2a; --mf-red-a: .05; --mf-pulso: #9a6a2a; --mf-punto: #9a6a2a; --mf-barrido-a: .3; }
+[data-theme="contraste"] { --mf-trazo: #000; --mf-trazo-a: .06; --mf-red: #000; --mf-red-a: .04; --mf-pulso: #000; --mf-punto: #000; --mf-barrido-a: 0; }
+
+/* With the live map in place, the still image goes; html keeps the page colour, so the layer shows through body. */
+html.mapa-vivo body { background-image: none; background-color: transparent; }
+
+#mapa-fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+#mapa-fondo .mf-svg {
+    --w: min(1500px, 135vw);
+    position: absolute; width: var(--w); height: calc(var(--w) * .627);
+    left: calc((100% - var(--w)) * .58); top: calc((100% - var(--w) * .627) * .56);
+    overflow: visible;
+}
+@media (max-width: 767px) {
+    #mapa-fondo .mf-svg { --w: 190vw; left: calc((100% - var(--w)) * .5); top: calc((100% - var(--w) * .627) * .62); }
+}
+
+.mf-estados { fill: none; stroke: var(--mf-trazo); stroke-opacity: var(--mf-trazo-a); stroke-width: 1.1; stroke-linejoin: round; }
+.mf-estados path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: mf-trazar 2.6s cubic-bezier(.3, .6, .2, 1) calc(var(--i) * 45ms) both; }
+@keyframes mf-trazar { from { stroke-dashoffset: 1; } }
+
+.mf-red, .mf-torres { fill: none; stroke: var(--mf-red); stroke-linejoin: round; }
+.mf-red { stroke-opacity: var(--mf-red-a); stroke-width: .7; }
+/* short ticks across the line every few units: the towers, as transmission lines are drawn on maps */
+.mf-torres { stroke-opacity: calc(var(--mf-red-a) * 1.3); stroke-width: 3.2; stroke-dasharray: .5 11; }
+
+/* a slow sweep of light that brightens the states it crosses */
+.mf-barrido { fill: none; stroke-width: 1.6; stroke-linejoin: round; opacity: var(--mf-barrido-a); }
+.mf-barrido-luz { stop-color: var(--mf-pulso); }
+
+/* a short bright dash runs along a link with a soft halo, then rests; each link starts at its own time */
+.mf-pulsos { fill: none; stroke: var(--mf-pulso); stroke-linecap: round; }
+.mf-pulso path { stroke-dasharray: .14 1; stroke-dashoffset: .14; opacity: 0; animation: mf-pulso 6s ease-in-out calc(2.2s + var(--i) * .45s) infinite; }
+.mf-halo { stroke-width: 6; --mf-max: .1; }
+.mf-nucleo { stroke-width: 1.6; --mf-max: .6; }
+@keyframes mf-pulso {
+    0% { stroke-dashoffset: .14; opacity: 0; }
+    8% { opacity: var(--mf-max); }
+    34% { opacity: var(--mf-max); }
+    40%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+/* where the pulse lands, the state flashes: same period and delay, peaking as the dash arrives */
+.mf-llegadas { fill: var(--mf-pulso); }
+.mf-llegadas circle { opacity: 0; transform-box: fill-box; transform-origin: center; animation: mf-llegada 6s ease-out calc(2.2s + var(--i) * .45s) infinite; }
+@keyframes mf-llegada {
+    0%, 36% { opacity: 0; transform: scale(.2); }
+    41% { opacity: .55; transform: scale(1); }
+    60%, 100% { opacity: 0; transform: scale(2.2); }
+}
+
+.mf-puntos { fill: var(--mf-punto); }
+.mf-puntos rect { opacity: .22; animation: mf-aparecer .6s ease-out calc(1.2s + var(--i) * 45ms) both; }
+.mf-puntos .mf-late { transform-box: fill-box; transform-origin: center; animation: mf-aparecer .6s ease-out calc(1.2s + var(--i) * 45ms) both, mf-latir 3.4s ease-in-out calc(2.6s + var(--i) * 170ms) infinite; }
+@keyframes mf-aparecer { from { opacity: 0; } }
+@keyframes mf-latir { 50% { opacity: .6; transform: scale(2); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .mf-estados path, .mf-puntos rect, .mf-puntos .mf-late { animation: none; }
+    .mf-pulsos, .mf-llegadas, .mf-barrido { display: none; }
+}
+@media print { #mapa-fondo { display: none; } }
