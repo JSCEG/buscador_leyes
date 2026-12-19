@@ -5,14 +5,14 @@ describe('compartir e instalar la app', () => {
   afterEach(() => vi.restoreAllMocks());
 
   it('shares the install link', () => {
-    expect(installUrl('https://buscador-juridico.com')).toBe('https://buscador-juridico.com/instalar');
+    expect(installUrl('https://buscador-juridico.com')).toBe('https://buscador-juridico.com/');
   });
   it('copies the link and, on a phone, opens the share sheet too', async () => {
     const share = vi.fn(() => Promise.resolve());
     const writeText = vi.fn(() => Promise.resolve());
     expect(await shareApp({ nav: { share, clipboard: { writeText } }, mobile: true })).toEqual({ copied: true, shared: true });
-    expect(writeText).toHaveBeenCalledWith(`${location.origin}/instalar`);
-    expect(share.mock.calls[0][0].url).toBe(`${location.origin}/instalar`);
+    expect(writeText).toHaveBeenCalledWith(`${location.origin}/`);
+    expect(share.mock.calls[0][0].url).toBe(`${location.origin}/`);
   });
   it('only copies it on a computer', async () => {
     const share = vi.fn();

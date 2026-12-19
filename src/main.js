@@ -23,8 +23,8 @@ import { initTocAttention } from './lib/toc-attention.js';
 import { initReadingProgress } from './lib/reading-progress.js';
 import { initInstallPrompt } from './lib/install-prompt.js';
 import { initAppLinks } from './lib/app-links.js';
-// Imported up front: it listens for Chrome's install event from the first moment.
-import { isInstallPath, initInstallPage } from './lib/install-page.js';
+// Imported up front: it listens for Chrome's own «add to home screen» event from the first moment.
+import { initHomeScreen } from './lib/home-screen.js';
 import { initAccountPanel } from './scripts/account-panel.js';
 import { trackVisit } from './lib/usage.js';
 import { takeSeoRoute } from './lib/seo-route.js';
@@ -46,14 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
   montarMapaFondo();
   // /ley/… and /aprende/… (search engines, shared links): open that content.
   const fromSeoPage = takeSeoRoute();
-  // /instalar (the link sent by WhatsApp): the install screen instead of the usual invitation.
-  const installPage = isInstallPath();
+  // An old /instalar link (it was a page of its own) lands on the home page; adding the app is a menu button now.
+  if (/^\/instalar\/?$/i.test(location.pathname)) history.replaceState(null, '', '/');
   // Any other address the server answered with the app (a typo, an old link): the error page.
-  if (!fromSeoPage && !installPage && !isAppPath()) {
+  if (!fromSeoPage && !isAppPath()) {
     window.__notFoundPath = location.pathname;
     history.replaceState(null, '', '/#no-encontrado');
   }
-  if (installPage) initInstallPage();
+  initHomeScreen();
   initAppLinks();
   initPasswordRecovery();
   initMarquee();
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCardTip();
   initTocAttention();
   initReadingProgress();
-  if (!installPage) initInstallPrompt();
+  initInstallPrompt();
   initAccountPanel();
   trackVisit();
   initAuth();
