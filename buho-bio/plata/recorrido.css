@@ -16,9 +16,9 @@ html[data-theme="light"] {
   --pl-paper: #f5f6f7;
   --pl-raised: #e7ecf1;
   --pl-slab: #fff;
-  --pl-hover: #6a4a19;
+  --pl-hover: #d4b077;
   --pl-faint: #5d6a7c;
-  --pl-gold: #815b21;
+  --pl-gold: #e2c08d;
 }
 html:is([data-theme="light"], [data-theme="dark"]) {
   --tinta: var(--pl-text);
@@ -28,7 +28,7 @@ html:is([data-theme="light"], [data-theme="dark"]) {
   --papel-alto: var(--pl-slab);
   --ceniza: var(--pl-raised);
   --ink-2: var(--pl-dim);
-  --rojo: var(--pl-gold);
+  --rojo: var(--pl-gold-tinta);
   --rojo-halo: color-mix(in srgb, var(--pl-gold) 28%, transparent);
   --rojo-suave: color-mix(in srgb, var(--pl-gold) 11%, transparent);
   --accion: var(--pl-gold);
@@ -64,12 +64,12 @@ html .bu-riel {
 .bu-riel .bu-riel__grupo.is-current > summary,
 .bu-riel__nav .ruta-activa > .bu-riel__it,
 .bu-riel .bu-riel__it[aria-current="page"] {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
   background: var(--rojo-suave);
   border-color: transparent;
 }
 .bu-riel .ruta-rail {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
   margin-top: 14px;
 }
 .ruta-movil {
@@ -81,7 +81,7 @@ html .bu-riel {
   min-height: 42px;
   padding-inline: 11px;
   font: 680 13px var(--font-sans);
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
   border-radius: 24px;
   background: var(--rojo-suave);
   border: 1px solid var(--pl-rule);
@@ -95,7 +95,7 @@ body.has-doc-picker .ruta-movil {
   display: none;
 }
 html .bu-marca__s {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
 }
 html .ac-head h1,
 html .sr-head h1 {
@@ -140,7 +140,7 @@ html .sr-head .sr-eyebrow:before {
   background: var(--pl-gold);
 }
 .inicio-plata .lp-title span {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
   font-weight: 400;
   white-space: nowrap;
 }
@@ -253,7 +253,7 @@ html[data-theme="dark"] .ruta-globo {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font: 700 10px/1.4 var(--font-sans);
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
 }
 .ruta-globo[hidden],
 .ruta-ir[hidden],
@@ -279,7 +279,7 @@ html[data-theme="dark"] .ruta-globo {
   gap: 10px;
   font: 710 12px/1.4 var(--font-sans);
   letter-spacing: 0.13em;
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
   text-transform: uppercase;
 }
 .ruta-meta svg {
@@ -294,7 +294,7 @@ html[data-theme="dark"] .ruta-globo {
   font: 600 13px/1.4 var(--font-sans);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.085em;
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
 }
 .ruta-tramos {
   display: flex;
@@ -401,7 +401,7 @@ html[data-theme="dark"] .ruta-globo {
   margin: 0;
 }
 .lp-first:not(.con-guia) .ruta-ir {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
   padding: 0;
   background: transparent;
   font-size: 14px;
@@ -442,8 +442,8 @@ html[data-theme="dark"] .ruta-globo {
   height: 18px;
 }
 .ruta-mando button:not([data-play]):hover:enabled {
-  border-color: var(--pl-gold);
-  color: var(--pl-gold);
+  border-color: var(--pl-gold-tinta);
+  color: var(--pl-gold-tinta);
 }
 .ruta-mando [data-play]:hover {
   background: var(--pl-hover, var(--pl-gold));
@@ -658,7 +658,7 @@ html[data-theme="dark"] .ruta-globo {
   .con-guia .ruta-ir {
     width: max-content;
     padding: 0;
-    color: var(--pl-gold);
+    color: var(--pl-gold-tinta);
     background: transparent;
     font-size: 14px;
   }

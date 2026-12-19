@@ -46,7 +46,7 @@
 .atlas-label small { display: block; font: 450 clamp(12px,.96vw,15px)/1.25 var(--font-sans); margin-top: 5px; color: var(--tinta-suave); }
 .atlas-hex {
     display: grid; place-items: center; flex: none; position: relative; width: var(--hex); aspect-ratio: .89;
-    color: var(--accion); filter: drop-shadow(0 4px 3px #18293b14);
+    color: var(--acento-tinta); filter: drop-shadow(0 4px 3px #18293b14);
 }
 .atlas-hex::before, .atlas-hex::after {
     content: ""; position: absolute; inset: 0;
@@ -73,7 +73,7 @@
 .atlas-item:focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; border-radius: 12px; }
 .atlas-item:is(:focus-visible,:active) .atlas-hex::after { background: var(--laton-claro); }
 @media (hover:hover) and (pointer:fine) {
-    .atlas-item:hover, .atlas-item:hover .atlas-line { color: var(--accion); }
+    .atlas-item:hover, .atlas-item:hover .atlas-line { color: var(--acento-tinta); }
     .atlas-item:hover .atlas-hex::after { background: var(--accion); }
     .atlas-item:hover .atlas-hex { color: var(--on-accion); }
     .atlas-item:hover .atlas-line::after { box-shadow: var(--aro); }
@@ -149,3 +149,6 @@
     }
     .lp-first:not(.con-guia) .plata-atlas .plata-owl { isolation: isolate; }
 }
+
+/* Sin círculo alrededor del búho: quedan las líneas de los accesos y, en escritorio, el halo de luz. */
+.lp-first:not(.con-guia) .plata-atlas .plata-owl::before { content: none; }

@@ -36,8 +36,8 @@ body.bu-escena { padding-left: var(--riel-off); }
     flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 34px;
     border-radius: 10px; font: 600 13px/1 var(--font-sans); color: var(--tinta-suave);
   }
-  .bu-riel__temas button:hover { color: var(--accion); }
-  .bu-riel__temas [aria-pressed="true"] { color: var(--accion); background: var(--papel-alto); box-shadow: var(--bisel); }
+  .bu-riel__temas button:hover { color: var(--acento-tinta); }
+  .bu-riel__temas [aria-pressed="true"] { color: var(--acento-tinta); background: var(--papel-alto); box-shadow: var(--bisel); }
   .bu-riel__temas [aria-pressed="true"] svg { color: var(--laton); stroke-width: 2; }
 }
 .bu-riel__mesa { height: 42px; }
@@ -190,7 +190,7 @@ body { background-image: url('/img/fondo-mexico-claro.svg'); background-repeat: 
 /* Buscador y marca de sección en las dos anchuras del menú. */
 .bu-riel .bu-riel__it { position: relative; }
 .bu-riel #nav-inicio { background: var(--plata); color: var(--tinta); margin-bottom: 14px; }
-.bu-riel #nav-inicio:hover { background: var(--rojo-suave); color: var(--accion); }
+.bu-riel #nav-inicio:hover { background: var(--rojo-suave); color: var(--acento-tinta); }
 .bu-riel :is(.bu-riel__it[aria-current="page"], .is-current > summary, .ruta-activa > .bu-riel__it)::before {
   content: ""; position: absolute; left: -1px; width: 4px; height: 20px;
   border-radius: 0 12px 12px 0; background: var(--accion);
@@ -217,7 +217,7 @@ body { background-image: url('/img/fondo-mexico-claro.svg'); background-repeat: 
 #site-path {
   width: 100%; flex: none; margin: 0 0 12px; color: var(--tinta-suave); font: 500 13px/1.4 var(--font-sans);
 }
-#site-path a { color: var(--accion); padding-block: 8px; text-decoration: none; font-weight: 600; }
+#site-path a { color: var(--acento-tinta); padding-block: 8px; text-decoration: none; font-weight: 600; }
 #site-path a:hover { text-decoration: underline; text-underline-offset: 3px; }
 #site-path a:focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; border-radius: 3px; }
 #site-path [aria-hidden] { color: var(--laton); font-size: 18px; }
@@ -230,7 +230,7 @@ body { background-image: url('/img/fondo-mexico-claro.svg'); background-repeat: 
   flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
   border: 1px solid var(--plata-borde); background: var(--plata); color: var(--tinta); cursor: pointer;
 }
-.bu-tema-m:hover { color: var(--accion); }
+.bu-tema-m:hover { color: var(--acento-tinta); }
 :root:not([data-theme="dark"]) .bu-tema-m [data-tone="light"],
 [data-theme="dark"] .bu-tema-m [data-tone="dark"] { display: none; }
 @media (max-width: 767px), (max-width: 1199px) and (max-height: 699px) {

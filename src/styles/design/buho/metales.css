@@ -47,7 +47,7 @@
     box-shadow: none;
     background: var(--rojo-suave);
     font-weight: 700;
-    color: var(--accion);
+    color: var(--acento-tinta);
   }
   .bu-escena .bu-riel :is([aria-current="page"].bu-riel__it,.is-current > summary,.ruta-activa > .bu-riel__it) > svg:first-child {
     stroke-width: 2;

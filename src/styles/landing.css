@@ -38,7 +38,7 @@
 .plata-types::after { content: ""; flex: 1; height: 1px; background: var(--oro-fino); }
 .lp-more {
   order: 1; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding-inline: 4px;
-  color: var(--accion); font: 700 14px/1.25 var(--font-sans); white-space: nowrap; text-decoration: none;
+  color: var(--acento-tinta); font: 700 14px/1.25 var(--font-sans); white-space: nowrap; text-decoration: none;
 }
 .lp-more svg { stroke-width: 2; }
 .lp-more:hover { text-decoration: underline; text-underline-offset: 4px; }

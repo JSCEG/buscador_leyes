@@ -5,7 +5,7 @@ html[data-theme="light"] {
   --pl-rule: #24334424;
   --pl-rail: #fcfcfaed;
   --pl-surface: #fff;
-  --pl-gold: #815b21; /* latón del búho (antes guinda) */
+  --pl-gold: #e2c08d; /* el amarillo del modo noche (antes guinda) */
 }
 html[data-theme="light"] .inicio-plata .lp-search {
   box-shadow:
@@ -64,7 +64,7 @@ html[data-theme="dark"] .lp-title span {
 }
 .inicio-plata .lp-desk-ico {
   background: var(--rojo-suave);
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
 }
 .inicio-plata .plata-topics button {
   text-decoration-style: dotted;
@@ -73,7 +73,7 @@ html[data-theme="dark"] .lp-title span {
   text-decoration-style: solid;
 }
 html .bu-riel__nav .bu-riel__it:hover {
-  color: var(--pl-gold);
+  color: var(--pl-gold-tinta);
 }
 @media (max-width: 800px) {
   .inicio-plata .plata-books .lp-stage {
@@ -105,7 +105,7 @@ html .bu-riel__nav .bu-riel__it:hover {
 }
 .plata-mode button:focus-visible,
 .ruta-start:focus-visible {
-  outline: 2px solid var(--pl-gold);
+  outline: 2px solid var(--pl-gold-tinta);
   outline-offset: 4px;
   border-radius: 9px;
 }
