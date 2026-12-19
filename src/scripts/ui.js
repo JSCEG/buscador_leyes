@@ -53,6 +53,7 @@ import { renderLawTree, splitHeading } from '../lib/law-tree.js';
 import { wordDiff } from '../lib/word-diff.js';
 import { separatorHtml } from '../lib/separator.js';
 import { shortTitle } from '../lib/short-title.js';
+import { desmaterializar, sinMovimiento } from '../lib/desmaterializar.js';
 
 // Coming back from an auth email: the address still carries its token, and it is the home address all the same.
 const AUTH_RETURN = /access_token|error_description|(^|[#&])type=/;
@@ -809,6 +810,13 @@ export function initUI() {
         }, 10);
 
         setTimeout(() => {
+            if (!toast.isConnected) return;
+            // the message dematerializes as it leaves; with reduced motion it fades as before
+            if (!sinMovimiento()) {
+                toast.style.transition = 'none';
+                desmaterializar(toast, () => toast.remove());
+                return;
+            }
             toast.style.transform = 'translateX(-50%) scale(0.95)';
             toast.classList.remove('opacity-100');
             toast.classList.add('opacity-0');

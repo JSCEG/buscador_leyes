@@ -329,7 +329,7 @@ mark, mark.hl, .hl { background: var(--highlight); color: var(--ink); border-rad
   --rojo: #0f6b6f; --rojo-suave: #0f6b6f14; --rojo-halo: #0f6b6f38;
   --accion: #0e5f63; --on-accion: #ffffff; --exito: #2e6b3f; --error: #b3261e; --info-b: #0f6e82;
   --gris-50: #f7f7f5; --gris-100: #eeeeec; --gris-200: #dcdcd9; --gris-300: #c4c4c0; --gris-400: #a5a5a1; --gris-500: #85857f; --gris-600: #64645f; --gris-700: #454541; --gris-800: #2b2b28; --gris-900: #161614;
-  --cristal: #ffffffd9; --cristal-fuerte: #fcfcfaf5; --cristal-borde: #23334820; --cristal-borde-hover: #0a070766; --cristal-brillo: #ffffffb3;
+  --cristal: #ffffffc2; --cristal-fuerte: #fcfdfdeb; --cristal-borde: #23334820; --cristal-borde-hover: #0a070766; --cristal-brillo: #ffffffb3;
   --sombra-cristal: 0 1px 2px #0a07070d, 0 12px 32px -14px #0a070726; --sombra-flotante: 0 2px 4px #0a07070f, 0 24px 56px -20px #0a070740;
   --blur-cristal: 18px; --blur-flotante: 28px;
   --lb-bg: #ffffff; --lb-bg2: #f4f4f2; --lb-ink: #0a0707; --lb-suave: #5b5e63; --lb-edge: #0a07072e; --lb-logo-plate: transparent;
