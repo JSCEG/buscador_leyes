@@ -143,9 +143,9 @@
         outline: 0; box-shadow: none; border-color: color-mix(in srgb, var(--oro-fino) 75%, transparent);
     }
     .lp-first:not(.con-guia) .plata-atlas .plata-owl::after {
-        content: ""; position: absolute; top: 44%; left: 50%; width: calc(var(--field) * .66); aspect-ratio: 1;
+        content: ""; position: absolute; top: 44%; left: 50%; width: calc(var(--field) * .5); aspect-ratio: 1;
         transform: translate(-50%,-50%); border-radius: 50%; pointer-events: none; z-index: -1;
-        background: radial-gradient(closest-side, color-mix(in srgb, var(--laton) 20%, transparent), transparent);
+        background: color-mix(in srgb, var(--laton) 13%, transparent); filter: blur(42px);
     }
     .lp-first:not(.con-guia) .plata-atlas .plata-owl { isolation: isolate; }
 }
